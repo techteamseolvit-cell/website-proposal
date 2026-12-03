@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chavez Construction Corp | Everett, MA — Design Proposal</title>
+<meta name="description" content="General contractor in Everett, MA with 15+ years of experience. Porches, kitchens, bathrooms, additions and new construction. Free estimates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--e:cubic-bezier(.2,0,0,1);--navy:#0d2238;--navy2:#16324e;--amber:#f0a22e;--amber2:#ffbd5c;--bg:#f4f6f8;--mute:#5d6b7a;--r:18px;--head:'Sora',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--navy);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+.ribbon{background:var(--amber);color:var(--navy);font-size:.78rem;text-align:center;padding:.5rem 1rem;font-weight:600}
+.top{background:var(--navy);color:#b9c7d6;font-size:.82rem}.top .wrap{display:flex;justify-content:space-between;padding:.5rem 0;flex-wrap:wrap;gap:.5rem}.top b{color:#fff}
+nav{position:sticky;top:0;z-index:50;background:rgba(244,246,248,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(13,34,56,.08)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0}.nav img{height:46px;width:auto}
+.links{display:flex;gap:1.8rem;font-weight:500;font-size:.92rem}.links a:hover{color:var(--amber)}
+.btn{display:inline-flex;gap:.5rem;align-items:center;padding:.9rem 1.6rem;border-radius:12px;background:var(--amber);color:var(--navy);font-weight:700;font-size:.95rem;border:0;cursor:pointer;transition:transform .25s var(--e),opacity .25s var(--e),background-color .25s var(--e),color .25s var(--e),box-shadow .25s var(--e),border-color .25s var(--e),width .25s var(--e);font-family:var(--head)}
+.btn:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(240,162,46,.7)}
+.btn.out{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}.btn.out:hover{background:#fff;color:var(--navy);box-shadow:none}
+.burger{display:none;background:0;border:0;font-size:1.6rem;cursor:pointer}
+h1,h2,h3{font-family:var(--head);line-height:1.05;letter-spacing:-.025em}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700}
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(img/slide-1.jpg) center/cover;opacity:.5;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,34,56,.96) 15%,rgba(13,34,56,.55) 70%,rgba(13,34,56,.25))}
+.hero .wrap{position:relative;z-index:2;padding:7rem 0 8rem}
+h1{font-size:clamp(2.6rem,6.6vw,5.4rem);max-width:14ch;margin:1rem 0 1.4rem;font-weight:800}h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{max-width:50ch;font-size:1.12rem;color:#cdd9e5;margin-bottom:2rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.strip{position:relative;z-index:3;margin-top:-4.2rem}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--r);box-shadow:0 30px 60px -30px rgba(13,34,56,.5)}
+.strip div{padding:1.6rem;border-right:1px solid #e6ebf0;text-align:center}.strip div:last-child{border:0}
+.strip strong{display:block;font-family:var(--head);font-size:2rem;color:var(--amber)}.strip span{font-size:.85rem;color:var(--mute)}
+section{padding:6rem 0}
+.head{max-width:640px;margin-bottom:3rem}.head h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:.7rem 0 1rem}.head p{color:var(--mute)}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.s{background:#fff;border-radius:var(--r);overflow:hidden;transition:transform .35s var(--e),opacity .35s var(--e),background-color .35s var(--e),color .35s var(--e),box-shadow .35s var(--e),border-color .35s var(--e),width .35s var(--e);border:1px solid #e6ebf0}
+.s:hover{transform:translateY(-8px);box-shadow:0 28px 40px -24px rgba(13,34,56,.5)}
+.s .im{aspect-ratio:4/3;overflow:hidden}.s img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.s:hover img{transform:scale(1.08)}
+.s .b{padding:1.3rem}.s h3{font-size:1.15rem;margin-bottom:.4rem}.s p{font-size:1rem;color:var(--mute)}
+/* about */
+.about{background:var(--navy);color:#fff}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about h2{font-size:clamp(2rem,4.4vw,3.2rem);margin:.7rem 0 1.2rem}.about p{color:#b9c7d6;margin-bottom:1rem}
+.aimg{border-radius:var(--r);overflow:hidden;position:relative}.aimg img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.aimg .tag{position:absolute;right:1rem;bottom:1rem;background:var(--amber);color:var(--navy);padding:.8rem 1.2rem;border-radius:12px;font-family:var(--head);font-weight:800}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}.vals div{background:var(--navy2);padding:1rem;border-radius:12px;font-size:.88rem;color:#cdd9e5}.vals b{display:block;color:var(--amber);font-family:var(--head)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.gal figure{border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:zoom-in}.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.gal figure:hover img{transform:scale(1.1)}
+.gal figure:nth-child(1),.gal figure:nth-child(6){grid-column:span 2;grid-row:span 2}
+.lb{position:fixed;inset:0;background:rgba(5,12,20,.93);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out;padding:2rem}.lb.on{display:flex}.lb img{max-height:88vh;border-radius:12px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.st{background:#fff;border-radius:var(--r);padding:1.6rem;border:1px solid #e6ebf0;counter-increment:s}
+.st::before{content:"0" counter(s);font-family:var(--head);font-size:2.4rem;font-weight:800;color:var(--amber)}.st h3{font-size:1.1rem;margin:.4rem 0}.st p{font-size:1rem;color:var(--mute)}
+/* contact */
+.cta-band{background:linear-gradient(120deg,var(--amber),var(--amber2));border-radius:28px;padding:3.5rem;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem}
+.cta-band h2{font-size:clamp(2rem,4vw,3rem)}
+.ph{font-family:var(--head);font-size:2.2rem;font-weight:800;display:block;margin:1rem 0 .3rem}
+form{display:grid;gap:.8rem}input,textarea,select{font:inherit;padding:.9rem 1rem;border-radius:12px;border:0;background:#fff;width:100%}
+.btn.dark{background:var(--navy);color:#fff}.btn.dark:hover{background:var(--navy2)}
+footer{background:var(--navy);color:#8ea0b3;padding:2rem 0;font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.rv{opacity:0;filter:blur(4px);transform:translateY(12px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none;filter:blur(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){
+.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:1.2rem 4%;gap:1rem}.links.open{display:flex}.burger{display:block}.nav .btn{display:none}
+.svc,.steps{grid-template-columns:1fr 1fr}.agrid,.cta-band{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.strip .wrap{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}
+.hero .wrap{padding:4.5rem 0 7rem}section{padding:4rem 0}.cta-band{padding:1.8rem}}
+@media(max-width:520px){.svc,.steps{grid-template-columns:1fr}.vals{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.stats strong,.strip strong,.nums strong,.ph,.phone{font-variant-numeric:tabular-nums}
+.btn{transition:transform .25s var(--e),background-color .25s var(--e),color .25s var(--e),box-shadow .25s var(--e),border-color .25s var(--e),scale .15s var(--e)}
+.btn:active{scale:.96}
+section .eyebrow{color:#9a5a00}.about .eyebrow{color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="ribbon">Website redesign proposal by SEOLVIT — concept preview, not the live site</div>
+<div class="top"><div class="wrap"><span>📍 170 Ferry St, Everett, MA 02149</span><span>Mon–Sat 8 am – 5 pm · <b>617-839-2738</b></span></div></div>
+<nav><div class="wrap nav">
+  <a href="#top"><img src="img/logo.png" alt="Chavez Construction Corp"></a>
+  <div class="links" id="links"><a href="#services">Services</a><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="#contact">Free Estimate</a><button class="burger" id="burger" aria-label="Menu">☰</button>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="eyebrow rv">General Contractor · Everett, MA</span>
+    <h1 class="rv d1">Built right. <em>Built to last.</em></h1>
+    <p class="lead rv d2">Porches, kitchens, bathrooms, additions and new construction — delivered with integrity and clear communication for over 15 years.</p>
+    <div class="cta rv d3"><a class="btn" href="#contact">Get a Free Estimate</a><a class="btn out" href="tel:6178392738">Call 617-839-2738</a></div>
+  </div>
+</header>
+<div class="strip"><div class="wrap">
+  <div><strong data-n="15" data-s="+">0</strong><span>years of experience</span></div>
+  <div><strong>Free</strong><span>estimates</span></div>
+  <div><strong data-n="2001">0</strong><span>serving since</span></div>
+  <div><strong>6 days</strong><span>Mon–Sat, 8 am–5 pm</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Our services</span><h2>From the first sketch to the final walkthrough.</h2><p>We’re a general contractor providing construction and design-build services, from renovations to new builds.</p></div>
+  <div class="svc">
+    <article class="s rv"><div class="im"><img src="img/portfolio-2.jpg" alt="Front porch" loading="lazy"></div><div class="b"><h3>Porch &amp; Decks</h3><p>Front porches, decks and railings that boost curb appeal.</p></div></article>
+    <article class="s rv d1"><div class="im"><img src="img/portfolio-8.jpg" alt="Remodeled bathroom" loading="lazy"></div><div class="b"><h3>Bathrooms</h3><p>Full remodels with clean finishes and quality fixtures.</p></div></article>
+    <article class="s rv d2"><div class="im"><img src="img/portfolio-6.jpg" alt="Multi-level addition" loading="lazy"></div><div class="b"><h3>Additions</h3><p>More space for your family, built to match your home.</p></div></article>
+    <article class="s rv d3"><div class="im"><img src="img/portfolio-7.jpg" alt="New construction house" loading="lazy"></div><div class="b"><h3>New Construction</h3><p>Ground-up builds with design-build coordination.</p></div></article>
+  </div>
+  <p class="rv" style="margin-top:1.4rem;color:var(--mute)">Also: kitchen remodeling and capacity improvements — without closing or limiting operations.</p>
+</div></section>
+
+<section class="about" id="about"><div class="wrap agrid">
+  <div class="rv"><span class="eyebrow">About Chavez Construction</span><h2>Family-founded. Professionally run.</h2>
+    <p>Chavez Construction began in November 2001, founded by Segundo and Victor Chavez, of Peruvian origin. Segundo worked in construction in Japan in the 90s before building the company.</p>
+    <p>Today we have an exclusive clientele built on effort, dedication and professionalism — and we thank every customer for their trust.</p>
+    <div class="vals"><div><b>Integrity</b>Honest scopes and pricing</div><div><b>Teamwork</b>Strong leadership on every site</div><div><b>Communication</b>You’re included, always</div></div>
+  </div>
+  <div class="aimg rv d1"><img src="img/slide-2.jpg" alt="Completed project" loading="lazy"><span class="tag">Since 2001</span></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Gallery</span><h2>Recent work around Greater Boston.</h2></div>
+  <div class="gal">
+    <figure class="rv"><img src="img/portfolio-1.jpg" alt="Renovated home" loading="lazy"></figure>
+    <figure class="rv d1"><img src="img/portfolio-3.jpg" alt="Wood staircase" loading="lazy"></figure>
+    <figure class="rv d2"><img src="img/portfolio-4.jpg" alt="Deck and stairs" loading="lazy"></figure>
+    <figure class="rv"><img src="img/portfolio-5.jpg" alt="Elevated deck" loading="lazy"></figure>
+    <figure class="rv d1"><img src="img/portfolio-2.jpg" alt="Front porch" loading="lazy"></figure>
+    <figure class="rv"><img src="img/portfolio-7.jpg" alt="New construction" loading="lazy"></figure>
+    <figure class="rv d1"><img src="img/portfolio-6.jpg" alt="Addition" loading="lazy"></figure>
+    <figure class="rv d2"><img src="img/portfolio-8.jpg" alt="Bathroom" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">How it works</span><h2>Simple, transparent process.</h2></div>
+  <div class="steps">
+    <div class="st rv"><h3>Free estimate</h3><p>Tell us about your project and we visit to scope it.</p></div>
+    <div class="st rv d1"><h3>Plan &amp; quote</h3><p>Clear scope, timeline and price — no surprises.</p></div>
+    <div class="st rv d2"><h3>Build</h3><p>Skilled crews and constant communication.</p></div>
+    <div class="st rv d3"><h3>Walkthrough</h3><p>We finish clean and make sure you’re happy.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="cta-band rv">
+  <div><span class="eyebrow" style="color:var(--navy)">Contact us now</span><h2 style="margin:.7rem 0">Ready to start your project?</h2>
+    <a class="ph" href="tel:6178392738">617-839-2738</a><p>170 Ferry St, Everett, MA 02149</p><p>chavez_constructionma@yahoo.com</p></div>
+  <form onsubmit="event.preventDefault();this.innerHTML='<h3>Thank you!</h3><p>This is a design preview — the form is not connected yet.</p>'">
+    <input placeholder="Name" required><input placeholder="Phone" type="tel" required><input placeholder="Email" type="email">
+    <select><option>Porch</option><option>Kitchen</option><option>Bathroom remodel</option><option>Addition</option><option>New construction</option></select>
+    <textarea rows="3" placeholder="Tell us about your project"></textarea>
+    <button class="btn dark" type="submit">Request Free Estimate</button>
+  </form>
+</div></div></section>
+
+<footer><div class="wrap"><span>© Chavez Construction Corp · Everett, MA</span><span>Design concept by SEOLVIT</span></div></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+const $=s=>document.querySelector(s);
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const n=e.target,t=+n.dataset.n,s=n.dataset.s||'';let i=t>100?t-40:0;const st=()=>{i+=t>100?2:1;n.textContent=Math.min(t,i)+s;if(i<t)requestAnimationFrame(st)};st();cio.unobserve(n)}}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(n=>cio.observe(n));
+document.querySelectorAll('.gal img').forEach(i=>i.onclick=()=>{$('#lb img').src=i.src;$('#lb').classList.add('on')});
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+addEventListener('keydown',e=>e.key==='Escape'&&$('#lb').classList.remove('on'));
+</script>
+</body>
+</html>
