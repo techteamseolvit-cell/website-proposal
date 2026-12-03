@@ -15,9 +15,9 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 
 | Cliente | Sitio actual | Estado |
 |---|---|---|
-| Velasquez Masonry and Construction | velasquezmasonryconstruction.com | LISTO (`velasquez-masonry/`) |
-| Chavez Construction Corp | chavezconstructioncorp.com | LISTO (`chavez-construction/`) |
-| Cabral Carpentry and Tiling | cabraljr04.wixsite.com/cabralcarpentrytile | LISTO (`cabral-carpentry/`) |
+| Velasquez Masonry and Construction | velasquezmasonryconstruction.com | LISTO multipágina (`velasquez-masonry/`) |
+| Chavez Construction Corp | chavezconstructioncorp.com | LISTO multipágina (`chavez-construction/`) |
+| Cabral Carpentry and Tiling | cabraljr04.wixsite.com/cabralcarpentrytile | LISTO multipágina (`cabral-carpentry/`) |
 | Acevedos Masonry (Lowell) | acevedosmasonryco.com | PENDIENTE, el sitio no carga desde el entorno |
 | Quinonez Landscaping (Worcester) | quinonezllc.com | PENDIENTE, no carga |
 | Eduardo's Construction & Paving (Lynn) | eduardosconstructionandpaving.com | PENDIENTE, no carga |
@@ -28,10 +28,12 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 Los datos de contacto y redes de cada uno están en la hoja (pedir el enlace a la usuaria).
 
 ## Estructura del repositorio (un solo repo, una carpeta por empresa)
-- `index.html`: portada con tarjetas de las 9 propuestas (3 "Listo", 6 "Pendiente").
-- `<empresa>/index.html` + `<empresa>/img/`: HTML/CSS/JS estático autocontenido, cada propuesta con su paleta y tipografía propias.
-- Rama de trabajo: `claude/laughing-pascal-3bl0wj`. No crear PR salvo que la usuaria lo pida.
-- Cada propuesta lleva una cinta "concept preview by SEOLVIT" y el formulario aún no envía nada.
+- `index.html`: portada con tarjetas. Las "Listo" tienen botones **Antes** (sitio anterior) y **Después** (nueva propuesta).
+- Cada empresa es un **sitio multipágina** con la MISMA estructura: `index.html` (Home), `about-us/`, `projects/`, `contact-us/` y `services/<servicio>/` (una página por servicio). El menú es Home, About Us, Services (desplegable con `#`, sin página propia), Projects, Contact Us.
+- SEO por página: title y meta description únicos, un solo H1 con servicio + localidad, jerarquía H2/H3, breadcrumbs, alt en imágenes, JSON-LD (LocalBusiness, Service, FAQPage). `NOINDEX = True` en `_build/build.py` (propuestas no indexables; ponerlo en False al publicar de verdad).
+- **Todo se genera** con `python3 _build/build.py` desde `_build/`: `site.css`/`site.js` (estructura común), `data_<empresa>.py` (contenido, paleta, fuentes, servicios, fotos). NO editar a mano los HTML generados: cambiar los datos y volver a ejecutar.
+- Cada página lleva una cinta "concept preview by SEOLVIT" con enlace "View previous website" y el formulario aún no envía nada.
+- Rama de trabajo de la última sesión: `claude/stoic-goodall-nsqbc7` (la anterior fue `claude/laughing-pascal-3bl0wj`). No crear PR salvo que la usuaria lo pida.
 
 ## Publicación
 La usuaria quiere URLs tipo `website-proposal` + nombre de la empresa. GitHub Pages **no** se puede activar desde el entorno (el proxy bloquea la API). La usuaria debe activarlo a mano: Settings → Pages → Deploy from a branch → rama `claude/laughing-pascal-3bl0wj` → `/ (root)`. URL esperada: `https://techteamseolvit-cell.github.io/website-proposal/<carpeta>/`.
@@ -49,3 +51,5 @@ Los conectores MCP (AnimatedWebs, 8B, CellCog, Canva, Figma, etc.) fallaron con 
 3. Pedir a la usuaria que active GitHub Pages (o preparar un flujo de GitHub Actions si lo prefiere).
 4. Verificar cada página en escritorio y celular antes de subir.
 5. Los servicios de Cabral fueron deducidos de sus fotos; la usuaria debe confirmarlos.
+6. Las localidades/áreas de servicio de Chavez (Malden, Medford, Chelsea, Revere, Somerville, Boston) y Cabral (Attleboro, Mansfield, Taunton, Easton, Foxborough) son supuestas: contrastar con la hoja y las keywords locales del documento de Google.
+7. Varias páginas de servicio reutilizan fotos de otros servicios (Velasquez solo tiene 4 fotos; Chavez no tiene foto de cocina): pedir fotos específicas.

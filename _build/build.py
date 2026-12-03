@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Generates the multi-page proposal sites. Run:  python3 _build/build.py
+Every company shares the same page structure; only data_<company>.py (content, palette, fonts) differs."""
+import html, json, pathlib, shutil, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+NOINDEX = True  # proposals must not compete with the clients' live sites; flip to False when a site goes live
+
+esc = lambda s: html.escape(str(s), quote=True)
+CTA = lambda co: co.get("cta", "Request a Free Estimate")
+CTAS = lambda co: co.get("cta_short", "Free Estimate")
+FREE = lambda co: co.get("free", True)
+
+
+def U(depth, url=""):
+    return ("../" * depth + url) if (depth or url) else "./"
+
+
+def theme_css(t):
+    vs = ";".join(f"--{k}:{v}" for k, v in t["vars"].items())
+    return f":root{{--e:cubic-bezier(.2,0,0,1);{vs}}}\n"
+
+
+def jsonld(*objs):
+    return "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in objs)
+
+
+def business_schema(co):
+    o = {"@context": "https://schema.org", "@type": co["schema_type"], "name": co["name"], "telephone": "+1" + co["tel"],
+         "areaServed": [{"@type": "City", "name": a} for a in co["areas"]],
+         "address": {"@type": "PostalAddress", "addressLocality": co["city"], "addressRegion": co["state"], "addressCountry": "US"}}
+    if co.get("address"):
+        o["address"]["streetAddress"] = co["address"]["street"]
+        o["address"]["postalCode"] = co["address"]["zip"]
+    if co.get("email"):
+        o["email"] = co["email"]
+    if co.get("social"):
+        o["sameAs"] = [s[1] for s in co["social"]]
+    return o
+
+
+def nav(co, depth, cur):
+    def a(url, label, key):
+        c = ' aria-current="page"' if cur == key else ""
+        return f'<a href="{U(depth, url)}"{c}>{label}</a>'
+    dd = "".join(f'<li>{a(f"services/{s["slug"]}/", esc(s["name"]), s["slug"])}</li>' for s in co["services"])
+    return f'''<header class="site"><div class="wrap nav">
+  <a class="brand" href="{U(depth)}" aria-label="{esc(co["name"])} home"><img src="{U(depth, co["logo"])}" alt="{esc(co["name"])} logo"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+  <ul class="menu" id="menu">
+    <li>{a("", "Home", "home")}</li>
+    <li>{a("about-us/", "About Us", "about")}</li>
+    <li class="has-dd"><a href="#" aria-haspopup="true" aria-expanded="false">Services <i class="caret"></i></a><ul class="dd">{dd}</ul></li>
+    <li>{a("projects/", "Projects", "projects")}</li>
+    <li>{a("contact-us/", "Contact Us", "contact")}</li>
+  </ul>
+  <a class="btn" href="{U(depth, "contact-us/")}">{esc(CTAS(co))}</a>
+</div></header>'''
+
+
+def footer(co, depth):
+    sv = "".join(f'<li><a href="{U(depth, f"services/{s["slug"]}/")}">{esc(s["name"])}</a></li>' for s in co["services"])
+    addr = ""
+    if co.get("address"):
+        a = co["address"]
+        addr = f'<li>{esc(a["street"])}<br>{esc(co["city"])}, {co["state"]} {esc(a["zip"])}</li>'
+    else:
+        addr = f'<li>{esc(co["city"])}, {co["state"]}</li>'
+    email = f'<li><a href="mailto:{esc(co["email"])}">{esc(co["email"])}</a></li>' if co.get("email") else ""
+    soc = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(n)} ↗</a></li>' for n, u in co.get("social", []))
+    hours = f'<li>{esc(co["hours"])}</li>' if co.get("hours") else ""
+    return f'''<footer><div class="wrap">
+  <div class="fgrid">
+    <div><p class="brandline">{esc(co["name"])}</p><p>{esc(co["footer_blurb"])}</p></div>
+    <div><h2>Services</h2><ul>{sv}</ul></div>
+    <div><h2>Company</h2><ul><li><a href="{U(depth)}">Home</a></li><li><a href="{U(depth, "about-us/")}">About Us</a></li><li><a href="{U(depth, "projects/")}">Projects</a></li><li><a href="{U(depth, "contact-us/")}">Contact Us</a></li></ul></div>
+    <div><h2>Contact</h2><ul>{addr}<li><a class="tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a></li>{email}{hours}{soc}</ul></div>
+  </div>
+  <div class="fbot"><span>© {esc(co["name"])} · {esc(co["loc"])}</span><span>Design concept by SEOLVIT</span></div>
+</div></footer>
+<a class="btn float" href="tel:{co["tel"]}">📞 Call now</a>'''
+
+
+def page(co, depth, cur, title, desc, hero, main, schema=()):
+    robots = '<meta name="robots" content="noindex, nofollow">\n' if NOINDEX else ""
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+{robots}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{co["theme"]["fonts"]}" rel="stylesheet">
+<link rel="stylesheet" href="{U(depth, "assets/site.css")}">
+<script>document.documentElement.classList.add('js')</script>
+{jsonld(business_schema(co), *schema)}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon">Website redesign proposal by <b>SEOLVIT</b> — concept preview, not the live site · <a href="{esc(co["old_url"])}" rel="noopener" target="_blank">View previous website ↗</a></div>
+{nav(co, depth, cur)}
+{hero}
+<main id="main">
+{main}
+</main>
+{footer(co, depth)}
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged photo"><img alt=""></div>
+<script src="{U(depth, "assets/site.js")}" defer></script>
+</body>
+</html>
+'''
+
+
+def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas=True):
+    cr = ""
+    if crumbs:
+        cr = '<nav class="crumbs" aria-label="Breadcrumb">' + " <span aria-hidden='true'>›</span> ".join(
+            f'<a href="{U(depth, u)}">{esc(l)}</a>' if u is not None else f"<span>{esc(l)}</span>" for l, u in crumbs) + "</nav>"
+    ey = f'<span class="eyebrow rv">{esc(eyebrow)}</span><br>' if eyebrow and not crumbs else ""
+    ld = f'<p class="lead rv d2">{esc(lead)}</p>' if lead else ""
+    cta = (f'<div class="cta rv d3"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a>'
+           f'<a class="btn ghost tn" href="tel:{co["tel"]}">Call {esc(co["phone"])}</a></div>') if ctas else ""
+    return f'''<section class="hero{" sm" if small else ""}" style="padding:0"><div class="bg" style="background-image:url({U(depth, img)})" role="img" aria-label=""></div>
+  <div class="wrap">{cr}{ey}<h1 class="rv d1">{h1}</h1>{ld}{cta}</div></section>'''
+
+
+def cta_band(co, depth, heading=None):
+    heading = heading or f"Ready to start your project in {co['city']}?"
+    return f'''<section style="padding-top:0"><div class="wrap"><div class="band rv">
+  <div><span class="eyebrow">{esc(CTAS(co))}</span><h2>{esc(heading)}</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div>
+  <div><a class="ph tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a><div class="cta" style="margin-top:1rem"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a></div></div>
+</div></div></section>'''
+
+
+def areas_block(co, intro=None):
+    chips = "".join(f"<span>{esc(a)}</span>" for a in co["areas"])
+    intro = intro or f"We work in {co['loc']} and nearby communities."
+    return f'''<section class="alt"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Service area</span><h2>Serving {esc(co["region"])}</h2><p>{esc(intro)}</p></div>
+  <div class="chips rv">{chips}</div>
+</div></section>'''
+
+
+def process_block(co):
+    st = "".join(f'<div class="step rv d{i % 4}"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, (t, d) in enumerate(co["process"]))
+    return f'''<section><div class="wrap"><div class="head rv"><span class="eyebrow">How it works</span><h2>A simple, transparent process</h2></div><div class="steps">{st}</div></div></section>'''
+
+
+def service_cards(co, depth):
+    out = ""
+    for i, s in enumerate(co["services"]):
+        out += f'''<a class="card rv d{i % 3}" href="{U(depth, f"services/{s['slug']}/")}"><div class="im"><img src="{U(depth, s["img"])}" alt="{esc(s["alt"])}" loading="lazy"></div><div class="b"><h3>{esc(s["name"])}</h3><p>{esc(s["summary"])}</p><span class="more">Learn more</span></div></a>'''
+    return out
+
+
+# ───────────────────────── pages ─────────────────────────
+def build_home(co):
+    d, h = 0, co["home"]
+    strip = "".join(f'<div><strong>{esc(x[0])}</strong><span>{esc(x[1])}</span></div>' for x in h["strip"])
+    proj = "".join(f'<figure class="rv d{i % 3}"><img src="{U(d, p["img"])}" alt="{esc(p["alt"])}" loading="lazy"><figcaption>{esc(p["cap"])}</figcaption></figure>' for i, p in enumerate(co["projects"][:6]))
+    checks = "".join(f"<li>{esc(c)}</li>" for c in co["about"]["checks"])
+    stats = "".join(f'<div class="rv d{i}"><strong data-n="{n}" data-s="{s}" {"data-plain=1" if plain else ""}>{n}{s}</strong><span>{esc(l)}</span></div>' for i, (n, s, l, plain) in enumerate(co["stats"]))
+    why = "".join(f"<li>{esc(w)}</li>" for w in h["why"])
+    main = f'''
+<div class="strip"><div class="wrap">{strip}</div></div>
+<section><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Our services</span><h2>{esc(h["services_h2"])}</h2><p>{esc(h["services_p"])}</p></div>
+  <div class="grid">{service_cards(co, d)}</div>
+</div></section>
+<section class="alt"><div class="wrap split">
+  <div class="frame rv"><img src="{U(d, co["about"]["img"])}" alt="{esc(co["about"]["alt"])}" loading="lazy"><div class="tag">{esc(co["about"]["tag"])}</div></div>
+  <div class="rv d1"><span class="eyebrow">About us</span><h2>{esc(h["about_h2"])}</h2><p class="prose" style="color:var(--mute);margin-top:1rem">{esc(h["about_p"])}</p>
+    <ul class="checks">{checks}</ul><a class="btn" href="{U(d, "about-us/")}">More about {esc(co["short"])}</a></div>
+</div></section>
+<section class="dark"><div class="wrap"><div class="head rv"><span class="eyebrow">Why choose us</span><h2>{esc(h["why_h2"])}</h2></div><div class="stats">{stats}</div></div></section>
+<section><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Recent projects</span><h2>Work we’re proud of in {esc(co["city"])} and beyond</h2></div>
+  <div class="gal">{proj}</div>
+  <p style="margin-top:1.6rem"><a class="btn dark" href="{U(d, "projects/")}">See all projects</a></p>
+</div></section>
+{process_block(co)}
+{areas_block(co)}
+{cta_band(co, d)}'''
+    return page(co, d, "home", f'{co["trade"]} in {co["loc"]} | {co["short"]}', h["meta"],
+                hero(co, d, co["hero_img"], h["h1"], h["lead"], h["eyebrow"]), main, ())
+
+
+def build_about(co):
+    d, a = 1, co["about"]
+    paras = "".join(f"<p>{esc(p)}</p>" for p in a["paras"])
+    checks = "".join(f"<li>{esc(c)}</li>" for c in a["checks"])
+    vals = "".join(f"<div><b>{esc(t)}</b>{esc(x)}</div>" for t, x in a["values"])
+    stats = "".join(f'<div class="rv d{i}"><strong data-n="{n}" data-s="{s}" {"data-plain=1" if plain else ""}>{n}{s}</strong><span>{esc(l)}</span></div>' for i, (n, s, l, plain) in enumerate(co["stats"]))
+    main = f'''
+<section><div class="wrap split">
+  <div class="frame rv"><img src="{U(d, a["img"])}" alt="{esc(a["alt"])}" loading="lazy"><div class="tag">{esc(a["tag"])}</div></div>
+  <div class="rv d1 prose"><span class="eyebrow">Our story</span><h2>{esc(a["h2"])}</h2>{paras}<ul class="checks">{checks}</ul></div>
+</div></section>
+<section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">What we stand for</span><h2>How we work with {esc(co["city"])} homeowners</h2></div><div class="vals" style="margin-top:0">{vals}</div></div></section>
+<section class="dark"><div class="wrap"><div class="head rv"><span class="eyebrow">At a glance</span><h2>{esc(co["short"])} in numbers</h2></div><div class="stats">{stats}</div></div></section>
+{process_block(co)}
+{areas_block(co)}
+{cta_band(co, d)}'''
+    h1 = f'About {esc(co["short"])}: <em>{esc(co["trade"])}</em> in {esc(co["loc"])}'
+    return page(co, d, "about", f'About Us | {co["short"]} – {co["trade"]} in {co["loc"]}', a["meta"],
+                hero(co, d, a["hero"], h1, a["lead"], crumbs=[("Home", ""), ("About Us", None)], small=True), main)
+
+
+def build_projects(co):
+    d = 1
+    cats = {s["slug"]: s["name"] for s in co["services"]}
+    used = []
+    for p in co["projects"]:
+        if p["cat"] not in used:
+            used.append(p["cat"])
+    flt = '<button class="on" data-f="all">All projects</button>' + "".join(f'<button data-f="{c}">{esc(cats[c])}</button>' for c in used)
+    figs = "".join(f'<figure class="rv" data-c="{p["cat"]}"><img src="{U(d, p["img"])}" alt="{esc(p["alt"])}" loading="lazy"><figcaption>{esc(p["cap"])}</figcaption></figure>' for p in co["projects"])
+    main = f'''
+<section><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Photo gallery</span><h2>Recent {esc(co["trade"].lower())} work around {esc(co["city"])}</h2><p>{esc(co["projects_intro"])}</p></div>
+  <div class="filters" role="group" aria-label="Filter projects">{flt}</div>
+  <div class="gal">{figs}</div>
+</div></section>
+<section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">Our services</span><h2>Need something similar?</h2></div>
+  <div class="chips rv">{"".join(f'<a href="{U(d, f"services/{s["slug"]}/")}">{esc(s["name"])}</a>' for s in co["services"])}</div></div></section>
+{cta_band(co, d)}'''
+    h1 = f'Our Projects in <em>{esc(co["loc"])}</em>'
+    return page(co, d, "projects", f'Projects & Photo Gallery | {co["short"]} – {co["loc"]}', co["projects_meta"],
+                hero(co, d, co["projects_hero"], h1, f'A look at recent work by {co["short"]}.', crumbs=[("Home", ""), ("Projects", None)], small=True, ctas=False), main)
+
+
+def build_contact(co):
+    d = 1
+    nap = ""
+    if co.get("address"):
+        a = co["address"]
+        q = f'{a["street"]}, {co["city"]}, {co["state"]} {a["zip"]}'.replace(" ", "+")
+        nap += f'<p><b>Address</b><br>{esc(a["street"])}, {esc(co["city"])}, {co["state"]} {esc(a["zip"])}<br><a class="more" style="margin-top:.3rem" href="https://www.google.com/maps/search/?api=1&query={q}" rel="noopener" target="_blank">Get directions</a></p>'
+    else:
+        nap += f'<p><b>Location</b><br>{esc(co["city"])}, {co["state"]}</p>'
+    if co.get("email"):
+        nap += f'<p><b>Email</b><br><a href="mailto:{esc(co["email"])}">{esc(co["email"])}</a></p>'
+    if co.get("hours"):
+        nap += f'<p><b>Hours</b><br>{esc(co["hours"])}</p>'
+    if co.get("languages"):
+        nap += f'<p><b>Languages</b><br>{esc(co["languages"])}</p>'
+    for n, u in co.get("social", []):
+        nap += f'<p><b>{esc(n)}</b><br><a class="more" style="margin-top:.2rem" href="{esc(u)}" rel="noopener" target="_blank">Follow us</a></p>'
+    opts = "".join(f"<option>{esc(s['name'])}</option>" for s in co["services"]) + "<option>Other</option>"
+    main = f'''
+<section><div class="wrap"><div class="cbox rv">
+  <div><span class="eyebrow">Get in touch</span><h2>Tell us about your project.</h2><p style="color:var(--mute);margin-top:1rem">Call us or send a message and we’ll get back to you as soon as possible.{" Estimates are free." if FREE(co) else ""}</p>
+    <a class="ph tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a><div class="nap">{nap}</div></div>
+  <form data-preview>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email"></label>
+    <label>Service needed<select name="service">{opts}</select></label>
+    <label>Project address or town<input name="town" placeholder="{esc(co["city"])}, {co["state"]}"></label>
+    <label>Describe your project<textarea name="msg" rows="4"></textarea></label>
+    <button class="btn" type="submit">{esc(CTA(co))}</button>
+    <p class="formnote">Design preview: this form is not connected yet.</p>
+  </form>
+</div></div></section>
+{areas_block(co, f"Based in {co['loc']}. Not sure we cover your town? Call us and ask.")}'''
+    h1 = f'Contact {esc(co["short"])} in <em>{esc(co["loc"])}</em>'
+    return page(co, d, "contact", f'Contact Us | {CTAS(co)} in {co["loc"]} – {co["short"]}',
+                f'Contact {co["name"]} in {co["loc"]} for {"a free estimate" if FREE(co) else "a quote"}. Call {co["phone"]} or send us your project details.',
+                hero(co, d, co["contact_hero"], h1, ("Free estimates. " if FREE(co) else "") + "Call or send us a message.", crumbs=[("Home", ""), ("Contact Us", None)], small=True, ctas=False), main)
+
+
+def build_service(co, s):
+    d = 2
+    paras = "".join(f"<p>{esc(p)}</p>" for p in s["paras"])
+    inc = "".join(f"<li>{esc(i)}</li>" for i in s["includes"])
+    faq = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in s["faqs"])
+    rel = "".join(f'<a href="{U(d, f"services/{x["slug"]}/")}">{esc(x["name"])}</a>' for x in co["services"] if x["slug"] != s["slug"])
+    main = f'''
+<section><div class="wrap split">
+  <div class="rv prose"><span class="eyebrow">{esc(s["name"])} · {esc(co["loc"])}</span><h2>{esc(s["h2"])}</h2>{paras}<p style="margin-top:1.6rem"><a class="btn" href="{U(d, "contact-us/")}">{esc(CTA(co))}</a></p></div>
+  <div class="frame rv d1"><img src="{U(d, s["img"])}" alt="{esc(s["alt"])}" loading="lazy"><div class="tag">{esc(s["name"])} in {esc(co["city"])}</div></div>
+</div></section>
+<section class="alt"><div class="wrap split rev">
+  <div class="rv"><span class="eyebrow">What’s included</span><h2>{esc(s["name"])}: what we do</h2><ul class="checks">{inc}</ul></div>
+  <div class="rv d1 prose"><h3 style="margin-top:0">Why {esc(co["city"])} homeowners call {esc(co["short"])}</h3><p>{esc(s["why"])}</p></div>
+</div></section>
+{process_block(co)}
+<section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">FAQ</span><h2>{esc(s["name"])} questions in {esc(co["city"])}, answered</h2></div><div class="faq rv">{faq}</div></div></section>
+{areas_block(co, f"We provide {s['name'].lower()} in {co['loc']} and nearby towns.")}
+<section><div class="wrap"><div class="head rv"><span class="eyebrow">More services</span><h2>Other services we offer</h2></div><div class="related">{rel}</div></div></section>
+{cta_band(co, d, f"Need {s['name'].lower()} in {co['city']}? Let’s talk.")}'''
+    schema = [
+        {"@context": "https://schema.org", "@type": "Service", "name": f'{s["name"]} in {co["loc"]}', "serviceType": s["name"],
+         "description": s["meta"], "provider": {"@type": co["schema_type"], "name": co["name"], "telephone": "+1" + co["tel"]},
+         "areaServed": [{"@type": "City", "name": a} for a in co["areas"]]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faqs"]]},
+    ]
+    h1 = f'{esc(s["name"])} in <em>{esc(co["loc"])}</em>'
+    return page(co, d, s["slug"], f'{s["kw"]} in {co["loc"]} | {co["short"]}', s["meta"],
+                hero(co, d, s["img"], h1, s["lead"], crumbs=[("Home", ""), (s["name"], None)], small=True), main, schema)
+
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+
+def build_company(co):
+    out = ROOT / co["key"]
+    old = out / "index.html"
+    write(out / "index.html", build_home(co))
+    write(out / "about-us" / "index.html", build_about(co))
+    write(out / "projects" / "index.html", build_projects(co))
+    write(out / "contact-us" / "index.html", build_contact(co))
+    for s in co["services"]:
+        write(out / "services" / s["slug"] / "index.html", build_service(co, s))
+    write(out / "assets" / "site.css", theme_css(co["theme"]) + (HERE / "site.css").read_text(encoding="utf-8"))
+    shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
+    print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')
+
+
+def build_index(cos):
+    ready = ""
+    for c in cos:
+        ready += f'''  <article class="c"><a class="im" href="{c["key"]}/" style="background-image:url({c["key"]}/{c["card_img"]})" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
+    pend = [("Acevedos Masonry", "Lowell, MA"), ("Quinonez Landscaping", "Worcester, MA"), ("Eduardo's Construction &amp; Paving", "Lynn, MA"),
+            ("Ramirez Masonry", "Lynn, MA"), ("Marin Home Pro", "Framingham, MA"), ("Castro's Construction Masonry", "Lowell, MA")]
+    pending = "".join(f'  <div class="c p"><div class="im"></div><div class="b"><h2>{n}</h2><span>{l}</span><span class="tag">Pendiente</span></div></div>\n' for n, l in pend)
+    write(ROOT / "index.html", f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Proposals | SEOLVIT</title>
+<meta name="robots" content="noindex">
+<style>
+*{{box-sizing:border-box;margin:0}}
+body{{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0f1115;color:#fff;min-height:100vh;padding:4rem 5%}}
+h1{{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;margin-bottom:.6rem}}
+p.sub{{color:#9aa3b2;max-width:62ch;margin-bottom:3rem}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;max-width:1100px}}
+.c{{display:block;border-radius:18px;overflow:hidden;background:#181b22;color:inherit;border:1px solid #262a33;transition:transform .3s,border-color .3s,box-shadow .3s}}
+.c:not(.p):hover{{transform:translateY(-6px);border-color:#f0a22e;box-shadow:0 24px 40px -24px #000}}
+.c .im{{display:block;aspect-ratio:16/10;background:#222733 center/cover}}
+.c .b{{padding:1.1rem 1.2rem 1.3rem}}.c h2{{font-size:1.1rem}}.c span{{font-size:.88rem;color:#9aa3b2}}
+.c.p{{opacity:.45}}
+.tag{{display:inline-block;margin-left:.6rem;font-size:.72rem;padding:.2rem .6rem;border-radius:99px;background:#223;color:#f0a22e}}
+.ba{{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}}
+.ba a{{display:block;border-radius:12px;padding:.7rem .9rem;font-size:.9rem;font-weight:600;text-decoration:none;color:#fff;border:1px solid #333a47;transition:background-color .2s,border-color .2s,scale .15s}}
+.ba a:active{{scale:.96}}
+.ba small{{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#9aa3b2;font-weight:500;margin-bottom:.15rem}}
+.ba .before:hover{{border-color:#9aa3b2}}
+.ba .after{{background:#f0a22e;color:#0f1115;border-color:#f0a22e}}.ba .after small{{color:#3b2a08}}
+.ba .after:hover{{background:#ffbd5c}}
+h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max-width:1100px}}
+</style>
+</head>
+<body>
+<h1>Website Proposals</h1>
+<p class="sub">Propuestas de rediseño web preparadas por SEOLVIT. Cada propuesta es un sitio completo (inicio, About Us, servicios, Projects y Contact Us). En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).</p>
+<h2 class="sec">Listas</h2>
+<div class="grid">
+{ready}</div>
+<h2 class="sec">Pendientes</h2>
+<div class="grid">
+{pending}</div>
+</body>
+</html>
+''')
+
+
+if __name__ == "__main__":
+    import data_velasquez, data_chavez, data_cabral
+    cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO]
+    for c in cos:
+        build_company(c)
+    build_index(cos)
