@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#141414;--bg:#f6f3ee;--soft:#ece6dc;--dark:#141414;--accent:#d99a55;--accent-hi:#e8b073;--accent-ink:#8a5617;--on-accent:#141414;--mute:#5f5a52;--r:20px;--head:'Bricolage Grotesque',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--logo-blend:multiply}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#161616;--bg:#f4efe6;--soft:#e9e1d2;--dark:#161616;--accent:#ffc400;--accent-hi:#ffd84d;--accent-ink:#7a5b00;--on-accent:#161616;--mute:#55504a;--r:0px;--head:'Bebas Neue','Arial Narrow',Impact,sans-serif;--sans:'Barlow',system-ui,sans-serif}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -186,7 +186,7 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 .d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
 
 @media(max-width:960px){
-.burger{display:block}.nav>.btn{display:none}
+.burger{display:block}
 .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:.6rem 4% 1.2rem;box-shadow:0 24px 30px -20px rgba(0,0,0,.35);max-height:78vh;overflow:auto}
 .menu.open{display:flex}
 .menu>li>a{padding:.85rem 0;width:100%;justify-content:space-between}
@@ -202,3 +202,121 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 }
 @media(max-width:560px){.gal{columns:1}.fgrid,.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none;filter:none}}
+
+/* ── shared hooks used by the per-company theme files ── */
+.nav-r{display:flex;align-items:center;gap:.8rem}
+.navphone{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;padding:.55rem 1rem;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.flogo{display:inline-block;background:#fff;border-radius:14px;padding:.6rem .9rem;margin-bottom:1rem}
+.flogo img{height:56px;width:auto}
+.marq{overflow:hidden;white-space:nowrap;padding:.95rem 0;font-family:var(--head);font-size:1.2rem;background:var(--accent);color:var(--on-accent)}
+.marq div{display:inline-block;animation:mq 44s linear infinite}
+.marq span{margin:0 1.4rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero.gen{min-height:clamp(380px,60vh,560px);align-items:center;text-align:center}
+.hero.gen .wrap{padding:3.5rem 0}
+.hero.gen h1,.hero.gen .lead{margin-inline:auto}
+.hero.gen .crumbs,.hero.gen .cta{justify-content:center}
+.hero.gen::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,.08) 72%)}
+.hero.hsplit,.hero.hcollage{min-height:0;align-items:center}
+.hero.hsplit::after,.hero.hcollage::after{display:none}
+.hsplit .wrap,.hcollage .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4.5rem 0}
+.hsplit .media{position:relative}
+.hsplit .mask{aspect-ratio:1/1.02;background-size:cover;background-position:center;clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%)}
+.fcard{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:.9rem 1.2rem;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.fcard strong{font-family:var(--head);font-size:1.4rem;line-height:1.1}
+.fcard span{font-size:.85rem;color:var(--mute)}
+.f1{left:-1.5rem;bottom:12%}.f2{right:-.4rem;top:32%}
+.collage{position:relative;min-height:460px}
+.collage img{position:absolute;object-fit:cover}
+.sticker{position:absolute;display:grid;place-content:center;text-align:center}
+@media(max-width:960px){.navphone{display:none}.nav-r .btn{display:none}.hsplit .wrap,.hcollage .wrap{grid-template-columns:1fr;gap:2.2rem;padding:3rem 0}.collage{min-height:380px}.f1{left:0}.f2{right:0}}
+@media(max-width:1180px){.navphone{display:none}}
+
+html,body{overflow-x:clip}
+/* CABRAL — workshop poster. Hard borders, offset shadows, condensed caps, tape-measure yellow on charcoal */
+.v-cabral-carpentry{font-size:1.1rem}
+.v-cabral-carpentry h1,.v-cabral-carpentry h2,.v-cabral-carpentry h3,.v-cabral-carpentry h4,.v-cabral-carpentry summary{font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:.95}
+.v-cabral-carpentry h1{font-size:clamp(3rem,7.4vw,6rem);max-width:14ch}
+.v-cabral-carpentry .hero.sm h1{font-size:clamp(2.6rem,6.5vw,5rem);max-width:16ch}
+.v-cabral-carpentry .head h2,.v-cabral-carpentry .split h2,.v-cabral-carpentry .band h2{font-size:clamp(2.4rem,5.4vw,4.2rem)}
+.v-cabral-carpentry .card h3,.v-cabral-carpentry .step h3{font-size:1.9rem}
+.v-cabral-carpentry summary{font-size:1.5rem;line-height:1.1}
+.v-cabral-carpentry .eyebrow{background:var(--accent);color:var(--ink);padding:.3rem .8rem;font-weight:700;letter-spacing:.14em;font-size:.78rem;border:2px solid var(--ink);transform:rotate(-1.5deg)}
+.v-cabral-carpentry .hero .eyebrow,.v-cabral-carpentry .dark .eyebrow{color:var(--ink)}
+.v-cabral-carpentry .prose p,.v-cabral-carpentry .head p,.v-cabral-carpentry .card p{font-size:1.08rem}
+.v-cabral-carpentry h1 em{font-style:normal;background:var(--accent);color:var(--ink);padding:0 .12em;text-shadow:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* header */
+.v-cabral-carpentry header.site{background:var(--bg);border-bottom:3px solid var(--ink);backdrop-filter:none}
+.v-cabral-carpentry .brand img{height:50px;max-width:130px;mix-blend-mode:normal}
+.v-cabral-carpentry .menu>li>a{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.86rem}
+.v-cabral-carpentry .menu>li>a::after{height:4px;background:var(--accent);bottom:.4rem}
+.v-cabral-carpentry .btn{border-radius:0;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.88rem;transition:transform .15s var(--e),box-shadow .15s var(--e),background-color .2s var(--e)}
+.v-cabral-carpentry .btn:hover{background:var(--accent-hi);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.v-cabral-carpentry .btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);scale:1}
+.v-cabral-carpentry .btn.ghost{background:#fff;color:var(--ink);border-color:var(--ink)}
+.v-cabral-carpentry .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-cabral-carpentry .btn.dark{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--accent)}
+.v-cabral-carpentry .navphone{border-radius:0;background:var(--ink);color:var(--accent)}
+.v-cabral-carpentry .dd{border-radius:0;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--accent)}
+.v-cabral-carpentry .dd a{border-radius:0;font-weight:600}
+
+/* home hero: cream poster + tilted photo collage */
+.v-cabral-carpentry .hero.hcollage{background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
+.v-cabral-carpentry .hero.hcollage::before{content:"";position:absolute;right:-8%;top:-30%;width:62%;aspect-ratio:1;background:var(--accent);border-radius:50%;opacity:.9}
+.v-cabral-carpentry .hcollage .lead{color:var(--mute);font-size:1.2rem}
+.v-cabral-carpentry .hcollage .btn.ghost{color:var(--ink)}
+.v-cabral-carpentry .collage img{border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.v-cabral-carpentry .collage img:nth-child(1){width:60%;aspect-ratio:4/5;left:0;top:0;transform:rotate(-3deg)}
+.v-cabral-carpentry .collage img:nth-child(2){width:46%;aspect-ratio:1;right:0;top:6%;transform:rotate(4deg)}
+.v-cabral-carpentry .collage img:nth-child(3){width:52%;aspect-ratio:4/3;right:6%;bottom:0;transform:rotate(-2deg)}
+.v-cabral-carpentry .sticker{left:-4%;bottom:6%;width:132px;aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--accent);border:4px solid var(--bg);transform:rotate(-12deg);z-index:3}
+.v-cabral-carpentry .sticker strong{font-family:var(--head);font-size:1.8rem;line-height:.95;font-weight:400}
+.v-cabral-carpentry .sticker span{font-size:.72rem;color:#fff;text-transform:uppercase;letter-spacing:.1em}
+
+/* inner heroes: charcoal */
+.v-cabral-carpentry .hero:not(.hcollage){background:var(--ink);border-bottom:6px solid var(--accent)}
+.v-cabral-carpentry .hero:not(.hcollage)::after{background:linear-gradient(180deg,rgba(22,22,22,.55),rgba(22,22,22,.35) 40%,rgba(22,22,22,.92))}
+.v-cabral-carpentry .hero.gen::after{background:radial-gradient(ellipse at center,rgba(22,22,22,.5),rgba(22,22,22,.1) 72%)}
+.v-cabral-carpentry .hero:not(.hcollage) .lead{color:#e9e2d4}
+.v-cabral-carpentry .hero:not(.hcollage) h1 em{background:none;color:var(--accent);padding:0}
+.v-cabral-carpentry .crumbs{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
+
+/* ticker: black tape with yellow caps */
+.v-cabral-carpentry .marq{background:var(--ink);color:var(--accent);font-size:1.7rem;letter-spacing:.05em;padding:.7rem 0;border-block:4px solid var(--accent)}
+.v-cabral-carpentry .marq span:nth-child(even){color:#fff}
+
+/* strip: ruler */
+.v-cabral-carpentry .strip{background:var(--accent);color:var(--ink);border-bottom:3px solid var(--ink)}
+.v-cabral-carpentry .strip strong{font-weight:400;font-size:2rem;letter-spacing:.02em}
+.v-cabral-carpentry .strip span{font-weight:600;opacity:1}
+
+/* sections + ruler ticks */
+.v-cabral-carpentry section.alt{background:var(--soft);position:relative;border-block:3px solid var(--ink)}
+.v-cabral-carpentry section.alt::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 80px);background-size:100% 8px,100% 14px;background-repeat:no-repeat;opacity:.55}
+.v-cabral-carpentry section.dark{background:var(--ink)}
+
+/* cards / frames: hard border + offset shadow */
+.v-cabral-carpentry .card{border:3px solid var(--ink);border-radius:0;background:#fff;box-shadow:8px 8px 0 var(--accent);transition:transform .2s var(--e),box-shadow .2s var(--e)}
+.v-cabral-carpentry .card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink)}
+.v-cabral-carpentry .card .im{border-bottom:3px solid var(--ink)}
+.v-cabral-carpentry .more{text-transform:uppercase;letter-spacing:.1em;font-size:.82rem;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:4px}
+.v-cabral-carpentry .frame{border:4px solid var(--ink);border-radius:0;box-shadow:12px 12px 0 var(--accent)}
+.v-cabral-carpentry .frame .tag{border-radius:0;background:var(--ink);color:var(--accent);text-transform:uppercase;letter-spacing:.08em;left:0;bottom:0;font-weight:600}
+.v-cabral-carpentry .checks li::before{border-radius:0;background:var(--accent);color:var(--ink);border:2px solid var(--ink)}
+.v-cabral-carpentry .stats div{border-radius:0;background:transparent;border:3px solid var(--accent)}
+.v-cabral-carpentry .stats strong{font-weight:400;font-size:3.6rem;color:var(--accent)}
+.v-cabral-carpentry .step,.v-cabral-carpentry .vals div,.v-cabral-carpentry details,.v-cabral-carpentry .related a{border:3px solid var(--ink);border-radius:0;background:#fff}
+.v-cabral-carpentry .step{box-shadow:6px 6px 0 var(--ink)}
+.v-cabral-carpentry .step::before{font-family:var(--head);font-size:2.6rem;color:var(--accent-ink);line-height:1}
+.v-cabral-carpentry details{box-shadow:5px 5px 0 var(--accent)}
+.v-cabral-carpentry .chips span,.v-cabral-carpentry .chips a,.v-cabral-carpentry .filters button{border-radius:0;border:2.5px solid var(--ink);background:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--ink)}
+.v-cabral-carpentry .chips a:hover,.v-cabral-carpentry .filters button.on,.v-cabral-carpentry .filters button:hover{background:var(--accent);color:var(--ink);border-color:var(--ink)}
+.v-cabral-carpentry .gal figure{border:3px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 var(--ink)}
+.v-cabral-carpentry .band{border-radius:0;background:var(--ink);border:4px solid var(--ink);box-shadow:12px 12px 0 var(--accent)}
+.v-cabral-carpentry .cbox{border-radius:0;border:4px solid var(--ink);box-shadow:12px 12px 0 var(--accent)}
+.v-cabral-carpentry input,.v-cabral-carpentry select,.v-cabral-carpentry textarea{border-radius:0;border:2.5px solid var(--ink);background:#fff}
+.v-cabral-carpentry footer{background:var(--ink);border-top:8px solid var(--accent)}
+.v-cabral-carpentry .flogo{border-radius:0}
+.v-cabral-carpentry .ribbon{background:#000}
+@media(max-width:960px){.v-cabral-carpentry .hero.hcollage::before{width:90%}.v-cabral-carpentry .sticker{left:0;width:108px}.v-cabral-carpentry .menu{border-top:3px solid var(--ink)}}

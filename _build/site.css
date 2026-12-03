@@ -185,7 +185,7 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 .d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
 
 @media(max-width:960px){
-.burger{display:block}.nav>.btn{display:none}
+.burger{display:block}
 .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:.6rem 4% 1.2rem;box-shadow:0 24px 30px -20px rgba(0,0,0,.35);max-height:78vh;overflow:auto}
 .menu.open{display:flex}
 .menu>li>a{padding:.85rem 0;width:100%;justify-content:space-between}
@@ -201,3 +201,34 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 }
 @media(max-width:560px){.gal{columns:1}.fgrid,.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none;filter:none}}
+
+/* ── shared hooks used by the per-company theme files ── */
+.nav-r{display:flex;align-items:center;gap:.8rem}
+.navphone{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;padding:.55rem 1rem;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.flogo{display:inline-block;background:#fff;border-radius:14px;padding:.6rem .9rem;margin-bottom:1rem}
+.flogo img{height:56px;width:auto}
+.marq{overflow:hidden;white-space:nowrap;padding:.95rem 0;font-family:var(--head);font-size:1.2rem;background:var(--accent);color:var(--on-accent)}
+.marq div{display:inline-block;animation:mq 44s linear infinite}
+.marq span{margin:0 1.4rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero.gen{min-height:clamp(380px,60vh,560px);align-items:center;text-align:center}
+.hero.gen .wrap{padding:3.5rem 0}
+.hero.gen h1,.hero.gen .lead{margin-inline:auto}
+.hero.gen .crumbs,.hero.gen .cta{justify-content:center}
+.hero.gen::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,.08) 72%)}
+.hero.hsplit,.hero.hcollage{min-height:0;align-items:center}
+.hero.hsplit::after,.hero.hcollage::after{display:none}
+.hsplit .wrap,.hcollage .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4.5rem 0}
+.hsplit .media{position:relative}
+.hsplit .mask{aspect-ratio:1/1.02;background-size:cover;background-position:center;clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%)}
+.fcard{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:.9rem 1.2rem;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.fcard strong{font-family:var(--head);font-size:1.4rem;line-height:1.1}
+.fcard span{font-size:.85rem;color:var(--mute)}
+.f1{left:-1.5rem;bottom:12%}.f2{right:-.4rem;top:32%}
+.collage{position:relative;min-height:460px}
+.collage img{position:absolute;object-fit:cover}
+.sticker{position:absolute;display:grid;place-content:center;text-align:center}
+@media(max-width:960px){.navphone{display:none}.nav-r .btn{display:none}.hsplit .wrap,.hcollage .wrap{grid-template-columns:1fr;gap:2.2rem;padding:3rem 0}.collage{min-height:380px}.f1{left:0}.f2{right:0}}
+@media(max-width:1180px){.navphone{display:none}}
+
+html,body{overflow-x:clip}

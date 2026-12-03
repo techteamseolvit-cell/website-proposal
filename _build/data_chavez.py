@@ -13,11 +13,12 @@ CO = dict(
     logo=IMG + "logo.png",
     footer_blurb="General contractor in Everett, MA. Porches and decks, kitchens, bathrooms, additions and new construction, delivered with integrity and clear communication.",
     theme=dict(
-        fonts="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap",
-        vars={"ink": "#0d2238", "bg": "#f4f6f8", "soft": "#e8edf2", "dark": "#0d2238", "accent": "#f0a22e", "accent-hi": "#ffbd5c",
-              "accent-ink": "#9a5b00", "on-accent": "#0d2238", "mute": "#4f5d6b", "r": "18px",
-              "head": "'Sora',system-ui,sans-serif", "sans": "'Inter',system-ui,sans-serif"}),
-    hero_img=IMG + "slide-1.jpg", card_img=IMG + "slide-1.jpg", projects_hero=IMG + "slide-2.jpg", contact_hero=IMG + "slide-1.jpg",
+        fonts="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+        vars={"ink": "#0a0f1a", "bg": "#f3f9fb", "soft": "#e1f0f4", "dark": "#070b14", "accent": "#0aa5c2", "accent-hi": "#36d0ea",
+              "accent-ink": "#00758c", "on-accent": "#04111a", "mute": "#4a5868", "r": "22px",
+              "head": "'Space Grotesk',system-ui,sans-serif", "sans": "'Inter',system-ui,sans-serif"}),
+    hero_variant="split", hero_alt="Home with front porch and walkway built by Chavez Construction",
+        hero_img=IMG + "slide-1.jpg", card_img=IMG + "slide-1.jpg", projects_hero=IMG + "slide-2.jpg", contact_hero=IMG + "slide-1.jpg",
     home=dict(
         meta="General contractor in Everett, MA. Porches and decks, kitchen and bathroom remodeling, home additions and new construction across Greater Boston. Free estimates.",
         eyebrow="Family-founded · Serving Greater Boston since 2001",

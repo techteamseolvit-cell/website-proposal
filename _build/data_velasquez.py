@@ -20,12 +20,11 @@ CO = dict(
     logo=IMG + "Velasquez-Logo-Transparent-f044139e-1920w.png",
     footer_blurb="Family-owned masonry contractor in Marlborough, MA. Chimneys, driveways, patios, retaining walls, stone stairs and walkways across MetroWest and Worcester County.",
     theme=dict(
-        fonts="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap",
-        vars={"ink": "#1b1a18", "bg": "#faf7f2", "soft": "#f1ebe1", "dark": "#1b1a18", "accent": "#a8591f", "accent-hi": "#e39a5c",
-              "accent-ink": "#8f4a18", "on-accent": "#ffffff", "mute": "#5f5a52", "r": "18px",
-              "head": "'Fraunces',Georgia,serif", "sans": "'Inter',system-ui,-apple-system,Segoe UI,sans-serif",
-              "logo-filter": "invert(1) brightness(.2)"}),
-    hero_img=HERO, card_img=HERO, projects_hero=WALL, contact_hero=NIGHT,
+        fonts="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap",
+        vars={"ink": "#1c1d2b", "bg": "#eef0f3", "soft": "#e0e4e9", "dark": "#1c1d2b", "accent": "#c24a35", "accent-hi": "#f0806a",
+              "accent-ink": "#a63a27", "on-accent": "#ffffff", "mute": "#52586a", "r": "6px", "slate": "#8fa3b8",
+              "head": "'Archivo','Arial Black',system-ui,sans-serif", "sans": "'Inter',system-ui,-apple-system,Segoe UI,sans-serif"}),
+        hero_img=HERO, card_img=HERO, projects_hero=WALL, contact_hero=NIGHT,
     home=dict(
         meta="Family-owned masonry contractor in Marlborough, MA. Chimney repair, driveways, patios, retaining walls, stone stairs and walkways across MetroWest and Worcester County. Free estimates.",
         eyebrow="Family-owned · MetroWest & Worcester County",

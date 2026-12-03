@@ -1,0 +1,72 @@
+/* VELASQUEZ — brick & stone. Angular cuts, heavy wide type, brick-red + charcoal from the logo */
+.v-velasquez-masonry{--cut:3.2vw;font-size:1.04rem}
+.v-velasquez-masonry h1,.v-velasquez-masonry h2,.v-velasquez-masonry h3,.v-velasquez-masonry h4,.v-velasquez-masonry summary{font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;letter-spacing:-.025em;line-height:1.02}
+.v-velasquez-masonry h1{font-size:clamp(2.3rem,5.2vw,4.5rem);max-width:17ch;text-transform:uppercase}
+.v-velasquez-masonry .hero.sm h1{font-size:clamp(1.9rem,4vw,3.2rem)}
+.v-velasquez-masonry .head h2,.v-velasquez-masonry .split h2,.v-velasquez-masonry .band h2{font-size:clamp(1.8rem,3.6vw,2.9rem);text-transform:uppercase}
+.v-velasquez-masonry .card h3,.v-velasquez-masonry .step h3{font-size:1.25rem;text-transform:uppercase}
+.v-velasquez-masonry .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.2em}
+.v-velasquez-masonry .eyebrow::before{content:"";width:28px;height:4px;background:var(--accent)}
+.v-velasquez-masonry body,.v-velasquez-masonry{background:var(--bg)}
+
+/* header: concrete bar with a brick underline */
+.v-velasquez-masonry header.site{background:#fff;border-bottom:4px solid var(--accent);backdrop-filter:none}
+.v-velasquez-masonry .brand img{height:66px}
+.v-velasquez-masonry .menu>li>a{font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.08em}
+.v-velasquez-masonry .menu>li>a::after{height:3px;bottom:.45rem}
+.v-velasquez-masonry .btn{border-radius:4px;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;font-weight:800;padding:.95rem 1.5rem;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.v-velasquez-masonry .btn.ghost{clip-path:none;border-radius:4px}
+.v-velasquez-masonry .btn:hover{background:var(--accent-ink);color:#fff;box-shadow:none}
+.v-velasquez-masonry .btn.dark:hover{background:var(--accent)}
+.v-velasquez-masonry .navphone{background:var(--dark);color:#fff;border-radius:4px}
+.v-velasquez-masonry .dd{border-radius:4px;border-top:4px solid var(--accent)}
+.v-velasquez-masonry .dd a{border-radius:2px;font-weight:600}
+
+/* hero: photo with a charcoal wedge, cut diagonally at the bottom */
+.v-velasquez-masonry .hero{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%);padding-bottom:var(--cut)!important}
+.v-velasquez-masonry .hero::after{background:linear-gradient(100deg,rgba(28,29,43,.94) 0%,rgba(28,29,43,.7) 45%,rgba(28,29,43,.15) 100%)}
+.v-velasquez-masonry .hero.gen::after{background:radial-gradient(ellipse at center,rgba(28,29,43,.55),rgba(28,29,43,.1) 72%)}
+.v-velasquez-masonry .hero .wrap{padding-bottom:5.5rem}
+.v-velasquez-masonry .hero.sm .wrap{padding-bottom:5rem}
+.v-velasquez-masonry h1 em{color:var(--accent-hi);text-shadow:none}
+.v-velasquez-masonry .hero .lead{border-left:4px solid var(--accent);padding-left:1.1rem}
+.v-velasquez-masonry .hero.gen .lead{border:0;padding:0}
+
+/* brick marquee, tilted */
+.v-velasquez-masonry .marq{background:var(--accent);color:#fff;transform:rotate(-1.4deg);width:104%;margin:-2.6rem -2% 0;position:relative;z-index:5;font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 18px 30px -16px rgba(0,0,0,.5);padding:1.05rem 0}
+.v-velasquez-masonry main>.strip{margin-top:0}
+
+/* strip as floating stat cards */
+.v-velasquez-masonry .strip{background:transparent;color:var(--ink);padding:3.4rem 0 0}
+.v-velasquez-masonry .strip .wrap{gap:1rem}
+.v-velasquez-masonry .strip div{background:#fff;border-radius:4px;padding:1.1rem 1.3rem;border-top:4px solid var(--accent);box-shadow:0 20px 36px -26px rgba(0,0,0,.5)}
+.v-velasquez-masonry .strip strong{color:var(--accent-ink);font-stretch:118%;font-size:1.5rem}
+.v-velasquez-masonry .strip span{color:var(--mute);opacity:1}
+
+/* sections: slanted edges */
+.v-velasquez-masonry section.alt,.v-velasquez-masonry section.dark{clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%);padding-block:calc(5.5rem + var(--cut));margin-block:calc(var(--cut) * -.5)}
+.v-velasquez-masonry section.dark{background:var(--dark)}
+.v-velasquez-masonry section.alt{background:var(--soft)}
+
+/* cards */
+.v-velasquez-masonry .card{border-radius:4px;border:0;border-left:6px solid var(--accent);box-shadow:0 18px 34px -26px rgba(0,0,0,.45)}
+.v-velasquez-masonry .card .im{aspect-ratio:3/2}
+.v-velasquez-masonry .card .im::after{content:"";position:absolute}
+.v-velasquez-masonry .more{text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;font-weight:800}
+.v-velasquez-masonry .frame{border-radius:4px;box-shadow:14px 14px 0 var(--accent)}
+.v-velasquez-masonry .frame .tag{border-radius:2px;left:0;bottom:0;background:var(--dark)}
+.v-velasquez-masonry .checks li::before{border-radius:2px;background:var(--accent)}
+.v-velasquez-masonry .stats div{border-radius:4px;border-bottom:4px solid var(--accent);background:rgba(255,255,255,.06)}
+.v-velasquez-masonry .stats strong{font-stretch:118%;font-weight:800;color:var(--accent-hi)}
+.v-velasquez-masonry .step,.v-velasquez-masonry .vals div,.v-velasquez-masonry details,.v-velasquez-masonry .related a{border-radius:4px}
+.v-velasquez-masonry .step{border-top:4px solid var(--dark)}
+.v-velasquez-masonry .step::before{font-size:2rem;font-stretch:118%;font-weight:800;color:var(--accent)}
+.v-velasquez-masonry .chips span,.v-velasquez-masonry .chips a,.v-velasquez-masonry .filters button{border-radius:2px;font-weight:700;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}
+.v-velasquez-masonry .gal figure{border-radius:4px}
+.v-velasquez-masonry .band{border-radius:4px;background:linear-gradient(120deg,var(--dark) 55%,#2a2c40);border-left:10px solid var(--accent)}
+.v-velasquez-masonry .cbox{border-radius:4px;border-top:8px solid var(--accent)}
+.v-velasquez-masonry input,.v-velasquez-masonry select,.v-velasquez-masonry textarea{border-radius:3px;background:#fff}
+.v-velasquez-masonry footer{background:var(--dark);border-top:8px solid var(--accent)}
+.v-velasquez-masonry .flogo{border-radius:4px}
+.v-velasquez-masonry .ribbon{background:#0f1019}
+@media(max-width:960px){.v-velasquez-masonry{--cut:6vw}.v-velasquez-masonry .btn{clip-path:none}.v-velasquez-masonry .marq{margin-top:-1.6rem}}

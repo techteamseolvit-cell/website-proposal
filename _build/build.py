@@ -23,6 +23,19 @@ def theme_css(t):
     return f":root{{--e:cubic-bezier(.2,0,0,1);{vs}}}\n"
 
 
+def company_css(co):
+    f = HERE / f"theme_{co['key']}.css"
+    return f.read_text(encoding="utf-8") if f.exists() else ""
+
+
+def pick_img(co, name, fallback):
+    """Use an AI-generated hero (img/hero-<name>.jpg|jpeg|png|webp) when the client folder has one."""
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        if (ROOT / co["key"] / "img" / f"hero-{name}.{ext}").exists():
+            return f"img/hero-{name}.{ext}", True
+    return fallback, False
+
+
 def jsonld(*objs):
     return "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in objs)
 
@@ -56,7 +69,8 @@ def nav(co, depth, cur):
     <li>{a("projects/", "Projects", "projects")}</li>
     <li>{a("contact-us/", "Contact Us", "contact")}</li>
   </ul>
-  <a class="btn" href="{U(depth, "contact-us/")}">{esc(CTAS(co))}</a>
+  <div class="nav-r"><a class="navphone tn" href="tel:{co["tel"]}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>{esc(co["phone"])}</a>
+  <a class="btn" href="{U(depth, "contact-us/")}">{esc(CTAS(co))}</a></div>
 </div></header>'''
 
 
@@ -73,7 +87,7 @@ def footer(co, depth):
     hours = f'<li>{esc(co["hours"])}</li>' if co.get("hours") else ""
     return f'''<footer><div class="wrap">
   <div class="fgrid">
-    <div><p class="brandline">{esc(co["name"])}</p><p>{esc(co["footer_blurb"])}</p></div>
+    <div><a class="flogo" href="{U(depth)}"><img src="{U(depth, co["logo"])}" alt="{esc(co["name"])} logo"></a><p>{esc(co["footer_blurb"])}</p></div>
     <div><h2>Services</h2><ul>{sv}</ul></div>
     <div><h2>Company</h2><ul><li><a href="{U(depth)}">Home</a></li><li><a href="{U(depth, "about-us/")}">About Us</a></li><li><a href="{U(depth, "projects/")}">Projects</a></li><li><a href="{U(depth, "contact-us/")}">Contact Us</a></li></ul></div>
     <div><h2>Contact</h2><ul>{addr}<li><a class="tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a></li>{email}{hours}{soc}</ul></div>
@@ -98,7 +112,7 @@ def page(co, depth, cur, title, desc, hero, main, schema=()):
 <link rel="stylesheet" href="{U(depth, "assets/site.css")}">
 <script>document.documentElement.classList.add('js')</script>
 {jsonld(business_schema(co), *schema)}</head>
-<body>
+<body class="v-{co["key"]}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="ribbon">Website redesign proposal by <b>SEOLVIT</b> — concept preview, not the live site · <a href="{esc(co["old_url"])}" rel="noopener" target="_blank">View previous website ↗</a></div>
 {nav(co, depth, cur)}
@@ -114,7 +128,7 @@ def page(co, depth, cur, title, desc, hero, main, schema=()):
 '''
 
 
-def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas=True):
+def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas=True, gen=False, home=False):
     cr = ""
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Breadcrumb">' + " <span aria-hidden='true'>›</span> ".join(
@@ -123,8 +137,25 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
     ld = f'<p class="lead rv d2">{esc(lead)}</p>' if lead else ""
     cta = (f'<div class="cta rv d3"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a>'
            f'<a class="btn ghost tn" href="tel:{co["tel"]}">Call {esc(co["phone"])}</a></div>') if ctas else ""
-    return f'''<section class="hero{" sm" if small else ""}" style="padding:0"><div class="bg" style="background-image:url({U(depth, img)})" role="img" aria-label=""></div>
-  <div class="wrap">{cr}{ey}<h1 class="rv d1">{h1}</h1>{ld}{cta}</div></section>'''
+    text = f'{cr}{ey}<h1 class="rv d1">{h1}</h1>{ld}{cta}'
+    variant = co.get("hero_variant", "bg") if home else "bg"
+    if variant == "split":
+        st = co["home"]["strip"]
+        return f'''<section class="hero hsplit" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
+  <div class="media rv d2"><div class="mask" role="img" aria-label="{esc(co["hero_alt"])}" style="background-image:url({U(depth, img)})"></div>
+  <div class="fcard f1"><strong>{esc(st[0][0])}</strong><span>{esc(st[0][1])}</span></div><div class="fcard f2"><strong>{esc(st[1][0])}</strong><span>{esc(st[1][1])}</span></div></div></div></section>'''
+    if variant == "collage":
+        ims = "".join(f'<img src="{U(depth, c[0])}" alt="{esc(c[1])}">' for c in co["collage"])
+        return f'''<section class="hero hcollage" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
+  <div class="collage rv d2">{ims}<div class="sticker"><strong>{esc(co["home"]["strip"][0][0])}</strong><span>{esc(co["home"]["strip"][0][1])}</span></div></div></div></section>'''
+    cls = "hero" + (" sm" if small else "") + (" gen" if gen else "")
+    return f'''<section class="{cls}" style="padding:0"><div class="bg" style="background-image:url({U(depth, img)})" role="img" aria-label=""></div>
+  <div class="wrap">{text}</div></section>'''
+
+
+def marquee(co):
+    items = "".join(f"<span>{esc(s['name'])}</span><span aria-hidden='true'>✦</span>" for s in co["services"])
+    return f'<div class="marq" aria-hidden="true"><div>{items * 4}</div></div>'
 
 
 def cta_band(co, depth, heading=None):
@@ -185,7 +216,7 @@ def build_home(co):
 {areas_block(co)}
 {cta_band(co, d)}'''
     return page(co, d, "home", f'{co["trade"]} in {co["loc"]} | {co["short"]}', h["meta"],
-                hero(co, d, co["hero_img"], h["h1"], h["lead"], h["eyebrow"]), main, ())
+                hero(co, d, co["hero_img"], h["h1"], h["lead"], h["eyebrow"], home=True) + marquee(co), main, ())
 
 
 def build_about(co):
@@ -206,7 +237,7 @@ def build_about(co):
 {cta_band(co, d)}'''
     h1 = f'About {esc(co["short"])}: <em>{esc(co["trade"])}</em> in {esc(co["loc"])}'
     return page(co, d, "about", f'About Us | {co["short"]} – {co["trade"]} in {co["loc"]}', a["meta"],
-                hero(co, d, a["hero"], h1, a["lead"], crumbs=[("Home", ""), ("About Us", None)], small=True), main)
+                hero(co, d, pick_img(co, "about", a["hero"])[0], h1, a["lead"], crumbs=[("Home", ""), ("About Us", None)], small=True, gen=pick_img(co, "about", a["hero"])[1]), main)
 
 
 def build_projects(co):
@@ -229,7 +260,7 @@ def build_projects(co):
 {cta_band(co, d)}'''
     h1 = f'Our Projects in <em>{esc(co["loc"])}</em>'
     return page(co, d, "projects", f'Projects & Photo Gallery | {co["short"]} – {co["loc"]}', co["projects_meta"],
-                hero(co, d, co["projects_hero"], h1, f'A look at recent work by {co["short"]}.', crumbs=[("Home", ""), ("Projects", None)], small=True, ctas=False), main)
+                hero(co, d, pick_img(co, "projects", co["projects_hero"])[0], h1, f'A look at recent work by {co["short"]}.', crumbs=[("Home", ""), ("Projects", None)], small=True, ctas=False, gen=pick_img(co, "projects", co["projects_hero"])[1]), main)
 
 
 def build_contact(co):
@@ -269,7 +300,7 @@ def build_contact(co):
     h1 = f'Contact {esc(co["short"])} in <em>{esc(co["loc"])}</em>'
     return page(co, d, "contact", f'Contact Us | {CTAS(co)} in {co["loc"]} – {co["short"]}',
                 f'Contact {co["name"]} in {co["loc"]} for {"a free estimate" if FREE(co) else "a quote"}. Call {co["phone"]} or send us your project details.',
-                hero(co, d, co["contact_hero"], h1, ("Free estimates. " if FREE(co) else "") + "Call or send us a message.", crumbs=[("Home", ""), ("Contact Us", None)], small=True, ctas=False), main)
+                hero(co, d, pick_img(co, "contact", co["contact_hero"])[0], h1, ("Free estimates. " if FREE(co) else "") + "Call or send us a message.", crumbs=[("Home", ""), ("Contact Us", None)], small=True, ctas=False, gen=pick_img(co, "contact", co["contact_hero"])[1]), main)
 
 
 def build_service(co, s):
@@ -318,7 +349,7 @@ def build_company(co):
     write(out / "contact-us" / "index.html", build_contact(co))
     for s in co["services"]:
         write(out / "services" / s["slug"] / "index.html", build_service(co, s))
-    write(out / "assets" / "site.css", theme_css(co["theme"]) + (HERE / "site.css").read_text(encoding="utf-8"))
+    write(out / "assets" / "site.css", theme_css(co["theme"]) + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co))
     shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
     print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')
 

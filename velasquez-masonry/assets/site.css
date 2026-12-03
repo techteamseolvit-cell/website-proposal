@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#1b1a18;--bg:#faf7f2;--soft:#f1ebe1;--dark:#1b1a18;--accent:#a8591f;--accent-hi:#e39a5c;--accent-ink:#8f4a18;--on-accent:#ffffff;--mute:#5f5a52;--r:18px;--head:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;--logo-filter:invert(1) brightness(.2)}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#1c1d2b;--bg:#eef0f3;--soft:#e0e4e9;--dark:#1c1d2b;--accent:#c24a35;--accent-hi:#f0806a;--accent-ink:#a63a27;--on-accent:#ffffff;--mute:#52586a;--r:6px;--slate:#8fa3b8;--head:'Archivo','Arial Black',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -186,7 +186,7 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 .d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
 
 @media(max-width:960px){
-.burger{display:block}.nav>.btn{display:none}
+.burger{display:block}
 .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:.6rem 4% 1.2rem;box-shadow:0 24px 30px -20px rgba(0,0,0,.35);max-height:78vh;overflow:auto}
 .menu.open{display:flex}
 .menu>li>a{padding:.85rem 0;width:100%;justify-content:space-between}
@@ -202,3 +202,106 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 }
 @media(max-width:560px){.gal{columns:1}.fgrid,.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none;filter:none}}
+
+/* ── shared hooks used by the per-company theme files ── */
+.nav-r{display:flex;align-items:center;gap:.8rem}
+.navphone{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;padding:.55rem 1rem;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.flogo{display:inline-block;background:#fff;border-radius:14px;padding:.6rem .9rem;margin-bottom:1rem}
+.flogo img{height:56px;width:auto}
+.marq{overflow:hidden;white-space:nowrap;padding:.95rem 0;font-family:var(--head);font-size:1.2rem;background:var(--accent);color:var(--on-accent)}
+.marq div{display:inline-block;animation:mq 44s linear infinite}
+.marq span{margin:0 1.4rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero.gen{min-height:clamp(380px,60vh,560px);align-items:center;text-align:center}
+.hero.gen .wrap{padding:3.5rem 0}
+.hero.gen h1,.hero.gen .lead{margin-inline:auto}
+.hero.gen .crumbs,.hero.gen .cta{justify-content:center}
+.hero.gen::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,.08) 72%)}
+.hero.hsplit,.hero.hcollage{min-height:0;align-items:center}
+.hero.hsplit::after,.hero.hcollage::after{display:none}
+.hsplit .wrap,.hcollage .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4.5rem 0}
+.hsplit .media{position:relative}
+.hsplit .mask{aspect-ratio:1/1.02;background-size:cover;background-position:center;clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%)}
+.fcard{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:.9rem 1.2rem;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.fcard strong{font-family:var(--head);font-size:1.4rem;line-height:1.1}
+.fcard span{font-size:.85rem;color:var(--mute)}
+.f1{left:-1.5rem;bottom:12%}.f2{right:-.4rem;top:32%}
+.collage{position:relative;min-height:460px}
+.collage img{position:absolute;object-fit:cover}
+.sticker{position:absolute;display:grid;place-content:center;text-align:center}
+@media(max-width:960px){.navphone{display:none}.nav-r .btn{display:none}.hsplit .wrap,.hcollage .wrap{grid-template-columns:1fr;gap:2.2rem;padding:3rem 0}.collage{min-height:380px}.f1{left:0}.f2{right:0}}
+@media(max-width:1180px){.navphone{display:none}}
+
+html,body{overflow-x:clip}
+/* VELASQUEZ — brick & stone. Angular cuts, heavy wide type, brick-red + charcoal from the logo */
+.v-velasquez-masonry{--cut:3.2vw;font-size:1.04rem}
+.v-velasquez-masonry h1,.v-velasquez-masonry h2,.v-velasquez-masonry h3,.v-velasquez-masonry h4,.v-velasquez-masonry summary{font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;letter-spacing:-.025em;line-height:1.02}
+.v-velasquez-masonry h1{font-size:clamp(2.3rem,5.2vw,4.5rem);max-width:17ch;text-transform:uppercase}
+.v-velasquez-masonry .hero.sm h1{font-size:clamp(1.9rem,4vw,3.2rem)}
+.v-velasquez-masonry .head h2,.v-velasquez-masonry .split h2,.v-velasquez-masonry .band h2{font-size:clamp(1.8rem,3.6vw,2.9rem);text-transform:uppercase}
+.v-velasquez-masonry .card h3,.v-velasquez-masonry .step h3{font-size:1.25rem;text-transform:uppercase}
+.v-velasquez-masonry .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.2em}
+.v-velasquez-masonry .eyebrow::before{content:"";width:28px;height:4px;background:var(--accent)}
+.v-velasquez-masonry body,.v-velasquez-masonry{background:var(--bg)}
+
+/* header: concrete bar with a brick underline */
+.v-velasquez-masonry header.site{background:#fff;border-bottom:4px solid var(--accent);backdrop-filter:none}
+.v-velasquez-masonry .brand img{height:66px}
+.v-velasquez-masonry .menu>li>a{font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.08em}
+.v-velasquez-masonry .menu>li>a::after{height:3px;bottom:.45rem}
+.v-velasquez-masonry .btn{border-radius:4px;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;font-weight:800;padding:.95rem 1.5rem;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.v-velasquez-masonry .btn.ghost{clip-path:none;border-radius:4px}
+.v-velasquez-masonry .btn:hover{background:var(--accent-ink);color:#fff;box-shadow:none}
+.v-velasquez-masonry .btn.dark:hover{background:var(--accent)}
+.v-velasquez-masonry .navphone{background:var(--dark);color:#fff;border-radius:4px}
+.v-velasquez-masonry .dd{border-radius:4px;border-top:4px solid var(--accent)}
+.v-velasquez-masonry .dd a{border-radius:2px;font-weight:600}
+
+/* hero: photo with a charcoal wedge, cut diagonally at the bottom */
+.v-velasquez-masonry .hero{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%);padding-bottom:var(--cut)!important}
+.v-velasquez-masonry .hero::after{background:linear-gradient(100deg,rgba(28,29,43,.94) 0%,rgba(28,29,43,.7) 45%,rgba(28,29,43,.15) 100%)}
+.v-velasquez-masonry .hero.gen::after{background:radial-gradient(ellipse at center,rgba(28,29,43,.55),rgba(28,29,43,.1) 72%)}
+.v-velasquez-masonry .hero .wrap{padding-bottom:5.5rem}
+.v-velasquez-masonry .hero.sm .wrap{padding-bottom:5rem}
+.v-velasquez-masonry h1 em{color:var(--accent-hi);text-shadow:none}
+.v-velasquez-masonry .hero .lead{border-left:4px solid var(--accent);padding-left:1.1rem}
+.v-velasquez-masonry .hero.gen .lead{border:0;padding:0}
+
+/* brick marquee, tilted */
+.v-velasquez-masonry .marq{background:var(--accent);color:#fff;transform:rotate(-1.4deg);width:104%;margin:-2.6rem -2% 0;position:relative;z-index:5;font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 18px 30px -16px rgba(0,0,0,.5);padding:1.05rem 0}
+.v-velasquez-masonry main>.strip{margin-top:0}
+
+/* strip as floating stat cards */
+.v-velasquez-masonry .strip{background:transparent;color:var(--ink);padding:3.4rem 0 0}
+.v-velasquez-masonry .strip .wrap{gap:1rem}
+.v-velasquez-masonry .strip div{background:#fff;border-radius:4px;padding:1.1rem 1.3rem;border-top:4px solid var(--accent);box-shadow:0 20px 36px -26px rgba(0,0,0,.5)}
+.v-velasquez-masonry .strip strong{color:var(--accent-ink);font-stretch:118%;font-size:1.5rem}
+.v-velasquez-masonry .strip span{color:var(--mute);opacity:1}
+
+/* sections: slanted edges */
+.v-velasquez-masonry section.alt,.v-velasquez-masonry section.dark{clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%);padding-block:calc(5.5rem + var(--cut));margin-block:calc(var(--cut) * -.5)}
+.v-velasquez-masonry section.dark{background:var(--dark)}
+.v-velasquez-masonry section.alt{background:var(--soft)}
+
+/* cards */
+.v-velasquez-masonry .card{border-radius:4px;border:0;border-left:6px solid var(--accent);box-shadow:0 18px 34px -26px rgba(0,0,0,.45)}
+.v-velasquez-masonry .card .im{aspect-ratio:3/2}
+.v-velasquez-masonry .card .im::after{content:"";position:absolute}
+.v-velasquez-masonry .more{text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;font-weight:800}
+.v-velasquez-masonry .frame{border-radius:4px;box-shadow:14px 14px 0 var(--accent)}
+.v-velasquez-masonry .frame .tag{border-radius:2px;left:0;bottom:0;background:var(--dark)}
+.v-velasquez-masonry .checks li::before{border-radius:2px;background:var(--accent)}
+.v-velasquez-masonry .stats div{border-radius:4px;border-bottom:4px solid var(--accent);background:rgba(255,255,255,.06)}
+.v-velasquez-masonry .stats strong{font-stretch:118%;font-weight:800;color:var(--accent-hi)}
+.v-velasquez-masonry .step,.v-velasquez-masonry .vals div,.v-velasquez-masonry details,.v-velasquez-masonry .related a{border-radius:4px}
+.v-velasquez-masonry .step{border-top:4px solid var(--dark)}
+.v-velasquez-masonry .step::before{font-size:2rem;font-stretch:118%;font-weight:800;color:var(--accent)}
+.v-velasquez-masonry .chips span,.v-velasquez-masonry .chips a,.v-velasquez-masonry .filters button{border-radius:2px;font-weight:700;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}
+.v-velasquez-masonry .gal figure{border-radius:4px}
+.v-velasquez-masonry .band{border-radius:4px;background:linear-gradient(120deg,var(--dark) 55%,#2a2c40);border-left:10px solid var(--accent)}
+.v-velasquez-masonry .cbox{border-radius:4px;border-top:8px solid var(--accent)}
+.v-velasquez-masonry input,.v-velasquez-masonry select,.v-velasquez-masonry textarea{border-radius:3px;background:#fff}
+.v-velasquez-masonry footer{background:var(--dark);border-top:8px solid var(--accent)}
+.v-velasquez-masonry .flogo{border-radius:4px}
+.v-velasquez-masonry .ribbon{background:#0f1019}
+@media(max-width:960px){.v-velasquez-masonry{--cut:6vw}.v-velasquez-masonry .btn{clip-path:none}.v-velasquez-masonry .marq{margin-top:-1.6rem}}
