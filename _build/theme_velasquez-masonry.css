@@ -1,10 +1,10 @@
 /* VELASQUEZ — brick & stone. Angular cuts, heavy wide type, brick-red + charcoal from the logo */
-.v-velasquez-masonry{--cut:3.2vw;font-size:1.04rem}
-.v-velasquez-masonry h1,.v-velasquez-masonry h2,.v-velasquez-masonry h3,.v-velasquez-masonry h4,.v-velasquez-masonry summary{font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;letter-spacing:-.025em;line-height:1.02}
-.v-velasquez-masonry h1{font-size:clamp(2.3rem,5.2vw,4.5rem);max-width:17ch;text-transform:uppercase}
-.v-velasquez-masonry .hero.sm h1{font-size:clamp(1.9rem,4vw,3.2rem)}
-.v-velasquez-masonry .head h2,.v-velasquez-masonry .split h2,.v-velasquez-masonry .band h2{font-size:clamp(1.8rem,3.6vw,2.9rem);text-transform:uppercase}
-.v-velasquez-masonry .card h3,.v-velasquez-masonry .step h3{font-size:1.25rem;text-transform:uppercase}
+.v-velasquez-masonry{--cut:3.2vw;font-size:1.06rem}
+.v-velasquez-masonry h1,.v-velasquez-masonry h2,.v-velasquez-masonry h3,.v-velasquez-masonry h4,.v-velasquez-masonry summary{font-weight:900;letter-spacing:.008em;line-height:.96;text-transform:uppercase}
+.v-velasquez-masonry h1{font-size:clamp(3rem,7vw,6rem);max-width:15ch}
+.v-velasquez-masonry .hero.sm h1{font-size:clamp(2.6rem,5.4vw,4.4rem)}
+.v-velasquez-masonry .head h2,.v-velasquez-masonry .split h2,.v-velasquez-masonry .band h2{font-size:clamp(2.3rem,4.8vw,3.8rem)}
+.v-velasquez-masonry .card h3,.v-velasquez-masonry .step h3{font-size:1.7rem}
 .v-velasquez-masonry .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.2em}
 .v-velasquez-masonry .eyebrow::before{content:"";width:28px;height:4px;background:var(--accent)}
 .v-velasquez-masonry body,.v-velasquez-masonry{background:var(--bg)}
@@ -25,7 +25,6 @@
 /* hero: photo with a charcoal wedge, cut diagonally at the bottom */
 .v-velasquez-masonry .hero{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%);padding-bottom:var(--cut)!important}
 .v-velasquez-masonry .hero::after{background:linear-gradient(100deg,rgba(28,29,43,.94) 0%,rgba(28,29,43,.7) 45%,rgba(28,29,43,.15) 100%)}
-.v-velasquez-masonry .hero.gen::after{background:radial-gradient(ellipse at center,rgba(28,29,43,.55),rgba(28,29,43,.1) 72%)}
 .v-velasquez-masonry .hero .wrap{padding-bottom:5.5rem}
 .v-velasquez-masonry .hero.sm .wrap{padding-bottom:5rem}
 .v-velasquez-masonry h1 em{color:var(--accent-hi);text-shadow:none}
@@ -33,14 +32,14 @@
 .v-velasquez-masonry .hero.gen .lead{border:0;padding:0}
 
 /* brick marquee, tilted */
-.v-velasquez-masonry .marq{background:var(--accent);color:#fff;transform:rotate(-1.4deg);width:104%;margin:-2.6rem -2% 0;position:relative;z-index:5;font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 18px 30px -16px rgba(0,0,0,.5);padding:1.05rem 0}
+.v-velasquez-masonry .marq{background:var(--accent);color:#fff;transform:rotate(-1.4deg);width:104%;margin:-2.6rem -2% 0;position:relative;z-index:5;font-weight:800;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 18px 30px -16px rgba(0,0,0,.5);padding:1.05rem 0}
 .v-velasquez-masonry main>.strip{margin-top:0}
 
 /* strip as floating stat cards */
 .v-velasquez-masonry .strip{background:transparent;color:var(--ink);padding:3.4rem 0 0}
 .v-velasquez-masonry .strip .wrap{gap:1rem}
 .v-velasquez-masonry .strip div{background:#fff;border-radius:4px;padding:1.1rem 1.3rem;border-top:4px solid var(--accent);box-shadow:0 20px 36px -26px rgba(0,0,0,.5)}
-.v-velasquez-masonry .strip strong{color:var(--accent-ink);font-stretch:118%;font-size:1.5rem}
+.v-velasquez-masonry .strip strong{color:var(--accent-ink);font-size:1.5rem}
 .v-velasquez-masonry .strip span{color:var(--mute);opacity:1}
 
 /* sections: slanted edges */
@@ -57,10 +56,10 @@
 .v-velasquez-masonry .frame .tag{border-radius:2px;left:0;bottom:0;background:var(--dark)}
 .v-velasquez-masonry .checks li::before{border-radius:2px;background:var(--accent)}
 .v-velasquez-masonry .stats div{border-radius:4px;border-bottom:4px solid var(--accent);background:rgba(255,255,255,.06)}
-.v-velasquez-masonry .stats strong{font-stretch:118%;font-weight:800;color:var(--accent-hi)}
+.v-velasquez-masonry .stats strong{font-weight:800;color:var(--accent-hi)}
 .v-velasquez-masonry .step,.v-velasquez-masonry .vals div,.v-velasquez-masonry details,.v-velasquez-masonry .related a{border-radius:4px}
 .v-velasquez-masonry .step{border-top:4px solid var(--dark)}
-.v-velasquez-masonry .step::before{font-size:2rem;font-stretch:118%;font-weight:800;color:var(--accent)}
+.v-velasquez-masonry .step::before{font-size:2rem;font-weight:800;color:var(--accent)}
 .v-velasquez-masonry .chips span,.v-velasquez-masonry .chips a,.v-velasquez-masonry .filters button{border-radius:2px;font-weight:700;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}
 .v-velasquez-masonry .gal figure{border-radius:4px}
 .v-velasquez-masonry .band{border-radius:4px;background:linear-gradient(120deg,var(--dark) 55%,#2a2c40);border-left:10px solid var(--accent)}
@@ -70,3 +69,13 @@
 .v-velasquez-masonry .flogo{border-radius:4px}
 .v-velasquez-masonry .ribbon{background:#0f1019}
 @media(max-width:960px){.v-velasquez-masonry{--cut:6vw}.v-velasquez-masonry .btn{clip-path:none}.v-velasquez-masonry .marq{margin-top:-1.6rem}}
+
+.v-velasquez-masonry .btn{font-family:var(--sans)}
+.v-velasquez-masonry .cta-stripe{background:var(--dark);border-block:0;clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%);padding-block:calc(1.6rem + var(--cut));margin-block:calc(var(--cut) * -.4)}
+.v-velasquez-masonry .cta-stripe .band h2{color:#fff}
+.v-velasquez-masonry .cta-stripe .band .ph{font-size:clamp(2.4rem,5vw,4rem)}
+.v-velasquez-masonry section.tint{background:color-mix(in srgb,var(--accent) 9%,#fff)}
+.v-velasquez-masonry .g-tiles .card{border-left:0;border-bottom:6px solid var(--accent);border-radius:0}
+.v-velasquez-masonry .step::before{font-weight:900}
+.v-velasquez-masonry .s-big .step{border-top-color:var(--dark)}
+.v-velasquez-masonry .gal figure{border-radius:0}

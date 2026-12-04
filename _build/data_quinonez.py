@@ -26,7 +26,7 @@ CO = dict(
         vars={"ink": "#13281b", "bg": "#fbf8f1", "soft": "#edf2e3", "dark": "#0f3d26", "accent": "#2f7d32", "accent-hi": "#8cc63f",
               "accent-ink": "#1f6a2a", "on-accent": "#ffffff", "mute": "#4f5f50", "r": "28px",
               "head": "'Fraunces',Georgia,serif", "sans": "'DM Sans',system-ui,sans-serif"}),
-    hero_variant="collage", hero_alt="Landscaped home with fresh mulch beds",
+    hero_variant="arch", hero_alt="Landscaped home with fresh mulch beds",
     collage=[(P("hero-home"), "Home with trimmed shrubs and fresh mulch beds"), (P("garden-path"), "Garden bed with stepping stones"), (P("brick-steps"), "Crew building brick steps and a paver landing")],
     hero_img=P("hero-home"), card_img=P("hero-home"), projects_hero=P("mulch-beds"), contact_hero=P("spring-yard"),
     home=dict(
@@ -147,3 +147,6 @@ CO = dict(
            ("How do I check winter availability?", "Call or text (617) 606-0995 and we’ll let you know what we have open.")]),
     ],
 )
+
+CO["lay"] = dict(svc="slider", gal="grid", proc="line", stats="dark", about_rev=True, cta="photo", mob="fab", cta_img=P("spring-yard"),
+                 bg=dict(sv="", ab="tint", st="dark", pj="", pr="alt", ar="tint"))

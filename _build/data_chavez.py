@@ -10,13 +10,14 @@ CO = dict(
     address=dict(street="170 Ferry St", zip="02149"), hours="Mon–Sat, 8 am – 5 pm",
     languages=None, social=[],
     old_url="https://chavezconstructioncorp.com/", schema_type="GeneralContractor",
+    cta="Start Your Project", cta_short="Start a Project", free=True,
     logo=IMG + "logo.png",
     footer_blurb="General contractor in Everett, MA. Porches and decks, kitchens, bathrooms, additions and new construction, delivered with integrity and clear communication.",
     theme=dict(
-        fonts="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+        fonts="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap",
         vars={"ink": "#0a0f1a", "bg": "#f3f9fb", "soft": "#e1f0f4", "dark": "#070b14", "accent": "#0aa5c2", "accent-hi": "#36d0ea",
               "accent-ink": "#00758c", "on-accent": "#04111a", "mute": "#4a5868", "r": "22px",
-              "head": "'Space Grotesk',system-ui,sans-serif", "sans": "'Inter',system-ui,sans-serif"}),
+              "head": "'Sora',system-ui,sans-serif", "sans": "'Manrope',system-ui,sans-serif"}),
     hero_variant="split", hero_alt="Home with front porch and walkway built by Chavez Construction",
         hero_img=IMG + "slide-1.jpg", card_img=IMG + "slide-1.jpg", projects_hero=IMG + "slide-2.jpg", contact_hero=IMG + "slide-1.jpg",
     home=dict(
@@ -123,3 +124,6 @@ CO = dict(
                    ("How do I get started?", "Contact us for a free estimate. We will discuss your plans, visit the site and give you a clear quote.")]),
     ],
 )
+
+CO["lay"] = dict(svc="rows", gal="grid", proc="steps", stats="dark", about_rev=True, cta="photo", mob="fab", cta_img=CO["hero_img"],
+                 bg=dict(sv="alt", ab="", st="dark", pj="alt", pr="", ar="tint"))

@@ -18,7 +18,7 @@ CO = dict(
     phone="508-816-2178", tel="5088162178", email=None,
     address=dict(street="32 Swanson Rd", zip="01701"), hours=None, languages=None, social=[],
     old_url="https://marinhomepro.com/", schema_type="HomeAndConstructionBusiness",
-    cta="Get a Free Quote", cta_short="Free Quote", free=True,
+    cta="Get Adel’s Free Quote", cta_short="Free Quote", free=True,
     logo=IMG + "logo.png",
     footer_blurb="Home improvement and handyman services in Framingham and MetroWest, MA. Kitchen cabinets, bathrooms, carpentry, flooring, painting and repairs by owner Adel, with 10 years of experience.",
     theme=dict(
@@ -135,3 +135,6 @@ CO = dict(
            ("How do I get a quote?", CALL)]),
     ],
 )
+
+CO["lay"] = dict(svc="cards", gal="feature", proc="big", stats="accent", about_rev=False, cta="full", mob="pill",
+                 bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))

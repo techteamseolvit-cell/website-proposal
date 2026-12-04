@@ -1,7 +1,7 @@
 /* CHAVEZ — teal roofline on near-black. Glow, blueprint grid, roof-peak dividers, numbered service rows */
 .v-chavez-construction{font-size:1.04rem}
-.v-chavez-construction h1,.v-chavez-construction h2,.v-chavez-construction h3,.v-chavez-construction summary{font-weight:700;letter-spacing:-.03em;line-height:1.04}
-.v-chavez-construction h1{font-size:clamp(2.5rem,5.6vw,4.8rem);max-width:13ch}
+.v-chavez-construction h1,.v-chavez-construction h2,.v-chavez-construction h3,.v-chavez-construction summary{font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.v-chavez-construction h1{font-size:clamp(2.4rem,5.2vw,4.4rem);max-width:14ch}
 .v-chavez-construction .hero.sm h1{font-size:clamp(2rem,4.4vw,3.4rem);max-width:22ch}
 .v-chavez-construction .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;color:var(--accent-ink);letter-spacing:.18em;font-size:.76rem}
 .v-chavez-construction .eyebrow::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(10,165,194,.2)}
@@ -66,3 +66,11 @@
 .v-chavez-construction .ribbon{background:#04070d}
 .v-chavez-construction .ribbon b{color:var(--accent-hi)}
 @media(max-width:960px){.v-chavez-construction .card{flex-direction:column;align-items:flex-start}.v-chavez-construction .card .im{width:100%}.v-chavez-construction .card::before{font-size:1.8rem}.v-chavez-construction .hsplit .mask{max-width:420px;margin-inline:auto}}
+
+.v-chavez-construction .btn::after{content:"→";margin-left:.55rem;transition:transform .25s var(--e)}
+.v-chavez-construction .btn:hover::after{transform:translateX(4px)}
+.v-chavez-construction .cta-photo .band h2{color:#fff}
+.v-chavez-construction .cta-photo .band .ph{color:var(--accent-hi)}
+.v-chavez-construction .mfab{background:var(--accent);color:#04111a}
+.v-chavez-construction .s-line .step::before{font-family:var(--head)}
+.v-chavez-construction .g-grid figure{border-radius:20px}

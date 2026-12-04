@@ -14,10 +14,10 @@ CO = dict(
     logo=IMG + "logo.png",
     footer_blurb="Owner-operated carpentry and tile contractor based in Norton, MA and serving Boston since 2016. Decks, railings, stairs, tile, flooring and finish carpentry.",
     theme=dict(
-        fonts="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap",
+        fonts="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap",
         vars={"ink": "#161616", "bg": "#f4efe6", "soft": "#e9e1d2", "dark": "#161616", "accent": "#ffc400", "accent-hi": "#ffd84d",
               "accent-ink": "#7a5b00", "on-accent": "#161616", "mute": "#55504a", "r": "0px",
-              "head": "'Bebas Neue','Arial Narrow',Impact,sans-serif", "sans": "'Barlow',system-ui,sans-serif"}),
+              "head": "'Anton','Arial Narrow',Impact,sans-serif", "sans": "'Barlow',system-ui,sans-serif"}),
     hero_variant="collage",
     collage=[(C(9), "Wood deck with white railing"), (C(2), "Glass tile backsplash"), (C(1), "Porch steps with white railing")],
         hero_img=C(9), card_img=C(9), projects_hero=C(6), contact_hero=C(1),
@@ -141,3 +141,6 @@ CO = dict(
                    ("How do I get a quote?", "Call 617-735-0081 or send a message on the contact page with the address and a short description.")]),
     ],
 )
+
+CO["lay"] = dict(svc="bento", gal="strip", proc="steps", stats="accent", about_rev=False, cta="box", mob="pill",
+                 bg=dict(sv="", ab="tint", st="", pj="alt", pr="", ar="dark"))

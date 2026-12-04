@@ -26,7 +26,6 @@
 /* inner heroes: black with teal wash */
 .v-marin-home-pro .hero:not(.hsplit){background:var(--dark);border-bottom:8px solid var(--accent)}
 .v-marin-home-pro .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(13,17,18,.75),rgba(13,17,18,.45) 45%,rgba(13,17,18,.92)),linear-gradient(120deg,rgba(91,168,171,.3),transparent 55%)}
-.v-marin-home-pro .hero.gen::after{background:radial-gradient(ellipse at center,rgba(13,17,18,.45),rgba(13,17,18,.08) 72%)}
 .v-marin-home-pro .hero:not(.hsplit) .lead{color:#e8eceb}
 .v-marin-home-pro .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
 .v-marin-home-pro .marq{background:var(--accent-hi);color:var(--ink);font-weight:800;text-transform:uppercase;letter-spacing:.08em;border-block:4px solid var(--ink);padding:.8rem 0;font-size:1rem}
@@ -60,4 +59,16 @@
 .v-marin-home-pro .flogo img{height:90px}
 .v-marin-home-pro .ribbon{background:#000}
 @media(max-width:960px){.v-marin-home-pro .hero.hsplit::before{width:100%;clip-path:none;top:55%}.v-marin-home-pro .hsplit .mask{max-width:420px;margin-inline:auto}}
-.v-marin-home-pro .hero.gen h1{max-width:15ch;margin-inline:auto}
+
+.v-marin-home-pro section.tint{background:color-mix(in srgb,var(--accent-hi) 26%,var(--bg))}
+.v-marin-home-pro .grid.g-cards .card:nth-child(3n+1){background:#fff;box-shadow:7px 7px 0 var(--accent)}
+.v-marin-home-pro .grid.g-cards .card:nth-child(3n+2){background:#d5ecea;box-shadow:7px 7px 0 #5ba8ab}
+.v-marin-home-pro .grid.g-cards .card:nth-child(3n){background:#fff3cf;box-shadow:7px 7px 0 var(--accent-hi)}
+.v-marin-home-pro .grid.g-cards .card:hover{box-shadow:11px 11px 0 var(--ink)}
+.v-marin-home-pro .st-accent{border-block:4px solid var(--ink)}
+.v-marin-home-pro .st-accent .stats strong{font-weight:800;font-size:3.2rem}
+.v-marin-home-pro .cta-full{border-block:4px solid var(--ink)}
+.v-marin-home-pro .cta-full .band .btn{background:var(--ink)!important;color:var(--accent-hi)!important}
+.v-marin-home-pro .s-big .step{border-top:5px solid var(--ink)}
+.v-marin-home-pro .g-feature figure{border-radius:22px;border:3px solid var(--ink)}
+.v-marin-home-pro .mpill{background:var(--accent);color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}

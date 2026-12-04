@@ -61,3 +61,10 @@ Los conectores MCP (AnimatedWebs, 8B, CellCog, Canva, Figma, etc.) fallaron con 
 - Pendiente: hero-about/projects/contact (9 imágenes generadas por el usuario; poner en `<empresa>/img/hero-*.webp`), Eduardo (solo 3 fotos, sin logo; fotos ya en eduardos-construction/img), Ramirez y Castro (solo enlaces de Google: pedir logo + fotos).
 - `place` en data = texto de zona ("MetroWest") cuando la oficina está en otra ciudad.
 - Por confirmar: teléfono Marin (508-816-2178 vs 929-242-6868), pueblos de servicio de Marin/Acevedos, dirección Acevedos.
+
+## Ronda 4 (variación de diseño)
+- Layout por empresa en `CO["lay"]` (final de cada data_*.py): svc (cards|tiles|bento|zigzag|slider|rows), gal (masonry|grid|feature|strip), proc (steps|line|big), stats (dark|accent|light), cta (box|full|photo|stripe), mob (bar|fab|pill), bg (sv/ab/st/pj/pr/ar → "", alt, dark, tint), about_rev, cta_img. Hero: bg | split | collage | arch | angle.
+- Heroes About/Projects/Contact: texto a la izquierda, imagen anclada a la derecha (zoom 122%), scrim de marca a la izquierda; el tono del texto sale de `_tone()` (zona izquierda-centro).
+- Fuentes: Velasquez Big Shoulders Display + Inter Tight; Chavez Sora + Manrope; Cabral Anton + Barlow; Quinonez Fraunces + DM Sans; Marin Bricolage Grotesque + Nunito Sans; Acevedo's Red Hat Display/Text (rojo original #d41212, negro, blanco).
+- Prompts nuevos (Eduardo, Ramirez, Castro): materiales en el lado DERECHO, dispersos y naturales, centro/izquierda vacío.
+- AnimatedWebs necesita re-autenticación (/mcp) para inspiración.

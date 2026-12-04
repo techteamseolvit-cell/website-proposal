@@ -1,10 +1,10 @@
 /* CABRAL — workshop poster. Hard borders, offset shadows, condensed caps, tape-measure yellow on charcoal */
 .v-cabral-carpentry{font-size:1.1rem}
-.v-cabral-carpentry h1,.v-cabral-carpentry h2,.v-cabral-carpentry h3,.v-cabral-carpentry h4,.v-cabral-carpentry summary{font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:.95}
-.v-cabral-carpentry h1{font-size:clamp(3rem,7.4vw,6rem);max-width:14ch}
-.v-cabral-carpentry .hero.sm h1{font-size:clamp(2.6rem,6.5vw,5rem);max-width:16ch}
-.v-cabral-carpentry .head h2,.v-cabral-carpentry .split h2,.v-cabral-carpentry .band h2{font-size:clamp(2.4rem,5.4vw,4.2rem)}
-.v-cabral-carpentry .card h3,.v-cabral-carpentry .step h3{font-size:1.9rem}
+.v-cabral-carpentry h1,.v-cabral-carpentry h2,.v-cabral-carpentry h3,.v-cabral-carpentry h4,.v-cabral-carpentry summary{font-weight:400;text-transform:uppercase;letter-spacing:.015em;line-height:1}
+.v-cabral-carpentry h1{font-size:clamp(2.7rem,6.4vw,5.2rem);max-width:14ch}
+.v-cabral-carpentry .hero.sm h1{font-size:clamp(2.3rem,5vw,4rem);max-width:16ch}
+.v-cabral-carpentry .head h2,.v-cabral-carpentry .split h2,.v-cabral-carpentry .band h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+.v-cabral-carpentry .card h3,.v-cabral-carpentry .step h3{font-size:1.6rem}
 .v-cabral-carpentry summary{font-size:1.5rem;line-height:1.1}
 .v-cabral-carpentry .eyebrow{background:var(--accent);color:var(--ink);padding:.3rem .8rem;font-weight:700;letter-spacing:.14em;font-size:.78rem;border:2px solid var(--ink);transform:rotate(-1.5deg)}
 .v-cabral-carpentry .hero .eyebrow,.v-cabral-carpentry .dark .eyebrow{color:var(--ink)}
@@ -42,7 +42,6 @@
 /* inner heroes: charcoal */
 .v-cabral-carpentry .hero:not(.hcollage){background:var(--ink);border-bottom:6px solid var(--accent)}
 .v-cabral-carpentry .hero:not(.hcollage)::after{background:linear-gradient(180deg,rgba(22,22,22,.55),rgba(22,22,22,.35) 40%,rgba(22,22,22,.92))}
-.v-cabral-carpentry .hero.gen::after{background:radial-gradient(ellipse at center,rgba(22,22,22,.5),rgba(22,22,22,.1) 72%)}
 .v-cabral-carpentry .hero:not(.hcollage) .lead{color:#e9e2d4}
 .v-cabral-carpentry .hero:not(.hcollage) h1 em{background:none;color:var(--accent);padding:0}
 .v-cabral-carpentry .crumbs{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
@@ -86,4 +85,17 @@
 .v-cabral-carpentry .ribbon{background:#000}
 @media(max-width:960px){.v-cabral-carpentry .hero.hcollage::before{width:90%}.v-cabral-carpentry .sticker{left:0;width:108px}.v-cabral-carpentry .menu{border-top:3px solid var(--ink)}}
 
-.v-cabral-carpentry .hero.gen.sm h1{font-size:clamp(2.4rem,5.2vw,4.2rem);max-width:24ch}
+
+.v-cabral-carpentry section.tint{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+.v-cabral-carpentry .st-accent{border-block:4px solid var(--ink)}
+.v-cabral-carpentry .st-accent .stats strong{font-weight:400;font-size:4rem}
+.v-cabral-carpentry .g-bento .card{box-shadow:6px 6px 0 var(--ink)}
+.v-cabral-carpentry .g-bento .card:nth-child(1){background:var(--accent)}
+.v-cabral-carpentry .g-bento .card:nth-child(1) p{color:var(--ink)}
+.v-cabral-carpentry .g-strip figure{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:0}
+.v-cabral-carpentry .mpill{border-radius:0;background:var(--accent);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.v-cabral-carpentry .step{box-shadow:6px 6px 0 var(--accent)}
+.v-cabral-carpentry section.dark .chips span,.v-cabral-carpentry section.dark .chips a{background:var(--bg)}
+.v-cabral-carpentry section.dark .head p{color:#d8d2c4}
+.v-cabral-carpentry h1{line-height:1.12}
+.v-cabral-carpentry h1 em{line-height:1.2;padding:.02em .14em}

@@ -12,6 +12,8 @@ esc = lambda s: html.escape(str(s), quote=True)
 CTA = lambda co: co.get("cta", "Request a Free Estimate")
 CTAS = lambda co: co.get("cta_short", "Free Estimate")
 FREE = lambda co: co.get("free", True)
+LAY = lambda co, k, d="": co.get("lay", {}).get(k, d)
+BG = lambda co, k: (lambda v: f' class="{v}"' if v else "")(co.get("lay", {}).get("bg", {}).get(k, ""))
 
 
 def logo_html(co, depth):
@@ -49,7 +51,7 @@ def _tone(f):
     from PIL import Image
     im = Image.open(f).convert("RGB")
     w, h = im.size
-    c = im.crop((int(w * .25), int(h * .30), int(w * .75), int(h * .70))).resize((1, 1), Image.BILINEAR).getpixel((0, 0))
+    c = im.crop((int(w * .30), int(h * .25), int(w * .72), int(h * .75))).resize((1, 1), Image.BILINEAR).getpixel((0, 0))
     lin = lambda v: ((v / 255) / 12.92) if v / 255 <= .04045 else (((v / 255) + .055) / 1.055) ** 2.4
     L = .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2])
     white, ink = 1.05 / (L + .05), (L + .05) / .055
@@ -96,6 +98,19 @@ def nav(co, depth, cur):
 </div></header>'''
 
 
+PH_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+
+
+def mobile_cta(co, depth):
+    v = LAY(co, "mob", "bar")
+    if v == "fab":
+        return f'<a class="mfab" href="tel:{co["tel"]}" aria-label="Call {esc(co["phone"])}">{PH_SVG}</a>'
+    if v == "pill":
+        return f'<a class="mpill" href="tel:{co["tel"]}">{PH_SVG}<span>Call {esc(co["phone"])}</span></a>'
+    return (f'<div class="mbar"><a class="mb-call" href="tel:{co["tel"]}">{PH_SVG}<span>Call</span></a>'
+            f'<a class="mb-cta" href="{U(depth, "contact-us/")}">{esc(CTAS(co))}</a></div>')
+
+
 def footer(co, depth):
     sv = "".join(f'<li><a href="{U(depth, f"services/{s["slug"]}/")}">{esc(s["name"])}</a></li>' for s in co["services"])
     addr = ""
@@ -116,7 +131,7 @@ def footer(co, depth):
   </div>
   <div class="fbot"><span>© {esc(co["name"])} · {esc(co["loc"])}</span><span>Design concept by SEOLVIT</span></div>
 </div></footer>
-<a class="btn float" href="tel:{co["tel"]}">📞 Call now</a>'''
+{mobile_cta(co, depth)}'''
 
 
 def page(co, depth, cur, title, desc, hero, main, schema=()):
@@ -161,9 +176,9 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
            f'<a class="btn ghost tn" href="tel:{co["tel"]}">Call {esc(co["phone"])}</a></div>') if ctas else ""
     text = f'{cr}{ey}<h1 class="rv d1">{h1}</h1>{ld}{cta}'
     variant = co.get("hero_variant", "bg") if home else "bg"
-    if variant == "split":
+    if variant in ("split", "angle", "arch"):
         st = co["home"]["strip"]
-        return f'''<section class="hero hsplit" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
+        return f'''<section class="hero hsplit hv-{variant}" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
   <div class="media rv d2"><div class="mask" role="img" aria-label="{esc(co["hero_alt"])}" style="background-image:url({U(depth, img)})"></div>
   <div class="fcard f1"><strong>{esc(st[0][0])}</strong><span>{esc(st[0][1])}</span></div><div class="fcard f2"><strong>{esc(st[1][0])}</strong><span>{esc(st[1][1])}</span></div></div></div></section>'''
     if variant == "collage":
@@ -182,7 +197,9 @@ def marquee(co):
 
 def cta_band(co, depth, heading=None):
     heading = heading or f"Ready to start your project in {co.get('place', co['city'])}?"
-    return f'''<section style="padding-top:0"><div class="wrap"><div class="band rv">
+    v = LAY(co, "cta", "box")
+    st = f' style="--cta-img:url({U(depth, co["lay"]["cta_img"])})"' if v == "photo" and co.get("lay", {}).get("cta_img") else ""
+    return f'''<section class="cta-{v}"{st}><div class="wrap"><div class="band rv">
   <div><span class="eyebrow">{esc(CTAS(co))}</span><h2>{esc(heading)}</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div>
   <div><a class="ph tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a><div class="cta" style="margin-top:1rem"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a></div></div>
 </div></div></section>'''
@@ -191,7 +208,7 @@ def cta_band(co, depth, heading=None):
 def areas_block(co, intro=None):
     chips = "".join(f"<span>{esc(a)}</span>" for a in co["areas"])
     intro = intro or f"We work in {co['loc']} and nearby communities."
-    return f'''<section class="alt"><div class="wrap">
+    return f'''<section{BG(co, "ar") or ' class="alt"'}><div class="wrap">
   <div class="head rv"><span class="eyebrow">Service area</span><h2>Serving {esc(co["region"])}</h2><p>{esc(intro)}</p></div>
   <div class="chips rv">{chips}</div>
 </div></section>'''
@@ -199,7 +216,7 @@ def areas_block(co, intro=None):
 
 def process_block(co):
     st = "".join(f'<div class="step rv d{i % 4}"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, (t, d) in enumerate(co["process"]))
-    return f'''<section><div class="wrap"><div class="head rv"><span class="eyebrow">How it works</span><h2>A simple, transparent process</h2></div><div class="steps">{st}</div></div></section>'''
+    return f'''<section{BG(co, "pr")}><div class="wrap"><div class="head rv"><span class="eyebrow">How it works</span><h2>A simple, transparent process</h2></div><div class="steps s-{LAY(co, "proc", "steps")}">{st}</div></div></section>'''
 
 
 def service_cards(co, depth):
@@ -219,19 +236,19 @@ def build_home(co):
     why = "".join(f"<li>{esc(w)}</li>" for w in h["why"])
     main = f'''
 <div class="strip"><div class="wrap">{strip}</div></div>
-<section><div class="wrap">
+<section{BG(co, "sv")}><div class="wrap">
   <div class="head rv"><span class="eyebrow">Our services</span><h2>{esc(h["services_h2"])}</h2><p>{esc(h["services_p"])}</p></div>
-  <div class="grid">{service_cards(co, d)}</div>
+  <div class="grid g-{LAY(co, "svc", "cards")}">{service_cards(co, d)}</div>
 </div></section>
-<section class="alt"><div class="wrap split">
+<section{BG(co, "ab") or ' class="alt"'}><div class="wrap split{" rev" if LAY(co, "about_rev") else ""}">
   <div class="frame rv"><img src="{U(d, co["about"]["img"])}" alt="{esc(co["about"]["alt"])}" loading="lazy"><div class="tag">{esc(co["about"]["tag"])}</div></div>
   <div class="rv d1"><span class="eyebrow">About us</span><h2>{esc(h["about_h2"])}</h2><p class="prose" style="color:var(--mute);margin-top:1rem">{esc(h["about_p"])}</p>
     <ul class="checks">{checks}</ul><a class="btn" href="{U(d, "about-us/")}">More about {esc(co["short"])}</a></div>
 </div></section>
-<section class="dark"><div class="wrap"><div class="head rv"><span class="eyebrow">Why choose us</span><h2>{esc(h["why_h2"])}</h2></div><div class="stats">{stats}</div></div></section>
-<section><div class="wrap">
+<section class="{(BG(co, "st") or ' class="dark"').split('"')[1]} st-{LAY(co, "stats", "dark")}"><div class="wrap"><div class="head rv"><span class="eyebrow">Why choose us</span><h2>{esc(h["why_h2"])}</h2></div><div class="stats">{stats}</div></div></section>
+<section{BG(co, "pj")}><div class="wrap">
   <div class="head rv"><span class="eyebrow">Recent projects</span><h2>Work we’re proud of in {esc(co.get("place", co["city"]))} and beyond</h2></div>
-  <div class="gal">{proj}</div>
+  <div class="gal g-{LAY(co, "gal", "masonry")}">{proj}</div>
   <p style="margin-top:1.6rem"><a class="btn dark" href="{U(d, "projects/")}">See all projects</a></p>
 </div></section>
 {process_block(co)}
@@ -253,7 +270,7 @@ def build_about(co):
   <div class="rv d1 prose"><span class="eyebrow">Our story</span><h2>{esc(a["h2"])}</h2>{paras}<ul class="checks">{checks}</ul></div>
 </div></section>
 <section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">What we stand for</span><h2>How we work with {esc(co.get("place", co["city"]))} homeowners</h2></div><div class="vals" style="margin-top:0">{vals}</div></div></section>
-<section class="dark"><div class="wrap"><div class="head rv"><span class="eyebrow">At a glance</span><h2>{esc(co["short"])} in numbers</h2></div><div class="stats">{stats}</div></div></section>
+<section class="{(BG(co, "st") or ' class="dark"').split('"')[1]} st-{LAY(co, "stats", "dark")}"><div class="wrap"><div class="head rv"><span class="eyebrow">At a glance</span><h2>{esc(co["short"])} in numbers</h2></div><div class="stats">{stats}</div></div></section>
 {process_block(co)}
 {areas_block(co)}
 {cta_band(co, d)}'''
@@ -275,7 +292,7 @@ def build_projects(co):
 <section><div class="wrap">
   <div class="head rv"><span class="eyebrow">Photo gallery</span><h2>Recent {esc(co["trade"].lower())} work around {esc(co.get("place", co["city"]))}</h2><p>{esc(co["projects_intro"])}</p></div>
   <div class="filters" role="group" aria-label="Filter projects">{flt}</div>
-  <div class="gal">{figs}</div>
+  <div class="gal g-{LAY(co, "gal", "masonry")}">{figs}</div>
 </div></section>
 <section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">Our services</span><h2>Need something similar?</h2></div>
   <div class="chips rv">{"".join(f'<a href="{U(d, f"services/{s["slug"]}/")}">{esc(s["name"])}</a>' for s in co["services"])}</div></div></section>

@@ -18,15 +18,15 @@ CO = dict(
     address=None, hours="Mon–Fri 6 am – 9 pm · Sat & Sun 6 am – 8 pm", languages="English, Spanish & Portuguese",
     social=[("Facebook", "https://www.facebook.com/Acevedos-Masonry-Company-LLC-829048980793833/")],
     old_url="https://acevedosmasonryco.com/", schema_type="HomeAndConstructionBusiness",
-    cta="Get a Free Estimate", cta_short="Free Estimate", free=True,
+    cta="Schedule Your Estimate", cta_short="Free Estimate", free=True,
     logo=None,
     footer_blurb="Masonry contractor in Lowell, MA. Walkways, stone walls, patios, stairs and excavation, with free estimates in English, Spanish and Portuguese.",
     theme=dict(
-        fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap",
-        vars={"ink": "#1c1e22", "bg": "#f3f0ea", "soft": "#e6e1d8", "dark": "#24272c", "accent": "#c8693a", "accent-hi": "#e08a55",
-              "accent-ink": "#9a4a22", "on-accent": "#1a1410", "mute": "#575a5e", "r": "2px",
-              "head": "'Playfair Display',Georgia,serif", "sans": "'Work Sans',system-ui,sans-serif"}),
-    hero_variant="bg", hero_alt="Stone seat wall and gravel patio behind a home",
+        fonts="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap",
+        vars={"ink": "#141414", "bg": "#f6f6f4", "soft": "#e9e9e6", "dark": "#141414", "accent": "#d41212", "accent-hi": "#ff5144",
+              "accent-ink": "#b00f0f", "on-accent": "#ffffff", "mute": "#585c61", "r": "0px",
+              "head": "'Red Hat Display',system-ui,sans-serif", "sans": "'Red Hat Text',system-ui,sans-serif"}),
+    hero_variant="angle", hero_alt="Stone seat wall and gravel patio behind a home",
     hero_img=P("wall-seat-patio"), card_img=P("wall-seat-patio"), projects_hero=P("fieldstone-wall"), contact_hero=P("stamped-patio"),
     home=dict(
         meta="Masonry contractor in Lowell, MA. Walkways, stone walls, patios, stairs and excavation. Free estimates in English, Spanish and Portuguese. Call 978-798-5701.",
@@ -125,3 +125,6 @@ CO = dict(
            ("How do I contact you?", CALL)]),
     ],
 )
+
+CO["lay"] = dict(svc="zigzag", gal="grid", proc="line", stats="accent", about_rev=True, cta="photo", mob="bar", cta_img=P("excavation"),
+                 bg=dict(sv="", ab="alt", st="", pj="", pr="dark", ar="alt"))

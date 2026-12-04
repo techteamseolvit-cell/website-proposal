@@ -17,13 +17,14 @@ CO = dict(
     phone="(508) 905-5859", tel="5089055859", email="velasquezconstruccion78@gmail.com", address=None, hours=None,
     languages="English, Spanish & Portuguese", social=[("Facebook", "https://www.facebook.com/1035161623024390")],
     old_url="https://www.velasquezmasonryconstruction.com/", schema_type="HomeAndConstructionBusiness",
+    cta="Get My Free Estimate", cta_short="Free Estimate", free=True,
     logo=IMG + "Velasquez-Logo-Transparent-f044139e-1920w.png",
     footer_blurb="Family-owned masonry contractor in Marlborough, MA. Chimneys, driveways, patios, retaining walls, stone stairs and walkways across MetroWest and Worcester County.",
     theme=dict(
-        fonts="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap",
+        fonts="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&display=swap",
         vars={"ink": "#1c1d2b", "bg": "#eef0f3", "soft": "#e0e4e9", "dark": "#1c1d2b", "accent": "#c24a35", "accent-hi": "#f0806a",
               "accent-ink": "#a63a27", "on-accent": "#ffffff", "mute": "#52586a", "r": "6px", "slate": "#8fa3b8",
-              "head": "'Archivo','Arial Black',system-ui,sans-serif", "sans": "'Inter',system-ui,-apple-system,Segoe UI,sans-serif"}),
+              "head": "'Big Shoulders Display','Arial Narrow',Impact,sans-serif", "sans": "'Inter Tight',system-ui,-apple-system,Segoe UI,sans-serif"}),
         hero_img=HERO, card_img=HERO, projects_hero=WALL, contact_hero=NIGHT,
     home=dict(
         meta="Family-owned masonry contractor in Marlborough, MA. Chimney repair, driveways, patios, retaining walls, stone stairs and walkways across MetroWest and Worcester County. Free estimates.",
@@ -137,3 +138,6 @@ CO = dict(
                    ("How long does a walkway installation take?", "It depends on the size, the materials and the site. We give you a timeline with your free estimate.")]),
     ],
 )
+
+CO["lay"] = dict(svc="tiles", gal="feature", proc="big", stats="dark", about_rev=False, cta="stripe", mob="bar",
+                 bg=dict(sv="", ab="alt", st="dark", pj="", pr="tint", ar="alt"))
