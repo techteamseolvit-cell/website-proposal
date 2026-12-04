@@ -1,0 +1,48 @@
+/* ACEVEDO'S — quarried stone. Square slabs, serif display, copper accent on charcoal; wordmark instead of logo */
+.v-acevedos-masonry{font-size:1.05rem}
+.v-acevedos-masonry h1,.v-acevedos-masonry h2,.v-acevedos-masonry h3,.v-acevedos-masonry h4,.v-acevedos-masonry summary{font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.v-acevedos-masonry h1{font-size:clamp(2.5rem,5.8vw,4.9rem);max-width:15ch}
+.v-acevedos-masonry .hero.sm h1{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+.v-acevedos-masonry .eyebrow{font-family:var(--sans);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;color:var(--accent-ink)}
+.v-acevedos-masonry .hero .eyebrow,.v-acevedos-masonry .dark .eyebrow{color:var(--accent-hi)}
+.v-acevedos-masonry h1 em{font-style:italic;color:var(--accent-hi);text-shadow:none}
+.v-acevedos-masonry .brand .wm,.v-acevedos-masonry .flogo .wm{display:flex;flex-direction:column;line-height:1.05}
+.v-acevedos-masonry .wm b{font-family:var(--head);font-size:1.35rem;font-weight:800;color:var(--ink)}
+.v-acevedos-masonry .wm i{font-style:normal;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:600}
+.v-acevedos-masonry header.site{background:#fff;border-bottom:1px solid rgba(0,0,0,.1)}
+.v-acevedos-masonry .menu>li>a{font-weight:600;letter-spacing:.02em}
+.v-acevedos-masonry .btn{border-radius:2px;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:700;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.v-acevedos-masonry .btn:hover{background:var(--accent-hi);color:var(--on-accent)}
+.v-acevedos-masonry .btn.ghost{background:transparent;border:2px solid currentColor;box-shadow:none;color:#fff}
+.v-acevedos-masonry .btn.ghost:hover{background:#fff;color:var(--dark)}
+.v-acevedos-masonry .navphone{background:var(--dark);color:#fff;border-radius:2px}
+.v-acevedos-masonry .hero::after{background:linear-gradient(90deg,rgba(28,30,34,.9),rgba(28,30,34,.55) 55%,rgba(28,30,34,.2))}
+.v-acevedos-masonry .hero.gen::after{background:radial-gradient(ellipse at center,rgba(28,30,34,.5),rgba(28,30,34,.1) 72%)}
+.v-acevedos-masonry .hero:not(.gen) .wrap{padding-top:1rem}
+.v-acevedos-masonry .hero .lead{color:#e7e2d8}
+.v-acevedos-masonry .strip{background:var(--dark);color:#fff;border-bottom:4px solid var(--accent)}
+.v-acevedos-masonry .strip strong{color:var(--accent-hi);font-family:var(--head)}
+.v-acevedos-masonry .strip span{color:#cfcac0;opacity:1}
+.v-acevedos-masonry .card{border-radius:2px;background:#fff;border:1px solid rgba(0,0,0,.1);border-top:4px solid var(--accent);box-shadow:0 22px 40px -30px rgba(0,0,0,.5)}
+.v-acevedos-masonry .card .im{aspect-ratio:4/3;filter:saturate(.95)}
+.v-acevedos-masonry .more{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:700;color:var(--accent-ink)}
+.v-acevedos-masonry section.alt{background:var(--soft);background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);background-size:64px 64px}
+.v-acevedos-masonry section.dark{background:var(--dark)}
+.v-acevedos-masonry .frame{border-radius:2px;border:10px solid #fff;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.v-acevedos-masonry .frame .tag{border-radius:0;left:0;bottom:0;background:var(--accent);color:var(--on-accent);font-weight:700}
+.v-acevedos-masonry .stats div{border-radius:2px;border:1px solid rgba(255,255,255,.18);background:transparent}
+.v-acevedos-masonry .stats strong{color:var(--accent-hi);font-family:var(--head)}
+.v-acevedos-masonry .step,.v-acevedos-masonry .vals div,.v-acevedos-masonry details,.v-acevedos-masonry .related a{border-radius:2px;background:#fff}
+.v-acevedos-masonry .step{border-top:3px solid var(--accent)}
+.v-acevedos-masonry .step::before{font-family:var(--head);color:var(--accent);font-size:2rem}
+.v-acevedos-masonry .checks li::before{border-radius:0;background:var(--accent);color:var(--on-accent)}
+.v-acevedos-masonry .chips span,.v-acevedos-masonry .chips a,.v-acevedos-masonry .filters button{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;font-weight:600}
+.v-acevedos-masonry .gal figure{border-radius:2px}
+.v-acevedos-masonry .band{border-radius:2px;background:linear-gradient(120deg,var(--dark) 60%,#34383e);border-left:8px solid var(--accent)}
+.v-acevedos-masonry .band .ph{color:var(--accent-hi)}
+.v-acevedos-masonry .cbox{border-radius:2px;border-top:6px solid var(--accent)}
+.v-acevedos-masonry input,.v-acevedos-masonry select,.v-acevedos-masonry textarea{border-radius:2px;background:#fff}
+.v-acevedos-masonry footer{background:var(--dark);border-top:6px solid var(--accent)}
+.v-acevedos-masonry .flogo{border-radius:2px}
+.v-acevedos-masonry .ribbon{background:#111}
+.v-acevedos-masonry .marq{background:var(--accent);color:var(--on-accent);font-family:var(--head);font-weight:700;font-style:italic;font-size:1.25rem;padding:.8rem 0}

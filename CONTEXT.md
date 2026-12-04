@@ -55,3 +55,9 @@ Los conectores MCP (AnimatedWebs, 8B, CellCog, Canva, Figma, etc.) fallaron con 
 5. Los servicios de Cabral fueron deducidos de sus fotos; la usuaria debe confirmarlos.
 6. Las localidades/áreas de servicio de Chavez (Malden, Medford, Chelsea, Revere, Somerville, Boston) y Cabral (Attleboro, Mansfield, Taunton, Easton, Foxborough) son supuestas: contrastar con la hoja y las keywords locales del documento de Google.
 7. Varias páginas de servicio reutilizan fotos de otros servicios (Velasquez solo tiene 4 fotos; Chavez no tiene foto de cocina): pedir fotos específicas.
+
+## Ronda 3 (nuevos sitios)
+- Construidos: quinonez-landscaping (verde/crema, collage redondeado), marin-home-pro (teal/naranja/amarillo del logo, hero con techo), acevedos-masonry (piedra/cobre, sin logo: wordmark de texto). Datos en `_build/data_{quinonez,marin,acevedos}.py`, temas `theme_*.css`.
+- Pendiente: hero-about/projects/contact (9 imágenes generadas por el usuario; poner en `<empresa>/img/hero-*.webp`), Eduardo (solo 3 fotos, sin logo; fotos ya en eduardos-construction/img), Ramirez y Castro (solo enlaces de Google: pedir logo + fotos).
+- `place` en data = texto de zona ("MetroWest") cuando la oficina está en otra ciudad.
+- Por confirmar: teléfono Marin (508-816-2178 vs 929-242-6868), pueblos de servicio de Marin/Acevedos, dirección Acevedos.

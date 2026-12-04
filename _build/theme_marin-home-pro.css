@@ -1,0 +1,62 @@
+/* MARIN — retro-modern workshop. Logo palette: teal, orange, sun yellow, black. Light cream, roof-shaped photo, chunky pills */
+.v-marin-home-pro{font-size:1.06rem}
+.v-marin-home-pro h1,.v-marin-home-pro h2,.v-marin-home-pro h3,.v-marin-home-pro h4,.v-marin-home-pro summary{font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.v-marin-home-pro h1{font-size:clamp(2.5rem,5.6vw,4.7rem);max-width:14ch}
+.v-marin-home-pro .hero.sm h1{font-size:clamp(2.1rem,4.5vw,3.6rem)}
+.v-marin-home-pro h1 em{font-style:normal;color:var(--accent);text-shadow:none}
+.v-marin-home-pro .eyebrow{display:inline-block;background:var(--ink);color:var(--accent-hi);padding:.38rem .85rem;border-radius:999px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.v-marin-home-pro .hero .eyebrow,.v-marin-home-pro .dark .eyebrow{background:var(--accent-hi);color:var(--ink)}
+.v-marin-home-pro header.site{background:#fff;border-bottom:4px solid var(--ink)}
+.v-marin-home-pro .brand img{height:68px;margin-block:-6px}
+.v-marin-home-pro .menu>li>a{font-weight:700}
+.v-marin-home-pro .btn{border-radius:999px;font-weight:800;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .15s var(--e),box-shadow .15s var(--e),background-color .2s var(--e)}
+.v-marin-home-pro .btn:hover{background:var(--accent-hi);transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.v-marin-home-pro .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink);scale:1}
+.v-marin-home-pro .btn.ghost{background:#fff;color:var(--ink)}
+.v-marin-home-pro .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-marin-home-pro .navphone{background:var(--ink);color:var(--accent-hi)}
+/* home hero: cream, teal roof panel behind the house-shaped photo */
+.v-marin-home-pro .hero.hsplit{background:var(--bg);color:var(--ink)}
+.v-marin-home-pro .hero.hsplit::before{content:"";position:absolute;right:0;top:0;bottom:0;width:46%;background:#5ba8ab;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.v-marin-home-pro .hsplit .lead{color:var(--mute);font-size:1.18rem}
+.v-marin-home-pro .hsplit .mask{filter:drop-shadow(10px 12px 0 var(--ink));clip-path:polygon(50% 0,100% 24%,100% 100%,0 100%,0 24%)}
+.v-marin-home-pro .fcard{background:var(--accent-hi);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink)}
+.v-marin-home-pro .fcard strong{color:var(--ink)}
+.v-marin-home-pro .fcard span{color:#3a3320}
+/* inner heroes: black with teal wash */
+.v-marin-home-pro .hero:not(.hsplit){background:var(--dark);border-bottom:8px solid var(--accent)}
+.v-marin-home-pro .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(13,17,18,.75),rgba(13,17,18,.45) 45%,rgba(13,17,18,.92)),linear-gradient(120deg,rgba(91,168,171,.3),transparent 55%)}
+.v-marin-home-pro .hero.gen::after{background:radial-gradient(ellipse at center,rgba(13,17,18,.45),rgba(13,17,18,.08) 72%)}
+.v-marin-home-pro .hero:not(.hsplit) .lead{color:#e8eceb}
+.v-marin-home-pro .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-marin-home-pro .marq{background:var(--accent-hi);color:var(--ink);font-weight:800;text-transform:uppercase;letter-spacing:.08em;border-block:4px solid var(--ink);padding:.8rem 0;font-size:1rem}
+.v-marin-home-pro .marq span:nth-child(even){color:var(--accent-ink)}
+.v-marin-home-pro .strip{background:#5ba8ab;color:var(--ink);border-bottom:4px solid var(--ink)}
+.v-marin-home-pro .strip strong{font-size:1.45rem;font-weight:800}
+.v-marin-home-pro .strip span{color:#0f2a2b;opacity:1;font-weight:600}
+.v-marin-home-pro section.alt{background:var(--soft)}
+.v-marin-home-pro section.dark{background:var(--dark)}
+.v-marin-home-pro .card{border-radius:22px;background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--accent-hi);transition:transform .2s var(--e),box-shadow .2s var(--e)}
+.v-marin-home-pro .card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--accent)}
+.v-marin-home-pro .card .im{border-bottom:3px solid var(--ink)}
+.v-marin-home-pro .more{font-weight:800;color:var(--accent-ink)}
+.v-marin-home-pro .frame{border-radius:28px;border:4px solid var(--ink);box-shadow:10px 10px 0 #5ba8ab}
+.v-marin-home-pro .frame .tag{border-radius:999px;background:var(--accent);color:var(--ink);border:3px solid var(--ink);font-weight:800;left:1rem;bottom:1rem}
+.v-marin-home-pro .stats div{border-radius:22px;background:rgba(255,255,255,.06);border:2px solid #5ba8ab}
+.v-marin-home-pro .stats strong{color:var(--accent-hi);font-weight:800}
+.v-marin-home-pro .step,.v-marin-home-pro .vals div,.v-marin-home-pro details,.v-marin-home-pro .related a{border-radius:20px;background:#fff;border:3px solid var(--ink)}
+.v-marin-home-pro .step::before{color:var(--accent);font-weight:800;font-size:1.9rem}
+.v-marin-home-pro details{box-shadow:4px 4px 0 #5ba8ab}
+.v-marin-home-pro .checks li::before{background:var(--accent);color:var(--ink);border:2px solid var(--ink)}
+.v-marin-home-pro .chips span,.v-marin-home-pro .chips a,.v-marin-home-pro .filters button{border-radius:999px;border:2.5px solid var(--ink);background:#fff;font-weight:700;color:var(--ink)}
+.v-marin-home-pro .chips a:hover,.v-marin-home-pro .filters button.on,.v-marin-home-pro .filters button:hover{background:var(--accent);color:var(--ink)}
+.v-marin-home-pro .gal figure{border-radius:20px;border:3px solid var(--ink)}
+.v-marin-home-pro .band{border-radius:30px;background:var(--dark);border:4px solid var(--ink);box-shadow:10px 10px 0 var(--accent)}
+.v-marin-home-pro .band .ph{color:var(--accent-hi)}
+.v-marin-home-pro .cbox{border-radius:28px;border:4px solid var(--ink);box-shadow:10px 10px 0 #5ba8ab}
+.v-marin-home-pro input,.v-marin-home-pro select,.v-marin-home-pro textarea{border-radius:12px;border:2.5px solid var(--ink);background:#fff}
+.v-marin-home-pro footer{background:var(--dark);border-top:8px solid var(--accent)}
+.v-marin-home-pro .flogo{border-radius:50%;padding:.4rem}
+.v-marin-home-pro .flogo img{height:90px}
+.v-marin-home-pro .ribbon{background:#000}
+@media(max-width:960px){.v-marin-home-pro .hero.hsplit::before{width:100%;clip-path:none;top:55%}.v-marin-home-pro .hsplit .mask{max-width:420px;margin-inline:auto}}

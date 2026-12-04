@@ -14,6 +14,12 @@ CTAS = lambda co: co.get("cta_short", "Free Estimate")
 FREE = lambda co: co.get("free", True)
 
 
+def logo_html(co, depth):
+    if co.get("logo"):
+        return f'<img src="{U(depth, co["logo"])}" alt="{esc(co["name"])} logo">'
+    return f'<span class="wm"><b>{esc(co["short"])}</b><i>{esc(co["trade"])} · {esc(co["city"])}, {co["state"]}</i></span>'
+
+
 def U(depth, url=""):
     return ("../" * depth + url) if (depth or url) else "./"
 
@@ -76,7 +82,7 @@ def nav(co, depth, cur):
         return f'<a href="{U(depth, url)}"{c}>{label}</a>'
     dd = "".join(f'<li>{a(f"services/{s["slug"]}/", esc(s["name"]), s["slug"])}</li>' for s in co["services"])
     return f'''<header class="site"><div class="wrap nav">
-  <a class="brand" href="{U(depth)}" aria-label="{esc(co["name"])} home"><img src="{U(depth, co["logo"])}" alt="{esc(co["name"])} logo"></a>
+  <a class="brand" href="{U(depth)}" aria-label="{esc(co["name"])} home">{logo_html(co, depth)}</a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
   <ul class="menu" id="menu">
     <li>{a("", "Home", "home")}</li>
@@ -103,7 +109,7 @@ def footer(co, depth):
     hours = f'<li>{esc(co["hours"])}</li>' if co.get("hours") else ""
     return f'''<footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="flogo" href="{U(depth)}"><img src="{U(depth, co["logo"])}" alt="{esc(co["name"])} logo"></a><p>{esc(co["footer_blurb"])}</p></div>
+    <div><a class="flogo" href="{U(depth)}">{logo_html(co, depth)}</a><p>{esc(co["footer_blurb"])}</p></div>
     <div><h2>Services</h2><ul>{sv}</ul></div>
     <div><h2>Company</h2><ul><li><a href="{U(depth)}">Home</a></li><li><a href="{U(depth, "about-us/")}">About Us</a></li><li><a href="{U(depth, "projects/")}">Projects</a></li><li><a href="{U(depth, "contact-us/")}">Contact Us</a></li></ul></div>
     <div><h2>Contact</h2><ul>{addr}<li><a class="tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a></li>{email}{hours}{soc}</ul></div>
@@ -175,7 +181,7 @@ def marquee(co):
 
 
 def cta_band(co, depth, heading=None):
-    heading = heading or f"Ready to start your project in {co['city']}?"
+    heading = heading or f"Ready to start your project in {co.get('place', co['city'])}?"
     return f'''<section style="padding-top:0"><div class="wrap"><div class="band rv">
   <div><span class="eyebrow">{esc(CTAS(co))}</span><h2>{esc(heading)}</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div>
   <div><a class="ph tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a><div class="cta" style="margin-top:1rem"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a></div></div>
@@ -224,7 +230,7 @@ def build_home(co):
 </div></section>
 <section class="dark"><div class="wrap"><div class="head rv"><span class="eyebrow">Why choose us</span><h2>{esc(h["why_h2"])}</h2></div><div class="stats">{stats}</div></div></section>
 <section><div class="wrap">
-  <div class="head rv"><span class="eyebrow">Recent projects</span><h2>Work we’re proud of in {esc(co["city"])} and beyond</h2></div>
+  <div class="head rv"><span class="eyebrow">Recent projects</span><h2>Work we’re proud of in {esc(co.get("place", co["city"]))} and beyond</h2></div>
   <div class="gal">{proj}</div>
   <p style="margin-top:1.6rem"><a class="btn dark" href="{U(d, "projects/")}">See all projects</a></p>
 </div></section>
@@ -246,7 +252,7 @@ def build_about(co):
   <div class="frame rv"><img src="{U(d, a["img"])}" alt="{esc(a["alt"])}" loading="lazy"><div class="tag">{esc(a["tag"])}</div></div>
   <div class="rv d1 prose"><span class="eyebrow">Our story</span><h2>{esc(a["h2"])}</h2>{paras}<ul class="checks">{checks}</ul></div>
 </div></section>
-<section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">What we stand for</span><h2>How we work with {esc(co["city"])} homeowners</h2></div><div class="vals" style="margin-top:0">{vals}</div></div></section>
+<section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">What we stand for</span><h2>How we work with {esc(co.get("place", co["city"]))} homeowners</h2></div><div class="vals" style="margin-top:0">{vals}</div></div></section>
 <section class="dark"><div class="wrap"><div class="head rv"><span class="eyebrow">At a glance</span><h2>{esc(co["short"])} in numbers</h2></div><div class="stats">{stats}</div></div></section>
 {process_block(co)}
 {areas_block(co)}
@@ -267,7 +273,7 @@ def build_projects(co):
     figs = "".join(f'<figure class="rv" data-c="{p["cat"]}"><img src="{U(d, p["img"])}" alt="{esc(p["alt"])}" loading="lazy"><figcaption>{esc(p["cap"])}</figcaption></figure>' for p in co["projects"])
     main = f'''
 <section><div class="wrap">
-  <div class="head rv"><span class="eyebrow">Photo gallery</span><h2>Recent {esc(co["trade"].lower())} work around {esc(co["city"])}</h2><p>{esc(co["projects_intro"])}</p></div>
+  <div class="head rv"><span class="eyebrow">Photo gallery</span><h2>Recent {esc(co["trade"].lower())} work around {esc(co.get("place", co["city"]))}</h2><p>{esc(co["projects_intro"])}</p></div>
   <div class="filters" role="group" aria-label="Filter projects">{flt}</div>
   <div class="gal">{figs}</div>
 </div></section>
@@ -306,7 +312,7 @@ def build_contact(co):
     <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
     <label>Email<input name="email" type="email" autocomplete="email"></label>
     <label>Service needed<select name="service">{opts}</select></label>
-    <label>Project address or town<input name="town" placeholder="{esc(co["city"])}, {co["state"]}"></label>
+    <label>Project address or town<input name="town" placeholder="{esc(co.get("place", co["city"]))}, {co["state"]}"></label>
     <label>Describe your project<textarea name="msg" rows="4"></textarea></label>
     <button class="btn" type="submit">{esc(CTA(co))}</button>
     <p class="formnote">Design preview: this form is not connected yet.</p>
@@ -328,17 +334,17 @@ def build_service(co, s):
     main = f'''
 <section><div class="wrap split">
   <div class="rv prose"><span class="eyebrow">{esc(s["name"])} · {esc(co["loc"])}</span><h2>{esc(s["h2"])}</h2>{paras}<p style="margin-top:1.6rem"><a class="btn" href="{U(d, "contact-us/")}">{esc(CTA(co))}</a></p></div>
-  <div class="frame rv d1"><img src="{U(d, s["img"])}" alt="{esc(s["alt"])}" loading="lazy"><div class="tag">{esc(s["name"])} in {esc(co["city"])}</div></div>
+  <div class="frame rv d1"><img src="{U(d, s["img"])}" alt="{esc(s["alt"])}" loading="lazy"><div class="tag">{esc(s["name"])} in {esc(co.get("place", co["city"]))}</div></div>
 </div></section>
 <section class="alt"><div class="wrap split rev">
   <div class="rv"><span class="eyebrow">What’s included</span><h2>{esc(s["name"])}: what we do</h2><ul class="checks">{inc}</ul></div>
-  <div class="rv d1 prose"><h3 style="margin-top:0">Why {esc(co["city"])} homeowners call {esc(co["short"])}</h3><p>{esc(s["why"])}</p></div>
+  <div class="rv d1 prose"><h3 style="margin-top:0">Why {esc(co.get("place", co["city"]))} homeowners call {esc(co["short"])}</h3><p>{esc(s["why"])}</p></div>
 </div></section>
 {process_block(co)}
-<section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">FAQ</span><h2>{esc(s["name"])} questions in {esc(co["city"])}, answered</h2></div><div class="faq rv">{faq}</div></div></section>
+<section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">FAQ</span><h2>{esc(s["name"])} questions in {esc(co.get("place", co["city"]))}, answered</h2></div><div class="faq rv">{faq}</div></div></section>
 {areas_block(co, f"We provide {s['name'].lower()} in {co['loc']} and nearby towns.")}
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">More services</span><h2>Other services we offer</h2></div><div class="related">{rel}</div></div></section>
-{cta_band(co, d, f"Need {s['name'].lower()} in {co['city']}? Let’s talk.")}'''
+{cta_band(co, d, f"Need {s['name'].lower()} in {co.get('place', co['city'])}? Let’s talk.")}'''
     schema = [
         {"@context": "https://schema.org", "@type": "Service", "name": f'{s["name"]} in {co["loc"]}', "serviceType": s["name"],
          "description": s["meta"], "provider": {"@type": co["schema_type"], "name": co["name"], "telephone": "+1" + co["tel"]},
@@ -375,8 +381,7 @@ def build_index(cos):
     for c in cos:
         ready += f'''  <article class="c"><a class="im" href="{c["key"]}/" style="background-image:url({c["key"]}/{c["card_img"]})" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
     <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
-    pend = [("Acevedos Masonry", "Lowell, MA"), ("Quinonez Landscaping", "Worcester, MA"), ("Eduardo's Construction &amp; Paving", "Lynn, MA"),
-            ("Ramirez Masonry", "Lynn, MA"), ("Marin Home Pro", "Framingham, MA"), ("Castro's Construction Masonry", "Lowell, MA")]
+    pend = [("Eduardo's Construction &amp; Paving", "Lynn, MA"), ("Ramirez Masonry", "Lynn, MA"), ("Castro's Construction Masonry", "Lowell, MA")]
     pending = "".join(f'  <div class="c p"><div class="im"></div><div class="b"><h2>{n}</h2><span>{l}</span><span class="tag">Pendiente</span></div></div>\n' for n, l in pend)
     write(ROOT / "index.html", f'''<!DOCTYPE html>
 <html lang="es">
@@ -422,8 +427,8 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 
 
 if __name__ == "__main__":
-    import data_velasquez, data_chavez, data_cabral
-    cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO]
+    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos
+    cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO]
     for c in cos:
         build_company(c)
     build_index(cos)
