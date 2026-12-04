@@ -85,3 +85,5 @@
 .v-cabral-carpentry .flogo{border-radius:0}
 .v-cabral-carpentry .ribbon{background:#000}
 @media(max-width:960px){.v-cabral-carpentry .hero.hcollage::before{width:90%}.v-cabral-carpentry .sticker{left:0;width:108px}.v-cabral-carpentry .menu{border-top:3px solid var(--ink)}}
+
+.v-cabral-carpentry .hero.gen.sm h1{font-size:clamp(2.4rem,5.2vw,4.2rem);max-width:24ch}

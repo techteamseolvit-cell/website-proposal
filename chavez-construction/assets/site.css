@@ -233,6 +233,14 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 @media(max-width:1180px){.navphone{display:none}}
 
 html,body{overflow-x:clip}
+
+/* AI-generated page heroes: text colour follows the image (set by build.py from its centre colour) */
+body .hero.gen h1 em{color:inherit!important;-webkit-text-fill-color:currentColor;background:none!important;text-shadow:none;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+body .hero.gen-ink{color:var(--ink)}
+body .hero.gen-ink::after{background:none!important}
+body .hero.gen-ink h1,body .hero.gen-ink .lead,body .hero.gen-ink .crumbs{color:var(--ink)!important}
+body .hero.gen-ink .crumbs a:hover{color:var(--accent-ink)}
+body .hero.gen-white-weak::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.16),rgba(0,0,0,0) 75%)!important}
 /* CHAVEZ — teal roofline on near-black. Glow, blueprint grid, roof-peak dividers, numbered service rows */
 .v-chavez-construction{font-size:1.04rem}
 .v-chavez-construction h1,.v-chavez-construction h2,.v-chavez-construction h3,.v-chavez-construction summary{font-weight:700;letter-spacing:-.03em;line-height:1.04}

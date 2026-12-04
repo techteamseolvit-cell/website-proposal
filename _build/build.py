@@ -29,11 +29,27 @@ def company_css(co):
 
 
 def pick_img(co, name, fallback):
-    """Use an AI-generated hero (img/hero-<name>.jpg|jpeg|png|webp) when the client folder has one."""
+    """Use an AI-generated hero (img/hero-<name>.jpg|jpeg|png|webp) when the client folder has one.
+    Returns (path, tone): tone is None for a normal photo, else 'ink' (dark text on a light image),
+    'white' (light text) or 'white-weak' (light text on a mid-tone image that needs little shading)."""
     for ext in ("jpg", "jpeg", "png", "webp"):
-        if (ROOT / co["key"] / "img" / f"hero-{name}.{ext}").exists():
-            return f"img/hero-{name}.{ext}", True
-    return fallback, False
+        f = ROOT / co["key"] / "img" / f"hero-{name}.{ext}"
+        if f.exists():
+            return f"img/hero-{name}.{ext}", _tone(f)
+    return fallback, None
+
+
+def _tone(f):
+    from PIL import Image
+    im = Image.open(f).convert("RGB")
+    w, h = im.size
+    c = im.crop((int(w * .25), int(h * .30), int(w * .75), int(h * .70))).resize((1, 1), Image.BILINEAR).getpixel((0, 0))
+    lin = lambda v: ((v / 255) / 12.92) if v / 255 <= .04045 else (((v / 255) + .055) / 1.055) ** 2.4
+    L = .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2])
+    white, ink = 1.05 / (L + .05), (L + .05) / .055
+    if ink > white:
+        return "ink"
+    return "white-weak" if white >= 4.5 else "white"
 
 
 def jsonld(*objs):
@@ -148,7 +164,7 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
         ims = "".join(f'<img src="{U(depth, c[0])}" alt="{esc(c[1])}">' for c in co["collage"])
         return f'''<section class="hero hcollage" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
   <div class="collage rv d2">{ims}<div class="sticker"><strong>{esc(co["home"]["strip"][0][0])}</strong><span>{esc(co["home"]["strip"][0][1])}</span></div></div></div></section>'''
-    cls = "hero" + (" sm" if small else "") + (" gen" if gen else "")
+    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "")
     return f'''<section class="{cls}" style="padding:0"><div class="bg" style="background-image:url({U(depth, img)})" role="img" aria-label=""></div>
   <div class="wrap">{text}</div></section>'''
 
@@ -235,9 +251,9 @@ def build_about(co):
 {process_block(co)}
 {areas_block(co)}
 {cta_band(co, d)}'''
-    h1 = f'About {esc(co["short"])}: <em>{esc(co["trade"])}</em> in {esc(co["loc"])}'
+    h1 = f'About {esc(co["short"])} in <em>{esc(co["loc"])}</em>'
     return page(co, d, "about", f'About Us | {co["short"]} – {co["trade"]} in {co["loc"]}', a["meta"],
-                hero(co, d, pick_img(co, "about", a["hero"])[0], h1, a["lead"], crumbs=[("Home", ""), ("About Us", None)], small=True, gen=pick_img(co, "about", a["hero"])[1]), main)
+                hero(co, d, pick_img(co, "about", a["hero"])[0], h1, a["lead"], crumbs=[("Home", ""), ("About Us", None)], small=True, ctas=False, gen=pick_img(co, "about", a["hero"])[1]), main)
 
 
 def build_projects(co):

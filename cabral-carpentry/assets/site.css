@@ -233,6 +233,14 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 @media(max-width:1180px){.navphone{display:none}}
 
 html,body{overflow-x:clip}
+
+/* AI-generated page heroes: text colour follows the image (set by build.py from its centre colour) */
+body .hero.gen h1 em{color:inherit!important;-webkit-text-fill-color:currentColor;background:none!important;text-shadow:none;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+body .hero.gen-ink{color:var(--ink)}
+body .hero.gen-ink::after{background:none!important}
+body .hero.gen-ink h1,body .hero.gen-ink .lead,body .hero.gen-ink .crumbs{color:var(--ink)!important}
+body .hero.gen-ink .crumbs a:hover{color:var(--accent-ink)}
+body .hero.gen-white-weak::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.16),rgba(0,0,0,0) 75%)!important}
 /* CABRAL — workshop poster. Hard borders, offset shadows, condensed caps, tape-measure yellow on charcoal */
 .v-cabral-carpentry{font-size:1.1rem}
 .v-cabral-carpentry h1,.v-cabral-carpentry h2,.v-cabral-carpentry h3,.v-cabral-carpentry h4,.v-cabral-carpentry summary{font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:.95}
@@ -320,3 +328,5 @@ html,body{overflow-x:clip}
 .v-cabral-carpentry .flogo{border-radius:0}
 .v-cabral-carpentry .ribbon{background:#000}
 @media(max-width:960px){.v-cabral-carpentry .hero.hcollage::before{width:90%}.v-cabral-carpentry .sticker{left:0;width:108px}.v-cabral-carpentry .menu{border-top:3px solid var(--ink)}}
+
+.v-cabral-carpentry .hero.gen.sm h1{font-size:clamp(2.4rem,5.2vw,4.2rem);max-width:24ch}
