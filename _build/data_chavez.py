@@ -9,7 +9,7 @@ CO = dict(
     phone="617-839-2738", tel="6178392738", email="chavez_constructionma@yahoo.com",
     address=dict(street="170 Ferry St", zip="02149"), hours="Mon–Sat, 8 am – 5 pm",
     languages=None, social=[],
-    old_url="https://chavezconstructioncorp.com", schema_type="GeneralContractor",
+    old_url="https://chavezconstructioncorp.com/", schema_type="GeneralContractor",
     logo=IMG + "logo.png",
     footer_blurb="General contractor in Everett, MA. Porches and decks, kitchens, bathrooms, additions and new construction, delivered with integrity and clear communication.",
     theme=dict(

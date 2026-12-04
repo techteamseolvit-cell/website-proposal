@@ -241,6 +241,8 @@ body .hero.gen-ink::after{background:none!important}
 body .hero.gen-ink h1,body .hero.gen-ink .lead,body .hero.gen-ink .crumbs{color:var(--ink)!important}
 body .hero.gen-ink .crumbs a:hover{color:var(--accent-ink)}
 body .hero.gen-white-weak::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.16),rgba(0,0,0,0) 75%)!important}
+.hero.gen.sm{min-height:clamp(360px,36vw,500px);display:flex;align-items:center}
+.hero.gen.sm .wrap{width:100%}
 /* ACEVEDO'S — quarried stone. Square slabs, serif display, copper accent on charcoal; wordmark instead of logo */
 .v-acevedos-masonry{font-size:1.05rem}
 .v-acevedos-masonry h1,.v-acevedos-masonry h2,.v-acevedos-masonry h3,.v-acevedos-masonry h4,.v-acevedos-masonry summary{font-weight:700;letter-spacing:-.01em;line-height:1.1}

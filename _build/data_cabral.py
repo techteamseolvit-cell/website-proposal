@@ -8,7 +8,7 @@ CO = dict(
     areas=["Norton", "Boston", "Attleboro", "Mansfield", "Taunton", "Easton", "Foxborough"],
     phone="617-735-0081", tel="6177350081", email="jcabral0409@gmail.com",
     address=dict(street="21 North Lakeview Rd", zip="02766"), hours=None, languages=None,
-    social=[("Instagram", "https://www.instagram.com/cabralcarpentryandtiling/")],
+    social=[("Instagram", "https://www.instagram.com/cabralcarpentryandtiling/"), ("Facebook", "https://www.facebook.com/profile.php?id=61574019734811")],
     old_url="https://cabraljr04.wixsite.com/cabralcarpentrytile", schema_type="HomeAndConstructionBusiness",
     cta="Request a Quote", cta_short="Get a Quote", free=False,
     logo=IMG + "logo.png",

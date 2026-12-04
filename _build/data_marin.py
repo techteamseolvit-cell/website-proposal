@@ -17,7 +17,7 @@ CO = dict(
     areas=["Framingham", "Natick", "Ashland", "Sudbury", "Wayland", "Marlborough", "Holliston"],
     phone="508-816-2178", tel="5088162178", email=None,
     address=dict(street="32 Swanson Rd", zip="01701"), hours=None, languages=None, social=[],
-    old_url="https://marinhomepro.com", schema_type="HomeAndConstructionBusiness",
+    old_url="https://marinhomepro.com/", schema_type="HomeAndConstructionBusiness",
     cta="Get a Free Quote", cta_short="Free Quote", free=True,
     logo=IMG + "logo.png",
     footer_blurb="Home improvement and handyman services in Framingham and MetroWest, MA. Kitchen cabinets, bathrooms, carpentry, flooring, painting and repairs by owner Adel, with 10 years of experience.",

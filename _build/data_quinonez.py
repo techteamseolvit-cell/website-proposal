@@ -17,7 +17,7 @@ CO = dict(
     areas=["Hudson", "Marlborough", "Sudbury", "Framingham", "Worcester"],
     phone="(617) 606-0995", tel="6176060995", email="info@quinonezllc.com",
     address=dict(street="1088 W Boylston St", zip="01606"), hours=None, languages=None, social=[],
-    old_url="https://quinonezllc.com", schema_type="HomeAndConstructionBusiness",
+    old_url="https://quinonezllc.com/", schema_type="HomeAndConstructionBusiness",
     cta="Get a Free Quote", cta_short="Free Quote", free=True,
     logo=IMG + "logo.png",
     footer_blurb="Family-owned landscaping and construction company serving Hudson, Marlborough, Sudbury and Framingham. Lawn care, seasonal cleanups, mulch, plantings, hardscapes and snow plowing.",

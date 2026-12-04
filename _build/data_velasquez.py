@@ -14,9 +14,9 @@ CO = dict(
     key="velasquez-masonry", name="Velasquez Masonry and Construction", short="Velasquez Masonry",
     trade="Masonry Contractor", city="Marlborough", state="MA", loc=LOC, region="MetroWest & Worcester County",
     areas=["Marlborough", "Hudson", "Barre", "Westminster", "Berlin", "Bolton", "Cohasset"],
-    phone="(508) 905-5859", tel="5089055859", email=None, address=None, hours=None,
-    languages="English, Spanish & Portuguese", social=[],
-    old_url="https://velasquezmasonryconstruction.com", schema_type="HomeAndConstructionBusiness",
+    phone="(508) 905-5859", tel="5089055859", email="velasquezconstruccion78@gmail.com", address=None, hours=None,
+    languages="English, Spanish & Portuguese", social=[("Facebook", "https://www.facebook.com/1035161623024390")],
+    old_url="https://www.velasquezmasonryconstruction.com/", schema_type="HomeAndConstructionBusiness",
     logo=IMG + "Velasquez-Logo-Transparent-f044139e-1920w.png",
     footer_blurb="Family-owned masonry contractor in Marlborough, MA. Chimneys, driveways, patios, retaining walls, stone stairs and walkways across MetroWest and Worcester County.",
     theme=dict(

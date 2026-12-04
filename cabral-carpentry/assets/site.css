@@ -241,6 +241,8 @@ body .hero.gen-ink::after{background:none!important}
 body .hero.gen-ink h1,body .hero.gen-ink .lead,body .hero.gen-ink .crumbs{color:var(--ink)!important}
 body .hero.gen-ink .crumbs a:hover{color:var(--accent-ink)}
 body .hero.gen-white-weak::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.16),rgba(0,0,0,0) 75%)!important}
+.hero.gen.sm{min-height:clamp(360px,36vw,500px);display:flex;align-items:center}
+.hero.gen.sm .wrap{width:100%}
 /* CABRAL — workshop poster. Hard borders, offset shadows, condensed caps, tape-measure yellow on charcoal */
 .v-cabral-carpentry{font-size:1.1rem}
 .v-cabral-carpentry h1,.v-cabral-carpentry h2,.v-cabral-carpentry h3,.v-cabral-carpentry h4,.v-cabral-carpentry summary{font-weight:400;text-transform:uppercase;letter-spacing:.012em;line-height:.95}

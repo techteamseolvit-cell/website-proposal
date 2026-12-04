@@ -241,6 +241,8 @@ body .hero.gen-ink::after{background:none!important}
 body .hero.gen-ink h1,body .hero.gen-ink .lead,body .hero.gen-ink .crumbs{color:var(--ink)!important}
 body .hero.gen-ink .crumbs a:hover{color:var(--accent-ink)}
 body .hero.gen-white-weak::after{background:radial-gradient(ellipse at center,rgba(0,0,0,.16),rgba(0,0,0,0) 75%)!important}
+.hero.gen.sm{min-height:clamp(360px,36vw,500px);display:flex;align-items:center}
+.hero.gen.sm .wrap{width:100%}
 /* MARIN — retro-modern workshop. Logo palette: teal, orange, sun yellow, black. Light cream, roof-shaped photo, chunky pills */
 .v-marin-home-pro{font-size:1.06rem}
 .v-marin-home-pro h1,.v-marin-home-pro h2,.v-marin-home-pro h3,.v-marin-home-pro h4,.v-marin-home-pro summary{font-weight:800;letter-spacing:-.03em;line-height:1.02}
@@ -303,3 +305,4 @@ body .hero.gen-white-weak::after{background:radial-gradient(ellipse at center,rg
 .v-marin-home-pro .flogo img{height:90px}
 .v-marin-home-pro .ribbon{background:#000}
 @media(max-width:960px){.v-marin-home-pro .hero.hsplit::before{width:100%;clip-path:none;top:55%}.v-marin-home-pro .hsplit .mask{max-width:420px;margin-inline:auto}}
+.v-marin-home-pro .hero.gen h1{max-width:15ch;margin-inline:auto}

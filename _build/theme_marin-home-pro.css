@@ -60,3 +60,4 @@
 .v-marin-home-pro .flogo img{height:90px}
 .v-marin-home-pro .ribbon{background:#000}
 @media(max-width:960px){.v-marin-home-pro .hero.hsplit::before{width:100%;clip-path:none;top:55%}.v-marin-home-pro .hsplit .mask{max-width:420px;margin-inline:auto}}
+.v-marin-home-pro .hero.gen h1{max-width:15ch;margin-inline:auto}
