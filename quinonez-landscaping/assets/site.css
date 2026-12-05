@@ -484,3 +484,4 @@ section.dark .btn.dark:hover{background:#fff;color:var(--dark)}
 .v-quinonez-landscaping .hero.sm:not(.gen):not(.hsplit)::after{background:linear-gradient(90deg,rgba(15,61,38,.92) 0%,rgba(15,61,38,.76) 55%,rgba(15,61,38,.45) 100%)}
 .v-quinonez-landscaping .hero:not(.hsplit) .btn.ghost{color:#fff;border-color:rgba(255,255,255,.8)}
 .v-quinonez-landscaping .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--dark)}
+.v-quinonez-landscaping .strip span{color:#fff!important}
