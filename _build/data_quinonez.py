@@ -148,5 +148,5 @@ CO = dict(
     ],
 )
 
-CO["lay"] = dict(svc="slider", gal="grid", proc="line", stats="dark", about_rev=True, cta="photo", mob="fab", cta_img=P("spring-yard"),
+CO["lay"] = dict(svc="slider", gal="grid", proc="line", stats="dark", about_rev=True, cta="photo", mob="fab", cta_img=P("spring-yard"), footer_img=P("garden-path"),
                  bg=dict(sv="", ab="tint", st="dark", pj="", pr="alt", ar="tint"))

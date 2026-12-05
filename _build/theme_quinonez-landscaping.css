@@ -33,7 +33,7 @@
 .v-quinonez-landscaping .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
 .v-quinonez-landscaping .marq{background:var(--dark);color:#cfe8b8;font-family:var(--head);font-style:italic;font-size:1.3rem;padding:.8rem 0}
 .v-quinonez-landscaping .marq span:nth-child(even){color:var(--accent-hi)}
-.v-quinonez-landscaping .strip{background:var(--accent);color:#fff}
+.v-quinonez-landscaping .strip{background:var(--accent-ink);color:#fff}
 .v-quinonez-landscaping .strip strong{font-family:var(--head);font-size:1.45rem}
 .v-quinonez-landscaping section.alt{background:var(--soft);border-radius:56px 56px 0 0}
 .v-quinonez-landscaping section.dark{background:var(--dark);border-radius:56px;margin-inline:min(2vw,24px)}
@@ -52,14 +52,13 @@
 .v-quinonez-landscaping .band{border-radius:40px;background:radial-gradient(520px 260px at 100% 0,rgba(140,198,63,.3),transparent 60%),var(--dark)}
 .v-quinonez-landscaping .band .ph{color:var(--accent-hi)}
 .v-quinonez-landscaping .cbox{border-radius:32px}
-.v-quinonez-landscaping footer{background:var(--dark);border-radius:56px 56px 0 0}
+.v-quinonez-landscaping footer{background:linear-gradient(180deg,rgba(10,42,26,.94),rgba(15,61,38,.88) 55%,rgba(10,42,26,.96)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
 .v-quinonez-landscaping .ribbon{background:#0a2a1a}
 .v-quinonez-landscaping .ribbon b{color:var(--accent-hi)}
-@media(max-width:960px){.v-quinonez-landscaping section.alt,.v-quinonez-landscaping section.dark,.v-quinonez-landscaping footer{border-radius:32px}.v-quinonez-landscaping .hero.hsplit::before{width:90%}}
+@media(max-width:960px){.v-quinonez-landscaping section.alt,.v-quinonez-landscaping section.dark{border-radius:32px}.v-quinonez-landscaping .hero.hsplit::before{width:90%}}
 
 .v-quinonez-landscaping section.tint{background:color-mix(in srgb,var(--accent-hi) 18%,var(--bg))}
 .v-quinonez-landscaping .g-slider .card{border-radius:32px}
-.v-quinonez-landscaping .g-slider .card:nth-child(even){margin-top:1.6rem}
 .v-quinonez-landscaping .g-grid figure{border-radius:28px}
 .v-quinonez-landscaping .g-grid figure:nth-child(even){border-radius:28px 110px 28px 28px}
 .v-quinonez-landscaping .g-grid figure:nth-child(3n){border-radius:110px 28px 28px 28px}

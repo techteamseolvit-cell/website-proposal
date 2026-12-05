@@ -76,3 +76,13 @@ Los conectores MCP (AnimatedWebs, 8B, CellCog, Canva, Figma, etc.) fallaron con 
 - Las URLs de `--cta-img` / `--cta-img-m` ahora se definen en `assets/site.css` (`:root{--cta-img:url(../img/...)}`); en inline style no resolvían.
 - Teléfonos: Ramirez 978-648-1986 (camión + hoja de leads); Castro's 978-608-6741; Eduardo's 781-513-5260. Las webs originales de Ramirez y Castro no cargan; los servicios salen del rotulado del camión y de las fotos. Pendiente confirmar con los clientes.
 - Auditorías (scratchpad): layout/padding (`audit.js`) y contraste por muestreo de píxeles (`contrast.js`, WCAG AA 4.5:1 texto normal / 3:1 grande). Falsos positivos conocidos: texto con `background-clip:text` (Chavez em), pegatina rotada (Cabral "Since 2016"), imágenes lazy sin cargar (Ramirez figcaption).
+
+## Ronda 6 (feedback del cliente, aplicado a las 9 webs)
+- Ribbon: quitado el enlace "View previous website"; queda el aviso de propuesta/no sitio en vivo. El índice raíz mantiene Antes/Después (uso interno).
+- Carruseles (`.g-slider`, `.g-strip`): sin scrollbar; JS añade flechas + puntos (site.js). Tarjetas Quinonez a igual altura.
+- Galerías sin tarjeta huérfana: `gal_items()` en build.py (feature = múltiplos de 4, grid = múltiplos de 3 o 4 col `.c4`); botón "See all projects" centrado (`.more-row`).
+- Fondos vecinos distintos: `pick_bg`/`faq_bg`/`areas_bg` en build.py; FAQ ≠ proceso ≠ service area; el último bloque antes del footer nunca es dark. Auditoría: scratchpad `adj.js`.
+- `.cta-box` ahora con fondo claro y padding arriba/abajo (no choca con sección oscura previa).
+- Quinonez: footer con imagen (`footer_img` → `--footer-img`) + degradado verde, sin esquinas redondeadas; strip en verde oscuro (contraste).
+- Velasquez: strip bajo el marquee = fondo blanco + tarjetas grises sueltas (sin líneas superiores).
+- Datos verificados contra la hoja "PROPOSAL WEBSITES | SEOLVIT": ciudades y teléfonos coinciden en las 9 webs (Marin 508-816-2178 es el correcto).

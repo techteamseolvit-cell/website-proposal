@@ -151,7 +151,7 @@ def page(co, depth, cur, title, desc, hero, main, schema=()):
 {jsonld(business_schema(co), *schema)}</head>
 <body class="v-{co["key"]}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon">Website redesign proposal by <b>SEOLVIT</b> — concept preview, not the live site · <a href="{esc(co["old_url"])}" rel="noopener" target="_blank">View previous website ↗</a></div>
+<div class="ribbon">Website redesign proposal by <b>SEOLVIT</b> — concept preview, not the live site</div>
 {nav(co, depth, cur)}
 {hero}
 <main id="main">
@@ -190,6 +190,27 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
   <div class="wrap">{text}</div></section>'''
 
 
+def gal_items(co, home):
+    """Pick a photo count that fills the gallery grid (no orphan tile on the last row)."""
+    ps, g = co["projects"], LAY(co, "gal", "masonry")
+    n, cls = len(ps), ""
+    if g == "feature":
+        n = max(4, n - n % 4)
+        if home:
+            n = 4
+    elif g == "grid":
+        if home:
+            n = min(n, 6) - min(n, 6) % 3 or 3
+        elif n % 3:
+            if n % 4 == 0:
+                cls = " c4"
+            else:
+                n -= n % 3
+    elif home:
+        n = min(n, 6)
+    return ps[:n], cls
+
+
 def marquee(co):
     items = "".join(f"<span>{esc(s['name'])}</span><span aria-hidden='true'>✦</span>" for s in co["services"])
     return f'<div class="marq" aria-hidden="true"><div>{items * 4}</div></div>'
@@ -205,18 +226,56 @@ def cta_band(co, depth, heading=None):
 </div></div></section>'''
 
 
-def areas_block(co, intro=None):
+def pick_bg(want, *avoid):
+    """Section class `want`, or the first alternative that differs from every neighbour in `avoid`."""
+    if want not in avoid:
+        return want
+    for v in ("alt", "tint", ""):
+        if v not in avoid:
+            return v
+    return want
+
+
+def cls(v):
+    return f' class="{v}"' if v else ""
+
+
+def areas_bg(co, prev="", final=False):
+    want = co.get("lay", {}).get("bg", {}).get("ar", "") or "alt"
+    avoid = [prev] + (["dark"] if final else [])  # the last block before the footer must not be dark
+    return cls(pick_bg(want, *avoid))
+
+
+def faq_cls(co):
+    return faq_bg(co).replace(' class="', "").replace('"', "")
+
+
+def faq_bg(co):
+    """FAQ must differ from the process block above it and the service-area block below it."""
+    proc = process_bg(co, "alt")
+    area = co.get("lay", {}).get("bg", {}).get("ar", "") or "alt"
+    for v in ("", "tint", "alt"):
+        if v not in (proc, area, "dark"):
+            return cls(v)
+    return ""
+
+
+def areas_block(co, intro=None, prev="", final=False):
     chips = "".join(f"<span>{esc(a)}</span>" for a in co["areas"])
     intro = intro or f"We work in {co['loc']} and nearby communities."
-    return f'''<section{BG(co, "ar") or ' class="alt"'}><div class="wrap">
+    return f'''<section{areas_bg(co, prev, final)}><div class="wrap">
   <div class="head rv"><span class="eyebrow">Service area</span><h2>Serving {esc(co["region"])}</h2><p>{esc(intro)}</p></div>
   <div class="chips rv">{chips}</div>
 </div></section>'''
 
 
-def process_block(co):
+def process_bg(co, prev=""):
+    return pick_bg(co.get("lay", {}).get("bg", {}).get("pr", ""), prev)
+
+
+def process_block(co, prev=""):
     st = "".join(f'<div class="step rv d{i % 4}"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, (t, d) in enumerate(co["process"]))
-    return f'''<section{BG(co, "pr")}><div class="wrap"><div class="head rv"><span class="eyebrow">How it works</span><h2>A simple, transparent process</h2></div><div class="steps s-{LAY(co, "proc", "steps")}">{st}</div></div></section>'''
+    return f'''<section{cls(process_bg(co, prev))}><div class="wrap"><div class="head rv"><span class="eyebrow">How it works</span><h2>A simple, transparent process</h2></div><div class="steps s-{LAY(co, "proc", "steps")}">{st}</div></div></section>'''
 
 
 def service_cards(co, depth):
@@ -230,7 +289,9 @@ def service_cards(co, depth):
 def build_home(co):
     d, h = 0, co["home"]
     strip = "".join(f'<div><strong>{esc(x[0])}</strong><span>{esc(x[1])}</span></div>' for x in h["strip"])
-    proj = "".join(f'<figure class="rv d{i % 3}"><img src="{U(d, p["img"])}" alt="{esc(p["alt"])}" loading="lazy"><figcaption>{esc(p["cap"])}</figcaption></figure>' for i, p in enumerate(co["projects"][:6]))
+    pj_cls = co.get("lay", {}).get("bg", {}).get("pj", "")
+    hp, hcls = gal_items(co, True)
+    proj = "".join(f'<figure class="rv d{i % 3}"><img src="{U(d, p["img"])}" alt="{esc(p["alt"])}" loading="lazy"><figcaption>{esc(p["cap"])}</figcaption></figure>' for i, p in enumerate(hp))
     checks = "".join(f"<li>{esc(c)}</li>" for c in co["about"]["checks"])
     stats = "".join(f'<div class="rv d{i}"><strong data-n="{n}" data-s="{s}" {"data-plain=1" if plain else ""}>{n}{s}</strong><span>{esc(l)}</span></div>' for i, (n, s, l, plain) in enumerate(co["stats"]))
     why = "".join(f"<li>{esc(w)}</li>" for w in h["why"])
@@ -240,7 +301,7 @@ def build_home(co):
   <div class="head rv"><span class="eyebrow">Our services</span><h2>{esc(h["services_h2"])}</h2><p>{esc(h["services_p"])}</p></div>
   <div class="grid g-{LAY(co, "svc", "cards")}">{service_cards(co, d)}</div>
 </div></section>
-<section{BG(co, "ab") or ' class="alt"'}><div class="wrap split{" rev" if LAY(co, "about_rev") else ""}">
+<section{cls(pick_bg(co.get("lay", {}).get("bg", {}).get("ab", "") or "alt", co.get("lay", {}).get("bg", {}).get("sv", "")))}><div class="wrap split{" rev" if LAY(co, "about_rev") else ""}">
   <div class="frame rv"><img src="{U(d, co["about"]["img"])}" alt="{esc(co["about"]["alt"])}" loading="lazy"><div class="tag">{esc(co["about"]["tag"])}</div></div>
   <div class="rv d1"><span class="eyebrow">About us</span><h2>{esc(h["about_h2"])}</h2><p class="prose" style="color:var(--mute);margin-top:1rem">{esc(h["about_p"])}</p>
     <ul class="checks">{checks}</ul><a class="btn" href="{U(d, "about-us/")}">More about {esc(co["short"])}</a></div>
@@ -248,11 +309,11 @@ def build_home(co):
 <section class="{(BG(co, "st") or ' class="dark"').split('"')[1]} st-{LAY(co, "stats", "dark")}"><div class="wrap"><div class="head rv"><span class="eyebrow">Why choose us</span><h2>{esc(h["why_h2"])}</h2></div><div class="stats">{stats}</div></div></section>
 <section{BG(co, "pj")}><div class="wrap">
   <div class="head rv"><span class="eyebrow">Recent projects</span><h2>Work we’re proud of in {esc(co.get("place", co["city"]))} and beyond</h2></div>
-  <div class="gal g-{LAY(co, "gal", "masonry")}">{proj}</div>
-  <p style="margin-top:1.6rem"><a class="btn dark" href="{U(d, "projects/")}">See all projects</a></p>
+  <div class="gal g-{LAY(co, "gal", "masonry")}{hcls}">{proj}</div>
+  <p class="more-row"><a class="btn dark" href="{U(d, "projects/")}">See all projects</a></p>
 </div></section>
-{process_block(co)}
-{areas_block(co)}
+{process_block(co, pj_cls)}
+{areas_block(co, prev=process_bg(co, pj_cls))}
 {cta_band(co, d)}'''
     return page(co, d, "home", f'{co["trade"]} in {co["loc"]} | {co["short"]}', h["meta"],
                 hero(co, d, co["hero_img"], h["h1"], h["lead"], h["eyebrow"], home=True) + marquee(co), main, ())
@@ -264,6 +325,8 @@ def build_about(co):
     checks = "".join(f"<li>{esc(c)}</li>" for c in a["checks"])
     vals = "".join(f"<div><b>{esc(t)}</b>{esc(x)}</div>" for t, x in a["values"])
     stats = "".join(f'<div class="rv d{i}"><strong data-n="{n}" data-s="{s}" {"data-plain=1" if plain else ""}>{n}{s}</strong><span>{esc(l)}</span></div>' for i, (n, s, l, plain) in enumerate(co["stats"]))
+    # accent/light stat bands paint their own colour, so only a "dark" band can clash with the next block
+    st_cls = (co.get("lay", {}).get("bg", {}).get("st", "") or "dark") if LAY(co, "stats", "dark") == "dark" else "-"
     main = f'''
 <section><div class="wrap split">
   <div class="frame rv"><img src="{U(d, a["img"])}" alt="{esc(a["alt"])}" loading="lazy"><div class="tag">{esc(a["tag"])}</div></div>
@@ -271,8 +334,8 @@ def build_about(co):
 </div></section>
 <section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">What we stand for</span><h2>How we work with {esc(co.get("place", co["city"]))} homeowners</h2></div><div class="vals" style="margin-top:0">{vals}</div></div></section>
 <section class="{(BG(co, "st") or ' class="dark"').split('"')[1]} st-{LAY(co, "stats", "dark")}"><div class="wrap"><div class="head rv"><span class="eyebrow">At a glance</span><h2>{esc(co["short"])} in numbers</h2></div><div class="stats">{stats}</div></div></section>
-{process_block(co)}
-{areas_block(co)}
+{process_block(co, st_cls)}
+{areas_block(co, prev=process_bg(co, st_cls))}
 {cta_band(co, d)}'''
     h1 = f'About {esc(co["short"])} in <em>{esc(co["loc"])}</em>'
     return page(co, d, "about", f'About Us | {co["short"]} – {co["trade"]} in {co["loc"]}', a["meta"],
@@ -283,16 +346,17 @@ def build_projects(co):
     d = 1
     cats = {s["slug"]: s["name"] for s in co["services"]}
     used = []
-    for p in co["projects"]:
+    for p in gal_items(co, False)[0]:
         if p["cat"] not in used:
             used.append(p["cat"])
     flt = '<button class="on" data-f="all">All projects</button>' + "".join(f'<button data-f="{c}">{esc(cats[c])}</button>' for c in used)
-    figs = "".join(f'<figure class="rv" data-c="{p["cat"]}"><img src="{U(d, p["img"])}" alt="{esc(p["alt"])}" loading="lazy"><figcaption>{esc(p["cap"])}</figcaption></figure>' for p in co["projects"])
+    pp, pcls = gal_items(co, False)
+    figs = "".join(f'<figure class="rv" data-c="{p["cat"]}"><img src="{U(d, p["img"])}" alt="{esc(p["alt"])}" loading="lazy"><figcaption>{esc(p["cap"])}</figcaption></figure>' for p in pp)
     main = f'''
 <section><div class="wrap">
   <div class="head rv"><span class="eyebrow">Photo gallery</span><h2>Recent {esc(co["trade"].lower())} work around {esc(co.get("place", co["city"]))}</h2><p>{esc(co["projects_intro"])}</p></div>
   <div class="filters" role="group" aria-label="Filter projects">{flt}</div>
-  <div class="gal g-{LAY(co, "gal", "masonry")}">{figs}</div>
+  <div class="gal g-{LAY(co, "gal", "masonry")}{pcls}">{figs}</div>
 </div></section>
 <section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">Our services</span><h2>Need something similar?</h2></div>
   <div class="chips rv">{"".join(f'<a href="{U(d, f"services/{s["slug"]}/")}">{esc(s["name"])}</a>' for s in co["services"])}</div></div></section>
@@ -335,7 +399,7 @@ def build_contact(co):
     <p class="formnote">Design preview: this form is not connected yet.</p>
   </form>
 </div></div></section>
-{areas_block(co, f"Based in {co['loc']}. Not sure we cover your town? Call us and ask.")}'''
+{areas_block(co, f"Based in {co['loc']}. Not sure we cover your town? Call us and ask.", final=True)}'''
     h1 = f'Contact {esc(co["short"])} in <em>{esc(co["loc"])}</em>'
     return page(co, d, "contact", f'Contact Us | {CTAS(co)} in {co["loc"]} – {co["short"]}',
                 f'Contact {co["name"]} in {co["loc"]} for {"a free estimate" if FREE(co) else "a quote"}. Call {co["phone"]} or send us your project details.',
@@ -357,9 +421,9 @@ def build_service(co, s):
   <div class="rv"><span class="eyebrow">What’s included</span><h2>{esc(s["name"])}: what we do</h2><ul class="checks">{inc}</ul></div>
   <div class="rv d1 prose"><h3 style="margin-top:0">Why {esc(co.get("place", co["city"]))} homeowners call {esc(co["short"])}</h3><p>{esc(s["why"])}</p></div>
 </div></section>
-{process_block(co)}
-<section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">FAQ</span><h2>{esc(s["name"])} questions in {esc(co.get("place", co["city"]))}, answered</h2></div><div class="faq rv">{faq}</div></div></section>
-{areas_block(co, f"We provide {s['name'].lower()} in {co['loc']} and nearby towns.")}
+{process_block(co, "alt")}
+<section{faq_bg(co)}><div class="wrap"><div class="head rv"><span class="eyebrow">FAQ</span><h2>{esc(s["name"])} questions in {esc(co.get("place", co["city"]))}, answered</h2></div><div class="faq rv">{faq}</div></div></section>
+{areas_block(co, f"We provide {s['name'].lower()} in {co['loc']} and nearby towns.", prev=faq_cls(co).strip())}
 <section><div class="wrap"><div class="head rv"><span class="eyebrow">More services</span><h2>Other services we offer</h2></div><div class="related">{rel}</div></div></section>
 {cta_band(co, d, f"Need {s['name'].lower()} in {co.get('place', co['city'])}? Let’s talk.")}'''
     schema = [
@@ -389,7 +453,7 @@ def build_company(co):
     for s in co["services"]:
         write(out / "services" / s["slug"] / "index.html", build_service(co, s))
     lay = co.get("lay", {})
-    extra = "".join(f":root{{--{n}:url(../{lay[k]})}}\n" for k, n in (("cta_img", "cta-img"), ("cta_img_m", "cta-img-m")) if lay.get(k))
+    extra = "".join(f":root{{--{n}:url(../{lay[k]})}}\n" for k, n in (("cta_img", "cta-img"), ("cta_img_m", "cta-img-m"), ("footer_img", "footer-img")) if lay.get(k))
     write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co))
     shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
     print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')
