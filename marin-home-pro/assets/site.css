@@ -533,3 +533,6 @@ body.v-velasquez-masonry,body.v-cabral-carpentry,body.v-acevedos-masonry,body.v-
 .g-tiles .card .im.noimg{place-items:start;align-content:start;padding:1.3rem 1.5rem}
 .g-tiles .card .im.noimg::after{display:none}
 .g-grid.c2 figure{aspect-ratio:4/3}
+.v-quinonez-landscaping .f1{background:var(--accent-ink)!important}
+.v-quinonez-landscaping .f1 span{color:#fff!important}
+.g-tiles .card .im.noimg~.b .more{color:#fff}
