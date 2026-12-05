@@ -530,3 +530,18 @@ body.v-velasquez-masonry,body.v-cabral-carpentry,body.v-acevedos-masonry,body.v-
 .v-quinonez-landscaping .f1{background:var(--accent-ink)!important}
 .v-quinonez-landscaping .f1 span{color:#fff!important}
 .g-tiles .card .im.noimg~.b .more{color:#fff}
+
+/* mobile header: logo left, menu button on the right edge (20px page padding), 44px hit area */
+@media(max-width:960px){
+.nav .nav-r{display:none}
+.nav .burger{margin-left:auto;margin-right:-.4rem;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0;line-height:1}
+}
+/* captions stay readable on bright photos */
+.gal figcaption{background:linear-gradient(transparent,rgba(0,0,0,.62) 38%,rgba(0,0,0,.86))}
+
+/* open mobile menu: readable links on dark-header themes, floating call buttons stay out of the way */
+@media(max-width:960px){
+.v-eduardos-construction .menu>li>a,.v-ramirez-masonry .menu>li>a{color:var(--ink)}
+.v-eduardos-construction .menu>li>a[aria-current="page"],.v-ramirez-masonry .menu>li>a[aria-current="page"]{color:var(--accent-ink)}
+body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfab,body:has(.menu.open) .mpill{display:none!important}
+}

@@ -61,6 +61,7 @@ CO = dict(
     projects_intro="Mulch beds, plantings, hardscapes, cleanups and lawn care from recent Quinonez Landscaping jobs.",
     projects_meta="Photo gallery of landscaping projects by Quinonez Landscaping in MetroWest, MA: mulch beds, plantings, hardscapes, sod, grading and seasonal cleanups.",
     projects=[
+        dict(img=IMG + "svc-snow-b.webp", alt="Cleared and salted walkway beside a snow bank with a shovel", cap="Salted walkway", cat="snow-and-ice-management"),
         dict(img=P("hero-home"), alt="House with trimmed shrubs and mulch beds", cap="Beds and shrubs", cat="mulch-and-plantings"),
         dict(img=P("garden-path"), alt="Garden bed with stepping stones and hostas", cap="Stepping-stone garden", cat="mulch-and-plantings"),
         dict(img=P("leaf-cleanup"), alt="Crew blowing leaves from the lawn", cap="Leaf cleanup", cat="spring-and-fall-cleanups"),
@@ -133,7 +134,7 @@ CO = dict(
           [("What is the difference between sod and hydroseed?", "Sod is an instant lawn laid in rolls. Hydroseed is sprayed seed that grows in place. We can advise on which suits your property."),
            ("Can you fix drainage with grading?", "Grading is the first step in managing how water moves across a yard."),
            ("How do I get an estimate?", CALL)]),
-        S("snow-and-ice-management", "Snow & Ice Management", "Snow Plowing & Ice Management", None, "",
+        S("snow-and-ice-management", "Snow & Ice Management", "Snow Plowing & Ice Management", IMG + "svc-snow-a.webp", "Pickup truck with a plow clearing a snowy driveway",
           "Snow plowing, walkway clearing and ice melt for homes and businesses.",
           "Snow plowing, walkway clearing and ice melt in Hudson, Marlborough, Sudbury and Framingham, MA for residential and commercial properties. Quinonez Landscaping.",
           "Snow plowing and ice management in MetroWest, MA",
