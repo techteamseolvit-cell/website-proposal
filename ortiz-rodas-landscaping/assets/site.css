@@ -1,5 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#13261a;--bg:#f7faf1;--soft:#e5f0d8;--dark:#10331f;--accent:#357a1a;--accent-hi:#a8d94a;--accent-ink:#2a6214;--on-accent:#ffffff;--mute:#475a4b;--r:14px;--head:'Fraunces',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
-:root{--cta-img:url(../img/hero-contact.webp)}
+:root{--cta-img:url(../img/tex-lawn.webp)}
+:root{--footer-img:url(../img/tex-mulch.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -499,6 +500,9 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 @media(max-width:960px){.v-ortiz-rodas-landscaping .g-zigzag .card .im{height:auto}}
 .v-ortiz-rodas-landscaping .st-light{background:#fff!important}
 .v-ortiz-rodas-landscaping .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(16,51,31,.88),rgba(16,51,31,.72) 50%,rgba(16,51,31,.95))}
+/* photo textures from the approved set */
+.v-ortiz-rodas-landscaping footer{background:linear-gradient(rgba(16,51,31,.93),rgba(16,51,31,.95)),var(--footer-img,none) center/cover,var(--dark)}
+.v-ortiz-rodas-landscaping .strip{background:linear-gradient(rgba(16,51,31,.9),rgba(16,51,31,.93)),url(../img/tex-pavers.webp) center/cover,var(--dark)}
 
 /* v5 typography guard: minimum readable sizes, loaded after every theme */
 .eyebrow{font-size:.84rem!important}

@@ -67,3 +67,6 @@
 @media(max-width:960px){.v-ortiz-rodas-landscaping .g-zigzag .card .im{height:auto}}
 .v-ortiz-rodas-landscaping .st-light{background:#fff!important}
 .v-ortiz-rodas-landscaping .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(16,51,31,.88),rgba(16,51,31,.72) 50%,rgba(16,51,31,.95))}
+/* photo textures from the approved set */
+.v-ortiz-rodas-landscaping footer{background:linear-gradient(rgba(16,51,31,.93),rgba(16,51,31,.95)),var(--footer-img,none) center/cover,var(--dark)}
+.v-ortiz-rodas-landscaping .strip{background:linear-gradient(rgba(16,51,31,.9),rgba(16,51,31,.93)),url(../img/tex-pavers.webp) center/cover,var(--dark)}
