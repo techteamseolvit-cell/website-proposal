@@ -185,8 +185,9 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
         ims = "".join(f'<img src="{U(depth, c[0])}" alt="{esc(c[1])}">' for c in co["collage"])
         return f'''<section class="hero hcollage" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
   <div class="collage rv d2">{ims}<div class="sticker"><strong>{esc(co["home"]["strip"][0][0])}</strong><span>{esc(co["home"]["strip"][0][1])}</span></div></div></div></section>'''
-    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "")
-    return f'''<section class="{cls}" style="padding:0"><div class="bg" style="background-image:url({U(depth, img)})" role="img" aria-label=""></div>
+    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "") + ("" if img else " noimg")
+    bgi = f' style="background-image:url({U(depth, img)})"' if img else ""
+    return f'''<section class="{cls}" style="padding:0"><div class="bg"{bgi} role="img" aria-label=""></div>
   <div class="wrap">{text}</div></section>'''
 
 
@@ -198,6 +199,8 @@ def gal_items(co, home):
         n = max(4, n - n % 4)
         if home:
             n = 4
+    elif g == "grid" and n < 3:
+        cls = " c2"
     elif g == "grid":
         if home:
             n = min(n, 6) - min(n, 6) % 3 or 3
@@ -278,10 +281,22 @@ def process_block(co, prev=""):
     return f'''<section{cls(process_bg(co, prev))}><div class="wrap"><div class="head rv"><span class="eyebrow">How it works</span><h2>A simple, transparent process</h2></div><div class="steps s-{LAY(co, "proc", "steps")}">{st}</div></div></section>'''
 
 
+def svc_img(depth, s):
+    if not s.get("img"):
+        return '<div class="im noimg" role="img" aria-label="Project photo coming soon"><span>Project photo coming soon</span></div>'
+    return f'<div class="im"><img src="{U(depth, s["img"])}" alt="{esc(s["alt"])}" loading="lazy"></div>'
+
+
+def svc_frame_img(d, s):
+    if not s.get("img"):
+        return f'<div class="ph-img" role="img" aria-label="Project photo coming soon"><b>{esc(s["name"])}</b><span>Project photo coming soon</span></div>'
+    return f'<img src="{U(d, s["img"])}" alt="{esc(s["alt"])}" loading="lazy">'
+
+
 def service_cards(co, depth):
     out = ""
     for i, s in enumerate(co["services"]):
-        out += f'''<a class="card rv d{i % 3}" href="{U(depth, f"services/{s['slug']}/")}"><div class="im"><img src="{U(depth, s["img"])}" alt="{esc(s["alt"])}" loading="lazy"></div><div class="b"><h3>{esc(s["name"])}</h3><p>{esc(s["summary"])}</p><span class="more">Learn more</span></div></a>'''
+        out += f'''<a class="card rv d{i % 3}" href="{U(depth, f"services/{s['slug']}/")}">{svc_img(depth, s)}<div class="b"><h3>{esc(s["name"])}</h3><p>{esc(s["summary"])}</p><span class="more">Learn more</span></div></a>'''
     return out
 
 
@@ -415,7 +430,7 @@ def build_service(co, s):
     main = f'''
 <section><div class="wrap split">
   <div class="rv prose"><span class="eyebrow">{esc(s["name"])} · {esc(co["loc"])}</span><h2>{esc(s["h2"])}</h2>{paras}<p style="margin-top:1.6rem"><a class="btn" href="{U(d, "contact-us/")}">{esc(CTA(co))}</a></p></div>
-  <div class="frame rv d1"><img src="{U(d, s["img"])}" alt="{esc(s["alt"])}" loading="lazy"><div class="tag">{esc(s["name"])} in {esc(co.get("place", co["city"]))}</div></div>
+  <div class="frame rv d1{"" if s.get("img") else " noimg"}">{svc_frame_img(d, s)}<div class="tag">{esc(s["name"])} in {esc(co.get("place", co["city"]))}</div></div>
 </div></section>
 <section class="alt"><div class="wrap split rev">
   <div class="rv"><span class="eyebrow">What’s included</span><h2>{esc(s["name"])}: what we do</h2><ul class="checks">{inc}</ul></div>
@@ -454,7 +469,7 @@ def build_company(co):
         write(out / "services" / s["slug"] / "index.html", build_service(co, s))
     lay = co.get("lay", {})
     extra = "".join(f":root{{--{n}:url(../{lay[k]})}}\n" for k, n in (("cta_img", "cta-img"), ("cta_img_m", "cta-img-m"), ("footer_img", "footer-img")) if lay.get(k))
-    write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co))
+    write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co) + (HERE / "guard.css").read_text(encoding="utf-8"))
     shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
     print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')
 

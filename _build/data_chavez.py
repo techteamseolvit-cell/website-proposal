@@ -36,7 +36,7 @@ CO = dict(
     about=dict(
         meta="About Chavez Construction Corp, a family-founded general contractor in Everett, MA serving Greater Boston since 2001. Integrity, teamwork and clear communication.",
         hero=IMG + "slide-2.jpg", lead="Founded in 2001 by Segundo and Victor Chavez and built on hard work and trust.",
-        img=IMG + "slide-2.jpg", alt="Completed project by Chavez Construction", tag="Since 2001",
+        img=P(1), alt="Renovated home with a Chavez Construction van out front", tag="Since 2001",
         h2="A family-founded contractor you can trust.",
         paras=[
             "Chavez Construction began in November 2001, founded by Segundo and Victor Chavez, of Peruvian origin. Segundo worked in construction in Japan in the 1990s before building the company in Massachusetts.",
@@ -60,6 +60,7 @@ CO = dict(
         dict(img=P(6), alt="Multi-level home addition", cap="Multi-level addition", cat="home-additions"),
         dict(img=P(7), alt="New construction house", cap="New construction", cat="new-construction"),
         dict(img=P(8), alt="Remodeled bathroom", cap="Bathroom remodel", cat="bathroom-remodeling"),
+        dict(img=IMG + "slide-2.jpg", alt="Finished kitchen with granite counters and wood cabinets", cap="Finished kitchen", cat="kitchen-remodeling"),
     ],
     services=[
         dict(slug="porches-and-decks", name="Porches & Decks", kw="Porch & Deck Builder", img=P(2), alt="Front porch built by Chavez Construction",
@@ -74,7 +75,7 @@ CO = dict(
              faqs=[("Do you build both porches and decks?", "Yes. We build front porches, back decks and elevated decks, along with the stairs and railings that go with them."),
                    ("Can you rebuild an old porch or deck?", "Yes. We can repair or fully rebuild existing porches and decks. During the free estimate we look at what is worth keeping and what needs replacing."),
                    ("Do you offer free estimates in Everett?", "Yes. Estimates are free for projects in Everett and Greater Boston. Call 617-839-2738 or send us a message.")]),
-        dict(slug="kitchen-remodeling", name="Kitchen Remodeling", kw="Kitchen Remodeling", img=P(1), alt="Renovated home exterior by Chavez Construction",
+        dict(slug="kitchen-remodeling", name="Kitchen Remodeling", kw="Kitchen Remodeling", img=IMG + "slide-2.jpg", alt="Finished kitchen with granite counters and wood cabinets",
              summary="Kitchen renovations planned and built by a general contractor, from layout to finishing.",
              meta="Kitchen remodeling in Everett, MA and Greater Boston by a family-founded general contractor. Design-build coordination and clear communication. Free estimates.",
              lead="Kitchen renovations planned and built by a general contractor, from layout to final finishing.",

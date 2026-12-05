@@ -75,7 +75,6 @@ CO = dict(
         dict(img=P("excavator"), alt="Mini excavator and skid steer on a yard project", cap="Site work", cat="grading-sod-and-hydroseed"),
         dict(img=P("flower-bed"), alt="Colorful perennial flower bed", cap="Perennial bed", cat="mulch-and-plantings"),
         dict(img=P("mower-field"), alt="Mowing a large estate lawn behind a white fence", cap="Estate lawn", cat="lawn-maintenance"),
-        dict(img=P("truck"), alt="Quinonez service truck on a residential street", cap="On the road", cat="snow-and-ice-management"),
         dict(img=P("stone-walk"), alt="Flagstone walkway beside a planter", cap="Flagstone walk", cat="hardscapes"),
     ],
     services=[
@@ -134,7 +133,7 @@ CO = dict(
           [("What is the difference between sod and hydroseed?", "Sod is an instant lawn laid in rolls. Hydroseed is sprayed seed that grows in place. We can advise on which suits your property."),
            ("Can you fix drainage with grading?", "Grading is the first step in managing how water moves across a yard."),
            ("How do I get an estimate?", CALL)]),
-        S("snow-and-ice-management", "Snow & Ice Management", "Snow Plowing & Ice Management", P("truck"), "Quinonez service truck on a residential street",
+        S("snow-and-ice-management", "Snow & Ice Management", "Snow Plowing & Ice Management", None, "",
           "Snow plowing, walkway clearing and ice melt for homes and businesses.",
           "Snow plowing, walkway clearing and ice melt in Hudson, Marlborough, Sudbury and Framingham, MA for residential and commercial properties. Quinonez Landscaping.",
           "Snow plowing and ice management in MetroWest, MA",

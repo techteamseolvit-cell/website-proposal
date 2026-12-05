@@ -511,3 +511,29 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-quinonez-landscaping .hero:not(.hsplit) .btn.ghost{color:#fff;border-color:rgba(255,255,255,.8)}
 .v-quinonez-landscaping .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--dark)}
 .v-quinonez-landscaping .strip span{color:#fff!important}
+
+/* v5 typography guard: minimum readable sizes, loaded after every theme */
+.eyebrow{font-size:.84rem!important}
+body.v-velasquez-masonry,body.v-cabral-carpentry,body.v-acevedos-masonry,body.v-ramirez-masonry,body.v-castros-construction{--fz-min:.84rem}
+.v-velasquez-masonry .chips span,.v-velasquez-masonry .chips a,.v-cabral-carpentry .chips span,.v-cabral-carpentry .chips a,
+.v-acevedos-masonry .chips span,.v-acevedos-masonry .chips a,.v-ramirez-masonry .chips span,.v-ramirez-masonry .chips a,
+.v-castros-construction .chips span,.v-castros-construction .chips a,.v-castros-construction .filters button,
+.v-acevedos-masonry .filters button,.v-ramirez-masonry .filters button,
+.v-acevedos-masonry .more,.v-ramirez-masonry .more,.v-castros-construction .more,
+.v-acevedos-masonry .btn,.v-castros-construction .btn,
+.v-acevedos-masonry .menu>li>a,.v-castros-construction .menu>li>a,.v-castros-construction .dd a{font-size:.84rem!important}
+.filters button{min-height:44px}
+.v-cabral-carpentry .strip span,.v-cabral-carpentry .dd a{font-size:.875rem!important}
+
+/* v6: services without a matching photo get a branded placeholder, never a wrong picture */
+.noimg{background:linear-gradient(135deg,var(--dark),color-mix(in srgb,var(--accent) 40%,var(--dark)))!important;color:#fff}
+.card .im.noimg{display:grid;place-items:center;text-align:center;padding:1rem}
+.card .im.noimg span,.ph-img span{font-size:.84rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:1}
+.frame.noimg{background:none!important}
+.ph-img{aspect-ratio:4/3;border-radius:var(--r);background:linear-gradient(135deg,var(--dark),color-mix(in srgb,var(--accent) 40%,var(--dark)));color:#fff;display:grid;place-content:center;gap:.6rem;text-align:center;padding:2rem}
+.ph-img b{font-family:var(--head);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1}
+.hero.noimg .bg{background:linear-gradient(135deg,var(--dark),color-mix(in srgb,var(--accent) 40%,var(--dark)))}
+.g-grid.c2{grid-template-columns:repeat(2,1fr)}
+.g-tiles .card .im.noimg{place-items:start;align-content:start;padding:1.3rem 1.5rem}
+.g-tiles .card .im.noimg::after{display:none}
+.g-grid.c2 figure{aspect-ratio:4/3}
