@@ -521,8 +521,8 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 
 
 if __name__ == "__main__":
-    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros
-    cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO]
+    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz
+    cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO]
     for c in cos:
         build_company(c)
     build_index(cos)

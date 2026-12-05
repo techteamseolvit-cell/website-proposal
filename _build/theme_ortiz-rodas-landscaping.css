@@ -1,0 +1,69 @@
+/* ORTIZ RODAS — fresh lawn. Logo palette: leaf green, crimson, sky blue. Light, airy, leaf-shaped photo corners, soft shadows */
+.v-ortiz-rodas-landscaping{font-size:1.06rem}
+.v-ortiz-rodas-landscaping h1,.v-ortiz-rodas-landscaping h2,.v-ortiz-rodas-landscaping h3,.v-ortiz-rodas-landscaping h4,.v-ortiz-rodas-landscaping summary{font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.v-ortiz-rodas-landscaping h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch;font-weight:800}
+.v-ortiz-rodas-landscaping .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-ortiz-rodas-landscaping h1 em{font-style:italic;color:#c8102e;text-shadow:none}
+.v-ortiz-rodas-landscaping .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.v-ortiz-rodas-landscaping header.site{background:#fff;border-bottom:1px solid #d8e6c6;box-shadow:0 8px 24px -20px rgba(16,51,31,.5)}
+.v-ortiz-rodas-landscaping .brand img{height:62px;width:auto}
+.v-ortiz-rodas-landscaping .btn{border-radius:999px;font-weight:700;box-shadow:0 8px 18px -10px var(--accent)}
+.v-ortiz-rodas-landscaping .btn:hover{background:var(--accent-ink)}
+.v-ortiz-rodas-landscaping .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-ortiz-rodas-landscaping .navphone{background:var(--dark);color:#fff;border-radius:999px}
+/* home hero: pale green field, leaf-shaped photo, white floating stat cards */
+.v-ortiz-rodas-landscaping .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#dcedc3,transparent 70%),var(--bg);color:var(--ink)}
+.v-ortiz-rodas-landscaping .hsplit .lead{color:var(--mute);font-size:1.18rem}
+.v-ortiz-rodas-landscaping .hsplit .eyebrow{color:var(--accent-ink)}
+.v-ortiz-rodas-landscaping .hsplit .mask{border-radius:0 38% 0 38%;box-shadow:0 30px 50px -28px rgba(16,51,31,.55);border:6px solid #fff}
+.v-ortiz-rodas-landscaping .fcard{background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 18px 34px -16px rgba(16,51,31,.45);border-left:5px solid var(--accent)}
+.v-ortiz-rodas-landscaping .fcard strong{color:var(--accent-ink)}
+.v-ortiz-rodas-landscaping .fcard span{color:var(--mute)}
+/* inner heroes: deep green wash */
+.v-ortiz-rodas-landscaping .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-ortiz-rodas-landscaping .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(16,51,31,.78),rgba(16,51,31,.55) 45%,rgba(16,51,31,.94))}
+.v-ortiz-rodas-landscaping .hero:not(.hsplit) .lead{color:#eef6e4}
+.v-ortiz-rodas-landscaping .hero:not(.hsplit) .eyebrow,.v-ortiz-rodas-landscaping .dark .eyebrow{color:var(--accent-hi)}
+.v-ortiz-rodas-landscaping .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-ortiz-rodas-landscaping .marq{background:var(--accent-hi);color:var(--dark);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-ortiz-rodas-landscaping .marq span[aria-hidden]{color:#c8102e}
+.v-ortiz-rodas-landscaping .strip{background:var(--dark);color:#fff}
+.v-ortiz-rodas-landscaping .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-ortiz-rodas-landscaping .strip span{color:#dbe8cf;opacity:1}
+.v-ortiz-rodas-landscaping section.alt{background:var(--soft)}
+.v-ortiz-rodas-landscaping section.tint{background:#fff}
+.v-ortiz-rodas-landscaping section.dark{background:var(--dark)}
+.v-ortiz-rodas-landscaping .card{border-radius:22px 22px 22px 6px;background:#fff;border:1px solid #d3e3be;box-shadow:0 18px 34px -24px rgba(16,51,31,.5)}
+.v-ortiz-rodas-landscaping .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(16,51,31,.55)}
+.v-ortiz-rodas-landscaping .more{font-weight:700;color:var(--accent-ink)}
+.v-ortiz-rodas-landscaping .frame{border-radius:0 90px 0 90px;box-shadow:0 26px 44px -26px rgba(16,51,31,.6)}
+.v-ortiz-rodas-landscaping .frame .tag{border-radius:999px;background:var(--accent);color:#fff;left:1.2rem;bottom:1.2rem}
+.v-ortiz-rodas-landscaping .stats div{border-radius:18px}
+.v-ortiz-rodas-landscaping .step,.v-ortiz-rodas-landscaping .vals div,.v-ortiz-rodas-landscaping details,.v-ortiz-rodas-landscaping .related a{border-radius:18px;background:#fff;border:1px solid #d3e3be}
+.v-ortiz-rodas-landscaping .step::before{color:var(--accent);font-weight:800}
+.v-ortiz-rodas-landscaping .checks li::before{background:var(--accent);color:#fff}
+.v-ortiz-rodas-landscaping .chips span,.v-ortiz-rodas-landscaping .chips a,.v-ortiz-rodas-landscaping .filters button{border-radius:999px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-ortiz-rodas-landscaping .chips a:hover,.v-ortiz-rodas-landscaping .filters button.on,.v-ortiz-rodas-landscaping .filters button:hover{background:var(--accent);color:#fff}
+.v-ortiz-rodas-landscaping .gal figure{border-radius:18px}
+.v-ortiz-rodas-landscaping .band{border-radius:28px;background:var(--dark)}
+.v-ortiz-rodas-landscaping .band .ph{color:var(--accent-hi)}
+.v-ortiz-rodas-landscaping .cbox{border-radius:26px;box-shadow:0 26px 44px -28px rgba(16,51,31,.5)}
+.v-ortiz-rodas-landscaping input,.v-ortiz-rodas-landscaping select,.v-ortiz-rodas-landscaping textarea{border-radius:12px;border:1.5px solid #b9d19a;background:#fff}
+.v-ortiz-rodas-landscaping footer{background:var(--dark);border-top:6px solid var(--accent-hi)}
+.v-ortiz-rodas-landscaping .flogo{background:#fff;border-radius:16px;padding:.5rem .8rem}
+.v-ortiz-rodas-landscaping .flogo img{height:66px}
+.v-ortiz-rodas-landscaping .st-light{background:#fff}
+.v-ortiz-rodas-landscaping .st-light .stats strong{color:var(--accent-ink)}
+.v-ortiz-rodas-landscaping .cta-full{background:linear-gradient(rgba(16,51,31,.9),rgba(16,51,31,.92)),var(--cta-img) center/cover}
+.v-ortiz-rodas-landscaping .s-big .step{border-top:5px solid var(--accent)}
+.v-ortiz-rodas-landscaping .g-strip figure{aspect-ratio:4/3}
+@media(max-width:960px){.v-ortiz-rodas-landscaping .hsplit .mask{max-width:420px;margin-inline:auto}.v-ortiz-rodas-landscaping .brand img{height:52px}}
+.v-ortiz-rodas-landscaping .hsplit .mask{clip-path:none}
+.v-ortiz-rodas-landscaping .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-ortiz-rodas-landscaping .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-ortiz-rodas-landscaping .g-zigzag .card .more{margin-top:1.1rem}
+.v-ortiz-rodas-landscaping .g-zigzag .card .im{height:260px}
+.v-ortiz-rodas-landscaping .g-zigzag .card{min-height:0}
+@media(max-width:960px){.v-ortiz-rodas-landscaping .g-zigzag .card .im{height:auto}}
+.v-ortiz-rodas-landscaping .st-light{background:#fff!important}
+.v-ortiz-rodas-landscaping .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(16,51,31,.88),rgba(16,51,31,.72) 50%,rgba(16,51,31,.95))}
