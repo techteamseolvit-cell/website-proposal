@@ -380,6 +380,16 @@ h1{max-width:100%}
 .st-accent h2,.st-accent .head p{color:var(--on-accent)!important}
 .st-light h2{color:var(--ink)!important}
 section.acc h2{color:var(--on-accent)}
+
+/* ═════════ v3: padding / clipping guards (found by the automated audit) ═════════ */
+.cbox>*,.band>*,.split>*,.card .b,.nap{min-width:0}
+.nap,.nap a,.cbox a,.cbox p,.band p,.ph{overflow-wrap:anywhere}
+.ph{font-size:clamp(1.6rem,7vw,2.1rem)}
+.gal figure figcaption{padding:2rem 1.2rem 1rem}
+@media(max-width:960px){
+.s-line .step,.s-big .step{padding-inline:1.4rem}
+}
+section p,section li,details p,details summary{overflow-wrap:break-word;hyphens:auto}
 /* VELASQUEZ — brick & stone. Angular cuts, heavy wide type, brick-red + charcoal from the logo */
 .v-velasquez-masonry{--cut:3.2vw;font-size:1.06rem}
 .v-velasquez-masonry h1,.v-velasquez-masonry h2,.v-velasquez-masonry h3,.v-velasquez-masonry h4,.v-velasquez-masonry summary{font-weight:900;letter-spacing:.008em;line-height:.96;text-transform:uppercase}
