@@ -75,3 +75,6 @@
 .v-castros-construction .s-line .step::before{top:1.3rem;left:1.5rem}
 
 .v-castros-construction .st-light{background:#fff!important}
+
+.v-castros-construction .marq{background:var(--accent);color:#241710}
+.v-castros-construction .marq span[aria-hidden]{color:#241710}

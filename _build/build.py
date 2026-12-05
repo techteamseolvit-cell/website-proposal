@@ -193,7 +193,7 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
 
 def gal_items(co, home):
     """Pick a photo count that fills the gallery grid (no orphan tile on the last row)."""
-    ps, g = co["projects"], LAY(co, "gal", "masonry")
+    ps, g = co["projects"], (LAY(co, "gal_home") if home and LAY(co, "gal_home") else LAY(co, "gal", "masonry"))
     n, cls = len(ps), ""
     if g == "feature":
         n = max(4, n - n % 4)
@@ -210,7 +210,7 @@ def gal_items(co, home):
             else:
                 n -= n % 3
     elif home:
-        n = min(n, 6)
+        n = min(n, 8 if g == "strip" else 6)
     return ps[:n], cls
 
 
@@ -324,7 +324,7 @@ def build_home(co):
 <section class="{(BG(co, "st") or ' class="dark"').split('"')[1]} st-{LAY(co, "stats", "dark")}"><div class="wrap"><div class="head rv"><span class="eyebrow">Why choose us</span><h2>{esc(h["why_h2"])}</h2></div><div class="stats">{stats}</div></div></section>
 <section{BG(co, "pj")}><div class="wrap">
   <div class="head rv"><span class="eyebrow">Recent projects</span><h2>Work we’re proud of in {esc(co.get("place", co["city"]))} and beyond</h2></div>
-  <div class="gal g-{LAY(co, "gal", "masonry")}{hcls}">{proj}</div>
+  <div class="gal g-{LAY(co, "gal_home") or LAY(co, "gal", "masonry")}{hcls}">{proj}</div>
   <p class="more-row"><a class="btn dark" href="{U(d, "projects/")}">See all projects</a></p>
 </div></section>
 {process_block(co, pj_cls)}

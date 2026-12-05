@@ -22,10 +22,10 @@ CO = dict(
     footer_blurb="Masonry contractor in Lynn, MA. Patios, walkways, driveways, stone walls, stairs and concrete, built to last on the North Shore.",
     theme=dict(
         fonts="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&family=Yellowtail&display=swap",
-        vars={"ink": "#141110", "bg": "#f7f3ea", "soft": "#ece3d0", "dark": "#141110", "accent": "#c8102e", "accent-hi": "#f2c200",
-              "accent-ink": "#a30d25", "on-accent": "#ffffff", "mute": "#5b5147", "r": "6px",
+        vars={"ink": "#141110", "bg": "#f7f3ea", "soft": "#ece3d0", "dark": "#141110", "accent": "#bc0008", "accent-hi": "#f2c200",
+              "accent-ink": "#960007", "on-accent": "#ffffff", "mute": "#5b5147", "r": "6px",
               "head": "'Alfa Slab One','Rockwell',Georgia,serif", "sans": "'Barlow',system-ui,sans-serif"}),
-    hero_variant="bg", hero_alt="Granite patio with a curved stone border built by Ramirez Masonry",
+    hero_variant="collage", collage=[(P("fire-pit"), "Stone fire pit with Adirondack chairs"), (P("steps-granite"), "Granite steps with a stone-faced riser"), (P("patio-granite"), "Granite patio with a curved stone border")], hero_alt="Granite patio with a curved stone border built by Ramirez Masonry",
     hero_img=P("patio-granite"), card_img=P("truck"), projects_hero=P("fire-pit"), contact_hero=P("walk-flagstone"),
     home=dict(
         meta="Ramirez Masonry builds patios, walkways, driveways, stone walls, stairs and concrete in Lynn, MA and the North Shore. Call 978-648-1986 for a quote.",
@@ -142,6 +142,6 @@ CO = dict(
     ],
 )
 
-CO["lay"] = dict(svc="bento", gal="masonry", proc="steps", stats="dark", about_rev=True, cta="truck", mob="fab",
+CO["lay"] = dict(svc="bento", gal="masonry", proc="steps", stats="dark", about_rev=True, cta="truck", gal_home="strip", mob="fab",
                  cta_img=IMG + "cta-truck.webp", cta_img_m=IMG + "cta-truck-m.webp",
                  bg=dict(sv="", ab="alt", st="dark", pj="", pr="tint", ar="alt"))
