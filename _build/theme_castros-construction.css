@@ -1,0 +1,75 @@
+/* CASTRO'S — natural stone & terracotta, cream paper, classical serif like the logo. Cormorant Garamond + Jost */
+.v-castros-construction{font-size:1.04rem;--logo-blend:multiply}
+.v-castros-construction h1,.v-castros-construction h2,.v-castros-construction h3,.v-castros-construction h4,.v-castros-construction summary{font-weight:600;letter-spacing:-.01em;line-height:1.04}
+.v-castros-construction h1{font-size:clamp(2.7rem,6vw,5rem);max-width:13ch}
+.v-castros-construction .hero.sm h1{font-size:clamp(2.3rem,4.8vw,3.9rem);max-width:20ch}
+.v-castros-construction .head h2,.v-castros-construction .split h2,.v-castros-construction .band h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-castros-construction h3{font-size:1.55rem}
+.v-castros-construction h1 em{font-style:italic;font-weight:600;color:var(--accent-ink);text-shadow:none}
+.v-castros-construction .hero:not(.hsplit) h1 em{color:var(--accent-hi);text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.v-castros-construction .eyebrow{font-family:var(--sans);font-weight:600;letter-spacing:.24em;font-size:.72rem;color:var(--accent-ink)}
+.v-castros-construction .hero:not(.hsplit) .eyebrow,.v-castros-construction .dark .eyebrow{color:var(--accent-hi)}
+.v-castros-construction header.site{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 1px 0 rgba(42,29,20,.14)}
+.v-castros-construction .brand img{height:64px;max-width:none}
+.v-castros-construction .menu>li>a{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:600}
+.v-castros-construction .btn{border-radius:2px;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:600;padding:1rem 1.6rem}
+.v-castros-construction .btn:hover{background:var(--dark);color:#fff;box-shadow:none}
+.v-castros-construction .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.v-castros-construction .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-castros-construction .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-castros-construction .navphone{border-radius:2px;background:var(--dark);color:#fff}
+.v-castros-construction .dd{border-radius:4px;border-top:3px solid var(--accent)}
+.v-castros-construction .dd a{border-radius:2px}
+/* home hero: cream paper, house-shaped photo (the logo's house) */
+.v-castros-construction .hero.hsplit{background:var(--bg);color:var(--ink);border-bottom:1px solid rgba(42,29,20,.14)}
+.v-castros-construction .hsplit .lead{color:var(--mute)}
+.v-castros-construction .hsplit .mask{box-shadow:0 30px 60px -30px rgba(51,32,26,.55)}
+.v-castros-construction .fcard{border-radius:4px;border-left:4px solid var(--accent)}
+.v-castros-construction .fcard strong{font-size:1.5rem}
+.v-castros-construction .hero:not(.hsplit):not(.gen)::after{background:linear-gradient(95deg,rgba(51,32,26,.92) 0%,rgba(51,32,26,.6) 55%,rgba(51,32,26,.2) 100%)}
+.v-castros-construction .marq{background:var(--dark);color:#f3ece0;font-family:var(--head);font-style:italic;font-weight:500;font-size:1.3rem;padding:.8rem 0}
+.v-castros-construction .marq span[aria-hidden]{color:var(--accent-hi)}
+.v-castros-construction .strip{background:var(--dark);color:#f3ece0}
+.v-castros-construction .strip strong{color:var(--accent-hi);font-size:1.55rem;font-weight:600}
+.v-castros-construction .strip span{color:#e4dccd;opacity:1}
+/* textured backgrounds from the approved material images */
+.v-castros-construction section.alt{background:var(--soft)}
+.v-castros-construction section.tint{background:linear-gradient(rgba(243,241,234,.91),rgba(243,241,234,.91)),url(../img/bg-pavers.webp) center/cover}
+.v-castros-construction section.dark{background:linear-gradient(rgba(51,32,26,.86),rgba(51,32,26,.9)),url(../img/bg-stone.webp) center/cover}
+.v-castros-construction .card{border-radius:6px;border:1px solid rgba(42,29,20,.12);box-shadow:none}
+.v-castros-construction .card:hover{box-shadow:0 26px 44px -26px rgba(51,32,26,.5)}
+.v-castros-construction .more{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:600}
+.v-castros-construction .g-cards{grid-template-columns:repeat(6,1fr)}
+.v-castros-construction .g-cards .card{grid-column:span 2}
+.v-castros-construction .g-cards .card:nth-child(n+4){grid-column:span 3}
+.v-castros-construction .frame{border-radius:4px;box-shadow:0 0 0 10px #fff,0 30px 50px -26px rgba(51,32,26,.5)}
+.v-castros-construction .frame .tag{border-radius:2px;left:1.2rem;bottom:1.2rem;background:var(--dark)}
+.v-castros-construction .checks li::before{border-radius:2px;background:var(--accent);color:var(--on-accent)}
+.v-castros-construction .step,.v-castros-construction .vals div,.v-castros-construction details,.v-castros-construction .related a{border-radius:6px}
+.v-castros-construction .step::before{font-family:var(--head);font-size:1.7rem;font-style:italic;color:var(--accent-ink)}
+.v-castros-construction .st-light .stats strong{font-size:3.6rem;font-weight:600}
+.v-castros-construction .st-light .stats div{border-radius:6px}
+.v-castros-construction .s-line::before{display:none}
+.v-castros-construction .s-line .step{padding:3.6rem 1.5rem 1.6rem;background:rgba(243,241,234,.97);color:var(--ink);box-shadow:0 18px 34px -26px rgba(0,0,0,.7)}
+.v-castros-construction .s-line .step h3{color:var(--ink)}.v-castros-construction .s-line .step p{color:var(--mute)}
+.v-castros-construction .s-line .step::before{top:1.2rem;left:1.5rem}
+.v-castros-construction .chips span,.v-castros-construction .chips a,.v-castros-construction .filters button{border-radius:2px;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:600;background:#fff}
+.v-castros-construction .filters button.on,.v-castros-construction .filters button:hover,.v-castros-construction .chips a:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.v-castros-construction .gal figure{border-radius:4px}
+.v-castros-construction .g-strip figure{flex:0 0 min(360px,82%);margin:0;scroll-snap-align:start}
+.v-castros-construction .gal figcaption{padding:2rem 1.2rem 1rem;font-family:var(--head);font-style:italic;font-size:1.1rem}
+.v-castros-construction .band{border-radius:6px;background:var(--dark)}
+.v-castros-construction .band .ph{color:var(--accent-hi)}
+.v-castros-construction .cbox{border-radius:6px;border-top:6px solid var(--accent)}
+.v-castros-construction input,.v-castros-construction select,.v-castros-construction textarea{border-radius:2px;border:1.5px solid rgba(42,29,20,.4);background:#fff}
+.v-castros-construction footer{background:var(--dark);border-top:6px solid var(--accent)}
+.v-castros-construction .flogo{border-radius:6px;background:#f2f3ee}
+.v-castros-construction .flogo img{height:70px;mix-blend-mode:normal}
+.v-castros-construction .ribbon{background:#241710}
+@media(max-width:960px){.v-castros-construction .g-cards{grid-template-columns:1fr}.v-castros-construction .g-cards .card,.v-castros-construction .g-cards .card:nth-child(n+4){grid-column:auto}.v-castros-construction .brand img{height:54px}}
+.v-castros-construction .band .eyebrow{color:var(--accent-hi)}
+@media(max-width:760px){.v-castros-construction .hero:not(.hsplit):not(.gen)::after{background:linear-gradient(180deg,rgba(51,32,26,.82),rgba(51,32,26,.88))}}
+.v-castros-construction .stats strong,.v-castros-construction .strip strong,.v-castros-construction .ph,.v-castros-construction .fcard strong,.v-castros-construction .step::before{font-variant-numeric:lining-nums tabular-nums}
+.v-castros-construction .s-line{gap:1.2rem}
+.v-castros-construction .s-line .step{padding:4.6rem 1.5rem 1.7rem}
+.v-castros-construction .s-line .step::before{top:1.3rem;left:1.5rem}

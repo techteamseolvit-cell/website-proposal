@@ -99,3 +99,6 @@
 .v-cabral-carpentry section.dark .head p{color:#d8d2c4}
 .v-cabral-carpentry h1{line-height:1.12}
 .v-cabral-carpentry h1 em{line-height:1.2;padding:.02em .14em}
+
+.v-cabral-carpentry .hero.sm:not(.gen):not(.hsplit)::after{background:linear-gradient(90deg,rgba(22,22,22,.92) 0%,rgba(22,22,22,.76) 55%,rgba(22,22,22,.45) 100%)}
+.v-cabral-carpentry .band .eyebrow{color:var(--ink)}

@@ -74,3 +74,8 @@
 .v-acevedos-masonry .ribbon{background:#000}
 .v-acevedos-masonry .mb-cta{clip-path:none}
 @media(max-width:960px){.v-acevedos-masonry .hero.hsplit::before{display:none}.v-acevedos-masonry .btn{clip-path:none;padding-right:1.5rem}.v-acevedos-masonry .g-zigzag .card .im,.v-acevedos-masonry .g-zigzag .card:nth-child(even) .im{clip-path:none}}
+
+.v-acevedos-masonry .st-accent .stats div{background:rgba(0,0,0,.24)!important}
+.v-acevedos-masonry .st-accent .stats span{color:#fff!important}
+
+.v-acevedos-masonry .hero.sm:not(.gen):not(.hsplit)::after{background:linear-gradient(90deg,rgba(20,20,20,.92) 0%,rgba(20,20,20,.76) 55%,rgba(20,20,20,.45) 100%)}

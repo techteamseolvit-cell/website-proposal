@@ -20,7 +20,7 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 | Cabral Carpentry and Tiling | cabraljr04.wixsite.com/cabralcarpentrytile | LISTO multipágina (`cabral-carpentry/`) |
 | Acevedos Masonry (Lowell) | acevedosmasonryco.com | PENDIENTE, el sitio no carga desde el entorno |
 | Quinonez Landscaping (Worcester) | quinonezllc.com | PENDIENTE, no carga |
-| Eduardo's Construction & Paving (Lynn) | eduardosconstructionandpaving.com | PENDIENTE, no carga |
+| Eduardo's Construction & Paving (Lynn) | eduardosconstructionandpaving.com | HECHO (ronda 5) |
 | Ramirez Masonry (Lynn) | ramirezmasonrypro.com | PENDIENTE, 502 |
 | Marin Home Pro (Framingham) | marinhomepro.com | PENDIENTE, Cloudflare 403 |
 | Castro's Construction Masonry (Lowell) | castrosgeneralconstructioninc.com | PENDIENTE, "Website not found" |
@@ -68,3 +68,11 @@ Los conectores MCP (AnimatedWebs, 8B, CellCog, Canva, Figma, etc.) fallaron con 
 - Fuentes: Velasquez Big Shoulders Display + Inter Tight; Chavez Sora + Manrope; Cabral Anton + Barlow; Quinonez Fraunces + DM Sans; Marin Bricolage Grotesque + Nunito Sans; Acevedo's Red Hat Display/Text (rojo original #d41212, negro, blanco).
 - Prompts nuevos (Eduardo, Ramirez, Castro): materiales en el lado DERECHO, dispersos y naturales, centro/izquierda vacío.
 - AnimatedWebs necesita re-autenticación (/mcp) para inspiración.
+
+
+## Ronda 5 (Eduardo's, Ramirez, Castro's) y auditorías
+- 3 webs nuevas: `eduardos-construction` (negro/gris + naranja #FF5B14, Fjalla One + Source Sans 3, sin logo, wordmark de texto), `ramirez-masonry` (rojo #C8102E, negro, dorado #F2C200; Alfa Slab One + Yellowtail; CTA con la troca del cliente `cta="truck"`, imágenes `cta-truck.webp` y `cta-truck-m.webp`), `castros-construction` (terracota #C9743F, marrón, crema; Cormorant Garamond + Jost; hero split con máscara de casa del logo).
+- Cada una usa `hero-about/projects/contact.webp` (generadas por el usuario) y 3 fondos `bg-*.webp` aplicados en CSS como texturas de sección (ver theme_*.css).
+- Las URLs de `--cta-img` / `--cta-img-m` ahora se definen en `assets/site.css` (`:root{--cta-img:url(../img/...)}`); en inline style no resolvían.
+- Teléfonos: Ramirez 978-648-1986 (camión + hoja de leads); Castro's 978-608-6741; Eduardo's 781-513-5260. Las webs originales de Ramirez y Castro no cargan; los servicios salen del rotulado del camión y de las fotos. Pendiente confirmar con los clientes.
+- Auditorías (scratchpad): layout/padding (`audit.js`) y contraste por muestreo de píxeles (`contrast.js`, WCAG AA 4.5:1 texto normal / 3:1 grande). Falsos positivos conocidos: texto con `background-clip:text` (Chavez em), pegatina rotada (Cabral "Since 2016"), imágenes lazy sin cargar (Ramirez figcaption).

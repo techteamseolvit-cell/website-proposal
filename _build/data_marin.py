@@ -23,7 +23,7 @@ CO = dict(
     footer_blurb="Home improvement and handyman services in Framingham and MetroWest, MA. Kitchen cabinets, bathrooms, carpentry, flooring, painting and repairs by owner Adel, with 10 years of experience.",
     theme=dict(
         fonts="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Nunito+Sans:wght@400;600;700&display=swap",
-        vars={"ink": "#111616", "bg": "#fbf5e9", "soft": "#e2efee", "dark": "#0d1112", "accent": "#e8552d", "accent-hi": "#f2bf5e",
+        vars={"ink": "#111616", "bg": "#fbf5e9", "soft": "#e2efee", "dark": "#0d1112", "accent": "#f0653a", "accent-hi": "#f2bf5e",
               "accent-ink": "#b83a15", "on-accent": "#111616", "mute": "#4b5658", "r": "20px",
               "head": "'Bricolage Grotesque',system-ui,sans-serif", "sans": "'Nunito Sans',system-ui,sans-serif"}),
     hero_variant="split", hero_alt="Finished white kitchen with a granite island built by Marin Home Pro",

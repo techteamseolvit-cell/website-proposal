@@ -1,4 +1,5 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#13281b;--bg:#fbf8f1;--soft:#edf2e3;--dark:#0f3d26;--accent:#2f7d32;--accent-hi:#8cc63f;--accent-ink:#1f6a2a;--on-accent:#ffffff;--mute:#4f5f50;--r:28px;--head:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+:root{--cta-img:url(../img/spring-yard.jpg)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -49,7 +50,7 @@ header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--
 .hero{position:relative;color:#fff;overflow:hidden;background:var(--dark);display:flex;align-items:flex-end;min-height:min(84vh,800px)}
 .hero.sm{min-height:clamp(360px,54vh,540px)}
 .hero .bg{position:absolute;inset:-6% 0;background-size:cover;background-position:center;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 55%,transparent) 0%,color-mix(in srgb,var(--dark) 48%,transparent) 45%,color-mix(in srgb,var(--dark) 90%,transparent) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 72%,transparent) 0%,color-mix(in srgb,var(--dark) 64%,transparent) 45%,color-mix(in srgb,var(--dark) 90%,transparent) 100%)}
 .hero .wrap{position:relative;z-index:2;padding:5rem 0 3.6rem}
 .hero.sm .wrap{padding:4rem 0 3rem}
 .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent-ink);margin-bottom:.9rem}
@@ -59,7 +60,7 @@ h1{font-size:clamp(2.3rem,5.4vw,4.4rem);max-width:19ch;font-weight:700}
 h1 em{font-style:normal;color:var(--accent-hi);text-shadow:0 2px 24px rgba(0,0,0,.4)}
 .hero .lead{max-width:56ch;margin:1.2rem 0 1.8rem;font-size:1.12rem;color:#e8e6e1}
 .cta{display:flex;gap:.9rem;flex-wrap:wrap}
-.crumbs{font-size:.9rem;color:#dcdad4;margin-bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.crumbs{font-size:.9rem;color:#f4f2ee;margin-bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap}
 .crumbs a{text-decoration:underline;text-underline-offset:3px}
 .crumbs a:hover{color:#fff}
 
@@ -111,7 +112,7 @@ section.dark{background:var(--dark);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
 .stats div{padding:2rem 1rem;border-radius:var(--r);background:color-mix(in srgb,var(--dark) 82%,#fff)}
 .stats strong{font-family:var(--head);font-size:2.6rem;color:var(--accent-hi);display:block;line-height:1.1}
-.stats span{color:#bfc4cb;font-size:.92rem}
+.stats span{color:#e3e6ea;font-size:.92rem}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
 .step{background:#fff;border-radius:var(--r);padding:1.8rem;border:1px solid rgba(0,0,0,.07);counter-increment:s}
 .step::before{content:"0" counter(s);font-family:var(--head);font-weight:700;color:var(--accent-ink);font-size:1rem;display:block;margin-bottom:.6rem}
@@ -171,7 +172,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent)}
 .related a{display:flex;justify-content:space-between;gap:1rem;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:1.1rem 1.3rem;font-weight:600;font-family:var(--head);transition:transform .25s var(--e),border-color .25s var(--e)}
 .related a::after{content:"→";color:var(--accent-ink)}
 .related a:hover{transform:translateY(-3px);border-color:var(--accent)}
-footer{background:var(--dark);color:#aeb3ba;padding:4rem 0 2rem;font-size:.95rem}
+footer{background:var(--dark);color:#d4d8dd;padding:4rem 0 2rem;font-size:.95rem}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2.5rem}
 footer h2{font-size:1.05rem;color:#fff;margin-bottom:1rem}
 footer li{margin-bottom:.45rem}
@@ -219,7 +220,7 @@ footer .brandline{font-family:var(--head);font-size:1.25rem;color:#fff;margin-bo
 .hsplit .mask{aspect-ratio:1/1.02;background-size:cover;background-position:center;clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%)}
 .fcard{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:.9rem 1.2rem;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);display:flex;flex-direction:column}
 .fcard strong{font-family:var(--head);font-size:1.4rem;line-height:1.1}
-.fcard span{font-size:.85rem;color:var(--mute)}
+.fcard span{font-size:.85rem;color:color-mix(in srgb,var(--ink) 82%,#fff)}
 .f1{left:-1.5rem;bottom:12%}.f2{right:-.4rem;top:32%}
 .collage{position:relative;min-height:460px}
 .collage img{position:absolute;object-fit:cover}
@@ -262,7 +263,7 @@ section.photo{background:var(--dark) center/cover;color:#fff;position:relative}
 
 /* stats looks */
 .st-accent{background:var(--accent)!important;color:var(--on-accent)}
-.st-accent .eyebrow{color:var(--on-accent)!important;opacity:.85}
+.st-accent .eyebrow{color:var(--on-accent)!important;opacity:1}
 .st-accent .stats div{background:rgba(255,255,255,.2)!important;border:2px solid var(--on-accent)!important}
 .st-accent .stats strong{color:var(--on-accent)!important}
 .st-accent .stats span{color:var(--on-accent)!important;opacity:1}
@@ -390,6 +391,19 @@ section.acc h2{color:var(--on-accent)}
 .s-line .step,.s-big .step{padding-inline:1.4rem}
 }
 section p,section li,details p,details summary{overflow-wrap:break-word;hyphens:auto}
+
+/* v4: contrast guards (found by the pixel-sampling contrast audit) */
+body .band .eyebrow{color:var(--accent-hi)}
+.strip span{opacity:1!important}
+.cta-full .band p{opacity:1!important}
+.cta-full .band .eyebrow{color:var(--on-accent)!important}
+.g-bento .card .im{position:relative;min-height:200px}.g-bento .card .im img{position:absolute;inset:0}
+.dark .head p,.dark .step p{color:#dfe3e8}
+.fbot,.fbot span{color:#d4d8dd}
+@media(max-width:760px){.hero:not(.gen):not(.hsplit)::after{background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 80%,transparent),color-mix(in srgb,var(--dark) 88%,transparent))}}
+section.dark .btn.dark{background:var(--accent);color:var(--on-accent)}
+section.dark .btn.dark:hover{background:#fff;color:var(--dark)}
+@media(max-width:760px){.hero:not(.sm):not(.hsplit):not(.hcollage){min-height:0}.hero:not(.sm):not(.hsplit):not(.hcollage) .wrap{padding-top:7rem}}
 /* QUINONEZ — greenhouse. Soft organic shapes, serif display, leaf green on cream, rounded photo collage */
 .v-quinonez-landscaping{font-size:1.07rem}
 .v-quinonez-landscaping h1,.v-quinonez-landscaping h2,.v-quinonez-landscaping h3,.v-quinonez-landscaping h4,.v-quinonez-landscaping summary{font-weight:600;letter-spacing:-.015em;line-height:1.08}
@@ -464,3 +478,9 @@ section p,section li,details p,details summary{overflow-wrap:break-word;hyphens:
 .v-quinonez-landscaping .s-line::before{display:none}
 .v-quinonez-landscaping .s-line .step{padding:4.2rem 1.5rem 1.6rem;background:#fff;box-shadow:0 18px 34px -26px rgba(15,61,38,.6)}
 .v-quinonez-landscaping .s-line .step::before{top:1.3rem;left:1.5rem}
+.v-quinonez-landscaping .hsplit .eyebrow{color:var(--accent-ink)}
+.v-quinonez-landscaping .hsplit h1 em{color:var(--accent-ink)}
+
+.v-quinonez-landscaping .hero.sm:not(.gen):not(.hsplit)::after{background:linear-gradient(90deg,rgba(15,61,38,.92) 0%,rgba(15,61,38,.76) 55%,rgba(15,61,38,.45) 100%)}
+.v-quinonez-landscaping .hero:not(.hsplit) .btn.ghost{color:#fff;border-color:rgba(255,255,255,.8)}
+.v-quinonez-landscaping .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--dark)}

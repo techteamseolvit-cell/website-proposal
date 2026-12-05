@@ -72,3 +72,7 @@
 .v-marin-home-pro .s-big .step{border-top:5px solid var(--ink)}
 .v-marin-home-pro .g-feature figure{border-radius:22px;border:3px solid var(--ink)}
 .v-marin-home-pro .mpill{background:var(--accent);color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.v-marin-home-pro .hsplit h1 em{color:var(--accent-ink)}
+
+.v-marin-home-pro .hero.sm:not(.gen):not(.hsplit)::after{background:linear-gradient(90deg,rgba(13,17,18,.92) 0%,rgba(13,17,18,.76) 55%,rgba(13,17,18,.45) 100%)}
+.v-marin-home-pro .cta-full .band .eyebrow{color:var(--accent-hi)!important}

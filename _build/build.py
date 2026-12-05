@@ -198,7 +198,7 @@ def marquee(co):
 def cta_band(co, depth, heading=None):
     heading = heading or f"Ready to start your project in {co.get('place', co['city'])}?"
     v = LAY(co, "cta", "box")
-    st = f' style="--cta-img:url({U(depth, co["lay"]["cta_img"])})"' if v == "photo" and co.get("lay", {}).get("cta_img") else ""
+    st = ""  # CTA photos are set in assets/site.css (custom-property urls resolve against the stylesheet, not the page)
     return f'''<section class="cta-{v}"{st}><div class="wrap"><div class="band rv">
   <div><span class="eyebrow">{esc(CTAS(co))}</span><h2>{esc(heading)}</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div>
   <div><a class="ph tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a><div class="cta" style="margin-top:1rem"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a></div></div>
@@ -388,7 +388,9 @@ def build_company(co):
     write(out / "contact-us" / "index.html", build_contact(co))
     for s in co["services"]:
         write(out / "services" / s["slug"] / "index.html", build_service(co, s))
-    write(out / "assets" / "site.css", theme_css(co["theme"]) + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co))
+    lay = co.get("lay", {})
+    extra = "".join(f":root{{--{n}:url(../{lay[k]})}}\n" for k, n in (("cta_img", "cta-img"), ("cta_img_m", "cta-img-m")) if lay.get(k))
+    write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co))
     shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
     print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')
 
@@ -398,8 +400,7 @@ def build_index(cos):
     for c in cos:
         ready += f'''  <article class="c"><a class="im" href="{c["key"]}/" style="background-image:url({c["key"]}/{c["card_img"]})" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
     <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
-    pend = [("Eduardo's Construction &amp; Paving", "Lynn, MA"), ("Ramirez Masonry", "Lynn, MA"), ("Castro's Construction Masonry", "Lowell, MA")]
-    pending = "".join(f'  <div class="c p"><div class="im"></div><div class="b"><h2>{n}</h2><span>{l}</span><span class="tag">Pendiente</span></div></div>\n' for n, l in pend)
+    pending = ""
     write(ROOT / "index.html", f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -435,17 +436,14 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 <h2 class="sec">Listas</h2>
 <div class="grid">
 {ready}</div>
-<h2 class="sec">Pendientes</h2>
-<div class="grid">
-{pending}</div>
-</body>
+{pending}</body>
 </html>
 ''')
 
 
 if __name__ == "__main__":
-    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos
-    cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO]
+    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros
+    cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO]
     for c in cos:
         build_company(c)
     build_index(cos)

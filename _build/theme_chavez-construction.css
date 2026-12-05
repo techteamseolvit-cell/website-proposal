@@ -76,3 +76,5 @@
 .v-chavez-construction .g-grid figure{border-radius:20px}
 
 .v-chavez-construction .frame .tag{left:auto;right:1.2rem;bottom:1.2rem}
+.v-chavez-construction .stats span,.v-chavez-construction .strip span{color:inherit}
+.v-chavez-construction .st-dark .stats span{color:#e6e9ed}
