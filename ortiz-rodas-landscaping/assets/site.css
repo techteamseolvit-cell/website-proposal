@@ -469,8 +469,8 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-ortiz-rodas-landscaping .card{border-radius:22px 22px 22px 6px;background:#fff;border:1px solid #d3e3be;box-shadow:0 18px 34px -24px rgba(16,51,31,.5)}
 .v-ortiz-rodas-landscaping .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(16,51,31,.55)}
 .v-ortiz-rodas-landscaping .more{font-weight:700;color:var(--accent-ink)}
-.v-ortiz-rodas-landscaping .frame{border-radius:0 90px 0 90px;box-shadow:0 26px 44px -26px rgba(16,51,31,.6)}
-.v-ortiz-rodas-landscaping .frame .tag{border-radius:999px;background:var(--accent);color:#fff;left:3.6rem;bottom:1.5rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
+.v-ortiz-rodas-landscaping .frame{border-radius:90px 0 90px 0;box-shadow:0 26px 44px -26px rgba(16,51,31,.6)}
+.v-ortiz-rodas-landscaping .frame .tag{border-radius:999px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
 .v-ortiz-rodas-landscaping .stats div{border-radius:18px}
 .v-ortiz-rodas-landscaping .step,.v-ortiz-rodas-landscaping .vals div,.v-ortiz-rodas-landscaping details,.v-ortiz-rodas-landscaping .related a{border-radius:18px;background:#fff;border:1px solid #d3e3be}
 .v-ortiz-rodas-landscaping .step::before{color:var(--accent);font-weight:800}
@@ -503,7 +503,6 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 /* photo textures from the approved set */
 .v-ortiz-rodas-landscaping footer{background:linear-gradient(rgba(16,51,31,.93),rgba(16,51,31,.95)),var(--footer-img,none) center/cover,var(--dark)}
 .v-ortiz-rodas-landscaping .strip{background:linear-gradient(rgba(16,51,31,.9),rgba(16,51,31,.93)),url(../img/tex-pavers.webp) center/cover,var(--dark)}
-@media(max-width:560px){.v-ortiz-rodas-landscaping .frame .tag{left:2.6rem}}
 
 /* v5 typography guard: minimum readable sizes, loaded after every theme */
 .eyebrow{font-size:.84rem!important}
