@@ -10,10 +10,15 @@
   if(bg&&mn){
     var set=function(o){mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu');d.body.style.overflow=o?'hidden':''};
     bg.addEventListener('click',function(){set(!mn.classList.contains('open'))});
-    mn.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+    mn.addEventListener('click',function(e){if(e.target.closest('a')&&!e.target.closest('.sub-toggle'))set(false)});
     d.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
     window.matchMedia('(min-width:1021px)').addEventListener('change',function(){set(false)});
   }
+
+  /* services dropdown (touch / keyboard) */
+  var st=d.querySelector('.sub-toggle');
+  if(st){var hs=st.parentNode;st.addEventListener('click',function(e){e.preventDefault();var o=!hs.classList.contains('open');hs.classList.toggle('open',o);st.setAttribute('aria-expanded',o)});
+    d.addEventListener('click',function(e){if(!hs.contains(e.target)){hs.classList.remove('open');st.setAttribute('aria-expanded',false)}})}
 
   /* reveal on scroll */
   var rv=[].slice.call(d.querySelectorAll('.rv'));
