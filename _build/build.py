@@ -489,13 +489,14 @@ def build_index(cos):
         ("D Martinez Landscaping", "DMartinezLandscaping", "Billerica & Merrimack Valley, MA", "https://dmartinezlandscaping.com/"),
         ("Brayan\u2019s Finish", "Brayanfinish", "Brockton, MA", ""),
     ]
-    pending = '<h2 class="sec">Entregadas</h2>\n<div class="grid">\n'
+    pending = ""
     for nm, repo, loc, old in DELIV:
         live = f"https://techteamseolvit-cell.github.io/{repo}/"
         before = f'<a class="before" href="{old}" target="_blank" rel="noopener"><small>Antes</small>Web anterior \u2197</a>' if old else '<a class="before" href="https://github.com/techteamseolvit-cell/' + repo + '" target="_blank" rel="noopener"><small>C\u00f3digo</small>Repositorio \u2197</a>'
-        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(_index-img/{repo}.jpg)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Entregada</span>
+        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
     <div class="ba">{before}<a class="after" href="{live}" target="_blank" rel="noopener"><small>Despu\u00e9s</small>Nueva web \u2192</a></div></div></article>\n'''
-    pending += "</div>\n"
+    ready += pending
+    pending = ""
     write(ROOT / "index.html", f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -528,7 +529,6 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 <body>
 <h1>Website Proposals</h1>
 <p class="sub">Propuestas de rediseño web preparadas por SEOLVIT. Cada propuesta es un sitio completo (inicio, About Us, servicios, Projects y Contact Us). En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).</p>
-<h2 class="sec">Listas</h2>
 <div class="grid">
 {ready}</div>
 {pending}</body>
