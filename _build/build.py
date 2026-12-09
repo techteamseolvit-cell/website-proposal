@@ -479,7 +479,23 @@ def build_index(cos):
     for c in cos:
         ready += f'''  <article class="c"><a class="im" href="{c["key"]}/" style="background-image:url({c["key"]}/{c["card_img"]})" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
     <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
-    pending = ""
+    DELIV = [
+        ("GS Garcia Custom Build", "GSCustomBuild", "Cape Cod, Martha's Vineyard & RI", "https://gscustombuild.com/"),
+        ("Guzman Fine Carpentry", "GuzmanFineCarpentry", "Swampscott & North Shore, MA", "https://www.guzmanfinecarpentry.com/"),
+        ("Flores Farm Tree Service", "FloresFarmTreeServices", "Pittsfield & Berkshire County, MA", "https://www.floresfarmtreeservices.com/"),
+        ("Armando & Sons Landscaping", "ArmandoAndSonsLandscaping", "Hudson & Marlborough, MA", "https://www.armandoandsonslandscaping.com/"),
+        ("Cisneros Construction Inc.", "CisnerosConstruction", "South Boston, Brookline & Weston, MA", "https://www.cisnerosconstruction.com/"),
+        ("De La Rosa Deck, Siding & Fence", "DelarosaDeckSidingFence", "Salem & North Shore, MA", "https://delarosadecksidingfence.com/"),
+        ("D Martinez Landscaping", "DMartinezLandscaping", "Billerica & Merrimack Valley, MA", "https://dmartinezlandscaping.com/"),
+        ("Brayan\u2019s Finish", "Brayanfinish", "Brockton, MA", ""),
+    ]
+    pending = '<h2 class="sec">Entregadas</h2>\n<div class="grid">\n'
+    for nm, repo, loc, old in DELIV:
+        live = f"https://techteamseolvit-cell.github.io/{repo}/"
+        before = f'<a class="before" href="{old}" target="_blank" rel="noopener"><small>Antes</small>Web anterior \u2197</a>' if old else '<a class="before" href="https://github.com/techteamseolvit-cell/' + repo + '" target="_blank" rel="noopener"><small>C\u00f3digo</small>Repositorio \u2197</a>'
+        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(_index-img/{repo}.jpg)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Entregada</span>
+    <div class="ba">{before}<a class="after" href="{live}" target="_blank" rel="noopener"><small>Despu\u00e9s</small>Nueva web \u2192</a></div></div></article>\n'''
+    pending += "</div>\n"
     write(ROOT / "index.html", f'''<!DOCTYPE html>
 <html lang="es">
 <head>
