@@ -18,6 +18,7 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 | Velasquez Masonry and Construction | velasquezmasonryconstruction.com | LISTO (`velasquez-masonry/`) |
 | Chavez Construction Corp | chavezconstructioncorp.com | LISTO (`chavez-construction/`) |
 | Cabral Carpentry and Tiling | cabraljr04.wixsite.com/cabralcarpentrytile | LISTO (`cabral-carpentry/`) |
+| Premier Electric LLC (Oklahoma City) — cliente aparte, sitio nuevo de 7 páginas | LISTO (`premier-electric/`, logo/colores/fotos del cliente; reseñas y redes son placeholders) |
 | Acevedos Masonry (Lowell) | acevedosmasonryco.com | PENDIENTE, el sitio no carga desde el entorno |
 | Quinonez Landscaping (Worcester) | quinonezllc.com | PENDIENTE, no carga |
 | Eduardo's Construction & Paving (Lynn) | eduardosconstructionandpaving.com | PENDIENTE, no carga |
