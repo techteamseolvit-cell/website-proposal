@@ -477,7 +477,7 @@ def build_company(co):
 def build_index(cos):
     ready = ""
     for c in cos:
-        ready += f'''  <article class="c"><a class="im" href="{c["key"]}/" style="background-image:url({c["key"]}/{c["card_img"]})" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
+        ready += f'''  <article class="c"><a class="im" href="{c["key"]}/" style="background-image:url(index-img/{c["key"]}.jpg)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
     <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
     DELIV = [
         ("GS Garcia Custom Build", "GSCustomBuild", "Cape Cod, Martha's Vineyard & RI", "https://gscustombuild.com/"),
