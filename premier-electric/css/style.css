@@ -422,3 +422,10 @@ h1 em,h2 em{font-style:normal;color:var(--or)}
 
 .hero h1 span{display:block;white-space:nowrap}
 @media(max-width:700px){.hero h1 span{display:inline;white-space:normal}}
+/* tools hero framing: keep objects on the right, text on clean negative space */
+.page-hero.tools{min-height:clamp(400px,36vw,500px)}
+.page-hero.tools .page-hero-bg{left:auto;width:76%}
+.page-hero.tools .page-hero-bg img{object-position:right center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+.page-hero.tools .lead{max-width:44ch}
+@media(max-width:1020px){.page-hero.tools .page-hero-bg{width:100%}.page-hero.tools .page-hero-bg img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%);opacity:.55}}
+@media(max-width:700px){.page-hero.tools .page-hero-bg img{-webkit-mask-image:none;mask-image:none;opacity:.35}}
