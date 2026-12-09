@@ -495,3 +495,7 @@ body{background:var(--paper) var(--t-plaster) 0 0/640px}
   .cta-inner .cta-row{margin-left:0}
   .cta-media{width:100%}
 }
+
+/* owner portrait: 25% smaller */
+.split-media.owner{width:75%;justify-self:center}
+@media(max-width:1020px){.split-media.owner{width:min(75%,360px);justify-self:start}}
