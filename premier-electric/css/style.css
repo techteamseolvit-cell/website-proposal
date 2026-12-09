@@ -429,3 +429,24 @@ h1 em,h2 em{font-style:normal;color:var(--or)}
 .page-hero.tools .lead{max-width:44ch}
 @media(max-width:1020px){.page-hero.tools .page-hero-bg{width:100%}.page-hero.tools .page-hero-bg img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%);opacity:.55}}
 @media(max-width:700px){.page-hero.tools .page-hero-bg img{-webkit-mask-image:none;mask-image:none;opacity:.35}}
+
+/* ===== material textures (tileable) ===== */
+:root{--t-plaster:url(../img/tex-plaster.webp);--t-metal:url(../img/tex-metal.webp);--t-bp:url(../img/tex-blueprint.webp);--t-copper:url(../img/tex-copper.webp)}
+/* light: warm plaster */
+body{background:var(--paper) var(--t-plaster) 0 0/640px}
+.section{background:transparent}
+.section.alt{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),var(--t-plaster) 0 0/640px}
+/* dark: matte powder-coated steel */
+.dark,.section.dark,.trust,.site-footer,.hero{background-color:var(--ink);background-image:var(--t-metal);background-size:560px}
+.trust{background-image:linear-gradient(rgba(27,27,29,.55),rgba(27,27,29,.55)),var(--t-metal)}
+/* dark accent: electrical schematic */
+.section.dark.bp,.cta-band,.page-hero.tools,.page-hero:not(.tools){background-color:var(--ink);background-image:var(--t-bp);background-size:760px}
+.page-hero.tools{background-image:radial-gradient(60% 90% at 85% 50%,rgba(211,130,42,.14),transparent 70%),var(--t-metal);background-size:auto,560px}
+.cta-band::before{z-index:0}.cta-band>*{position:relative;z-index:1}
+.aud-item,.value,.dark .value{background-color:rgba(27,27,29,.82)}
+/* copper: brushed accent, tinted to the brand orange */
+.ribbon,.marquee,.card-ico,.btn-or,.info .ic,.float-note{background-color:var(--or);background-image:var(--t-copper);background-size:380px;background-blend-mode:soft-light}
+.btn-or:hover{background-color:var(--or-hi)}
+.header-fix{}
+/* soften schematic under text */
+.section.dark.bp,.cta-band,.page-hero:not(.tools){background-image:linear-gradient(rgba(19,19,20,.5),rgba(19,19,20,.5)),var(--t-bp);background-size:auto,760px}
