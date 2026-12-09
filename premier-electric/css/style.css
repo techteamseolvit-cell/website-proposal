@@ -499,3 +499,9 @@ body{background:var(--paper) var(--t-plaster) 0 0/640px}
 /* owner portrait: 25% smaller */
 .split-media.owner{width:75%;justify-self:center}
 @media(max-width:1020px){.split-media.owner{width:min(75%,360px);justify-self:start}}
+
+/* top ribbon: highlight line */
+a.ribbon{display:flex;align-items:center;justify-content:center;gap:.7rem;transition:filter .25s var(--ease)}
+a.ribbon:hover{filter:brightness(1.08)}
+a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
+@media(max-width:700px){a.ribbon{font-size:.75rem;padding:.55rem .8rem;line-height:1.3}a.ribbon .icon{display:none}}
