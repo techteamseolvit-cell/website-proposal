@@ -366,7 +366,7 @@ h1 em,h2 em{font-style:normal;color:var(--or)}
   .hero{min-height:auto}
   .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:.6rem;position:fixed;left:.7rem;right:.7rem;bottom:.7rem;z-index:55;padding:.55rem;border-radius:999px;background:rgba(19,19,20,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line-d);box-shadow:0 20px 40px -12px rgba(0,0,0,.6)}
   .mbar .btn{padding:.85rem 1rem}
-  body{padding-bottom:5rem}
+  body{padding-bottom:0}.site-footer{padding-bottom:6rem}
   .float-note{position:static;margin-top:1rem;max-width:none}
   .big-rating{padding:1.6rem}
 }
@@ -518,9 +518,10 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 @media(max-width:1020px){.split-media.owner{justify-self:center}.split-media.team{margin-inline:auto}}
 /* light switch */
 .lights .stage{position:relative;border-radius:18px;overflow:hidden}
+.js .lights:not(.on) .tile{pointer-events:none}
 .lights .veil{display:none}
 .js .lights .veil{display:block;position:absolute;inset:0;z-index:4;pointer-events:none;opacity:1;transition:opacity .5s var(--ease);
-  background:radial-gradient(circle clamp(60px,7.5vw,105px) at var(--mx,50%) var(--my,50%),rgba(255,210,140,.10) 0,rgba(0,0,0,0) 45%,rgba(8,8,9,.95) 100%)}
+  background:#0b0b0c}
 .js .lights.on .veil{opacity:0;transition-duration:.4s;transition-delay:.15s;animation:none}
 @keyframes flicker{0%{opacity:1}12%{opacity:.25}22%{opacity:.9}34%{opacity:.1}48%{opacity:.7}62%{opacity:.05}100%{opacity:0}}
 .lights .lights-foot{margin-top:2rem;text-align:center}
