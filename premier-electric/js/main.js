@@ -92,5 +92,13 @@
     addEventListener('scroll',req,{passive:true});addEventListener('resize',sync);sync();
   }
 
+  /* services index: hover/focus swaps the preview (desktop) */
+  var sx=d.querySelector('.svx');
+  if(sx){
+    var rows=[].slice.call(sx.querySelectorAll('.svx-row')),sim=[].slice.call(sx.querySelectorAll('.svx-img')),sn=d.getElementById('svxN'),stt=d.getElementById('svxT'),dm=matchMedia('(min-width:1021px)');
+    var act=function(i){rows.forEach(function(r,k){r.classList.toggle('on',k===i)});sim.forEach(function(m,k){m.classList.toggle('on',k===i)});sn.textContent='0'+(i+1);stt.textContent=rows[i].querySelector('h3').textContent};
+    rows.forEach(function(r,i){var a=r.querySelector('a');a.addEventListener('mouseenter',function(){if(dm.matches)act(i)});a.addEventListener('focus',function(){if(dm.matches)act(i)})});
+  }
+
   var y=d.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
 })();
