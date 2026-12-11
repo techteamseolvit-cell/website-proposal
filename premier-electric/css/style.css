@@ -658,8 +658,8 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--or),var(--or-hi));z-index:120;pointer-events:none}
 .cursor{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--or);pointer-events:none;z-index:300;opacity:0;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .25s}
 .cursor.on{opacity:1}
-.cursor.big{width:88px;height:88px;margin:-44px 0 0 -44px}
-.cursor span{font-family:var(--head);font-weight:700;font-size:1.0625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .2s}
+
+.cursor span{display:none;font-family:var(--head);font-weight:700;font-size:1.0625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .2s}
 .cursor.big span{opacity:1}
 @media(hover:none),(pointer:coarse){.cursor{display:none}}
 
@@ -677,6 +677,7 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 .circ{padding-block:var(--sp)}
 .circ__pin{width:min(var(--wrap),100% - 3rem);margin-inline:auto}
 .circ__side h2{margin-bottom:1rem}.circ__side .lead{margin-bottom:1.8rem;max-width:44ch}
+@media(min-width:1021px){.circ__side h2{font-size:clamp(2.4rem,3.6vw,3.6rem)}.circ__side .lead{font-size:1.1875rem;max-width:46ch}}
 .circ__side .eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--or);box-shadow:0 0 12px var(--or)}.circ__side .eyebrow::before{display:none}
 .circ__rail{display:none}
 .circ__stage{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.5rem;padding:0 1.5rem 1rem;scroll-padding-inline:1.5rem;scrollbar-width:none}
@@ -692,7 +693,7 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 /* circuit: pinned scroll-scrubbed (desktop) */
 @media(min-width:1021px) and (prefers-reduced-motion:no-preference){
   .circ.scrub{height:560vh;padding:0}
-  .circ.scrub .circ__pin{position:sticky;top:80px;height:calc(100svh - 80px);width:100%;display:grid;grid-template-columns:minmax(300px,.62fr) 1.7fr;gap:clamp(2rem,4vw,4rem);align-items:center;padding:1.5rem max(1.5rem,calc((100% - var(--wrap)) / 2)) 2rem;box-sizing:border-box}
+  .circ.scrub .circ__pin{position:sticky;top:80px;height:calc(100svh - 80px);width:100%;display:grid;grid-template-columns:45fr 55fr;gap:clamp(2rem,4vw,4rem);align-items:center;padding:1.5rem max(1.5rem,calc((100% - var(--wrap)) / 2)) 2rem;box-sizing:border-box}
   .circ.scrub .circ__stage{display:block;position:relative;overflow:hidden;height:100%;max-height:720px;border-radius:26px;margin:0;padding:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
   .circ.scrub .circ__slide{position:absolute;inset:0;flex:none;height:auto;border-radius:0;z-index:var(--z);clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease)}
   .circ.scrub .circ__slide.in{clip-path:inset(0)}
@@ -710,7 +711,7 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
   .circ__node{display:flex;align-items:center;gap:1rem;background:none;border:0;color:var(--mute-d);cursor:pointer;text-align:left;padding:0;font:inherit;position:relative}
   .circ__node i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:var(--ink);flex:none;transition:border-color .4s var(--ease),background-color .4s var(--ease),box-shadow .4s var(--ease)}
   .circ__node b{font-family:var(--head);font-size:1rem;letter-spacing:.14em;color:var(--mute-d);transition:color .3s}
-  .circ__node span{font-family:var(--head);font-weight:600;font-size:1.2rem;white-space:nowrap;line-height:1.1;text-transform:uppercase;letter-spacing:.03em;transition:color .3s,transform .4s var(--ease)}
+  .circ__node span{font-family:var(--head);font-weight:600;font-size:1.35rem;white-space:nowrap;line-height:1.1;text-transform:uppercase;letter-spacing:.03em;transition:color .3s,transform .4s var(--ease)}
   .circ__node.lit i{border-color:var(--or);background:var(--or);box-shadow:0 0 16px var(--or)}
   .circ__node.lit span{color:#fff}
   .circ__node.cur b{color:var(--or)}.circ__node.cur span{color:var(--or);transform:translateX(.35rem)}
@@ -729,3 +730,19 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 .belt .bi:hover img,.belt .bi:focus-visible img{transform:scale(1.07)}
 .belt .bi:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.statement .w{opacity:1!important}}
+
+/* interactive service areas: pick a city, the radar pin follows */
+button.city{font:inherit;font-weight:500;font-size:var(--fs-sm);color:inherit;cursor:pointer}
+.city.on{background:var(--or);border-color:var(--or);color:var(--ink);transform:translateY(-2px)}
+.city.on .icon{color:var(--ink)}
+.city:focus-visible,.radar .dot:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.radar .dot{padding:0;border:0;cursor:pointer;transition:background-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.radar .dot::before{content:"";position:absolute;inset:-14px}
+.radar .dot span{opacity:0;transform:translateX(-4px);transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.radar .dot.lbl-l span{left:auto;right:1.2rem}
+.radar .dot:hover span,.radar .dot.on span{opacity:1;transform:none}
+.radar .dot.on{background:var(--or);transform:scale(1.5);box-shadow:0 0 0 7px rgba(211,130,42,.3),0 0 22px var(--or);animation:none;z-index:3}
+.radar.on-core .core{box-shadow:0 0 0 14px rgba(211,130,42,.35),0 0 34px rgba(211,130,42,.6)}
+.radar__info{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);z-index:4;text-align:center;background:rgba(19,19,20,.82);border:1px solid rgba(211,130,42,.5);border-radius:14px;padding:.55rem 1rem;color:#fff;min-width:9.5rem;backdrop-filter:blur(4px)}
+.radar__info b{display:block;font-family:var(--head);font-size:1.05rem;color:var(--or)}
+.radar__info span{display:block;font-size:.8125rem;color:rgba(255,255,255,.8)}
