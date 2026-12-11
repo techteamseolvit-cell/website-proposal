@@ -570,3 +570,34 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 .js .lights:not(.on) .tile{cursor:default}
 .js .lights:not(.on) .tile:hover img{transform:none}
 .js .lights:not(.on) .tile::after,.js .lights:not(.on) .tile .cap{display:none}
+
+/* ===== cinematic pinned hero (home) ===== */
+.hero--cine{display:block;min-height:0;overflow:visible;isolation:auto}
+.hero--cine::before{display:none}
+.hero__pin{position:relative;isolation:isolate;overflow:hidden;min-height:min(780px,calc(100svh - 80px));display:flex;align-items:center;background:var(--ink)}
+.hero--cine .hero-bg{z-index:-2}
+.hero__shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,11,.88) 0,rgba(10,10,11,.7) 30%,rgba(10,10,11,.32) 55%,rgba(10,10,11,0) 74%),linear-gradient(180deg,rgba(10,10,11,.45),transparent 18%,transparent 70%,rgba(10,10,11,.7))}
+.hero__content{position:relative;padding-block:clamp(3rem,8vh,6rem)}
+.hero--cine h1{font-size:clamp(2.5rem,min(6.2vw,11vh),6rem);line-height:1;margin:.5rem 0 1.5rem;text-shadow:0 2px 28px rgba(0,0,0,.5)}
+.hero--cine h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero--cine h1 .line__in{display:block;white-space:nowrap;animation:line-up 1s var(--ease) both}
+.hero--cine h1 .line:nth-child(2) .line__in{animation-delay:.12s}.hero--cine h1 .line:nth-child(3) .line__in{animation-delay:.24s}
+@keyframes line-up{from{transform:translateY(108%)}to{transform:none}}
+.hero--cine .hero__eyebrow,.hero--cine .hero__lead,.hero--cine .hero__cta{animation:fade-up .9s var(--ease) both;animation-delay:.1s}
+.hero--cine .hero__lead{animation-delay:.55s;max-width:46ch;text-shadow:0 2px 20px rgba(0,0,0,.6)}.hero--cine .hero__cta{animation-delay:.7s}
+@keyframes fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero__eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--or);box-shadow:0 0 14px var(--or)}
+.hero__eyebrow::before{display:none}
+.hero__hud{display:none}
+@media(max-width:700px){.hero--cine h1 .line__in{white-space:normal}.hero--cine h1 .line,.hero--cine h1 .line__in{display:block}}
+@media(min-width:1021px) and (prefers-reduced-motion:no-preference){
+  .hero--cine.scrub{height:340vh}
+  .hero--cine.scrub .hero__pin{position:sticky;top:80px;height:calc(100svh - 80px);min-height:0}
+  .hero--cine.scrub .hero-bg img.hs{animation:none;opacity:0;will-change:transform,opacity}
+  .hero--cine.scrub .hero-bg img.hs:first-child{opacity:1}
+  .hero--cine.scrub .hero__hud{display:flex;position:absolute;left:0;right:0;bottom:64px;padding-inline:max(1.5rem,calc((100% - var(--wrap)) / 2));align-items:center;gap:1.4rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 1px 12px rgba(0,0,0,.75)}
+  .hud__item{display:flex;align-items:baseline;gap:.8rem;white-space:nowrap}
+  .hud__item b{font-family:var(--head);font-size:1.5rem;color:var(--or);letter-spacing:0}
+  .hud__bar{flex:1;height:2px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
+  .hud__bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--or);box-shadow:0 0 12px var(--or)}
+}
