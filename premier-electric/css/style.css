@@ -195,7 +195,7 @@ h1 em,h2 em{font-style:normal;color:var(--or)}
 .lb img{max-height:80vh;max-width:100%;width:auto;border-radius:14px}
 .lb figcaption{color:var(--mute-d);font-size:var(--fs-sm)}
 .lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid var(--line-d);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color .25s var(--ease),transform .25s var(--ease)}
-.lb button:hover{background:var(--or);color:var(--ink)}.lb button:active{transform:scale(.94)}
+.lb button:hover{background:var(--or);color:var(--ink)}.lb button:active{transform:scale(.96)}
 .lb .x{top:1.2rem;right:1.2rem}.lb .pv{left:1.2rem;top:50%;margin-top:-26px}.lb .nx{right:1.2rem;top:50%;margin-top:-26px}
 
 /* process */
