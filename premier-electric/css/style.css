@@ -649,3 +649,7 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 .eyebrow{letter-spacing:.18em}
 .foot-grid h4{font-size:1rem}
 @media(max-width:1020px){.menu a{font-size:1.5rem}}
+
+/* copper section: dark value cards */
+.section.copper .value{background:rgba(19,19,20,.9);border-color:rgba(255,255,255,.08)}
+.section.copper .value h3{color:#fff}.section.copper .value p{color:var(--mute-d)}.section.copper .value .icon{color:var(--or)}
