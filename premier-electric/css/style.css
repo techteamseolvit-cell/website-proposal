@@ -520,7 +520,7 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 .lights .stage{position:relative;border-radius:18px;overflow:hidden}
 .lights .veil{display:none}
 .js .lights .veil{display:block;position:absolute;inset:0;z-index:4;pointer-events:none;opacity:1;transition:opacity .5s var(--ease);
-  background:radial-gradient(circle clamp(120px,15vw,210px) at var(--mx,50%) var(--my,50%),rgba(255,210,140,.10) 0,rgba(0,0,0,0) 45%,rgba(8,8,9,.95) 100%)}
+  background:radial-gradient(circle clamp(60px,7.5vw,105px) at var(--mx,50%) var(--my,50%),rgba(255,210,140,.10) 0,rgba(0,0,0,0) 45%,rgba(8,8,9,.95) 100%)}
 .js .lights.on .veil{opacity:0;transition-duration:.4s;transition-delay:.15s;animation:none}
 @keyframes flicker{0%{opacity:1}12%{opacity:.25}22%{opacity:.9}34%{opacity:.1}48%{opacity:.7}62%{opacity:.05}100%{opacity:0}}
 .lights .lights-foot{margin-top:2rem;text-align:center}
@@ -543,11 +543,21 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 .section.copper .aud-item h3{color:#fff}.section.copper .aud-item p{color:var(--mute-d)}
 
 /* light switch v2: tiles strike on one by one, warm sweep, plate pulse */
-.js .lights.on .tile{animation:strike 1s linear both;animation-delay:calc(var(--i,0)*130ms)}
-@keyframes strike{0%{filter:brightness(0)}14%{filter:brightness(1.9) saturate(1.2)}26%{filter:brightness(.12)}42%{filter:brightness(1.5)}56%{filter:brightness(.45)}72%{filter:brightness(1.25)}100%{filter:brightness(1) saturate(1)}}
+.js .lights.on .tile{animation:strike .8s linear both;animation-delay:calc(var(--i,0)*130ms)}
+@keyframes strike{0%{filter:brightness(0)}16%{filter:brightness(1.8) saturate(1.2)}34%{filter:brightness(.2)}54%{filter:brightness(1.35)}100%{filter:brightness(1) saturate(1)}}
 .lights .stage::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 30%,rgba(255,196,110,.38) 50%,transparent 70%);transform:translateX(-100%)}
 .js .lights.on .stage::after{animation:sweep 1.3s var(--ease) .1s both}
 @keyframes sweep{0%{opacity:1;transform:translateX(-100%)}100%{opacity:0;transform:translateX(100%)}}
 .js .lights.on .sw-plate{animation:plate-pulse 1s var(--ease)}
 @keyframes plate-pulse{0%{box-shadow:0 0 0 rgba(211,130,42,0),0 8px 22px rgba(0,0,0,.5)}40%{box-shadow:0 0 70px 14px rgba(211,130,42,.75),0 8px 22px rgba(0,0,0,.5)}100%{box-shadow:0 0 34px rgba(211,130,42,.55),0 8px 22px rgba(0,0,0,.5)}}
 @media(prefers-reduced-motion:reduce){.js .lights.on .tile,.js .lights.on .stage::after,.js .lights.on .sw-plate{animation:none}}
+
+/* projects: full-viewport section, 2 rows of smaller photos */
+.lights{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:clamp(4.5rem,8vh,6rem)}
+.lights>.wrap{flex:none}
+.lights .head-row{margin-bottom:1.6rem}
+.lights .section-head .lead{display:none}
+.lights .bento{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);grid-auto-rows:auto;gap:.8rem;height:clamp(300px,calc(100svh - 400px),620px)}
+.lights .bento .tile{grid-column:auto;grid-row:auto;min-height:0}
+.lights .lights-foot{margin-top:1.4rem}
+@media(max-width:1020px){.lights{min-height:0;display:block}.lights .section-head .lead{display:block}.lights .bento{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}}
