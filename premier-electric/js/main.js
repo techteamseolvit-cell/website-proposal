@@ -59,7 +59,7 @@
   var L=d.querySelector('[data-lights]');
   if(L){
     var sw=L.querySelector('.sw'),st=L.querySelector('.stage'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var last=0,vis=false,raf=0;
+    var last=0,vis=false,raf=0;L.querySelectorAll('.tile').forEach(function(el,i){el.style.setProperty('--i',i)});
     function set(x,y){st.style.setProperty('--mx',x+'px');st.style.setProperty('--my',y+'px')}
     sw.addEventListener('click',function(){var on=!L.classList.contains('on');L.classList.toggle('on',on);sw.setAttribute('aria-checked',on)});
     st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();set(e.clientX-r.left,e.clientY-r.top);last=performance.now()});
