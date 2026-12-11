@@ -1,0 +1,80 @@
+/* QUINONEZ — greenhouse. Soft organic shapes, serif display, leaf green on cream, rounded photo collage */
+.v-quinonez-landscaping{font-size:1.07rem}
+.v-quinonez-landscaping h1,.v-quinonez-landscaping h2,.v-quinonez-landscaping h3,.v-quinonez-landscaping h4,.v-quinonez-landscaping summary{font-weight:600;letter-spacing:-.015em;line-height:1.08}
+.v-quinonez-landscaping h1{font-size:clamp(2.6rem,5.8vw,4.9rem);max-width:13ch}
+.v-quinonez-landscaping .hero.sm h1{font-size:clamp(2.2rem,4.6vw,3.7rem)}
+.v-quinonez-landscaping h1 em{font-style:italic;color:var(--accent);text-shadow:none}
+.v-quinonez-landscaping .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--sans);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--accent-ink)}
+.v-quinonez-landscaping .eyebrow::before{content:"";width:22px;height:22px;background:var(--accent-hi);border-radius:0 100% 0 100%;transform:rotate(-8deg);flex:none}
+.v-quinonez-landscaping .hero .eyebrow,.v-quinonez-landscaping .dark .eyebrow{color:var(--accent-hi)}
+.v-quinonez-landscaping header.site{background:rgba(251,248,241,.94);box-shadow:0 1px 0 rgba(19,40,27,.08)}
+.v-quinonez-landscaping .brand img{height:60px}
+.v-quinonez-landscaping .menu>li>a{font-weight:600}
+.v-quinonez-landscaping .btn{border-radius:999px;font-weight:700;padding:.95rem 1.6rem;box-shadow:0 12px 24px -14px rgba(47,125,50,.9)}
+.v-quinonez-landscaping .btn:hover{background:var(--accent-ink)}
+.v-quinonez-landscaping .btn.ghost{background:transparent;color:var(--dark);border:2px solid var(--dark);box-shadow:none}
+.v-quinonez-landscaping .btn.ghost:hover{background:var(--dark);color:#fff}
+.v-quinonez-landscaping .navphone{background:var(--dark);color:#fff}
+/* home hero: cream, leaf blob, arch-shaped photo with floating badges */
+.v-quinonez-landscaping .hero.hsplit{background:var(--bg);color:var(--ink);overflow:hidden;position:relative}
+.v-quinonez-landscaping .hero.hsplit::before{content:"";position:absolute;right:-12%;top:-26%;width:64%;aspect-ratio:1;background:var(--soft);border-radius:42% 58% 55% 45% / 48% 42% 58% 52%}
+.v-quinonez-landscaping .hsplit .lead{color:var(--mute);font-size:1.18rem}
+.v-quinonez-landscaping .hsplit .media{max-width:430px;margin-inline:auto}
+.v-quinonez-landscaping .hsplit .mask{border:8px solid #fff;box-shadow:0 36px 60px -30px rgba(15,61,38,.65);filter:none}
+.v-quinonez-landscaping .fcard{background:var(--accent);color:#fff;border-radius:999px;padding:.9rem 1.5rem;box-shadow:0 18px 30px -16px rgba(15,61,38,.7)}
+.v-quinonez-landscaping .fcard strong{color:#fff;font-size:1.15rem}
+.v-quinonez-landscaping .fcard span{color:#e5f4d6}
+.v-quinonez-landscaping .f2{background:var(--accent-hi);color:var(--ink)}
+.v-quinonez-landscaping .f2 strong{color:var(--ink)}.v-quinonez-landscaping .f2 span{color:#25401a}
+/* inner heroes: deep green */
+.v-quinonez-landscaping .hero:not(.hsplit){background:var(--dark)}
+.v-quinonez-landscaping .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(15,61,38,.78),rgba(15,61,38,.5) 45%,rgba(15,61,38,.92))}
+.v-quinonez-landscaping .hero:not(.hsplit) .lead{color:#e6efe0}
+.v-quinonez-landscaping .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-quinonez-landscaping .marq{background:var(--dark);color:#cfe8b8;font-family:var(--head);font-style:italic;font-size:1.3rem;padding:.8rem 0}
+.v-quinonez-landscaping .marq span:nth-child(even){color:var(--accent-hi)}
+.v-quinonez-landscaping .strip{background:var(--accent-ink);color:#fff}
+.v-quinonez-landscaping .strip strong{font-family:var(--head);font-size:1.45rem}
+.v-quinonez-landscaping section.alt{background:var(--soft);border-radius:56px 56px 0 0}
+.v-quinonez-landscaping section.dark{background:var(--dark);border-radius:56px;margin-inline:min(2vw,24px)}
+.v-quinonez-landscaping .card{border-radius:28px;background:#fff;border:0;box-shadow:0 24px 44px -32px rgba(15,61,38,.6)}
+.v-quinonez-landscaping .card .im{border-radius:0}
+.v-quinonez-landscaping .more{font-weight:700;color:var(--accent-ink)}
+.v-quinonez-landscaping .frame{border-radius:200px 200px 28px 28px}
+.v-quinonez-landscaping .frame .tag{border-radius:999px;background:var(--dark);padding:.55rem 1.1rem;bottom:1.2rem;left:1.2rem}
+.v-quinonez-landscaping .stats div{border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.v-quinonez-landscaping .stats strong{color:var(--accent-hi);font-family:var(--head)}
+.v-quinonez-landscaping .step,.v-quinonez-landscaping .vals div,.v-quinonez-landscaping details,.v-quinonez-landscaping .related a{border-radius:24px;background:#fff}
+.v-quinonez-landscaping .step::before{font-family:var(--head);font-style:italic;color:var(--accent);font-size:2rem}
+.v-quinonez-landscaping .checks li::before{background:var(--accent);color:#fff}
+.v-quinonez-landscaping .chips span,.v-quinonez-landscaping .chips a,.v-quinonez-landscaping .filters button{border-radius:999px;font-weight:600}
+.v-quinonez-landscaping .gal figure{border-radius:24px}
+.v-quinonez-landscaping .band{border-radius:40px;background:radial-gradient(520px 260px at 100% 0,rgba(140,198,63,.3),transparent 60%),var(--dark)}
+.v-quinonez-landscaping .band .ph{color:var(--accent-hi)}
+.v-quinonez-landscaping .cbox{border-radius:32px}
+.v-quinonez-landscaping footer{background:linear-gradient(180deg,rgba(10,42,26,.94),rgba(15,61,38,.88) 55%,rgba(10,42,26,.96)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-quinonez-landscaping .ribbon{background:#0a2a1a}
+.v-quinonez-landscaping .ribbon b{color:var(--accent-hi)}
+@media(max-width:960px){.v-quinonez-landscaping section.alt,.v-quinonez-landscaping section.dark{border-radius:32px}.v-quinonez-landscaping .hero.hsplit::before{width:90%}}
+
+.v-quinonez-landscaping section.tint{background:color-mix(in srgb,var(--accent-hi) 18%,var(--bg))}
+.v-quinonez-landscaping .g-slider .card{border-radius:32px}
+.v-quinonez-landscaping .g-grid figure{border-radius:28px}
+.v-quinonez-landscaping .g-grid figure:nth-child(even){border-radius:28px 110px 28px 28px}
+.v-quinonez-landscaping .g-grid figure:nth-child(3n){border-radius:110px 28px 28px 28px}
+.v-quinonez-landscaping .s-line .step{padding-right:1.4rem}
+.v-quinonez-landscaping .cta-photo .band h2{color:#fff}
+.v-quinonez-landscaping .cta-photo .band .ph{color:var(--accent-hi)}
+.v-quinonez-landscaping .mfab{background:var(--accent);color:#fff}
+.v-quinonez-landscaping .btn::before{content:"";width:.95em;height:.95em;background:currentColor;border-radius:0 100% 0 100%;margin-right:.55rem;transform:rotate(-8deg)}
+
+.v-quinonez-landscaping .s-line::before{display:none}
+.v-quinonez-landscaping .s-line .step{padding:4.2rem 1.5rem 1.6rem;background:#fff;box-shadow:0 18px 34px -26px rgba(15,61,38,.6)}
+.v-quinonez-landscaping .s-line .step::before{top:1.3rem;left:1.5rem}
+.v-quinonez-landscaping .hsplit .eyebrow{color:var(--accent-ink)}
+.v-quinonez-landscaping .hsplit h1 em{color:var(--accent-ink)}
+
+.v-quinonez-landscaping .hero.sm:not(.gen):not(.hsplit)::after{background:linear-gradient(90deg,rgba(15,61,38,.92) 0%,rgba(15,61,38,.76) 55%,rgba(15,61,38,.45) 100%)}
+.v-quinonez-landscaping .hero:not(.hsplit) .btn.ghost{color:#fff;border-color:rgba(255,255,255,.8)}
+.v-quinonez-landscaping .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--dark)}
+.v-quinonez-landscaping .strip span{color:#fff!important}

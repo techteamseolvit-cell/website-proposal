@@ -1,0 +1,80 @@
+/* CHAVEZ — teal roofline on near-black. Glow, blueprint grid, roof-peak dividers, numbered service rows */
+.v-chavez-construction{font-size:1.04rem}
+.v-chavez-construction h1,.v-chavez-construction h2,.v-chavez-construction h3,.v-chavez-construction summary{font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.v-chavez-construction h1{font-size:clamp(2.4rem,5.2vw,4.4rem);max-width:14ch}
+.v-chavez-construction .hero.sm h1{font-size:clamp(2rem,4.4vw,3.4rem);max-width:22ch}
+.v-chavez-construction .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;color:var(--accent-ink);letter-spacing:.18em;font-size:.76rem}
+.v-chavez-construction .eyebrow::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(10,165,194,.2)}
+.v-chavez-construction .hero .eyebrow,.v-chavez-construction .dark .eyebrow{color:var(--accent-hi)}
+
+/* header */
+.v-chavez-construction header.site{background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(10,15,26,.08)}
+.v-chavez-construction .brand img{height:62px}
+.v-chavez-construction .menu>li>a{font-weight:600}
+.v-chavez-construction .btn{font-weight:700;box-shadow:0 10px 24px -12px rgba(10,165,194,.8)}
+.v-chavez-construction .btn:hover{background:var(--accent-hi);color:var(--on-accent)}
+.v-chavez-construction .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.v-chavez-construction .btn.ghost:hover{background:#fff;color:var(--dark)}
+.v-chavez-construction .navphone{background:var(--dark);color:#fff}
+
+/* home hero: black, teal glow, faint blueprint grid, house-shaped photo */
+.v-chavez-construction .hero.hsplit{background:radial-gradient(900px 520px at 88% 8%,rgba(10,165,194,.38),transparent 62%),radial-gradient(700px 420px at 0% 100%,rgba(10,165,194,.2),transparent 60%),var(--dark)}
+.v-chavez-construction .hero.hsplit::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.v-chavez-construction h1 em{background:linear-gradient(90deg,#7ae6f7,#0aa5c2);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.v-chavez-construction .hsplit .mask{box-shadow:0 0 0 0 transparent;filter:drop-shadow(0 30px 40px rgba(10,165,194,.35))}
+.v-chavez-construction .fcard{border-radius:18px;border:1px solid rgba(10,165,194,.35)}
+.v-chavez-construction .fcard strong{color:var(--accent-ink)}
+.v-chavez-construction .hero .lead{color:#cbd5df}
+
+/* inner heroes: dark with teal wash */
+.v-chavez-construction .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(7,11,20,.7),rgba(7,11,20,.45) 40%,rgba(7,11,20,.94)),linear-gradient(120deg,rgba(10,165,194,.28),transparent 55%)}
+.v-chavez-construction .hero.gen::after{background:radial-gradient(ellipse at center,rgba(7,11,20,.5),rgba(7,11,20,.1) 72%)}
+
+/* marquee: slim teal ticker */
+.v-chavez-construction .marq{background:var(--dark);color:var(--accent-hi);border-block:1px solid rgba(10,165,194,.35);font-size:1rem;letter-spacing:.14em;text-transform:uppercase;padding:.85rem 0;font-weight:600}
+.v-chavez-construction .marq span:nth-child(even){color:var(--accent)}
+
+/* strip: teal bar */
+.v-chavez-construction .strip{background:linear-gradient(90deg,#0aa5c2,#36d0ea)}
+.v-chavez-construction .strip strong{font-size:1.5rem}
+
+/* services as numbered rows */
+.v-chavez-construction .grid{grid-template-columns:1fr;gap:0;counter-reset:sv;border-bottom:1px solid rgba(10,15,26,.15)}
+.v-chavez-construction .card{flex-direction:row;align-items:center;gap:1.6rem;background:transparent;border:0;border-top:1px solid rgba(10,15,26,.15);border-radius:0;padding:1.2rem 1rem;counter-increment:sv;transition:background-color .3s var(--e),padding .3s var(--e)}
+.v-chavez-construction .card::before{content:"0" counter(sv);font-family:var(--head);font-size:2.6rem;font-weight:700;color:var(--accent);min-width:3.4rem;line-height:1}
+.v-chavez-construction .card:hover{transform:none;box-shadow:none;background:#fff;padding-left:1.6rem}
+.v-chavez-construction .card .im{width:230px;flex:none;aspect-ratio:16/10;border-radius:16px}
+.v-chavez-construction .card .b{padding:0;flex-direction:row;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.v-chavez-construction .card h3{font-size:1.5rem;min-width:12rem}
+.v-chavez-construction .card p{flex:1;min-width:14rem}
+.v-chavez-construction .more{margin:0;white-space:nowrap}
+
+/* sections: roof-peak dividers on dark bands */
+.v-chavez-construction section.dark{position:relative;margin-top:70px;background:var(--dark);background-image:radial-gradient(800px 360px at 80% 0,rgba(10,165,194,.22),transparent 60%)}
+.v-chavez-construction section.dark::before{content:"";position:absolute;left:0;right:0;top:-69px;height:70px;background:var(--dark);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.v-chavez-construction section.alt{background:var(--soft)}
+.v-chavez-construction .stats div{border-radius:20px;background:linear-gradient(165deg,rgba(10,165,194,.28),rgba(255,255,255,.04));border:1px solid rgba(10,165,194,.3)}
+.v-chavez-construction .frame{border-radius:28px 28px 28px 120px}
+.v-chavez-construction .frame .tag{border-radius:999px;padding:.55rem 1.1rem}
+.v-chavez-construction .step{border-radius:22px;background:#fff}
+.v-chavez-construction .step::before{color:var(--accent);font-size:1.6rem;font-weight:700}
+.v-chavez-construction .chips span,.v-chavez-construction .chips a{font-weight:600}
+.v-chavez-construction .band{border-radius:32px;background:radial-gradient(600px 300px at 100% 0,rgba(10,165,194,.4),transparent 60%),var(--dark)}
+.v-chavez-construction .band .ph{color:var(--accent-hi)}
+.v-chavez-construction .cbox{border-radius:32px;border:1px solid rgba(10,165,194,.25)}
+.v-chavez-construction footer{background:var(--dark);background-image:radial-gradient(700px 280px at 0 0,rgba(10,165,194,.18),transparent 60%)}
+.v-chavez-construction .ribbon{background:#04070d}
+.v-chavez-construction .ribbon b{color:var(--accent-hi)}
+@media(max-width:960px){.v-chavez-construction .card{flex-direction:column;align-items:flex-start}.v-chavez-construction .card .im{width:100%}.v-chavez-construction .card::before{font-size:1.8rem}.v-chavez-construction .hsplit .mask{max-width:420px;margin-inline:auto}}
+
+.v-chavez-construction .btn::after{content:"→";margin-left:.55rem;transition:transform .25s var(--e)}
+.v-chavez-construction .btn:hover::after{transform:translateX(4px)}
+.v-chavez-construction .cta-photo .band h2{color:#fff}
+.v-chavez-construction .cta-photo .band .ph{color:var(--accent-hi)}
+.v-chavez-construction .mfab{background:var(--accent);color:#04111a}
+.v-chavez-construction .s-line .step::before{font-family:var(--head)}
+.v-chavez-construction .g-grid figure{border-radius:20px}
+
+.v-chavez-construction .frame .tag{left:auto;right:1.2rem;bottom:1.2rem}
+.v-chavez-construction .stats span,.v-chavez-construction .strip span{color:inherit}
+.v-chavez-construction .st-dark .stats span{color:#e6e9ed}

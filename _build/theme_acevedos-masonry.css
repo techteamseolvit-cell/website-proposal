@@ -1,0 +1,81 @@
+/* ACEVEDO'S — original brand red on black & white. Hard diagonals, heavy numerals, full-bleed red bands, Red Hat Display */
+.v-acevedos-masonry{font-size:1.06rem}
+.v-acevedos-masonry h1,.v-acevedos-masonry h2,.v-acevedos-masonry h3,.v-acevedos-masonry h4,.v-acevedos-masonry summary{font-weight:900;letter-spacing:-.035em;line-height:1.02}
+.v-acevedos-masonry h1{font-size:clamp(2.6rem,5.8vw,5rem);max-width:13ch}
+.v-acevedos-masonry .hero.sm h1{font-size:clamp(2.2rem,4.6vw,3.7rem)}
+.v-acevedos-masonry h1 em{font-style:normal;color:var(--accent-hi);text-shadow:none}
+.v-acevedos-masonry .eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--accent-ink)}
+.v-acevedos-masonry .eyebrow::before{content:"";width:34px;height:4px;background:var(--accent);transform:skewX(-30deg)}
+.v-acevedos-masonry .hero .eyebrow,.v-acevedos-masonry .dark .eyebrow{color:#fff}
+.v-acevedos-masonry .wm b{font-family:var(--head);font-size:1.3rem;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+.v-acevedos-masonry .wm i{font-style:normal;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink);font-weight:800}
+.v-acevedos-masonry .brand .wm,.v-acevedos-masonry .flogo .wm{display:flex;flex-direction:column;line-height:1.05}
+.v-acevedos-masonry header.site{background:#fff;border-bottom:4px solid var(--accent)}
+.v-acevedos-masonry .menu>li>a{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+.v-acevedos-masonry .menu>li>a::after{height:3px;background:var(--accent)}
+.v-acevedos-masonry .btn{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:800;padding:1rem 1.5rem;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);padding-right:2.1rem;transition:background-color .2s var(--e),translate .2s var(--e),scale .15s var(--e)}
+.v-acevedos-masonry .btn:hover{background:var(--ink);color:#fff;translate:3px 0}
+.v-acevedos-masonry .btn.ghost{clip-path:none;background:transparent;border:2px solid currentColor;color:#fff;padding-right:1.5rem}
+.v-acevedos-masonry .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-acevedos-masonry .btn.dark:hover{background:var(--accent)}
+.v-acevedos-masonry .navphone{background:var(--ink);color:#fff;border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:1.4rem}
+.v-acevedos-masonry .dd{border-radius:0;border-top:4px solid var(--accent)}
+.v-acevedos-masonry .dd a{border-radius:0;font-weight:600}
+/* home hero: black panel, angled photo, red slash */
+.v-acevedos-masonry .hero.hsplit{background:var(--dark);color:#fff;position:relative}
+.v-acevedos-masonry .hero.hsplit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(105deg,transparent 58%,var(--accent) 58%,var(--accent) 59.6%,transparent 59.6%)}
+.v-acevedos-masonry .hsplit .lead{color:#dcdcdc}
+.v-acevedos-masonry .hsplit .mask{border:0}
+.v-acevedos-masonry .fcard{background:#fff;color:var(--ink);border-radius:0;border-left:6px solid var(--accent);box-shadow:0 24px 40px -18px rgba(0,0,0,.7)}
+.v-acevedos-masonry .fcard strong{color:var(--ink);font-weight:900}
+.v-acevedos-masonry .fcard span{color:var(--mute)}
+/* inner heroes: charcoal */
+.v-acevedos-masonry .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent)}
+.v-acevedos-masonry .hero:not(.hsplit):not(.gen)::after{background:linear-gradient(90deg,rgba(20,20,20,.92),rgba(20,20,20,.55) 60%,rgba(20,20,20,.15))}
+.v-acevedos-masonry .hero .lead{color:#e8e8e8}
+.v-acevedos-masonry .marq{background:var(--accent);color:#fff;font-family:var(--head);font-weight:900;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;padding:.85rem 0;transform:skewY(-1deg);margin-block:.6rem}
+.v-acevedos-masonry .strip{background:#fff;color:var(--ink);border-bottom:1px solid rgba(0,0,0,.1)}
+.v-acevedos-masonry .strip strong{font-family:var(--head);font-weight:900;color:var(--accent-ink);font-size:1.5rem}
+.v-acevedos-masonry .strip span{color:var(--mute);opacity:1}
+.v-acevedos-masonry section.alt{background:var(--soft)}
+.v-acevedos-masonry section.dark{background:var(--dark)}
+/* services: editorial zig-zag rows with red numerals */
+.v-acevedos-masonry .g-zigzag{counter-reset:sv;gap:0;border-top:1px solid rgba(0,0,0,.15)}
+.v-acevedos-masonry .g-zigzag .card{border:0;border-bottom:1px solid rgba(0,0,0,.15);box-shadow:none;background:transparent;counter-increment:sv;transition:background-color .3s var(--e)}
+.v-acevedos-masonry .g-zigzag .card:hover{transform:none;box-shadow:none;background:#fff}
+.v-acevedos-masonry .g-zigzag .card .im{clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%)}
+.v-acevedos-masonry .g-zigzag .card:nth-child(even) .im{clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
+.v-acevedos-masonry .g-zigzag .card .b::before{content:"0" counter(sv);font-family:var(--head);font-weight:900;font-size:3.4rem;line-height:1;color:var(--accent)}
+.v-acevedos-masonry .more{text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:800;color:var(--accent-ink)}
+.v-acevedos-masonry .frame{border-radius:0;box-shadow:14px 14px 0 var(--accent)}
+.v-acevedos-masonry .frame .tag{border-radius:0;left:0;bottom:0;background:var(--ink);font-weight:700}
+.v-acevedos-masonry .checks li::before{border-radius:0;background:var(--accent);color:#fff}
+.v-acevedos-masonry .st-accent .stats strong{font-weight:900;font-size:3.6rem}
+.v-acevedos-masonry .st-accent .stats div{border-radius:0}
+.v-acevedos-masonry .s-line .step{padding-right:1.2rem}
+.v-acevedos-masonry .s-line .step h3{color:#fff}.v-acevedos-masonry .s-line .step p{color:#cfcfcf}
+.v-acevedos-masonry section.dark .step{color:#fff;background:transparent}
+.v-acevedos-masonry .step,.v-acevedos-masonry .vals div,.v-acevedos-masonry details,.v-acevedos-masonry .related a{border-radius:0;background:#fff}
+.v-acevedos-masonry .step::before{font-family:var(--head);font-weight:900;color:var(--accent)}
+.v-acevedos-masonry .chips span,.v-acevedos-masonry .chips a,.v-acevedos-masonry .filters button{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:800;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.v-acevedos-masonry .chips a:hover,.v-acevedos-masonry .filters button.on,.v-acevedos-masonry .filters button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.v-acevedos-masonry .g-grid figure{border-radius:0}
+.v-acevedos-masonry .g-grid figure:nth-child(3n+2){clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
+.v-acevedos-masonry .cta-photo .band h2{color:#fff}
+.v-acevedos-masonry .cta-photo .band .ph{color:#fff;font-size:clamp(2.2rem,5vw,3.8rem)}
+.v-acevedos-masonry .cta-photo::before{background:linear-gradient(100deg,rgba(20,20,20,.94) 40%,rgba(212,18,18,.78))}
+.v-acevedos-masonry .cta-photo .band .btn{background:#fff;color:var(--ink)}
+.v-acevedos-masonry .cta-photo .band .btn:hover{background:var(--ink);color:#fff}
+.v-acevedos-masonry .band .ph{color:#fff}
+.v-acevedos-masonry .cbox{border-radius:0;border-top:8px solid var(--accent)}
+.v-acevedos-masonry input,.v-acevedos-masonry select,.v-acevedos-masonry textarea{border-radius:0;border:2px solid var(--ink);background:#fff}
+.v-acevedos-masonry footer{background:var(--dark);border-top:8px solid var(--accent)}
+.v-acevedos-masonry .flogo{border-radius:0}
+.v-acevedos-masonry .ribbon{background:#000}
+.v-acevedos-masonry .mb-cta{clip-path:none}
+@media(max-width:960px){.v-acevedos-masonry .hero.hsplit::before{display:none}.v-acevedos-masonry .btn{clip-path:none;padding-right:1.5rem}.v-acevedos-masonry .g-zigzag .card .im,.v-acevedos-masonry .g-zigzag .card:nth-child(even) .im{clip-path:none}}
+
+.v-acevedos-masonry .st-accent .stats div{background:rgba(0,0,0,.24)!important}
+.v-acevedos-masonry .st-accent .stats span{color:#fff!important}
+
+.v-acevedos-masonry .hero.sm:not(.gen):not(.hsplit)::after{background:linear-gradient(90deg,rgba(20,20,20,.92) 0%,rgba(20,20,20,.76) 55%,rgba(20,20,20,.45) 100%)}

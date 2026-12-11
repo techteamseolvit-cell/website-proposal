@@ -1,0 +1,72 @@
+/* EDUARDO'S — asphalt black, concrete grey, safety orange. Fjalla One (his original font) + Source Sans */
+.v-eduardos-construction{font-size:1.06rem}
+.v-eduardos-construction h1,.v-eduardos-construction h2,.v-eduardos-construction h3,.v-eduardos-construction h4,.v-eduardos-construction summary,.v-eduardos-construction .stats strong,.v-eduardos-construction .strip strong{font-weight:400;text-transform:uppercase;letter-spacing:.015em;line-height:1.03}
+.v-eduardos-construction h1{font-size:clamp(2.7rem,6.2vw,5.4rem);max-width:13ch}
+.v-eduardos-construction .hero.sm h1{font-size:clamp(2.2rem,4.8vw,3.9rem);max-width:18ch}
+.v-eduardos-construction .head h2,.v-eduardos-construction .split h2,.v-eduardos-construction .band h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+.v-eduardos-construction h3{font-size:1.45rem}
+.v-eduardos-construction summary{font-size:1.15rem;text-transform:none;letter-spacing:.01em}
+.v-eduardos-construction h1 em{font-style:normal;color:var(--accent);text-shadow:none}
+.v-eduardos-construction .eyebrow{font-weight:700;letter-spacing:.2em;font-size:.74rem;display:inline-flex;align-items:center;gap:.7rem;color:var(--accent-ink)}
+.v-eduardos-construction .eyebrow::before{content:"";width:30px;height:5px;background:var(--accent)}
+.v-eduardos-construction .hero .eyebrow,.v-eduardos-construction .dark .eyebrow{color:#fff}
+.v-eduardos-construction header.site{background:#141414;box-shadow:none;backdrop-filter:none;border-bottom:4px solid var(--accent)}
+.v-eduardos-construction .burger{color:#fff}
+.v-eduardos-construction .menu>li>a{color:#fff;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;font-weight:400}
+.v-eduardos-construction .menu>li>a::after{background:var(--accent);height:3px}
+.v-eduardos-construction .wm{display:flex;flex-direction:column;line-height:1.05}
+.v-eduardos-construction .wm b{font-family:var(--head);font-weight:400;font-size:1.6rem;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.v-eduardos-construction .wm i{font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.v-eduardos-construction .flogo{background:none;padding:0}
+.v-eduardos-construction .btn{border-radius:2px;font-family:var(--head);font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:.95rem;padding:.95rem 1.6rem}
+.v-eduardos-construction .btn:hover{background:#fff;color:#141414;box-shadow:none}
+.v-eduardos-construction .btn.ghost{color:#fff;border:2px solid #fff}
+.v-eduardos-construction .btn.dark{background:#141414;color:#fff}
+.v-eduardos-construction .btn.dark:hover{background:var(--accent);color:#141414}
+.v-eduardos-construction .navphone{background:var(--accent);color:#141414;border-radius:2px;font-weight:700}
+.v-eduardos-construction .dd{border-radius:2px;border-top:4px solid var(--accent)}
+.v-eduardos-construction .dd a{border-radius:2px}
+/* hero: photo + hazard-tape underline */
+.v-eduardos-construction .hero{border-bottom:12px solid;border-image:repeating-linear-gradient(135deg,#ff5b14 0 16px,#141414 16px 32px) 12}
+.v-eduardos-construction .hero:not(.gen)::after{background:linear-gradient(95deg,rgba(20,20,20,.94) 0%,rgba(20,20,20,.7) 52%,rgba(20,20,20,.25) 100%)}
+.v-eduardos-construction .hero .lead{color:#ececec}
+.v-eduardos-construction .marq{background:var(--accent);color:#141414;font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:1.1rem;padding:.8rem 0}
+.v-eduardos-construction .strip{background:#fff;color:#141414;border-bottom:1px solid rgba(0,0,0,.12)}
+.v-eduardos-construction .strip strong{color:#141414;font-size:1.35rem}
+.v-eduardos-construction .strip span{color:var(--mute);opacity:1}
+.v-eduardos-construction .strip>.wrap>div{border-left:4px solid var(--accent);padding-left:.9rem}
+.v-eduardos-construction section.alt{background:linear-gradient(rgba(227,228,229,.93),rgba(227,228,229,.93)),url(../img/bg-concrete.webp) center/cover}
+.v-eduardos-construction section.dark{background:linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.7)),url(../img/bg-asphalt.webp) center/cover}
+.v-eduardos-construction .head p{max-width:60ch}
+.v-eduardos-construction .g-tiles{grid-template-columns:repeat(4,1fr)}
+.v-eduardos-construction .g-tiles .card{border-radius:2px;border-bottom:6px solid var(--accent)}
+.v-eduardos-construction .g-tiles .card .b{padding:1.4rem 1.5rem 1.6rem}
+.v-eduardos-construction .more{font-family:var(--head);text-transform:uppercase;letter-spacing:.1em;font-size:.86rem;font-weight:400;color:var(--accent-ink)}
+.v-eduardos-construction .g-tiles .more{color:var(--accent)}
+.v-eduardos-construction .frame{border-radius:2px;box-shadow:12px 12px 0 var(--accent)}
+.v-eduardos-construction .frame .tag{border-radius:2px;background:var(--accent);color:#141414;font-weight:700;left:0;bottom:0}
+.v-eduardos-construction .checks li::before{border-radius:2px;background:var(--accent);color:#141414;font-weight:800}
+.v-eduardos-construction .step,.v-eduardos-construction .vals div,.v-eduardos-construction details,.v-eduardos-construction .related a{border-radius:2px}
+.v-eduardos-construction .step::before{font-family:var(--head);color:var(--accent-ink);font-size:2.2rem;line-height:1}
+.v-eduardos-construction .st-accent .stats strong{font-size:3.6rem}
+.v-eduardos-construction .st-accent .stats div{border-radius:2px}
+.v-eduardos-construction .chips span,.v-eduardos-construction .chips a,.v-eduardos-construction .filters button{border-radius:2px;font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-weight:400;border:2px solid #141414;background:#fff;font-size:.86rem}
+.v-eduardos-construction .filters button.on,.v-eduardos-construction .filters button:hover,.v-eduardos-construction .chips a:hover{background:var(--accent);color:#141414;border-color:var(--accent)}
+.v-eduardos-construction .gal figure{border-radius:2px}
+.v-eduardos-construction .gal figcaption{opacity:1;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;padding:2.4rem 1.2rem 1rem}
+.v-eduardos-construction .cta-stripe{background:linear-gradient(rgba(20,20,20,.82),rgba(20,20,20,.88)),url(../img/bg-blueprint.webp) center/cover;border-block:8px solid var(--accent)}
+.v-eduardos-construction .band .ph{color:var(--accent)}
+.v-eduardos-construction .band{border-radius:2px}
+.v-eduardos-construction .cbox{border-radius:2px;border-top:8px solid var(--accent)}
+.v-eduardos-construction input,.v-eduardos-construction select,.v-eduardos-construction textarea{border-radius:2px;border:2px solid #141414;background:#fff}
+.v-eduardos-construction footer{background:#141414;border-top:12px solid;border-image:repeating-linear-gradient(135deg,#ff5b14 0 16px,#141414 16px 32px) 12}
+.v-eduardos-construction .ribbon{background:#000}
+@media(max-width:960px){.v-eduardos-construction .g-tiles{grid-template-columns:1fr}.v-eduardos-construction .strip>.wrap>div{padding-left:.7rem}}
+.v-eduardos-construction .strip>.wrap>div{padding-right:.8rem;min-width:0}
+@media(max-width:560px){.v-eduardos-construction .strip strong{font-size:1.15rem}.v-eduardos-construction .strip span{font-size:.82rem}}
+.v-eduardos-construction .st-accent .eyebrow{opacity:1!important}
+.v-eduardos-construction .cta-stripe .eyebrow,.v-eduardos-construction .band .eyebrow{color:var(--accent)}
+@media(max-width:760px){.v-eduardos-construction .hero:not(.gen)::after{background:linear-gradient(180deg,rgba(20,20,20,.82),rgba(20,20,20,.88))}}
+.v-eduardos-construction .g-tiles .card .im::after{background:linear-gradient(180deg,transparent 12%,rgba(20,20,20,.9) 62%,rgba(20,20,20,.96) 100%)}
+.v-eduardos-construction .g-tiles .card h3{text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.v-eduardos-construction .s-big .step::before{color:var(--accent-ink)!important}

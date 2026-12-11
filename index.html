@@ -9,30 +9,66 @@
 *{box-sizing:border-box;margin:0}
 body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0f1115;color:#fff;min-height:100vh;padding:4rem 5%}
 h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;margin-bottom:.6rem}
-p.sub{color:#9aa3b2;max-width:56ch;margin-bottom:3rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;max-width:1100px}
-a.c,div.c{display:block;border-radius:18px;overflow:hidden;background:#181b22;color:inherit;text-decoration:none;border:1px solid #262a33;transition:.3s}
-a.c:hover{transform:translateY(-6px);border-color:#f0a22e;box-shadow:0 24px 40px -24px #000}
-.c .im{aspect-ratio:16/10;background:#222733 center/cover}
-.c .b{padding:1.1rem 1.2rem}.c h3{font-size:1.1rem}.c span{font-size:.85rem;color:#9aa3b2}
+p.sub{color:#9aa3b2;max-width:62ch;margin-bottom:3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;max-width:1100px}
+.c{display:block;border-radius:18px;overflow:hidden;background:#181b22;color:inherit;border:1px solid #262a33;transition:transform .3s,border-color .3s,box-shadow .3s}
+.c:not(.p):hover{transform:translateY(-6px);border-color:#f0a22e;box-shadow:0 24px 40px -24px #000}
+.c .im{display:block;aspect-ratio:16/10;background:#222733 center/cover}
+.c .b{padding:1.1rem 1.2rem 1.3rem}.c h2{font-size:1.1rem}.c span{font-size:.88rem;color:#9aa3b2}
 .c.p{opacity:.45}
-.tag{display:inline-block;margin-top:.6rem;font-size:.72rem;padding:.2rem .6rem;border-radius:99px;background:#223;color:#f0a22e}
+.tag{display:inline-block;margin-left:.6rem;font-size:.72rem;padding:.2rem .6rem;border-radius:99px;background:#223;color:#f0a22e}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.ba a{display:block;border-radius:12px;padding:.7rem .9rem;font-size:.9rem;font-weight:600;text-decoration:none;color:#fff;border:1px solid #333a47;transition:background-color .2s,border-color .2s,scale .15s}
+.ba a:active{scale:.96}
+.ba small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#9aa3b2;font-weight:500;margin-bottom:.15rem}
+.ba .before:hover{border-color:#9aa3b2}
+.ba .after{background:#f0a22e;color:#0f1115;border-color:#f0a22e}.ba .after small{color:#3b2a08}
+.ba .after:hover{background:#ffbd5c}
+h2.sec{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max-width:1100px}
 </style>
 </head>
 <body>
 <h1>Website Proposals</h1>
-<p class="sub">Propuestas de rediseño web preparadas por SEOLVIT. Cada tarjeta abre una propuesta distinta.</p>
+<p class="sub">Propuestas de rediseño web preparadas por SEOLVIT. Cada propuesta es un sitio completo (inicio, About Us, servicios, Projects y Contact Us). En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).</p>
 <div class="grid">
-  <a class="c" href="premier-electric/"><div class="im" style="background-image:url(premier-electric/img/hero-night.webp)"></div><div class="b"><h3>Premier Electric LLC</h3><span>Oklahoma City, OK</span><br><span class="tag">Listo</span></div></a>
-  <a class="c" href="velasquez-masonry/"><div class="im" style="background-image:url(velasquez-masonry/img/home-hero-velasquez-masonry-and-construction-1920w.jpeg)"></div><div class="b"><h3>Velasquez Masonry &amp; Construction</h3><span>Marlborough, MA</span><br><span class="tag">Listo</span></div></a>
-  <a class="c" href="chavez-construction/"><div class="im" style="background-image:url(chavez-construction/img/slide-1.jpg)"></div><div class="b"><h3>Chavez Construction Corp</h3><span>Everett, MA</span><br><span class="tag">Listo</span></div></a>
-  <a class="c" href="cabral-carpentry/"><div class="im" style="background-image:url(cabral-carpentry/img/c9.jpg)"></div><div class="b"><h3>Cabral Carpentry &amp; Tiling</h3><span>Norton, MA</span><br><span class="tag">Listo</span></div></a>
-  <div class="c p"><div class="im"></div><div class="b"><h3>Acevedos Masonry</h3><span>Lowell, MA</span><br><span class="tag">Pendiente</span></div></div>
-  <div class="c p"><div class="im"></div><div class="b"><h3>Quinonez Landscaping</h3><span>Worcester, MA</span><br><span class="tag">Pendiente</span></div></div>
-  <div class="c p"><div class="im"></div><div class="b"><h3>Eduardo's Construction &amp; Paving</h3><span>Lynn, MA</span><br><span class="tag">Pendiente</span></div></div>
-  <div class="c p"><div class="im"></div><div class="b"><h3>Ramirez Masonry</h3><span>Lynn, MA</span><br><span class="tag">Pendiente</span></div></div>
-  <div class="c p"><div class="im"></div><div class="b"><h3>Marin Home Pro</h3><span>Framingham, MA</span><br><span class="tag">Pendiente</span></div></div>
-  <div class="c p"><div class="im"></div><div class="b"><h3>Castro's Construction Masonry</h3><span>Lowell, MA</span><br><span class="tag">Pendiente</span></div></div>
+  <article class="c"><a class="im" href="premier-electric/" style="background-image:url(index-img/premier-electric.jpg)" aria-label="Open the new Premier Electric proposal"></a><div class="b"><h2>Premier Electric LLC</h2><span>Oklahoma City, OK</span><span class="tag">Listo</span>
+    <div class="ba" style="grid-template-columns:1fr"><a class="after" href="premier-electric/"><small>Propuesta</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="velasquez-masonry/" style="background-image:url(index-img/velasquez-masonry.jpg)" aria-label="Open the new Velasquez Masonry proposal"></a><div class="b"><h2>Velasquez Masonry and Construction</h2><span>Marlborough, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://www.velasquezmasonryconstruction.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="velasquez-masonry/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="chavez-construction/" style="background-image:url(index-img/chavez-construction.jpg)" aria-label="Open the new Chavez Construction proposal"></a><div class="b"><h2>Chavez Construction Corp</h2><span>Everett, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://chavezconstructioncorp.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="chavez-construction/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="cabral-carpentry/" style="background-image:url(index-img/cabral-carpentry.jpg)" aria-label="Open the new Cabral Carpentry &amp; Tiling proposal"></a><div class="b"><h2>Cabral Carpentry and Tiling</h2><span>Norton &amp; Boston, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://cabraljr04.wixsite.com/cabralcarpentrytile" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="cabral-carpentry/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="quinonez-landscaping/" style="background-image:url(index-img/quinonez-landscaping.jpg)" aria-label="Open the new Quinonez Landscaping proposal"></a><div class="b"><h2>Quinonez Landscaping LLC</h2><span>MetroWest, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://quinonezllc.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="quinonez-landscaping/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="marin-home-pro/" style="background-image:url(index-img/marin-home-pro.jpg)" aria-label="Open the new Marin Home Pro proposal"></a><div class="b"><h2>Marin Home Pro</h2><span>Framingham, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://marinhomepro.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="marin-home-pro/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="acevedos-masonry/" style="background-image:url(index-img/acevedos-masonry.jpg)" aria-label="Open the new Acevedo&#x27;s Masonry proposal"></a><div class="b"><h2>Acevedo&#x27;s Masonry Company</h2><span>Lowell, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://acevedosmasonryco.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="acevedos-masonry/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="eduardos-construction/" style="background-image:url(index-img/eduardos-construction.jpg)" aria-label="Open the new Eduardo’s proposal"></a><div class="b"><h2>Eduardo’s Construction &amp; Paving</h2><span>Lynn, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://eduardosconstructionandpaving.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="eduardos-construction/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="ramirez-masonry/" style="background-image:url(index-img/ramirez-masonry.jpg)" aria-label="Open the new Ramirez Masonry proposal"></a><div class="b"><h2>Ramirez Masonry</h2><span>Lynn, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://ramirezmasonrypro.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="ramirez-masonry/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="castros-construction/" style="background-image:url(index-img/castros-construction.jpg)" aria-label="Open the new Castro’s Masonry proposal"></a><div class="b"><h2>Castro’s Construction Masonry</h2><span>Lowell, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://www.castrosgeneralconstructioninc.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="castros-construction/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="ortiz-rodas-landscaping/" style="background-image:url(index-img/ortiz-rodas-landscaping.jpg)" aria-label="Open the new Ortiz Rodas proposal"></a><div class="b"><h2>Ortiz Rodas Landscaping &amp; Construction</h2><span>Lawrence, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://ortizrodaslandscapingconstruction.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="ortiz-rodas-landscaping/"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="https://techteamseolvit-cell.github.io/GSCustomBuild/" target="_blank" rel="noopener" style="background-image:url(index-img/GSCustomBuild.jpg)" aria-label="Open the GS Garcia Custom Build site"></a><div class="b"><h2>GS Garcia Custom Build</h2><span>Cape Cod, Martha&#x27;s Vineyard &amp; RI</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://gscustombuild.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="https://techteamseolvit-cell.github.io/GSCustomBuild/" target="_blank" rel="noopener"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="https://techteamseolvit-cell.github.io/GuzmanFineCarpentry/" target="_blank" rel="noopener" style="background-image:url(index-img/GuzmanFineCarpentry.jpg)" aria-label="Open the Guzman Fine Carpentry site"></a><div class="b"><h2>Guzman Fine Carpentry</h2><span>Swampscott &amp; North Shore, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://www.guzmanfinecarpentry.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="https://techteamseolvit-cell.github.io/GuzmanFineCarpentry/" target="_blank" rel="noopener"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="https://techteamseolvit-cell.github.io/FloresFarmTreeServices/" target="_blank" rel="noopener" style="background-image:url(index-img/FloresFarmTreeServices.jpg)" aria-label="Open the Flores Farm Tree Service site"></a><div class="b"><h2>Flores Farm Tree Service</h2><span>Pittsfield &amp; Berkshire County, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://www.floresfarmtreeservices.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="https://techteamseolvit-cell.github.io/FloresFarmTreeServices/" target="_blank" rel="noopener"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="https://techteamseolvit-cell.github.io/ArmandoAndSonsLandscaping/" target="_blank" rel="noopener" style="background-image:url(index-img/ArmandoAndSonsLandscaping.jpg)" aria-label="Open the Armando &amp; Sons Landscaping site"></a><div class="b"><h2>Armando &amp; Sons Landscaping</h2><span>Hudson &amp; Marlborough, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://www.armandoandsonslandscaping.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="https://techteamseolvit-cell.github.io/ArmandoAndSonsLandscaping/" target="_blank" rel="noopener"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="https://techteamseolvit-cell.github.io/CisnerosConstruction/" target="_blank" rel="noopener" style="background-image:url(index-img/CisnerosConstruction.jpg)" aria-label="Open the Cisneros Construction Inc. site"></a><div class="b"><h2>Cisneros Construction Inc.</h2><span>South Boston, Brookline &amp; Weston, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://www.cisnerosconstruction.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="https://techteamseolvit-cell.github.io/CisnerosConstruction/" target="_blank" rel="noopener"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/" target="_blank" rel="noopener" style="background-image:url(index-img/DelarosaDeckSidingFence.jpg)" aria-label="Open the De La Rosa Deck, Siding &amp; Fence site"></a><div class="b"><h2>De La Rosa Deck, Siding &amp; Fence</h2><span>Salem &amp; North Shore, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://delarosadecksidingfence.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="https://techteamseolvit-cell.github.io/DelarosaDeckSidingFence/" target="_blank" rel="noopener"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="https://techteamseolvit-cell.github.io/DMartinezLandscaping/" target="_blank" rel="noopener" style="background-image:url(index-img/DMartinezLandscaping.jpg)" aria-label="Open the D Martinez Landscaping site"></a><div class="b"><h2>D Martinez Landscaping</h2><span>Billerica &amp; Merrimack Valley, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://dmartinezlandscaping.com/" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="https://techteamseolvit-cell.github.io/DMartinezLandscaping/" target="_blank" rel="noopener"><small>Después</small>Nueva web →</a></div></div></article>
+  <article class="c"><a class="im" href="https://techteamseolvit-cell.github.io/Brayanfinish/" target="_blank" rel="noopener" style="background-image:url(index-img/Brayanfinish.jpg)" aria-label="Open the Brayan’s Finish site"></a><div class="b"><h2>Brayan’s Finish</h2><span>Brockton, MA</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="https://github.com/techteamseolvit-cell/Brayanfinish" target="_blank" rel="noopener"><small>Código</small>Repositorio ↗</a><a class="after" href="https://techteamseolvit-cell.github.io/Brayanfinish/" target="_blank" rel="noopener"><small>Después</small>Nueva web →</a></div></div></article>
 </div>
 </body>
 </html>
