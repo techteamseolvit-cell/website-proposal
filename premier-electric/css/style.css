@@ -562,3 +562,11 @@ a.ribbon .icon{width:.8rem;height:.8rem;flex:none}
 .lights .bento .tile{grid-column:auto;grid-row:auto;min-height:0}
 .lights .lights-foot{margin-top:1.4rem}
 @media(max-width:1020px){.lights{min-height:0;display:block}.lights .section-head .lead{display:block}.lights .bento{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}}
+
+/* gallery off-state: dim the photos themselves (no veil, no hover effect) */
+.js .lights .veil{display:none}
+.lights .tile img{transition-property:transform,filter;transition-duration:.9s,.6s;transition-timing-function:var(--ease)}
+.js .lights:not(.on) .tile img{filter:brightness(.16) saturate(.55);transform:none}
+.js .lights:not(.on) .tile{cursor:default}
+.js .lights:not(.on) .tile:hover img{transform:none}
+.js .lights:not(.on) .tile::after,.js .lights:not(.on) .tile .cap{display:none}
