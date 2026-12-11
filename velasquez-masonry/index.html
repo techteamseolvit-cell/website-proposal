@@ -3,221 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Velasquez Masonry &amp; Construction | Marlborough, MA | Design Proposal</title>
-<meta name="description" content="Family-owned masonry in Marlborough, MA. Chimneys, driveways, patios, retaining walls, stone stairs and walkways. Three-year warranty. Free estimates.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#1b1a18;--ink2:#2a2825;--sand:#f1ebe1;--paper:#faf7f2;--copper:#b8692e;--copper2:#d98a4c;--mute:#6f6a62;--r:18px;
---serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1180px,92%);margin-inline:auto}
-.ribbon{background:var(--ink);color:#cfc8bb;font-size:.78rem;text-align:center;padding:.5rem 1rem;letter-spacing:.04em}
-.ribbon b{color:var(--copper2)}
-/* nav */
-nav{position:sticky;top:0;z-index:50;transition:transform .3s var(--e),opacity .3s var(--e),background-color .3s var(--e),color .3s var(--e),box-shadow .3s var(--e),border-color .3s var(--e),width .3s var(--e);background:rgba(250,247,242,.0)}
-nav.solid{background:rgba(250,247,242,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.07)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
-.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:700;font-size:1.1rem}
-.brand img{height:44px;width:auto;filter:invert(1) brightness(.2)}
-.links{display:flex;gap:1.8rem;font-size:.92rem;font-weight:500}
-.links a{position:relative;color:var(--ink2)}
-.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--copper);transition:transform .3s var(--e),opacity .3s var(--e),background-color .3s var(--e),color .3s var(--e),box-shadow .3s var(--e),border-color .3s var(--e),width .3s var(--e)}
-.links a:hover::after{width:100%}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;background:var(--copper);color:#fff;transition:transform .25s var(--e),opacity .25s var(--e),background-color .25s var(--e),color .25s var(--e),box-shadow .25s var(--e),border-color .25s var(--e),width .25s var(--e);border:0;cursor:pointer}
-.btn:hover{background:var(--copper2);transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(184,105,46,.6)}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
-.btn.ghost:hover{background:#fff;color:var(--ink)}
-.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
-/* hero */
-.hero{position:relative;min-height:92vh;margin-top:-78px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
-.hero .bg{position:absolute;inset:-8% 0 -8% 0;background:url(img/home-hero-velasquez-masonry-and-construction-1920w.jpeg) center/cover;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,.55) 0%,rgba(20,18,15,.25) 35%,rgba(20,18,15,.88) 100%)}
-.hero .wrap{position:relative;z-index:2;padding:9rem 0 4.5rem}
-.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper2);font-weight:600;margin-bottom:1rem}
-h1,h2,h3{font-family:var(--serif);line-height:1.08;letter-spacing:-.01em}
-h1{font-size:clamp(2.6rem,7vw,5.6rem);max-width:15ch;font-weight:700}
-h1 em{font-style:normal;color:var(--copper2)}
-.hero p.lead{max-width:52ch;margin:1.4rem 0 2rem;font-size:1.12rem;color:#e6dfd2}
-.hero .cta{display:flex;gap:.9rem;flex-wrap:wrap}
-.badges{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.2)}
-.badges div{font-size:.88rem;color:#d8d0c2}
-.badges strong{display:block;font-family:var(--serif);font-size:1.7rem;color:#fff}
-/* marquee */
-.marq{background:var(--copper);color:#fff;overflow:hidden;white-space:nowrap;padding:.9rem 0;font-family:var(--serif);font-size:1.15rem}
-.marq div{display:inline-block;animation:m 32s linear infinite}
-.marq span{margin:0 1.6rem}
-@keyframes m{to{transform:translateX(-50%)}}
-section{padding:6rem 0}
-.sec-head{max-width:640px;margin-bottom:3rem}
-.sec-head h2{font-size:clamp(2rem,4.4vw,3.3rem)}
-.sec-head p{color:var(--mute);margin-top:1rem}
-/* services */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.card{background:#fff;border-radius:var(--r);padding:2rem;border:1px solid rgba(0,0,0,.06);transition:transform .35s var(--e),opacity .35s var(--e),background-color .35s var(--e),color .35s var(--e),box-shadow .35s var(--e),border-color .35s var(--e),width .35s var(--e);position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--copper);transition:transform .4s var(--e),opacity .4s var(--e),background-color .4s var(--e),color .4s var(--e),box-shadow .4s var(--e),border-color .4s var(--e),width .4s var(--e)}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -22px rgba(0,0,0,.35)}
-.card:hover::before{width:100%}
-.card .n{font-family:var(--serif);font-size:.95rem;color:var(--copper);font-weight:700}
-.card h3{font-size:1.45rem;margin:.6rem 0 .6rem}
-.card p{color:var(--mute);font-size:1rem}
-/* split */
-.split{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
-.frame{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.4}
-.frame img{width:100%;height:112%;object-fit:cover;will-change:transform}
-.frame .tag{position:absolute;left:1rem;bottom:1rem;background:rgba(27,26,24,.8);backdrop-filter:blur(6px);color:#fff;padding:.7rem 1rem;border-radius:12px;font-size:.85rem}
-.checks{list-style:none;padding:0;margin:1.6rem 0 2rem;display:grid;gap:.8rem}
-.checks li{display:flex;gap:.8rem;align-items:flex-start;font-weight:500}
-.checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--copper);color:#fff;display:grid;place-items:center;font-size:.8rem;margin-top:2px}
-/* dark band */
-.dark{background:var(--ink);color:#fff}
-.dark .sec-head p{color:#b9b2a5}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
-.stats div{padding:2rem 1rem;border-radius:var(--r);background:var(--ink2)}
-.stats strong{font-family:var(--serif);font-size:3rem;color:var(--copper2);display:block}
-.stats span{color:#b9b2a5;font-size:.9rem}
-/* areas */
-.chips{display:flex;flex-wrap:wrap;gap:.6rem}
-.chips span{padding:.55rem 1.1rem;border-radius:999px;background:var(--sand);font-size:.9rem;font-weight:500}
-/* contact */
-.contact{background:var(--sand)}
-.cbox{display:grid;grid-template-columns:1fr 1fr;gap:3rem;background:#fff;border-radius:28px;padding:3rem;box-shadow:0 30px 60px -40px rgba(0,0,0,.4)}
-form{display:grid;gap:.9rem}
-input,select,textarea{font:inherit;padding:.9rem 1rem;border-radius:12px;border:1.5px solid #ddd5c8;background:var(--paper);width:100%}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--copper)}
-.phone{font-family:var(--serif);font-size:2.2rem;display:block;margin:.6rem 0}
-footer{background:var(--ink);color:#a8a195;padding:2.5rem 0;font-size:.88rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.float{position:fixed;right:1rem;bottom:1rem;z-index:60;display:none}
-/* reveal */
-.rv{opacity:0;filter:blur(4px);transform:translateY(12px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none;filter:blur(0)}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-@media(max-width:900px){
-.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;padding:1.2rem 4%;gap:1rem;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
-.links.open{display:flex}.burger{display:block}.nav .btn{display:none}
-.grid,.split,.cbox{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
-.split{gap:2rem}.cbox{padding:1.6rem}section{padding:4rem 0}.float{display:block}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
-
-h1,h2,h3{text-wrap:balance}
-p,li{text-wrap:pretty}
-.stats strong,.strip strong,.nums strong,.ph,.phone{font-variant-numeric:tabular-nums}
-.btn{transition:transform .25s var(--e),background-color .25s var(--e),color .25s var(--e),box-shadow .25s var(--e),border-color .25s var(--e),scale .15s var(--e)}
-.btn:active{scale:.96}
-section .eyebrow{color:#9a5220}.dark .eyebrow{color:var(--copper2)}
-nav:not(.solid) .brand,nav:not(.solid) .links a{color:#fff}
-nav:not(.solid) .brand img{filter:brightness(0) invert(1)}
-nav:not(.solid) .burger{color:#fff}
-h1 em{color:#f3a766;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-@media(max-width:900px){nav:not(.solid) .links a{color:var(--ink)}}
-</style>
+<title>Masonry Contractor in Marlborough, MA | Velasquez Masonry</title>
+<meta name="description" content="Family-owned masonry contractor in Marlborough, MA. Chimney repair, driveways, patios, retaining walls, stone stairs and walkways across MetroWest and Worcester County. Free estimates.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website"><meta property="og:title" content="Masonry Contractor in Marlborough, MA | Velasquez Masonry"><meta property="og:description" content="Family-owned masonry contractor in Marlborough, MA. Chimney repair, driveways, patios, retaining walls, stone stairs and walkways across MetroWest and Worcester County. Free estimates."><meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Velasquez Masonry and Construction", "telephone": "+15089055859", "areaServed": [{"@type": "City", "name": "Marlborough"}, {"@type": "City", "name": "Hudson"}, {"@type": "City", "name": "Barre"}, {"@type": "City", "name": "Westminster"}, {"@type": "City", "name": "Berlin"}, {"@type": "City", "name": "Bolton"}, {"@type": "City", "name": "Cohasset"}], "address": {"@type": "PostalAddress", "addressLocality": "Marlborough", "addressRegion": "MA", "addressCountry": "US"}, "email": "velasquezconstruccion78@gmail.com", "sameAs": ["https://www.facebook.com/1035161623024390"]}</script>
 </head>
-<body>
-<div class="ribbon">Website redesign proposal by <b>SEOLVIT</b>. Concept preview, not the live site</div>
-<nav id="nav"><div class="wrap nav">
-  <a class="brand" href="#top"><img src="img/Velasquez-Logo-Transparent-f044139e-1920w.png" alt="Velasquez Masonry logo"><span>Velasquez Masonry</span></a>
-  <div class="links" id="links"><a href="#services">Services</a><a href="#about">About</a><a href="#areas">Areas</a><a href="#contact">Contact</a></div>
-  <a class="btn" href="#contact">Free Estimate</a>
-  <button class="burger" id="burger" aria-label="Menu">☰</button>
-</div></nav>
+<body class="v-velasquez-masonry">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon">Website redesign proposal by <b>SEOLVIT</b>, concept preview, not the live site</div>
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="./" aria-label="Velasquez Masonry and Construction home"><img src="img/Velasquez-Logo-Transparent-f044139e-1920w.png" alt="Velasquez Masonry and Construction logo"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+  <ul class="menu" id="menu">
+    <li><a href="./" aria-current="page">Home</a></li>
+    <li><a href="about-us/">About Us</a></li>
+    <li class="has-dd"><a href="#" aria-haspopup="true" aria-expanded="false">Services <i class="caret"></i></a><ul class="dd"><li><a href="services/chimney-services/">Chimney Services</a></li><li><a href="services/driveways/">Driveways</a></li><li><a href="services/patios/">Patios</a></li><li><a href="services/retaining-walls/">Retaining Walls</a></li><li><a href="services/stone-stairs/">Stone Stairs</a></li><li><a href="services/walkways/">Walkways</a></li></ul></li>
+    <li><a href="projects/">Projects</a></li>
+    <li><a href="contact-us/">Contact Us</a></li>
+  </ul>
+  <div class="nav-r"><a class="navphone tn" href="tel:5089055859"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>(508) 905-5859</a>
+  <a class="btn" href="contact-us/">Free Estimate</a></div>
+</div></header>
+<section class="hero" style="padding:0"><div class="bg" style="background-image:url(img/home-hero-velasquez-masonry-and-construction-1920w.jpeg)" role="img" aria-label=""></div>
+  <div class="wrap"><span class="eyebrow rv">Family-owned · MetroWest &amp; Worcester County</span><br><h1 class="rv d1">Masonry &amp; Hardscaping in <em>Marlborough, MA</em></h1><p class="lead rv d2">Stonework built to outlast New England winters: chimneys, driveways, patios, retaining walls, stairs and walkways, with the owner on every job site.</p><div class="cta rv d3"><a class="btn" href="contact-us/">Get My Free Estimate</a><a class="btn ghost tn" href="tel:5089055859">Call (508) 905-5859</a></div></div></section><div class="marq" aria-hidden="true"><div><span>Chimney Services</span><span aria-hidden='true'>✦</span><span>Driveways</span><span aria-hidden='true'>✦</span><span>Patios</span><span aria-hidden='true'>✦</span><span>Retaining Walls</span><span aria-hidden='true'>✦</span><span>Stone Stairs</span><span aria-hidden='true'>✦</span><span>Walkways</span><span aria-hidden='true'>✦</span><span>Chimney Services</span><span aria-hidden='true'>✦</span><span>Driveways</span><span aria-hidden='true'>✦</span><span>Patios</span><span aria-hidden='true'>✦</span><span>Retaining Walls</span><span aria-hidden='true'>✦</span><span>Stone Stairs</span><span aria-hidden='true'>✦</span><span>Walkways</span><span aria-hidden='true'>✦</span><span>Chimney Services</span><span aria-hidden='true'>✦</span><span>Driveways</span><span aria-hidden='true'>✦</span><span>Patios</span><span aria-hidden='true'>✦</span><span>Retaining Walls</span><span aria-hidden='true'>✦</span><span>Stone Stairs</span><span aria-hidden='true'>✦</span><span>Walkways</span><span aria-hidden='true'>✦</span><span>Chimney Services</span><span aria-hidden='true'>✦</span><span>Driveways</span><span aria-hidden='true'>✦</span><span>Patios</span><span aria-hidden='true'>✦</span><span>Retaining Walls</span><span aria-hidden='true'>✦</span><span>Stone Stairs</span><span aria-hidden='true'>✦</span><span>Walkways</span><span aria-hidden='true'>✦</span></div></div>
+<main id="main">
 
-<header class="hero" id="top">
-  <div class="bg" id="herobg"></div>
-  <div class="wrap">
-    <span class="eyebrow rv">Marlborough, MA · Family-owned</span>
-    <h1 class="rv d1">Stonework built to <em>outlast</em> New England winters.</h1>
-    <p class="lead rv d2">Chimneys, driveways, patios, retaining walls and stairs for MetroWest and Worcester County, with the owner on every job site.</p>
-    <div class="cta rv d3"><a class="btn" href="#contact">Request a Free Estimate</a><a class="btn ghost" href="tel:5089055859">Call (508) 905-5859</a></div>
-    <div class="badges rv d3">
-      <div><strong>3-Year</strong>warranty on new installs</div>
-      <div><strong>Free</strong>estimates, always</div>
-      <div><strong>EN · ES · PT</strong>we speak your language</div>
-    </div>
-  </div>
-</header>
-
-<div class="marq"><div id="mq"></div></div>
-
-<section id="services"><div class="wrap">
-  <div class="sec-head rv"><span class="eyebrow">What we build</span><h2>Masonry &amp; hardscaping, done properly.</h2><p>From structural repairs to complete outdoor makeovers: durable, attractive work for homes and businesses.</p></div>
-  <div class="grid">
-    <article class="card rv"><span class="n">01</span><h3>Chimney Services</h3><p>Repairs, rebuilds, repointing and crown restoration to protect structural integrity and prevent water damage.</p></article>
-    <article class="card rv d1"><span class="n">02</span><h3>Driveways</h3><p>Natural stone, cobblestone, pavers or concrete: entryways that handle heavy use and New England weather.</p></article>
-    <article class="card rv d2"><span class="n">03</span><h3>Patios</h3><p>Custom concrete, paver and stone patios: functional outdoor living spaces made with precise construction.</p></article>
-    <article class="card rv"><span class="n">04</span><h3>Retaining Walls</h3><p>Erosion control and grade management with careful stone selection and professional installation.</p></article>
-    <article class="card rv d1"><span class="n">05</span><h3>Stone Stairs</h3><p>Staircases that blend safety and aesthetics, with seamless transitions between elevations.</p></article>
-    <article class="card rv d2"><span class="n">06</span><h3>Walkways</h3><p>Natural stone, brick or paver pathways that connect your outdoor spaces beautifully.</p></article>
-  </div>
+<div class="strip"><div class="wrap"><div><strong>3-Year</strong><span>warranty on new installations</span></div><div><strong>Free</strong><span>estimates, always</span></div><div><strong>EN · ES · PT</strong><span>we speak your language</span></div><div><strong>Owner</strong><span>on every job site</span></div></div></div>
+<section><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Our services</span><h2>Masonry &amp; hardscaping services in Marlborough, MA</h2><p>From structural chimney repairs to complete outdoor makeovers, we build durable, attractive stonework for homes and businesses in MetroWest and Worcester County.</p></div>
+  <div class="grid g-tiles"><a class="card rv d0" href="services/chimney-services/"><div class="im"><img src="img/svc-chimney-a.webp" alt="Red-brick chimney with repointed joints on a suburban house" loading="lazy"></div><div class="b"><h3>Chimney Services</h3><p>Repairs, rebuilds, repointing and crown restoration to protect your chimney and prevent water damage.</p><span class="more">Learn more</span></div></a><a class="card rv d1" href="services/driveways/"><div class="im"><img src="img/svc-driveway-stone-a.webp" alt="Paver driveway with a cobblestone border in front of a suburban house" loading="lazy"></div><div class="b"><h3>Driveways</h3><p>Natural stone, cobblestone, pavers or concrete driveways that handle heavy use and New England weather.</p><span class="more">Learn more</span></div></a><a class="card rv d2" href="services/patios/"><div class="im"><img src="img/svc-patio-a.webp" alt="Backyard paver patio with a low stone wall" loading="lazy"></div><div class="b"><h3>Patios</h3><p>Custom concrete, paver and stone patios: functional outdoor living spaces built with precise construction.</p><span class="more">Learn more</span></div></a><a class="card rv d0" href="services/retaining-walls/"><div class="im"><img src="img/home-hero-velasquez-masonry-and-construction-1920w.jpeg" alt="Granite steps beside a fieldstone retaining wall and planted bed, built by Velasquez Masonry" loading="lazy"></div><div class="b"><h3>Retaining Walls</h3><p>Erosion control and grade management with careful stone selection and professional installation.</p><span class="more">Learn more</span></div></a><a class="card rv d1" href="services/stone-stairs/"><div class="im"><img src="img/home-content-02-velasquez-masonry-and-construction-661w.jpg" alt="Granite steps with stone veneer risers and a paver walkway" loading="lazy"></div><div class="b"><h3>Stone Stairs</h3><p>Staircases that blend safety and aesthetics, with seamless transitions between elevations.</p><span class="more">Learn more</span></div></a><a class="card rv d2" href="services/walkways/"><div class="im"><img src="img/video-02-1920w.jpeg" alt="Stone wall and pillar with a cobblestone walkway beside a staircase" loading="lazy"></div><div class="b"><h3>Walkways</h3><p>Natural stone, brick or paver pathways that connect your outdoor spaces beautifully.</p><span class="more">Learn more</span></div></a></div>
 </div></section>
-
-<section id="about" style="background:var(--sand)"><div class="wrap split">
-  <div class="frame rv"><img id="parimg" src="img/video-01-velasquez-masonry-and-construction-1920w.jpeg" alt="Stone staircase and retaining wall built by Velasquez Masonry" loading="lazy"><div class="tag">Fieldstone retaining wall</div></div>
-  <div class="rv d1">
-    <span class="eyebrow">About us</span>
-    <h2 style="font-size:clamp(2rem,4vw,3rem)">Craftsmanship that stands the test of time.</h2>
-    <p style="margin-top:1rem;color:var(--mute)">Velasquez Masonry and Construction LLC brings years of dedicated experience to every project across MetroWest and Worcester County. Every job gets the personal attention of the owner, who stays on site to keep quality high, with clear communication from start to finish.</p>
-    <ul class="checks"><li>Local, family-owned business</li><li>Owner on every job site</li><li>Three-year warranty on new installations</li><li>English, Spanish and Portuguese spoken</li></ul>
-    <a class="btn" href="#contact">Get your free estimate</a>
-  </div>
+<section class="alt"><div class="wrap split">
+  <div class="frame rv"><img src="img/home-content-02-velasquez-masonry-and-construction-661w.jpg" alt="Granite steps with stone veneer risers and a paver walkway" loading="lazy"><div class="tag">Granite steps &amp; paver walkway</div></div>
+  <div class="rv d1"><span class="eyebrow">About us</span><h2>Craftsmanship that stands the test of time.</h2><p class="prose" style="color:var(--mute);margin-top:1rem">Velasquez Masonry and Construction LLC brings years of dedicated experience to every project across MetroWest and Worcester County. The owner stays on site to keep quality high, with clear communication from start to finish.</p>
+    <ul class="checks"><li>Local, family-owned business</li><li>Owner on every job site</li><li>Three-year warranty on new installations</li><li>English, Spanish and Portuguese spoken</li></ul><a class="btn" href="about-us/">More about Velasquez Masonry</a></div>
 </div></section>
-
-<section class="dark"><div class="wrap">
-  <div class="sec-head rv"><span class="eyebrow">Why homeowners choose us</span><h2>Detail-oriented masons. Honest work.</h2></div>
-  <div class="stats">
-    <div class="rv"><strong data-n="3">0</strong><span>year warranty</span></div>
-    <div class="rv d1"><strong data-n="6">0</strong><span>core masonry services</span></div>
-    <div class="rv d2"><strong data-n="3">0</strong><span>languages spoken</span></div>
-    <div class="rv d3"><strong data-n="100" data-s="%">0</strong><span>free estimates</span></div>
-  </div>
+<section class="dark st-dark"><div class="wrap"><div class="head rv"><span class="eyebrow">Why choose us</span><h2>Detail-oriented masons. Honest work.</h2></div><div class="stats"><div class="rv d0"><strong data-n="3" data-s="" >3</strong><span>year warranty on new installs</span></div><div class="rv d1"><strong data-n="6" data-s="" >6</strong><span>core masonry services</span></div><div class="rv d2"><strong data-n="3" data-s="" >3</strong><span>languages spoken</span></div><div class="rv d3"><strong data-n="100" data-s="%" >100%</strong><span>free estimates</span></div></div></div></section>
+<section><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Recent projects</span><h2>Work we’re proud of in Marlborough and beyond</h2></div>
+  <div class="gal g-feature"><figure class="rv d0"><img src="img/svc-chimney-b.webp" alt="Chimney crown and repointed brick with a trowel" loading="lazy"><figcaption>Chimney repointing</figcaption></figure><figure class="rv d1"><img src="img/svc-driveway-stone-b.webp" alt="Cobblestone driveway border with sand swept into the joints" loading="lazy"><figcaption>Driveway edge detail</figcaption></figure><figure class="rv d2"><img src="img/svc-patio-b.webp" alt="Pavers being laid on a gravel base with a level and mallet" loading="lazy"><figcaption>Patio installation</figcaption></figure><figure class="rv d0"><img src="img/home-hero-velasquez-masonry-and-construction-1920w.jpeg" alt="Granite steps beside a fieldstone retaining wall and planted bed, built by Velasquez Masonry" loading="lazy"><figcaption>Granite steps and fieldstone retaining wall</figcaption></figure></div>
+  <p class="more-row"><a class="btn dark" href="projects/">See all projects</a></p>
 </div></section>
-
-<section id="areas"><div class="wrap">
-  <div class="sec-head rv"><span class="eyebrow">Service area</span><h2>Serving MetroWest &amp; Worcester County.</h2></div>
+<section class="tint"><div class="wrap"><div class="head rv"><span class="eyebrow">How it works</span><h2>A simple, transparent process</h2></div><div class="steps s-big"><div class="step rv d0"><h3>Free estimate</h3><p>Tell us about your project and we visit the property to scope it.</p></div><div class="step rv d1"><h3>Clear quote</h3><p>You get a written plan and price before any work starts.</p></div><div class="step rv d2"><h3>Expert build</h3><p>Skilled masons and the owner on site, start to finish.</p></div><div class="step rv d3"><h3>Final walkthrough</h3><p>We clean up and make sure you are happy with the result.</p></div></div></div></section>
+<section class="alt"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Service area</span><h2>Serving MetroWest &amp; Worcester County</h2><p>We work in Marlborough, MA and nearby communities.</p></div>
   <div class="chips rv"><span>Marlborough</span><span>Hudson</span><span>Barre</span><span>Westminster</span><span>Berlin</span><span>Bolton</span><span>Cohasset</span></div>
 </div></section>
-
-<section class="contact" id="contact"><div class="wrap"><div class="cbox rv">
-  <div>
-    <span class="eyebrow">Free estimate</span>
-    <h2 style="font-size:clamp(2rem,4vw,3rem)">Tell us about your project.</h2>
-    <p style="color:var(--mute);margin-top:1rem">We’ll get back to you as soon as possible.</p>
-    <a class="phone" href="tel:5089055859">(508) 905-5859</a>
-    <p style="color:var(--mute)">Marlborough, MA</p>
-  </div>
-  <form onsubmit="event.preventDefault();this.innerHTML='<h3>Thank you!</h3><p>This is a design preview. The form is not connected yet.</p>'">
-    <input placeholder="Name" required><input placeholder="Phone" type="tel" required><input placeholder="Email" type="email">
-    <select><option>Chimney</option><option>Driveway</option><option>Patio</option><option>Retaining wall</option><option>Stone stairs</option><option>Walkway</option></select>
-    <textarea rows="3" placeholder="Describe your project"></textarea>
-    <button class="btn" type="submit">Request Estimate</button>
-  </form>
+<section class="cta-stripe"><div class="wrap"><div class="band rv">
+  <div><span class="eyebrow">Free Estimate</span><h2>Ready to start your project in Marlborough?</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div>
+  <div><a class="ph tn" href="tel:5089055859">(508) 905-5859</a><div class="cta" style="margin-top:1rem"><a class="btn" href="contact-us/">Get My Free Estimate</a></div></div>
 </div></div></section>
-
-<footer><div class="wrap"><span>© Velasquez Masonry and Construction LLC · Marlborough, MA</span><span>Design concept by SEOLVIT</span></div></footer>
-<a class="btn float" href="tel:5089055859">📞 Call now</a>
-
-<script>
-const $=s=>document.querySelector(s);
-$('#mq').innerHTML=('<span>Chimneys</span><span>✦</span><span>Driveways</span><span>✦</span><span>Patios</span><span>✦</span><span>Retaining Walls</span><span>✦</span><span>Stone Stairs</span><span>✦</span><span>Walkways</span><span>✦</span>').repeat(4);
-$('#burger').onclick=()=>$('#links').classList.toggle('open');
-document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-addEventListener('scroll',()=>{
-  $('#nav').classList.toggle('solid',scrollY>40);
-  if(reduce)return;
-  $('#herobg').style.transform=`translateY(${scrollY*.18}px)`;
-  const f=$('#parimg').parentElement.getBoundingClientRect();
-  if(f.top<innerHeight&&f.bottom>0)$('#parimg').style.transform=`translateY(${-(f.top/innerHeight)*40}px)`;
-},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
-  const n=e.target.querySelector('[data-n]');if(n){const t=+n.dataset.n,s=n.dataset.s||'';let i=0;const st=()=>{i+=Math.max(1,t/40);n.textContent=Math.min(t,Math.round(i))+s;if(i<t)requestAnimationFrame(st)};st()}}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script>
+</main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="flogo" href="./"><img src="img/Velasquez-Logo-Transparent-f044139e-1920w.png" alt="Velasquez Masonry and Construction logo"></a><p>Family-owned masonry contractor in Marlborough, MA. Chimneys, driveways, patios, retaining walls, stone stairs and walkways across MetroWest and Worcester County.</p></div>
+    <div><h2>Services</h2><ul><li><a href="services/chimney-services/">Chimney Services</a></li><li><a href="services/driveways/">Driveways</a></li><li><a href="services/patios/">Patios</a></li><li><a href="services/retaining-walls/">Retaining Walls</a></li><li><a href="services/stone-stairs/">Stone Stairs</a></li><li><a href="services/walkways/">Walkways</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="./">Home</a></li><li><a href="about-us/">About Us</a></li><li><a href="projects/">Projects</a></li><li><a href="contact-us/">Contact Us</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li>Marlborough, MA</li><li><a class="tn" href="tel:5089055859">(508) 905-5859</a></li><li><a href="mailto:velasquezconstruccion78@gmail.com">velasquezconstruccion78@gmail.com</a></li><li><a href="https://www.facebook.com/1035161623024390" rel="noopener">Facebook ↗</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© Velasquez Masonry and Construction · Marlborough, MA</span><span>Design concept by SEOLVIT</span></div>
+</div></footer>
+<div class="mbar"><a class="mb-call" href="tel:5089055859"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a><a class="mb-cta" href="contact-us/">Free Estimate</a></div>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged photo"><img alt=""></div>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

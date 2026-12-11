@@ -21,7 +21,7 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 | Premier Electric LLC (Oklahoma City) — cliente aparte, sitio nuevo de 7 páginas | LISTO (`premier-electric/`, logo/colores/fotos del cliente; reseñas y redes son placeholders) |
 | Acevedos Masonry (Lowell) | acevedosmasonryco.com | PENDIENTE, el sitio no carga desde el entorno |
 | Quinonez Landscaping (Worcester) | quinonezllc.com | PENDIENTE, no carga |
-| Eduardo's Construction & Paving (Lynn) | eduardosconstructionandpaving.com | PENDIENTE, no carga |
+| Eduardo's Construction & Paving (Lynn) | eduardosconstructionandpaving.com | HECHO (ronda 5) |
 | Ramirez Masonry (Lynn) | ramirezmasonrypro.com | PENDIENTE, 502 |
 | Marin Home Pro (Framingham) | marinhomepro.com | PENDIENTE, Cloudflare 403 |
 | Castro's Construction Masonry (Lowell) | castrosgeneralconstructioninc.com | PENDIENTE, "Website not found" |
@@ -29,10 +29,14 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 Los datos de contacto y redes de cada uno están en la hoja (pedir el enlace a la usuaria).
 
 ## Estructura del repositorio (un solo repo, una carpeta por empresa)
-- `index.html`: portada con tarjetas de las 9 propuestas (3 "Listo", 6 "Pendiente").
-- `<empresa>/index.html` + `<empresa>/img/`: HTML/CSS/JS estático autocontenido, cada propuesta con su paleta y tipografía propias.
-- Rama de trabajo: `claude/laughing-pascal-3bl0wj`. No crear PR salvo que la usuaria lo pida.
-- Cada propuesta lleva una cinta "concept preview by SEOLVIT" y el formulario aún no envía nada.
+- `index.html`: portada con tarjetas. Las "Listo" tienen botones **Antes** (sitio anterior) y **Después** (nueva propuesta).
+- Cada empresa es un **sitio multipágina** con la MISMA estructura: `index.html` (Home), `about-us/`, `projects/`, `contact-us/` y `services/<servicio>/` (una página por servicio). El menú es Home, About Us, Services (desplegable con `#`, sin página propia), Projects, Contact Us.
+- SEO por página: title y meta description únicos, un solo H1 con servicio + localidad, jerarquía H2/H3, breadcrumbs, alt en imágenes, JSON-LD (LocalBusiness, Service, FAQPage). `NOINDEX = True` en `_build/build.py` (propuestas no indexables; ponerlo en False al publicar de verdad).
+- **Cada web tiene identidad propia, basada en su logo**: Velasquez = ladrillo/carbón, tipografía ancha y cortes diagonales; Chavez = turquesa sobre negro, techo/blueprint y servicios en filas numeradas; Cabral = taller/póster, bordes duros, amarillo de cinta métrica. El estilo propio vive en `_build/theme_<empresa>.css` y la paleta/fuentes en `data_<empresa>.py`. Nolasco (otro repo) es la referencia de calidad, pero no deben parecerse entre sí.
+- Heros de About Us / Projects / Contact Us: si existe `<empresa>/img/hero-about.jpg|png|webp`, `hero-projects.*` o `hero-contact.*`, se usan automáticamente (título centrado sobre el espacio libre). Los prompts para generarlas están en `PROMPTS-IMAGENES.md`. Se crean fuera y la usuaria las pasa por el chat.
+- **Todo se genera** con `python3 _build/build.py` desde `_build/`: `site.css`/`site.js` (estructura común), `data_<empresa>.py` (contenido, paleta, fuentes, servicios, fotos). NO editar a mano los HTML generados: cambiar los datos y volver a ejecutar.
+- Cada página lleva una cinta "concept preview by SEOLVIT" con enlace "View previous website" y el formulario aún no envía nada.
+- Rama de trabajo de la última sesión: `claude/stoic-goodall-nsqbc7` (la anterior fue `claude/laughing-pascal-3bl0wj`). No crear PR salvo que la usuaria lo pida.
 
 ## Publicación
 La usuaria quiere URLs tipo `website-proposal` + nombre de la empresa. GitHub Pages **no** se puede activar desde el entorno (el proxy bloquea la API). La usuaria debe activarlo a mano: Settings → Pages → Deploy from a branch → rama `claude/laughing-pascal-3bl0wj` → `/ (root)`. URL esperada: `https://techteamseolvit-cell.github.io/website-proposal/<carpeta>/`.
@@ -53,3 +57,36 @@ No usar rayas largas (—) ni medias (–) en ningún texto de las páginas (rev
 3. Pedir a la usuaria que active GitHub Pages (o preparar un flujo de GitHub Actions si lo prefiere).
 4. Verificar cada página en escritorio y celular antes de subir.
 5. Los servicios de Cabral fueron deducidos de sus fotos; la usuaria debe confirmarlos.
+6. Las localidades/áreas de servicio de Chavez (Malden, Medford, Chelsea, Revere, Somerville, Boston) y Cabral (Attleboro, Mansfield, Taunton, Easton, Foxborough) son supuestas: contrastar con la hoja y las keywords locales del documento de Google.
+7. Varias páginas de servicio reutilizan fotos de otros servicios (Velasquez solo tiene 4 fotos; Chavez no tiene foto de cocina): pedir fotos específicas.
+
+## Ronda 3 (nuevos sitios)
+- Construidos: quinonez-landscaping (verde/crema, collage redondeado), marin-home-pro (teal/naranja/amarillo del logo, hero con techo), acevedos-masonry (piedra/cobre, sin logo: wordmark de texto). Datos en `_build/data_{quinonez,marin,acevedos}.py`, temas `theme_*.css`.
+- Pendiente: hero-about/projects/contact (9 imágenes generadas por el usuario; poner en `<empresa>/img/hero-*.webp`), Eduardo (solo 3 fotos, sin logo; fotos ya en eduardos-construction/img), Ramirez y Castro (solo enlaces de Google: pedir logo + fotos).
+- `place` en data = texto de zona ("MetroWest") cuando la oficina está en otra ciudad.
+- Por confirmar: teléfono Marin (508-816-2178 vs 929-242-6868), pueblos de servicio de Marin/Acevedos, dirección Acevedos.
+
+## Ronda 4 (variación de diseño)
+- Layout por empresa en `CO["lay"]` (final de cada data_*.py): svc (cards|tiles|bento|zigzag|slider|rows), gal (masonry|grid|feature|strip), proc (steps|line|big), stats (dark|accent|light), cta (box|full|photo|stripe), mob (bar|fab|pill), bg (sv/ab/st/pj/pr/ar → "", alt, dark, tint), about_rev, cta_img. Hero: bg | split | collage | arch | angle.
+- Heroes About/Projects/Contact: texto a la izquierda, imagen anclada a la derecha (zoom 122%), scrim de marca a la izquierda; el tono del texto sale de `_tone()` (zona izquierda-centro).
+- Fuentes: Velasquez Big Shoulders Display + Inter Tight; Chavez Sora + Manrope; Cabral Anton + Barlow; Quinonez Fraunces + DM Sans; Marin Bricolage Grotesque + Nunito Sans; Acevedo's Red Hat Display/Text (rojo original #d41212, negro, blanco).
+- Prompts nuevos (Eduardo, Ramirez, Castro): materiales en el lado DERECHO, dispersos y naturales, centro/izquierda vacío.
+- AnimatedWebs necesita re-autenticación (/mcp) para inspiración.
+
+
+## Ronda 5 (Eduardo's, Ramirez, Castro's) y auditorías
+- 3 webs nuevas: `eduardos-construction` (negro/gris + naranja #FF5B14, Fjalla One + Source Sans 3, sin logo, wordmark de texto), `ramirez-masonry` (rojo #C8102E, negro, dorado #F2C200; Alfa Slab One + Yellowtail; CTA con la troca del cliente `cta="truck"`, imágenes `cta-truck.webp` y `cta-truck-m.webp`), `castros-construction` (terracota #C9743F, marrón, crema; Cormorant Garamond + Jost; hero split con máscara de casa del logo).
+- Cada una usa `hero-about/projects/contact.webp` (generadas por el usuario) y 3 fondos `bg-*.webp` aplicados en CSS como texturas de sección (ver theme_*.css).
+- Las URLs de `--cta-img` / `--cta-img-m` ahora se definen en `assets/site.css` (`:root{--cta-img:url(../img/...)}`); en inline style no resolvían.
+- Teléfonos: Ramirez 978-648-1986 (camión + hoja de leads); Castro's 978-608-6741; Eduardo's 781-513-5260. Las webs originales de Ramirez y Castro no cargan; los servicios salen del rotulado del camión y de las fotos. Pendiente confirmar con los clientes.
+- Auditorías (scratchpad): layout/padding (`audit.js`) y contraste por muestreo de píxeles (`contrast.js`, WCAG AA 4.5:1 texto normal / 3:1 grande). Falsos positivos conocidos: texto con `background-clip:text` (Chavez em), pegatina rotada (Cabral "Since 2016"), imágenes lazy sin cargar (Ramirez figcaption).
+
+## Ronda 6 (feedback del cliente, aplicado a las 9 webs)
+- Ribbon: quitado el enlace "View previous website"; queda el aviso de propuesta/no sitio en vivo. El índice raíz mantiene Antes/Después (uso interno).
+- Carruseles (`.g-slider`, `.g-strip`): sin scrollbar; JS añade flechas + puntos (site.js). Tarjetas Quinonez a igual altura.
+- Galerías sin tarjeta huérfana: `gal_items()` en build.py (feature = múltiplos de 4, grid = múltiplos de 3 o 4 col `.c4`); botón "See all projects" centrado (`.more-row`).
+- Fondos vecinos distintos: `pick_bg`/`faq_bg`/`areas_bg` en build.py; FAQ ≠ proceso ≠ service area; el último bloque antes del footer nunca es dark. Auditoría: scratchpad `adj.js`.
+- `.cta-box` ahora con fondo claro y padding arriba/abajo (no choca con sección oscura previa).
+- Quinonez: footer con imagen (`footer_img` → `--footer-img`) + degradado verde, sin esquinas redondeadas; strip en verde oscuro (contraste).
+- Velasquez: strip bajo el marquee = fondo blanco + tarjetas grises sueltas (sin líneas superiores).
+- Datos verificados contra la hoja "PROPOSAL WEBSITES | SEOLVIT": ciudades y teléfonos coinciden en las 9 webs (Marin 508-816-2178 es el correcto).
