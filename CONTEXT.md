@@ -44,6 +44,9 @@ Skills de diseño, movimiento, CSS animations y tipografía: transiciones con pr
 Dominios permitidos: los 9 de arriba, `www.` de Velasquez y Chavez, `cdn.hibuwebsites.com`, `le-cdn.hibuwebsites.com`, `static.wixstatic.com`.
 Los conectores MCP (AnimatedWebs, 8B, CellCog, Canva, Figma, etc.) fallaron con 403 por la red. Solución acordada: en Edit del entorno poner Network access en Full y abrir sesión nueva; autorizar conectores en https://claude.ai/customize/connectors. **Si una herramienta falla o falta, avisar siempre a la usuaria con el motivo y el paso para arreglarlo.**
 
+## Regla de redacción
+No usar rayas largas (—) ni medias (–) en ningún texto de las páginas (revelan que fue hecho con IA). Usar comas, puntos o dos puntos. Revisar con `grep -c "—"` antes de subir.
+
 ## Pendiente
 1. Hacer las 6 propuestas restantes. Intentar primero leer cada sitio (con acceso completo de red). Si no carga, la usuaria pasará el HTML (Ctrl+U) y las fotos/logo; si no, usar los datos de la hoja con imágenes de relleno marcadas.
 2. Cuando existan, actualizar las tarjetas "Pendiente" del `index.html` raíz a "Listo" con su enlace.
