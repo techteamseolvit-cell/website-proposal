@@ -834,3 +834,16 @@ button.city{font:inherit;font-weight:500;font-size:var(--fs-sm);color:inherit;cu
 .hx h1 .line{overflow:visible}
 .hx h1 .line__in{animation:fade-in .6s var(--ease) .3s both}
 .hx h1 .line:nth-child(2) .line__in{animation-delay:.3s}.hx h1 .line:nth-child(3) .line__in{animation-delay:.3s}
+
+/* service pages + circuit slides: darker photos so text stays readable */
+.page-hero-bg img{opacity:.42}
+.page-hero::before{background:linear-gradient(95deg,rgba(19,19,20,.97) 12%,rgba(19,19,20,.84) 60%,rgba(19,19,20,.66))}
+.circ__slide::after{background:linear-gradient(180deg,rgba(10,10,11,.28) 0,rgba(10,10,11,.38) 35%,rgba(10,10,11,.94) 100%)}
+.circ__slide img{filter:brightness(.78)}
+/* projects: all four photos light together, short flicker, no gold lines */
+.proj .eyebrow::before{display:none}
+.dim.on img,.dim:focus-visible img{animation:flick-on .45s steps(1,end) both}
+@keyframes flick-on{0%{filter:brightness(.16) saturate(.6)}25%{filter:brightness(1.2)}45%{filter:brightness(.3) saturate(.6)}65%,100%{filter:none}}
+.dim.on::after,.dim:focus-visible::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dim__glow{display:none}
+.dim img{transition:filter .5s var(--ease),transform 1s var(--ease)}
