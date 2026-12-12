@@ -82,6 +82,14 @@
   var syncCirc=function(){if(!circ)return;var on=cmq.matches;circ.classList.toggle('scrub',on);if(!on){lastA=-1;slides.forEach(function(sl){sl.classList.remove('in','cur')});nodes.forEach(function(nd){nd.classList.remove('lit','cur')})}update()};
   addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){syncCirc();req()});syncCirc();update();
   nodes.forEach(function(nd,i){nd.addEventListener('click',function(){var tot=circ.offsetHeight-cpin.offsetHeight,abs=circ.getBoundingClientRect().top+(scrollY||pageYOffset);scrollTo({top:abs+((i+.04)/slides.length)*tot-topOff(),behavior:'smooth'})})});
+  var dims=[].slice.call(d.querySelectorAll('.dim'));
+  if(dims.length){
+    var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    dims.forEach(function(x){
+      if(fine){x.addEventListener('mouseenter',function(){x.classList.add('on')});x.addEventListener('mouseleave',function(){x.classList.remove('on')})}
+    });
+    if(!fine&&'IntersectionObserver' in window){var dio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting&&e.intersectionRatio>.6)})},{threshold:[0,.6]});dims.forEach(function(x){dio.observe(x)})}
+  }
   var hx=d.querySelector('.hx');
   if(hx&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
     hx.addEventListener('mousemove',function(e){var r=hx.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;hx.style.setProperty('--mx',(x-.5).toFixed(3));hx.style.setProperty('--my',(y-.5).toFixed(3));hx.style.setProperty('--gx',e.clientX+'px');hx.style.setProperty('--gy',(e.clientY-r.top)+'px')});
