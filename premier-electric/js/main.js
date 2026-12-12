@@ -91,9 +91,17 @@
     var cx=0,cy=0,tx=0,ty=0,on=false;
     addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;cx=tx;cy=ty;cur.classList.add('on')}},{passive:true});
     d.addEventListener('mouseleave',function(){cur.classList.remove('on');on=false});
-    d.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-cursor]');if(t){cl.textContent=t.getAttribute('data-cursor');cur.classList.add('big')}else cur.classList.remove('big')});
-    (function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';requestAnimationFrame(loop)})();
+        (function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';requestAnimationFrame(loop)})();
   }
 
   var y=d.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();
+})();
+(function(){var d=document;
+/* ---- service areas: chips and radar pins stay in sync, no navigation ---- */
+  (function(){var r=d.getElementById('radar');if(!r)return;var notes=JSON.parse(r.getAttribute('data-notes')||'{}'),nm=d.getElementById('areaName'),nt=d.getElementById('areaNote');
+    var items=[].slice.call(d.querySelectorAll('.city[data-city],.radar .dot[data-city]'));
+    function pick(n){items.forEach(function(e){var on=e.getAttribute('data-city')===n;e.classList.toggle('on',on);if(e.classList.contains('city'))e.setAttribute('aria-pressed',on)});r.classList.toggle('on-core',n==='Oklahoma City');nm.textContent=n;nt.textContent=notes[n]||''}
+    items.forEach(function(e){e.addEventListener('click',function(){pick(e.getAttribute('data-city'))})});
+    r.querySelector('.core').addEventListener('click',function(){pick('Oklahoma City')});pick('Oklahoma City');
+  })();
 })();
