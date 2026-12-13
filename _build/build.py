@@ -450,7 +450,7 @@ def build_service(co, s):
     ]
     h1 = f'{esc(s["name"])} in <em>{esc(co["loc"])}</em>'
     return page(co, d, s["slug"], f'{s["kw"]} in {co["loc"]} | {co["short"]}', s["meta"],
-                hero(co, d, s["img"], h1, s["lead"], crumbs=[("Home", ""), (s["name"], None)], small=True), main, schema)
+                hero(co, d, s.get("hero") or s["img"], h1, s["lead"], crumbs=[("Home", ""), (s["name"], None)], small=True), main, schema)
 
 
 def _nodash(t):
@@ -471,6 +471,10 @@ def write(path, content):
 def build_company(co):
     out = ROOT / co["key"]
     old = out / "index.html"
+    for s in co["services"]:  # optional hero-svc-<slug>.webp = service page hero; card falls back to it
+        if (out / "img" / f"hero-svc-{s['slug']}.webp").exists():
+            s["hero"] = f"img/hero-svc-{s['slug']}.webp"
+            s["img"] = s.get("img") or s["hero"]
     write(out / "index.html", build_home(co))
     write(out / "about-us" / "index.html", build_about(co))
     write(out / "projects" / "index.html", build_projects(co))
