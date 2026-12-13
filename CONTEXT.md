@@ -28,8 +28,8 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 | Alcantara Hardwood Floors (Lowell) | alcantarahardwood.com | LISTO, lote 1 (`alcantara-hardwood-floors/`). Fotos de servicio completas |
 | Linares Electric (Framingham) | ihiredlinares.com | LISTO, lote 1 (`linares-electric/`). Sin fotos propias: fotos de servicio completas; telefono del sitio (508) 290-5045 vs hoja (508) 466-5528, confirmar |
 | J. Reyes Landscaping (Methuen) | jreyeslandscaping | LISTO, lote 2 (`jreyes-landscaping/`). Sin logo (wordmark), sin email; ciudad sitio Methuen vs hoja Lawrence. Fotos de servicio completas |
-| Aroldos Painting (Lynn) | aroldos painting | LISTO, lote 2 (`aroldos-painting/`). Faltan svc-power-washing-a/b, svc-gutters-a/b; areas inferidas |
-| Legacy Stoneworks (Framingham) | legacy stoneworks | LISTO, lote 2 (`legacy-stoneworks/`). Falta svc-pool-a/b (piscina precast); direccion y areas inferidas |
+| Aroldos Painting (Lynn) | aroldos painting | LISTO, lote 2 (`aroldos-painting/`). Fotos de servicio completas; areas inferidas |
+| Legacy Stoneworks (Framingham) | legacy stoneworks | LISTO, lote 2 (`legacy-stoneworks/`). direccion y areas inferidas |
 
 Los datos de contacto y redes de cada uno están en la hoja (pedir el enlace a la usuaria).
 
