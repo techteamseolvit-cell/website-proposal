@@ -133,6 +133,6 @@ CO = dict(
     ],
 )
 
-CO["lay"] = dict(svc="tiles", gal="masonry", proc="steps", stats="dark", about_rev=False, cta="bleed", cta_photo="img/house-gray-porch.webp", mob="pill", gal_home="strip",
+CO["lay"] = dict(svc="tiles", gal="masonry", proc="steps", stats="dark", about_rev=False, cta="bleed", cta_photo="img/svc-power-washing-b.webp", mob="pill", gal_home="strip",
                  cta_img="img/tex-blue.webp", footer_img="img/tex-siding.webp",
                  bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))

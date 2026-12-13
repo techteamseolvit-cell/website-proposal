@@ -129,6 +129,6 @@ CO = dict(
     ],
 )
 
-CO["lay"] = dict(svc="cards", gal="feature", proc="big", stats="light", about_rev=True, cta="bleed", cta_photo="img/flower-bed.webp", mob="fab", gal_home="strip",
+CO["lay"] = dict(svc="cards", gal="feature", proc="big", stats="light", about_rev=True, cta="bleed", cta_photo="img/svc-design-planting-b.webp", mob="fab", gal_home="strip",
                  cta_img="img/tex-lawn.webp", footer_img="img/tex-mulch.webp",
                  bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))

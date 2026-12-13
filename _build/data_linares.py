@@ -39,8 +39,8 @@ CO = dict(
         vars={"ink": "#1E1F22", "bg": "#F6F3EC", "soft": "#E8E2D3", "dark": "#1E1F22", "accent": "#7B1E2B", "accent-hi": "#D4AE3A",
               "accent-ink": "#7B1E2B", "on-accent": "#ffffff", "mute": "#4D4B47", "r": "2px",
               "head": "'Barlow Condensed',system-ui,sans-serif", "sans": "'Barlow',system-ui,sans-serif"}),
-    hero_variant="bg", hero_alt="Electrician tools laid out on a charcoal surface",
-    hero_img="img/hero-about.webp", card_img="img/hero-about.webp", projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
+    hero_variant="bg", hero_alt="Electric vehicle charging at a Framingham home",
+    hero_img="img/svc-ev-chargers-a.webp", card_img="img/hero-about.webp", projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
     home=dict(
         meta="Linares Electric in Framingham, MA: licensed electricians for panels, wiring, outlets, lighting, EV chargers, repairs and emergencies. Family owned since 2010. Call (508) 290-5045.",
         eyebrow="Licensed · Insured · Family owned",

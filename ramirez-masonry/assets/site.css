@@ -577,22 +577,27 @@ body.v-velasquez-masonry,body.v-cabral-carpentry,body.v-acevedos-masonry,body.v-
 body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfab,body:has(.menu.open) .mpill{display:none!important}
 }
 
-/* full-bleed CTA: dark info layer on the left, photo on the right, no outer margin */
-.cta-bleed{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:380px;margin:0;padding:0;background:var(--cta-photo) center/cover no-repeat,var(--dark)}
-.cta-bleed .cb-panel{background:linear-gradient(90deg,var(--dark) 0%,var(--dark) 82%,rgba(0,0,0,0) 100%);display:flex;align-items:center;padding:4rem 4rem 4rem max(5%,calc((100vw - 1200px)/2));opacity:1}
-.cta-bleed .cb-panel{background:var(--dark);box-shadow:24px 0 40px -20px rgba(0,0,0,.45)}
+/* full-bleed CTA: photo behind, dark layer on the left that fades out around the middle, no outer margin */
+.cta-bleed{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;min-height:420px;margin:0;padding:0;background:var(--cta-photo) center/cover no-repeat,var(--dark)}
+.cta-bleed::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--dark) 0%,var(--dark) 38%,rgba(0,0,0,0) 78%),linear-gradient(0deg,rgba(0,0,0,.18),rgba(0,0,0,.18))}
+.cta-bleed .cb-panel{padding:4.5rem 3rem 4.5rem max(5%,calc((100vw - 1200px)/2))}
 .cta-bleed .cb-in{max-width:34rem}
-.cta-bleed h2{color:#fff;margin:.4rem 0 .8rem}
+.cta-bleed h2{color:#fff;margin:.4rem 0 .9rem;font-size:clamp(1.9rem,3.4vw,2.9rem)}
 .cta-bleed p{color:#e8e8e4;margin:0}
 .cta-bleed .eyebrow{color:var(--accent-hi)}
-.cta-bleed .cb-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:2rem 5%}
-.cta-bleed .cb-act small{color:#fff;font-size:.82rem;background:rgba(0,0,0,.62);padding:.3rem .75rem;border-radius:99px}
-.cta-bleed .cb-act small a{color:#fff;font-weight:700;text-decoration:underline}
-@media(max-width:820px){.cta-bleed{grid-template-columns:1fr;min-height:0}.cta-bleed .cb-panel{padding:3rem 5%}.cta-bleed .cb-act{min-height:220px}}
-.cta-bleed .cb-act .btn{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 10px 24px -8px rgba(0,0,0,.5)}.cta-bleed h2{font-size:clamp(1.7rem,3vw,2.5rem)}
-
+.cta-bleed .cb-act{display:flex;flex-direction:column;gap:.9rem;justify-self:end;width:min(100%,360px);margin-right:max(5%,calc((100vw - 1200px)/2));padding:2rem 0}
+.cta-bleed .cb-act .btn{width:100%;justify-content:center;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
+.cta-bleed .cb-act .cb-tel{background:rgba(15,15,15,.62);color:#fff;border:2px solid rgba(255,255,255,.55);backdrop-filter:blur(4px);gap:.6rem}
+.cta-bleed .cb-act .cb-tel:hover{background:#fff;color:#111}
+@media(max-width:820px){.cta-bleed{grid-template-columns:1fr;min-height:0}.cta-bleed::before{background:linear-gradient(180deg,var(--dark) 0%,var(--dark) 45%,rgba(0,0,0,.25) 100%)}.cta-bleed .cb-panel{padding:3rem 5% 1rem}.cta-bleed .cb-act{justify-self:stretch;width:auto;margin:0 5%;padding:1rem 0 3rem}}
 /* About-us mascot: stands on the bottom-right corner of the story photo */
 .frame.has-mascot{overflow:visible;position:relative}
 .frame.has-mascot>img:first-child{border-radius:inherit}
 .frame .mascot{position:absolute;right:-4%;bottom:-8%;width:min(38%,230px);height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));pointer-events:none}
 @media(max-width:820px){.frame .mascot{right:2%;bottom:-6%;width:34%}.frame.has-mascot{margin-bottom:3rem}}
+.g-tiles .card .im::after{background:linear-gradient(180deg,transparent 12%,color-mix(in srgb,var(--dark) 78%,transparent) 48%,color-mix(in srgb,var(--dark) 96%,transparent) 92%)}
+
+/* home hero with a real photo: dark layer on the left fading out around the middle, photo clear on the right */
+.hero.ishome .bg{inset:0;background-position:70% center}
+.hero.ishome::after{background:linear-gradient(90deg,var(--dark) 0%,color-mix(in srgb,var(--dark) 92%,transparent) 30%,color-mix(in srgb,var(--dark) 40%,transparent) 58%,transparent 82%),linear-gradient(0deg,color-mix(in srgb,var(--dark) 55%,transparent),transparent 40%)!important}
+@media(max-width:820px){.hero.ishome::after{background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 78%,transparent),color-mix(in srgb,var(--dark) 92%,transparent))!important}}

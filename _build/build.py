@@ -185,7 +185,7 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
         ims = "".join(f'<img src="{U(depth, c[0])}" alt="{esc(c[1])}">' for c in co["collage"])
         return f'''<section class="hero hcollage" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
   <div class="collage rv d2">{ims}<div class="sticker"><strong>{esc(co["home"]["strip"][0][0])}</strong><span>{esc(co["home"]["strip"][0][1])}</span></div></div></div></section>'''
-    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "") + ("" if img else " noimg")
+    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "") + ("" if img else " noimg") + (" ishome" if home else "")
     bgi = f' style="background-image:url({U(depth, img)})"' if img else ""
     return f'''<section class="{cls}" style="padding:0"><div class="bg"{bgi} role="img" aria-label=""></div>
   <div class="wrap">{text}</div></section>'''
@@ -224,7 +224,7 @@ def cta_band(co, depth, heading=None):
     v = LAY(co, "cta", "box")
     if v == "bleed":
         return f'''<section class="cta-bleed"><div class="cb-panel"><div class="cb-in rv"><span class="eyebrow">{esc(CTAS(co))}</span><h2>{esc(heading)}</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div></div>
-  <div class="cb-act rv d1"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a><small>Or call <a href="tel:{co["tel"]}">{esc(co["phone"])}</a></small></div></section>'''
+  <div class="cb-act rv d1"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))} <span aria-hidden="true">→</span></a><a class="btn ghost cb-tel" href="tel:{co["tel"]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>{esc(co["phone"])}</a></div></section>'''
     st = ""  # CTA photos are set in assets/site.css (custom-property urls resolve against the stylesheet, not the page)
     return f'''<section class="cta-{v}"{st}><div class="wrap"><div class="band rv">
   <div><span class="eyebrow">{esc(CTAS(co))}</span><h2>{esc(heading)}</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div>
@@ -487,7 +487,17 @@ def build_company(co):
         write(out / "services" / s["slug"] / "index.html", build_service(co, s))
     lay = co.get("lay", {})
     extra = "".join(f":root{{--{n}:url(../{lay[k]})}}\n" for k, n in (("cta_img", "cta-img"), ("cta_photo", "cta-photo"), ("cta_img_m", "cta-img-m"), ("footer_img", "footer-img")) if lay.get(k))
-    write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co) + (HERE / "guard.css").read_text(encoding="utf-8"))
+    texcss = ""
+    if lay.get("cta_photo"):  # pending sites: make the three texture photos visible as section backgrounds
+        tx = [lay.get("cta_img"), lay.get("footer_img")]
+        tx += [f"img/{f.name}" for f in sorted((out / "img").glob("tex-*.webp")) if f"img/{f.name}" not in tx][:1]
+        sc = f".v-{co['key']}"
+        texcss = (f"{sc}{{--tex-a:url(../{tx[0]});--tex-b:url(../{tx[1]});--tex-c:url(../{tx[2]})}}\n"
+                  f"{sc} section.dark{{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}}\n"
+                  f"{sc} section.alt{{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}}\n"
+                  f"{sc} section.alt .eyebrow{{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}}\n"
+                  f"{sc} footer{{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}}\n")
+    write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co) + texcss + (HERE / "guard.css").read_text(encoding="utf-8"))
     shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
     print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')
 
