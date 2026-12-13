@@ -89,3 +89,6 @@ No usar rayas largas (—) ni medias (–) en ningún texto de las páginas (rev
 - Quinonez: footer con imagen (`footer_img` → `--footer-img`) + degradado verde, sin esquinas redondeadas; strip en verde oscuro (contraste).
 - Velasquez: strip bajo el marquee = fondo blanco + tarjetas grises sueltas (sin líneas superiores).
 - Datos verificados contra la hoja "PROPOSAL WEBSITES | SEOLVIT": ciudades y teléfonos coinciden en las 9 webs (Marin 508-816-2178 es el correcto).
+
+## Regla de prompts de imágenes
+Enviar los prompts SIEMPRE en el chat (nunca en el repo), completos y listos para copiar y pegar: cada prompt debe ser independiente e incluir dentro del texto la paleta de colores (con códigos hex), luz natural, ambiente abierto, casas de clase media sin región identificable, sin personas, sin texto ni logos. Nada de "paleta propuesta" aparte ni instrucciones sueltas fuera del bloque. Por sitio: 6 prompts = 3 banners (About, Projects, Contact) + 3 texturas de fondo del oficio.
