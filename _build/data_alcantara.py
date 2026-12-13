@@ -115,3 +115,5 @@ CO = dict(
 CO["lay"] = dict(svc="cards", gal="feature", proc="steps", stats="light", about_rev=True, cta="bleed", cta_photo="img/svc-sand-refinish-a.webp", mob="pill", gal_home="strip",
                  cta_img="img/tex-walnut.webp", footer_img="img/tex-oak.webp",
                  bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))
+CO["lay"].update(marq="ticker", strip="dividers")
+CO["hero_slides"] = ['img/svc-sand-refinish-a.webp', 'img/floor-bedroom.webp', 'img/svc-vinyl-plank-b.webp']

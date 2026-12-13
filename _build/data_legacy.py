@@ -21,6 +21,18 @@ projects = [
     dict(img=P("patio-wall"), alt="Paver patio with a retaining wall behind it", cap="Patio and wall", cat="paver-patios"),
     dict(img=P("stone-steps"), alt="Natural stone steps set into a boulder wall", cap="Stone steps", cat="walkways-steps"),
     dict(img=P("firepit-night"), alt="Fire pit patio glowing at dusk with a stone wall behind", cap="Fire pit at dusk", cat="fire-pits-outdoor-living"),
+    dict(img=P("outdoor-kitchen"), alt="Outdoor kitchen with a stone bar on a paver patio", cap="Outdoor kitchen", cat="fire-pits-outdoor-living"),
+    dict(img=P("pool-deck"), alt="Paver pool deck with a clean concrete border", cap="Pool deck", cat="precast-pools"),
+    dict(img=P("firepit-curve"), alt="Curved seat wall around a fire pit overlooking a field", cap="Fire pit seat wall", cat="fire-pits-outdoor-living"),
+    dict(img=P("walkway-estate"), alt="Paver walkway leading to a brick colonial entry", cap="Entry walkway", cat="walkways-steps"),
+    dict(img=P("patio-long"), alt="Large paver patio with a long outdoor dining table", cap="Entertaining patio", cat="paver-patios"),
+    dict(img=P("firepit-evening"), alt="Fire pit and lit steps on a paver patio at dusk", cap="Evening fire pit", cat="fire-pits-outdoor-living"),
+    dict(img=P("kitchen-patio"), alt="Outdoor kitchen island with grill beside a house", cap="Outdoor kitchen island", cat="fire-pits-outdoor-living"),
+    dict(img=P("herringbone-night"), alt="Herringbone paver patio with lit steps at night", cap="Lit herringbone patio", cat="paver-patios"),
+    dict(img=P("patio-aerial"), alt="Aerial view of a curved paver patio with seating areas", cap="Aerial patio layout", cat="paver-patios"),
+    dict(img=P("wall-stairs"), alt="Retaining wall with stairs and a paver driveway", cap="Wall and stairs", cat="retaining-walls"),
+    dict(img=P("bluestone-patio"), alt="Bluestone patio beside French doors", cap="Bluestone patio", cat="paver-patios"),
+    dict(img=P("walkway-lit"), alt="Paver walkway with lit stone steps and garden lights", cap="Lit garden walkway", cat="walkways-steps"),
 ]
 for nm, alt, cap, cat in [("svc-pool-b", "Pre-cast concrete pool installed in a backyard", "Pre-cast pool", "precast-pools")]:
     if I(nm):
@@ -59,13 +71,13 @@ CO = dict(
     about=dict(
         meta="About Legacy Stoneworks, Inc., a Framingham, MA stonework and paving company known for patios, retaining walls, driveways and pre-cast concrete pools.",
         hero="img/hero-about.webp", lead="A Framingham stonework company known for careful design and a crew that keeps its promises.",
-        img=P("walkway-red"), alt="Brick paver walkway with a dark border leading to a front entry", tag="Nextdoor Neighborhood Fave 2023",
+        img=P("team-family"), alt="The Legacy Stoneworks family together at a graduation", tag="Family owned, faith based",
         h2="Built to last, designed with you.",
         paras=[
-            "Legacy Stoneworks, Inc. specializes in patio paving, retaining walls and asphalt services, and in pre-cast concrete swimming pool installation, for homes and businesses in Framingham, Massachusetts.",
-            "Customers tell us that we understand the vision for their project and suggest ideas that improve it, keep jobs on time and keep our promises. Our crew is professional, diligent and skilled.",
-            "We were voted a 2023 Nextdoor Neighborhood Fave and have more than 100 five-star reviews on Google. Financing is available for your project.",
+            "Legacy Stoneworks, Inc. is a family-owned Framingham company led by Rodrigo Nadal. We build patios, walkways, retaining walls, driveways and pre-cast concrete pools with care, honesty and a commitment to lasting quality.",
+            "Customers tell us we understand their vision, suggest ideas that improve it, finish on time and keep our promises. We are a 2023 Nextdoor Neighborhood Fave with more than 100 five-star Google reviews.",
         ],
+        link=("See financing options", "https://www.hfsfinancial.net/promo/67eed45f48209c30b1aaa304/"),
         checks=["Patio paving, walls, driveways and pools", "100+ five-star Google reviews", "Voted 2023 Nextdoor Neighborhood Fave", "Free estimates and financing available"],
         values=[("Design", "Practical suggestions that improve the finished result."), ("Reliability", "On time, and we keep our promises."), ("Quality", "Proper bases and clean, tight finishes.")]),
     process=[("Call us", "Tell us about your property and what you imagine."),
@@ -133,6 +145,8 @@ CO = dict(
     ],
 )
 
-CO["lay"] = dict(svc="zigzag", gal="grid", proc="steps", stats="dark", about_rev=True, cta="bleed", cta_photo="img/patio-lawn.webp", mob="bar", gal_home="strip",
+CO["lay"] = dict(svc="bento", gal="grid", proc="steps", stats="dark", about_rev=True, cta="bleed", cta_photo="img/patio-lawn.webp", mob="bar", gal_home="strip",
                  cta_img="img/tex-stone.webp", footer_img="img/tex-asphalt.webp",
                  bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))
+CO["lay"].update(marq="index", strip="dividers")
+CO["hero_slides"] = ['img/driveway-paver.webp', 'img/patio-lawn.webp', 'img/walkway-garden.webp']

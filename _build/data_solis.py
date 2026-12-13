@@ -146,3 +146,5 @@ CO = dict(
 CO["lay"] = dict(svc="zigzag", gal="grid", proc="steps", stats="dark", about_rev=False, cta="bleed", cta_photo="img/svc-walkway-b.webp", mob="bar", gal_home="strip",
                  cta_img="img/tex-stone.webp", footer_img="img/tex-asphalt.webp",
                  bg=dict(sv="", ab="alt", st="", pj="alt", pr="", ar="alt"))
+CO["lay"].update(marq="split", strip="cards")
+CO["hero_slides"] = ['img/svc-walkway-b.webp', 'img/svc-excavation-a.webp', 'img/svc-walkway-a.webp']

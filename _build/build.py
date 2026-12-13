@@ -176,10 +176,15 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
            f'<a class="btn ghost tn" href="tel:{co["tel"]}">Call {esc(co["phone"])}</a></div>') if ctas else ""
     text = f'{cr}{ey}<h1 class="rv d1">{h1}</h1>{ld}{cta}'
     variant = co.get("hero_variant", "bg") if home else "bg"
+    sl = co.get("hero_slides") if home else None
+    if sl:
+        n = len(sl)
+        slides = "".join(f'<i style="background-image:url({U(depth, s)});animation-delay:{i * 7}s"></i>' for i, s in enumerate(sl))
+        slides_style = f"--n:{n};--dur:{n * 7}s;"
     if variant in ("split", "angle", "arch"):
         st = co["home"]["strip"]
         return f'''<section class="hero hsplit hv-{variant}" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
-  <div class="media rv d2"><div class="mask" role="img" aria-label="{esc(co["hero_alt"])}" style="background-image:url({U(depth, img)})"></div>
+  <div class="media rv d2"><div class="mask{" kb" if sl else ""}" role="img" aria-label="{esc(co["hero_alt"])}" style="{slides_style if sl else ""}background-image:url({U(depth, img)})">{slides if sl else ""}</div>
   <div class="fcard f1"><strong>{esc(st[0][0])}</strong><span>{esc(st[0][1])}</span></div><div class="fcard f2"><strong>{esc(st[1][0])}</strong><span>{esc(st[1][1])}</span></div></div></div></section>'''
     if variant == "collage":
         ims = "".join(f'<img src="{U(depth, c[0])}" alt="{esc(c[1])}">' for c in co["collage"])
@@ -187,7 +192,9 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
   <div class="collage rv d2">{ims}<div class="sticker"><strong>{esc(co["home"]["strip"][0][0])}</strong><span>{esc(co["home"]["strip"][0][1])}</span></div></div></div></section>'''
     cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "") + ("" if img else " noimg") + (" ishome" if home else "")
     bgi = f' style="background-image:url({U(depth, img)})"' if img else ""
-    return f'''<section class="{cls}" style="padding:0"><div class="bg"{bgi} role="img" aria-label=""></div>
+    if sl:
+        bgi = f' style="{slides_style}background-image:url({U(depth, img)})"'
+    return f'''<section class="{cls}" style="padding:0"><div class="bg{" kb" if sl else ""}"{bgi} role="img" aria-label="">{slides if sl else ""}</div>
   <div class="wrap">{text}</div></section>'''
 
 
@@ -215,6 +222,23 @@ def gal_items(co, home):
 
 
 def marquee(co):
+    v = LAY(co, "marq", "ticker")
+    names = [s["name"] for s in co["services"]]
+    if v == "none":
+        return ""
+    if v == "index":
+        items = "".join(f'<li><b>{i + 1:02d}</b><span>{esc(n)}</span></li>' for i, n in enumerate(names))
+        return f'<div class="mq mq-index" aria-hidden="true"><ul>{items}</ul></div>'
+    if v == "split":
+        r1 = "".join(f"<span>{esc(n)}</span><i></i>" for n in names)
+        r2 = "".join(f"<span>{esc(n)}</span><i></i>" for n in names[::-1])
+        return f'<div class="mq mq-split" aria-hidden="true"><div class="r1"><div>{r1 * 4}</div></div><div class="r2"><div>{r2 * 4}</div></div></div>'
+    if v == "pills":
+        items = "".join(f"<span>{esc(n)}</span>" for n in names)
+        return f'<div class="mq mq-pills" aria-hidden="true"><div>{items * 4}</div></div>'
+    if v == "outline":
+        items = "".join(f"<span>{esc(n)}</span><em>/</em>" for n in names)
+        return f'<div class="mq mq-outline" aria-hidden="true"><div>{items * 4}</div></div>'
     items = "".join(f"<span>{esc(s['name'])}</span><span aria-hidden='true'>✦</span>" for s in co["services"])
     return f'<div class="marq" aria-hidden="true"><div>{items * 4}</div></div>'
 
@@ -314,7 +338,7 @@ def build_home(co):
     stats = "".join(f'<div class="rv d{i}"><strong data-n="{n}" data-s="{s}" {"data-plain=1" if plain else ""}>{n}{s}</strong><span>{esc(l)}</span></div>' for i, (n, s, l, plain) in enumerate(co["stats"]))
     why = "".join(f"<li>{esc(w)}</li>" for w in h["why"])
     main = f'''
-<div class="strip"><div class="wrap">{strip}</div></div>
+<div class="strip st-{LAY(co, "strip", "bar")}"><div class="wrap">{strip}</div></div>
 <section{BG(co, "sv")}><div class="wrap">
   <div class="head rv"><span class="eyebrow">Our services</span><h2>{esc(h["services_h2"])}</h2><p>{esc(h["services_p"])}</p></div>
   <div class="grid g-{LAY(co, "svc", "cards")}">{service_cards(co, d)}</div>
@@ -345,11 +369,12 @@ def build_about(co):
     stats = "".join(f'<div class="rv d{i}"><strong data-n="{n}" data-s="{s}" {"data-plain=1" if plain else ""}>{n}{s}</strong><span>{esc(l)}</span></div>' for i, (n, s, l, plain) in enumerate(co["stats"]))
     # accent/light stat bands paint their own colour, so only a "dark" band can clash with the next block
     st_cls = (co.get("lay", {}).get("bg", {}).get("st", "") or "dark") if LAY(co, "stats", "dark") == "dark" else "-"
+    alink = f'<p class="alink"><a class="btn" href="{esc(a["link"][1])}" target="_blank" rel="noopener">{esc(a["link"][0])} ↗</a></p>' if a.get("link") else ""
     mascot = f'<img class="mascot" src="{U(d, a["mascot"])}" alt="{esc(co["short"])} mascot giving a thumbs up" loading="lazy">' if a.get("mascot") else ""
     main = f'''
 <section><div class="wrap split">
   <div class="frame rv{" has-mascot" if mascot else ""}"><img src="{U(d, a["img"])}" alt="{esc(a["alt"])}" loading="lazy"><div class="tag">{esc(a["tag"])}</div>{mascot}</div>
-  <div class="rv d1 prose"><span class="eyebrow">Our story</span><h2>{esc(a["h2"])}</h2>{paras}<ul class="checks">{checks}</ul></div>
+  <div class="rv d1 prose"><span class="eyebrow">Our story</span><h2>{esc(a["h2"])}</h2>{paras}<ul class="checks">{checks}</ul>{alink}</div>
 </div></section>
 <section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">What we stand for</span><h2>How we work with {esc(co.get("place", co["city"]))} homeowners</h2></div><div class="vals" style="margin-top:0">{vals}</div></div></section>
 <section class="{(BG(co, "st") or ' class="dark"').split('"')[1]} st-{LAY(co, "stats", "dark")}"><div class="wrap"><div class="head rv"><span class="eyebrow">At a glance</span><h2>{esc(co["short"])} in numbers</h2></div><div class="stats">{stats}</div></div></section>
