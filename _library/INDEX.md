@@ -1,0 +1,146 @@
+# Biblioteca de imagenes IA (sin dueño)
+
+Imagenes generadas con IA para las propuestas. Sin personas, logos ni texto. Reutilizar antes de pedir nuevas.
+
+Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
+
+
+## Heroes (About / Projects / Contact)
+
+| Archivo | Oficio | Tema | Origen | Color | Tamaño |
+|---|---|---|---|---|---|
+| heroes/masonry__hero-about__velasquez-masonry.webp | masonry | about page hero (top-down flat lay, dark surface, objects on the right) | velasquez-masonry | #AC5541 | 1536x1024 |
+| heroes/masonry__hero-contact__velasquez-masonry.webp | masonry | contact page hero (top-down flat lay, dark surface, objects on the right) | velasquez-masonry | #474348 | 1536x1024 |
+| heroes/masonry__hero-projects__velasquez-masonry.webp | masonry | projects page hero (top-down flat lay, dark surface, objects on the right) | velasquez-masonry | #B4AFAE | 1536x1024 |
+| heroes/masonry__hero-about__acevedos-masonry.webp | masonry | about page hero (top-down flat lay, dark surface, objects on the right) | acevedos-masonry | #4A4339 | 1672x941 |
+| heroes/masonry__hero-contact__acevedos-masonry.webp | masonry | contact page hero (top-down flat lay, dark surface, objects on the right) | acevedos-masonry | #554943 | 1672x941 |
+| heroes/masonry__hero-projects__acevedos-masonry.webp | masonry | projects page hero (top-down flat lay, dark surface, objects on the right) | acevedos-masonry | #B6A694 | 1672x941 |
+| heroes/masonry__hero-about__ramirez-masonry.webp | masonry | about page hero (top-down flat lay, dark surface, objects on the right) | ramirez-masonry | #A32525 | 1671x941 |
+| heroes/masonry__hero-contact__ramirez-masonry.webp | masonry | contact page hero (top-down flat lay, dark surface, objects on the right) | ramirez-masonry | #A33231 | 1671x941 |
+| heroes/masonry__hero-projects__ramirez-masonry.webp | masonry | projects page hero (top-down flat lay, dark surface, objects on the right) | ramirez-masonry | #9B2D2C | 1670x941 |
+| heroes/masonry__hero-about__castros-construction.webp | masonry | about page hero (top-down flat lay, dark surface, objects on the right) | castros-construction | #CEAB8F | 1672x941 |
+| heroes/masonry__hero-contact__castros-construction.webp | masonry | contact page hero (top-down flat lay, dark surface, objects on the right) | castros-construction | #CDB5A1 | 1671x941 |
+| heroes/masonry__hero-projects__castros-construction.webp | masonry | projects page hero (top-down flat lay, dark surface, objects on the right) | castros-construction | #C9A688 | 1670x942 |
+| heroes/masonry-landscaping__hero-about__solis-brothers-masonry.webp | masonry-landscaping | about page hero (top-down flat lay, dark surface, objects on the right) | solis-brothers-masonry | #3F4138 | 1672x941 |
+| heroes/masonry-landscaping__hero-contact__solis-brothers-masonry.webp | masonry-landscaping | contact page hero (top-down flat lay, dark surface, objects on the right) | solis-brothers-masonry | #444341 | 1672x941 |
+| heroes/masonry-landscaping__hero-projects__solis-brothers-masonry.webp | masonry-landscaping | projects page hero (top-down flat lay, dark surface, objects on the right) | solis-brothers-masonry | #3A3B35 | 1672x941 |
+| heroes/construction__hero-about__chavez-construction.webp | construction | about page hero (top-down flat lay, dark surface, objects on the right) | chavez-construction | #4C9CA3 | 1536x1024 |
+| heroes/construction__hero-contact__chavez-construction.webp | construction | contact page hero (top-down flat lay, dark surface, objects on the right) | chavez-construction | #265965 | 1536x1024 |
+| heroes/construction__hero-projects__chavez-construction.webp | construction | projects page hero (top-down flat lay, dark surface, objects on the right) | chavez-construction | #C1CCCE | 1536x1024 |
+| heroes/paving-construction__hero-about__eduardos-construction.webp | paving-construction | about page hero (top-down flat lay, dark surface, objects on the right) | eduardos-construction | #41352D | 1672x941 |
+| heroes/paving-construction__hero-contact__eduardos-construction.webp | paving-construction | contact page hero (top-down flat lay, dark surface, objects on the right) | eduardos-construction | #413C39 | 1672x941 |
+| heroes/paving-construction__hero-projects__eduardos-construction.webp | paving-construction | projects page hero (top-down flat lay, dark surface, objects on the right) | eduardos-construction | #2E2A25 | 1672x941 |
+| heroes/carpentry-tile__hero-about__cabral-carpentry.webp | carpentry-tile | about page hero (top-down flat lay, dark surface, objects on the right) | cabral-carpentry | #D09923 | 1536x1024 |
+| heroes/carpentry-tile__hero-contact__cabral-carpentry.webp | carpentry-tile | contact page hero (top-down flat lay, dark surface, objects on the right) | cabral-carpentry | #504834 | 1536x1024 |
+| heroes/carpentry-tile__hero-projects__cabral-carpentry.webp | carpentry-tile | projects page hero (top-down flat lay, dark surface, objects on the right) | cabral-carpentry | #CDBBA6 | 1536x1024 |
+| heroes/home-improvement__hero-about__marin-home-pro.webp | home-improvement | about page hero (top-down flat lay, dark surface, objects on the right) | marin-home-pro | #5B8F82 | 1672x941 |
+| heroes/home-improvement__hero-contact__marin-home-pro.webp | home-improvement | contact page hero (top-down flat lay, dark surface, objects on the right) | marin-home-pro | #323835 | 1671x941 |
+| heroes/home-improvement__hero-projects__marin-home-pro.webp | home-improvement | projects page hero (top-down flat lay, dark surface, objects on the right) | marin-home-pro | #D6C9B9 | 1672x941 |
+| heroes/landscaping__hero-about__quinonez-landscaping.webp | landscaping | about page hero (top-down flat lay, dark surface, objects on the right) | quinonez-landscaping | #2D522B | 1672x941 |
+| heroes/landscaping__hero-contact__quinonez-landscaping.webp | landscaping | contact page hero (top-down flat lay, dark surface, objects on the right) | quinonez-landscaping | #375E42 | 1671x941 |
+| heroes/landscaping__hero-projects__quinonez-landscaping.webp | landscaping | projects page hero (top-down flat lay, dark surface, objects on the right) | quinonez-landscaping | #507D3A | 1672x941 |
+| heroes/landscaping__hero-about__ortiz-rodas-landscaping.webp | landscaping | about page hero (top-down flat lay, dark surface, objects on the right) | ortiz-rodas-landscaping | #545943 | 1672x941 |
+| heroes/landscaping__hero-contact__ortiz-rodas-landscaping.webp | landscaping | contact page hero (top-down flat lay, dark surface, objects on the right) | ortiz-rodas-landscaping | #85875D | 1672x941 |
+| heroes/landscaping__hero-projects__ortiz-rodas-landscaping.webp | landscaping | projects page hero (top-down flat lay, dark surface, objects on the right) | ortiz-rodas-landscaping | #7E8257 | 1672x941 |
+| heroes/landscaping__hero-about__jreyes-landscaping.webp | landscaping | about page hero (top-down flat lay, dark surface, objects on the right) | jreyes-landscaping | #263620 | 1672x941 |
+| heroes/landscaping__hero-contact__jreyes-landscaping.webp | landscaping | contact page hero (top-down flat lay, dark surface, objects on the right) | jreyes-landscaping | #43543F | 1672x941 |
+| heroes/landscaping__hero-projects__jreyes-landscaping.webp | landscaping | projects page hero (top-down flat lay, dark surface, objects on the right) | jreyes-landscaping | #3F4E30 | 1672x941 |
+| heroes/flooring__hero-about__alcantara-hardwood-floors.webp | flooring | about page hero (top-down flat lay, dark surface, objects on the right) | alcantara-hardwood-floors | #3E2A1E | 1672x941 |
+| heroes/flooring__hero-contact__alcantara-hardwood-floors.webp | flooring | contact page hero (top-down flat lay, dark surface, objects on the right) | alcantara-hardwood-floors | #59473D | 1672x941 |
+| heroes/flooring__hero-projects__alcantara-hardwood-floors.webp | flooring | projects page hero (top-down flat lay, dark surface, objects on the right) | alcantara-hardwood-floors | #523A2D | 1672x941 |
+| heroes/electrical__hero-about__linares-electric.webp | electrical | about page hero (top-down flat lay, dark surface, objects on the right) | linares-electric | #464444 | 1672x941 |
+| heroes/electrical__hero-contact__linares-electric.webp | electrical | contact page hero (top-down flat lay, dark surface, objects on the right) | linares-electric | #4A4744 | 1672x941 |
+| heroes/electrical__hero-projects__linares-electric.webp | electrical | projects page hero (top-down flat lay, dark surface, objects on the right) | linares-electric | #474144 | 1672x941 |
+| heroes/painting__hero-about__aroldos-painting.webp | painting | about page hero (top-down flat lay, dark surface, objects on the right) | aroldos-painting | #29445D | 1672x941 |
+| heroes/painting__hero-contact__aroldos-painting.webp | painting | contact page hero (top-down flat lay, dark surface, objects on the right) | aroldos-painting | #314862 | 1672x941 |
+| heroes/painting__hero-projects__aroldos-painting.webp | painting | projects page hero (top-down flat lay, dark surface, objects on the right) | aroldos-painting | #425973 | 1672x941 |
+| heroes/hardscape-stone__hero-about__legacy-stoneworks.webp | hardscape-stone | about page hero (top-down flat lay, dark surface, objects on the right) | legacy-stoneworks | #4C4B3C | 1672x941 |
+| heroes/hardscape-stone__hero-contact__legacy-stoneworks.webp | hardscape-stone | contact page hero (top-down flat lay, dark surface, objects on the right) | legacy-stoneworks | #575643 | 1672x941 |
+| heroes/hardscape-stone__hero-projects__legacy-stoneworks.webp | hardscape-stone | projects page hero (top-down flat lay, dark surface, objects on the right) | legacy-stoneworks | #50503A | 1672x941 |
+
+## Texturas de fondo
+
+| Archivo | Oficio | Tema | Origen | Color | Tamaño |
+|---|---|---|---|---|---|
+| textures/masonry-landscaping__tex-asphalt__solis-brothers-masonry.webp | masonry-landscaping | asphalt material background | solis-brothers-masonry | #2F312F | 1672x941 |
+| textures/masonry-landscaping__tex-mulch__solis-brothers-masonry.webp | masonry-landscaping | mulch material background | solis-brothers-masonry | #3A3B21 | 1672x941 |
+| textures/masonry-landscaping__tex-stone__solis-brothers-masonry.webp | masonry-landscaping | stone material background | solis-brothers-masonry | #A8947C | 1672x941 |
+| textures/landscaping__tex-lawn__ortiz-rodas-landscaping.webp | landscaping | lawn material background | ortiz-rodas-landscaping | #507A1B | 1672x941 |
+| textures/landscaping__tex-mulch__ortiz-rodas-landscaping.webp | landscaping | mulch material background | ortiz-rodas-landscaping | #535726 | 1672x941 |
+| textures/landscaping__tex-pavers__ortiz-rodas-landscaping.webp | landscaping | pavers material background | ortiz-rodas-landscaping | #908E85 | 1672x941 |
+| textures/landscaping__tex-lawn__jreyes-landscaping.webp | landscaping | lawn material background | jreyes-landscaping | #3E7E10 | 1672x941 |
+| textures/landscaping__tex-mulch__jreyes-landscaping.webp | landscaping | mulch material background | jreyes-landscaping | #4E291B | 1672x941 |
+| textures/landscaping__tex-soil__jreyes-landscaping.webp | landscaping | soil material background | jreyes-landscaping | #291A10 | 1672x941 |
+| textures/flooring__tex-maple__alcantara-hardwood-floors.webp | flooring | maple material background | alcantara-hardwood-floors | #E5C191 | 1672x941 |
+| textures/flooring__tex-oak__alcantara-hardwood-floors.webp | flooring | oak material background | alcantara-hardwood-floors | #B66827 | 1672x941 |
+| textures/flooring__tex-walnut__alcantara-hardwood-floors.webp | flooring | walnut material background | alcantara-hardwood-floors | #4D2715 | 1672x941 |
+| textures/electrical__tex-copper__linares-electric.webp | electrical | copper material background | linares-electric | #9A401E | 1672x941 |
+| textures/electrical__tex-slate__linares-electric.webp | electrical | slate material background | linares-electric | #292E33 | 1672x941 |
+| textures/electrical__tex-steel__linares-electric.webp | electrical | steel material background | linares-electric | #535D68 | 1672x941 |
+| textures/painting__tex-blue__aroldos-painting.webp | painting | blue material background | aroldos-painting | #3BB8F7 | 1672x941 |
+| textures/painting__tex-canvas__aroldos-painting.webp | painting | canvas material background | aroldos-painting | #D9D2C9 | 1672x941 |
+| textures/painting__tex-siding__aroldos-painting.webp | painting | siding material background | aroldos-painting | #DBDDE0 | 1672x941 |
+| textures/hardscape-stone__tex-asphalt__legacy-stoneworks.webp | hardscape-stone | asphalt material background | legacy-stoneworks | #202020 | 1672x941 |
+| textures/hardscape-stone__tex-pavers__legacy-stoneworks.webp | hardscape-stone | pavers material background | legacy-stoneworks | #A09F9C | 1672x941 |
+| textures/hardscape-stone__tex-stone__legacy-stoneworks.webp | hardscape-stone | stone material background | legacy-stoneworks | #93917D | 1672x941 |
+
+## Fotos de servicio
+
+| Archivo | Oficio | Tema | Origen | Color | Tamaño |
+|---|---|---|---|---|---|
+| services/masonry-landscaping__svc-excavation-a__solis-brothers-masonry.webp | masonry-landscaping | excavation (card/service page) | solis-brothers-masonry | #837C67 | 1448x1086 |
+| services/masonry-landscaping__svc-excavation-b__solis-brothers-masonry.webp | masonry-landscaping | excavation (gallery) | solis-brothers-masonry | #7F6F52 | 1448x1086 |
+| services/masonry-landscaping__svc-walkway-a__solis-brothers-masonry.webp | masonry-landscaping | walkway (card/service page) | solis-brothers-masonry | #7D8176 | 1448x1086 |
+| services/masonry-landscaping__svc-walkway-b__solis-brothers-masonry.webp | masonry-landscaping | walkway (gallery) | solis-brothers-masonry | #787863 | 1448x1086 |
+| services/landscaping__svc-design-planting-b__jreyes-landscaping.webp | landscaping | design planting (gallery) | jreyes-landscaping | #727B4D | 1448x1086 |
+| services/landscaping__svc-mulch-aerating-weeding-a__jreyes-landscaping.webp | landscaping | mulch aerating weeding (card/service page) | jreyes-landscaping | #708139 | 1448x1086 |
+| services/landscaping__svc-mulch-aerating-weeding-b__jreyes-landscaping.webp | landscaping | mulch aerating weeding (gallery) | jreyes-landscaping | #57733D | 1448x1086 |
+| services/landscaping__svc-pruning-hedges-b__jreyes-landscaping.webp | landscaping | pruning hedges (gallery) | jreyes-landscaping | #586F2F | 1448x1086 |
+| services/landscaping__svc-sod-loam-seeding-a__jreyes-landscaping.webp | landscaping | sod loam seeding (card/service page) | jreyes-landscaping | #6B7D49 | 1448x1086 |
+| services/landscaping__svc-sod-loam-seeding-b__jreyes-landscaping.webp | landscaping | sod loam seeding (gallery) | jreyes-landscaping | #728554 | 1448x1086 |
+| services/landscaping__svc-spring-fall-cleanups-b__jreyes-landscaping.webp | landscaping | spring fall cleanups (gallery) | jreyes-landscaping | #786F3F | 1448x1086 |
+| services/landscaping__svc-weekly-maintenance-b__jreyes-landscaping.webp | landscaping | weekly maintenance (gallery) | jreyes-landscaping | #687B49 | 1448x1086 |
+| services/flooring__svc-laminate-a__alcantara-hardwood-floors.webp | flooring | laminate (card/service page) | alcantara-hardwood-floors | #B7AA98 | 1448x1086 |
+| services/flooring__svc-laminate-b__alcantara-hardwood-floors.webp | flooring | laminate (gallery) | alcantara-hardwood-floors | #8C8681 | 1448x1086 |
+| services/flooring__svc-sand-refinish-a__alcantara-hardwood-floors.webp | flooring | sand refinish (card/service page) | alcantara-hardwood-floors | #826F5D | 1448x1086 |
+| services/flooring__svc-sand-refinish-b__alcantara-hardwood-floors.webp | flooring | sand refinish (gallery) | alcantara-hardwood-floors | #998F80 | 1448x1086 |
+| services/flooring__svc-vinyl-plank-a__alcantara-hardwood-floors.webp | flooring | vinyl plank (card/service page) | alcantara-hardwood-floors | #948D7E | 1448x1086 |
+| services/flooring__svc-vinyl-plank-b__alcantara-hardwood-floors.webp | flooring | vinyl plank (gallery) | alcantara-hardwood-floors | #928477 | 1448x1086 |
+| services/electrical__svc-ev-chargers-a__linares-electric.webp | electrical | ev chargers (card/service page) | linares-electric | #6B6E67 | 1448x1086 |
+| services/electrical__svc-ev-chargers-b__linares-electric.webp | electrical | ev chargers (gallery) | linares-electric | #84867D | 1448x1086 |
+| services/electrical__svc-lighting-a__linares-electric.webp | electrical | lighting (card/service page) | linares-electric | #918B81 | 1448x1086 |
+| services/electrical__svc-lighting-b__linares-electric.webp | electrical | lighting (gallery) | linares-electric | #A39B8F | 1448x1086 |
+| services/electrical__svc-mini-splits-a__linares-electric.webp | electrical | mini splits (card/service page) | linares-electric | #8F8C84 | 1448x1086 |
+| services/electrical__svc-mini-splits-b__linares-electric.webp | electrical | mini splits (gallery) | linares-electric | #7B8686 | 1448x1086 |
+| services/electrical__svc-outlets-switches-a__linares-electric.webp | electrical | outlets switches (card/service page) | linares-electric | #A4A4A1 | 1448x1086 |
+| services/electrical__svc-outlets-switches-b__linares-electric.webp | electrical | outlets switches (gallery) | linares-electric | #908A7E | 1448x1086 |
+| services/electrical__svc-panels-breakers-a__linares-electric.webp | electrical | panels breakers (card/service page) | linares-electric | #7F7E7A | 1448x1086 |
+| services/electrical__svc-panels-breakers-b__linares-electric.webp | electrical | panels breakers (gallery) | linares-electric | #84817B | 1448x1086 |
+| services/electrical__svc-repairs-emergency-a__linares-electric.webp | electrical | repairs emergency (card/service page) | linares-electric | #989890 | 1448x1086 |
+| services/electrical__svc-repairs-emergency-b__linares-electric.webp | electrical | repairs emergency (gallery) | linares-electric | #B3A99D | 1448x1086 |
+| services/electrical__svc-wiring-rewiring-a__linares-electric.webp | electrical | wiring rewiring (card/service page) | linares-electric | #9C8056 | 1448x1086 |
+| services/electrical__svc-wiring-rewiring-b__linares-electric.webp | electrical | wiring rewiring (gallery) | linares-electric | #C7A78B | 1448x1086 |
+| services/painting__svc-gutters-a__aroldos-painting.webp | painting | gutters (card/service page) | aroldos-painting | #78837B | 1448x1086 |
+| services/painting__svc-gutters-b__aroldos-painting.webp | painting | gutters (gallery) | aroldos-painting | #707D6A | 1448x1086 |
+| services/painting__svc-power-washing-a__aroldos-painting.webp | painting | power washing (card/service page) | aroldos-painting | #96917B | 1448x1086 |
+| services/painting__svc-power-washing-b__aroldos-painting.webp | painting | power washing (gallery) | aroldos-painting | #9C866A | 1448x1086 |
+| services/hardscape-stone__svc-pool-a__legacy-stoneworks.webp | hardscape-stone | pool (card/service page) | legacy-stoneworks | #689895 | 1448x1086 |
+| services/hardscape-stone__svc-pool-b__legacy-stoneworks.webp | hardscape-stone | pool (gallery) | legacy-stoneworks | #6C9388 | 1448x1086 |
+
+## Con personas (solo para heroes oscuros de pagina de servicio)
+
+| Archivo | Oficio | Tema | Origen |
+|---|---|---|---|
+| services-with-people/electrical__hero-svc-lighting__linares-electric.webp | electrical | lighting (worker in photo, ONLY for darkened service-page heroes) | linares-electric |
+| services-with-people/electrical__hero-svc-outlets-switches__linares-electric.webp | electrical | outlets switches (worker in photo, ONLY for darkened service-page heroes) | linares-electric |
+| services-with-people/electrical__hero-svc-wiring-rewiring__linares-electric.webp | electrical | wiring rewiring (worker in photo, ONLY for darkened service-page heroes) | linares-electric |
+| services-with-people/electrical__hero-svc-repairs-emergency__linares-electric.webp | electrical | repairs emergency (worker in photo, ONLY for darkened service-page heroes) | linares-electric |
+| services-with-people/flooring__hero-svc-laminate-flooring__alcantara-hardwood-floors.webp | flooring | laminate flooring (worker in photo, ONLY for darkened service-page heroes) | alcantara-hardwood-floors |
+| services-with-people/flooring__hero-svc-sand-refinish__alcantara-hardwood-floors.webp | flooring | sand refinish (worker in photo, ONLY for darkened service-page heroes) | alcantara-hardwood-floors |
+| services-with-people/masonry-landscaping__hero-svc-walkway-installation__solis-brothers-masonry.webp | masonry-landscaping | walkway installation (worker in photo, ONLY for darkened service-page heroes) | solis-brothers-masonry |
+
+## Sobrantes sin usar
+
+- services/landscaping__hedge-trimmed-spare.webp: trimmed hedge along a lawn (spare)
+- services/landscaping__planting-bed-spare.webp: new planting bed with hydrangeas and stone edging (spare)
+- services/flooring__living-room-floor-spare.webp: empty living room with new wood-look floor (spare)
