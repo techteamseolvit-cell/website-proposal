@@ -488,11 +488,11 @@ def build_company(co):
     print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')
 
 
-def build_index(cos):
+def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=None, with_deliv=True):
     ready = ""
     for c in cos:
-        ready += f'''  <article class="c"><a class="im" href="{c["key"]}/" style="background-image:url(index-img/{c["key"]}.jpg)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
-    <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
+        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
+    <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{pre}{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
     DELIV = [
         ("GS Garcia Custom Build", "GSCustomBuild", "Cape Cod, Martha's Vineyard & RI", "https://gscustombuild.com/"),
         ("Guzman Fine Carpentry", "GuzmanFineCarpentry", "Swampscott & North Shore, MA", "https://www.guzmanfinecarpentry.com/"),
@@ -504,19 +504,20 @@ def build_index(cos):
         ("Brayan\u2019s Finish", "Brayanfinish", "Brockton, MA", ""),
     ]
     pending = ""
-    for nm, repo, loc, old in DELIV:
+    for nm, repo, loc, old in (DELIV if with_deliv else []):
         live = f"https://techteamseolvit-cell.github.io/{repo}/"
         before = f'<a class="before" href="{old}" target="_blank" rel="noopener"><small>Antes</small>Web anterior \u2197</a>' if old else '<a class="before" href="https://github.com/techteamseolvit-cell/' + repo + '" target="_blank" rel="noopener"><small>C\u00f3digo</small>Repositorio \u2197</a>'
         pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
     <div class="ba">{before}<a class="after" href="{live}" target="_blank" rel="noopener"><small>Despu\u00e9s</small>Nueva web \u2192</a></div></div></article>\n'''
     ready += pending
     pending = ""
-    write(ROOT / "index.html", f'''<!DOCTYPE html>
+    sub = sub or "Propuestas de rediseño web preparadas por SEOLVIT. Cada propuesta es un sitio completo (inicio, About Us, servicios, Projects y Contact Us). En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>)."
+    write(ROOT / dest, f'''<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website Proposals | SEOLVIT</title>
+<title>{title} | SEOLVIT</title>
 <meta name="robots" content="noindex">
 <style>
 *{{box-sizing:border-box;margin:0}}
@@ -541,8 +542,8 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 </style>
 </head>
 <body>
-<h1>Website Proposals</h1>
-<p class="sub">Propuestas de rediseño web preparadas por SEOLVIT. Cada propuesta es un sitio completo (inicio, About Us, servicios, Projects y Contact Us). En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).</p>
+<h1>{title}</h1>
+<p class="sub">{sub}</p>
 <div class="grid">
 {ready}</div>
 {pending}</body>
@@ -555,4 +556,6 @@ if __name__ == "__main__":
     cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO, data_solis.CO, data_alcantara.CO, data_linares.CO, data_jreyes.CO, data_aroldos.CO, data_legacy.CO]
     for c in cos:
         build_company(c)
-    build_index(cos)
+    build_index(cos[:10])
+    build_index(cos[10:], pre="../", dest="pendientes/index.html", title="Propuestas pendientes",
+                sub="Propuestas nuevas de la lista pendiente, creadas por SEOLVIT. En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).", with_deliv=False)
