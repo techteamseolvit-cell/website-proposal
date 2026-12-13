@@ -222,6 +222,9 @@ def marquee(co):
 def cta_band(co, depth, heading=None):
     heading = heading or f"Ready to start your project in {co.get('place', co['city'])}?"
     v = LAY(co, "cta", "box")
+    if v == "bleed":
+        return f'''<section class="cta-bleed"><div class="cb-panel"><div class="cb-in rv"><span class="eyebrow">{esc(CTAS(co))}</span><h2>{esc(heading)}</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div></div>
+  <div class="cb-act rv d1"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a><small>Or call <a href="tel:{co["tel"]}">{esc(co["phone"])}</a></small></div></section>'''
     st = ""  # CTA photos are set in assets/site.css (custom-property urls resolve against the stylesheet, not the page)
     return f'''<section class="cta-{v}"{st}><div class="wrap"><div class="band rv">
   <div><span class="eyebrow">{esc(CTAS(co))}</span><h2>{esc(heading)}</h2><p>Tell us what you have in mind and we’ll get back to you as soon as possible.</p></div>
@@ -482,7 +485,7 @@ def build_company(co):
     for s in co["services"]:
         write(out / "services" / s["slug"] / "index.html", build_service(co, s))
     lay = co.get("lay", {})
-    extra = "".join(f":root{{--{n}:url(../{lay[k]})}}\n" for k, n in (("cta_img", "cta-img"), ("cta_img_m", "cta-img-m"), ("footer_img", "footer-img")) if lay.get(k))
+    extra = "".join(f":root{{--{n}:url(../{lay[k]})}}\n" for k, n in (("cta_img", "cta-img"), ("cta_photo", "cta-photo"), ("cta_img_m", "cta-img-m"), ("footer_img", "footer-img")) if lay.get(k))
     write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co) + (HERE / "guard.css").read_text(encoding="utf-8"))
     shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
     print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')

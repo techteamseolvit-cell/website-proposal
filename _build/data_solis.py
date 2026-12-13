@@ -143,6 +143,6 @@ CO = dict(
     ],
 )
 
-CO["lay"] = dict(svc="zigzag", gal="grid", proc="steps", stats="dark", about_rev=False, cta="photo", mob="bar", gal_home="strip",
+CO["lay"] = dict(svc="zigzag", gal="grid", proc="steps", stats="dark", about_rev=False, cta="bleed", cta_photo="img/patio.webp", mob="bar", gal_home="strip",
                  cta_img="img/tex-stone.webp", footer_img="img/tex-asphalt.webp",
                  bg=dict(sv="", ab="alt", st="", pj="alt", pr="", ar="alt"))
