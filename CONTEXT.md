@@ -24,6 +24,9 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 | Ramirez Masonry (Lynn) | ramirezmasonrypro.com | PENDIENTE, 502 |
 | Marin Home Pro (Framingham) | marinhomepro.com | PENDIENTE, Cloudflare 403 |
 | Castro's Construction Masonry (Lowell) | castrosgeneralconstructioninc.com | PENDIENTE, "Website not found" |
+| Solis Brothers Masonry & Landscaping (Saugus) | solisbrothersmasonrylandscapinginc.com | LISTO, lote 1 (`solis-brothers-masonry/`). Faltan fotos de servicio: excavation, walkway (`svc-excavation-a/b`, `svc-walkway-a/b`) |
+| Alcantara Hardwood Floors (Lowell) | alcantarahardwood.com | LISTO, lote 1 (`alcantara-hardwood-floors/`). Faltan fotos: laminate, sand-refinish, vinyl-plank (a/b) |
+| Linares Electric (Framingham) | ihiredlinares.com | LISTO, lote 1 (`linares-electric/`). Sin fotos propias: faltan las 7 de servicio (a/b); telefono del sitio (508) 290-5045 vs hoja (508) 466-5528, confirmar |
 
 Los datos de contacto y redes de cada uno están en la hoja (pedir el enlace a la usuaria).
 
