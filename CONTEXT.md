@@ -90,5 +90,9 @@ No usar rayas largas (—) ni medias (–) en ningún texto de las páginas (rev
 - Velasquez: strip bajo el marquee = fondo blanco + tarjetas grises sueltas (sin líneas superiores).
 - Datos verificados contra la hoja "PROPOSAL WEBSITES | SEOLVIT": ciudades y teléfonos coinciden en las 9 webs (Marin 508-816-2178 es el correcto).
 
-## Regla de prompts de imágenes
-Enviar los prompts SIEMPRE en el chat (nunca en el repo), completos y listos para copiar y pegar: cada prompt debe ser independiente e incluir dentro del texto la paleta de colores (con códigos hex), luz natural, ambiente abierto, casas de clase media sin región identificable, sin personas, sin texto ni logos. Nada de "paleta propuesta" aparte ni instrucciones sueltas fuera del bloque. Por sitio: 6 prompts = 3 banners (About, Projects, Contact) + 3 texturas de fondo del oficio.
+## Regla de prompts de imágenes (formato aprobado, no preguntar de nuevo)
+Enviar SIEMPRE en el chat (nunca en el repo), completos y listos para copiar y pegar; cada prompt independiente, con la paleta en hex dentro del texto, sin "paleta propuesta" suelta fuera del bloque. Por sitio, 6 prompts: 3 heroes + 3 fondos de material (mismo formato que PROMPTS-RONDA-2.md y que la ronda de Ortiz Rodas).
+- Heroes (About, Projects, Contact): cenital 90° (flat lay), 16:9, superficie mate oscura con el tono de marca; objetos del oficio SOLO en el lado derecho (~45%), esparcidos y rotados; izquierda y centro vacíos, sin texto.
+- Fondos: textura/material a pantalla completa, 16:9, sin objetos ni texto, zona tranquila para texto, un acento fino del color de marca.
+- Sin logos, sin marcas, sin texto legible, sin personas (no mencionar logos en los prompts). Taza solo sobre posavasos liso sin texto.
+- Fotos de servicio faltantes: 2 por servicio (A/B), plantilla /proshot de GUIA-PROPUESTAS-WEB-SEOLVIT.md (luz natural, exterior, clase media, WEBP, nombre exacto svc-<servicio>-a/b.webp); reutilizar las existentes (asphalt-repair, chimney, commercial, driveway-stone, flooring, handyman, painting, patio, snow).
