@@ -4,9 +4,9 @@ Por cada empresa: **3 heroes** (About Us, Projects, Contact Us) + **3 fondos de 
 
 ## Reglas comunes
 - **Heroes:** cámara cenital 90° (top-down), horizontal 16:9 (mínimo 1920×1080). Los objetos van **solo en el lado DERECHO** (≈45 % del ancho), **esparcidos de forma natural** (sin alinear, rotados, algunos solapados). El **lado izquierdo y el centro quedan vacíos**, sin texto, para el título.
-- **Taza:** vista desde arriba, sobre un posavasos plano que lleva el logo (o texto simple si no hay logo).
+- **Taza:** vista desde arriba, sobre un posavasos plano liso, SIN logo y SIN texto. (Regla actual: no usar logos en los prompts; si los prompts de abajo mencionan logo o texto en el posavasos, quitarlo.)
 - **Fondos:** sin objetos principales ni texto, textura/material a pantalla completa, bordes uniformes y zona tranquila para poder poner texto encima. Sin personas, sin marcas de agua.
-- Adjunta el logo como referencia en Ramirez y Castro's. Eduardo's no tiene logo: el texto va simple.
+- No adjuntar logos como referencia en ningun prompt.
 
 ---
 
