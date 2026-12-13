@@ -27,6 +27,9 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 | Solis Brothers Masonry & Landscaping (Saugus) | solisbrothersmasonrylandscapinginc.com | LISTO, lote 1 (`solis-brothers-masonry/`). Faltan fotos de servicio: excavation, walkway (`svc-excavation-a/b`, `svc-walkway-a/b`) |
 | Alcantara Hardwood Floors (Lowell) | alcantarahardwood.com | LISTO, lote 1 (`alcantara-hardwood-floors/`). Faltan fotos: laminate, sand-refinish, vinyl-plank (a/b) |
 | Linares Electric (Framingham) | ihiredlinares.com | LISTO, lote 1 (`linares-electric/`). Sin fotos propias: faltan las 7 de servicio (a/b); telefono del sitio (508) 290-5045 vs hoja (508) 466-5528, confirmar |
+| J. Reyes Landscaping (Methuen) | jreyeslandscaping | LISTO, lote 2 (`jreyes-landscaping/`). Sin logo (wordmark), sin email; ciudad sitio Methuen vs hoja Lawrence. Faltan svc-sod-loam-seeding-a, svc-mulch-aerating-weeding-a y las B de los 6 servicios |
+| Aroldos Painting (Lynn) | aroldos painting | LISTO, lote 2 (`aroldos-painting/`). Faltan svc-power-washing-a/b, svc-gutters-a/b; areas inferidas |
+| Legacy Stoneworks (Framingham) | legacy stoneworks | LISTO, lote 2 (`legacy-stoneworks/`). Falta svc-pool-a/b (piscina precast); direccion y areas inferidas |
 
 Los datos de contacto y redes de cada uno están en la hoja (pedir el enlace a la usuaria).
 
