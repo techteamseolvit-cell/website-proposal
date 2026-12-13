@@ -24,10 +24,10 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 | Ramirez Masonry (Lynn) | ramirezmasonrypro.com | PENDIENTE, 502 |
 | Marin Home Pro (Framingham) | marinhomepro.com | PENDIENTE, Cloudflare 403 |
 | Castro's Construction Masonry (Lowell) | castrosgeneralconstructioninc.com | PENDIENTE, "Website not found" |
-| Solis Brothers Masonry & Landscaping (Saugus) | solisbrothersmasonrylandscapinginc.com | LISTO, lote 1 (`solis-brothers-masonry/`). Fotos de servicio puestas salvo `svc-walkway-b`; hero walkway = foto con manos |
-| Alcantara Hardwood Floors (Lowell) | alcantarahardwood.com | LISTO, lote 1 (`alcantara-hardwood-floors/`). Faltan `svc-laminate-a/b`, `svc-vinyl-plank-b` (sin personas); hero laminate y sand-refinish = fotos con gente |
-| Linares Electric (Framingham) | ihiredlinares.com | LISTO, lote 1 (`linares-electric/`). Sin fotos propias: faltan `svc-lighting-b`, `svc-outlets-switches-b`, `svc-wiring-rewiring-b`, `svc-repairs-emergency-a/b` (sin personas); heroes de lighting, outlets, wiring y repairs = fotos con gente; telefono del sitio (508) 290-5045 vs hoja (508) 466-5528, confirmar |
-| J. Reyes Landscaping (Methuen) | jreyeslandscaping | LISTO, lote 2 (`jreyes-landscaping/`). Sin logo (wordmark), sin email; ciudad sitio Methuen vs hoja Lawrence. Faltan svc-sod-loam-seeding-a, svc-mulch-aerating-weeding-a y las B de los 6 servicios |
+| Solis Brothers Masonry & Landscaping (Saugus) | solisbrothersmasonrylandscapinginc.com | LISTO, lote 1 (`solis-brothers-masonry/`). Fotos de servicio completas (hero walkway con foto de personas) |
+| Alcantara Hardwood Floors (Lowell) | alcantarahardwood.com | LISTO, lote 1 (`alcantara-hardwood-floors/`). Fotos de servicio completas |
+| Linares Electric (Framingham) | ihiredlinares.com | LISTO, lote 1 (`linares-electric/`). Sin fotos propias: falta `svc-repairs-emergency-b`; telefono del sitio (508) 290-5045 vs hoja (508) 466-5528, confirmar |
+| J. Reyes Landscaping (Methuen) | jreyeslandscaping | LISTO, lote 2 (`jreyes-landscaping/`). Sin logo (wordmark), sin email; ciudad sitio Methuen vs hoja Lawrence. Faltan `svc-mulch-aerating-weeding-b` y `svc-pruning-hedges-b` |
 | Aroldos Painting (Lynn) | aroldos painting | LISTO, lote 2 (`aroldos-painting/`). Faltan svc-power-washing-a/b, svc-gutters-a/b; areas inferidas |
 | Legacy Stoneworks (Framingham) | legacy stoneworks | LISTO, lote 2 (`legacy-stoneworks/`). Falta svc-pool-a/b (piscina precast); direccion y areas inferidas |
 
