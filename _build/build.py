@@ -345,9 +345,10 @@ def build_about(co):
     stats = "".join(f'<div class="rv d{i}"><strong data-n="{n}" data-s="{s}" {"data-plain=1" if plain else ""}>{n}{s}</strong><span>{esc(l)}</span></div>' for i, (n, s, l, plain) in enumerate(co["stats"]))
     # accent/light stat bands paint their own colour, so only a "dark" band can clash with the next block
     st_cls = (co.get("lay", {}).get("bg", {}).get("st", "") or "dark") if LAY(co, "stats", "dark") == "dark" else "-"
+    mascot = f'<img class="mascot" src="{U(d, a["mascot"])}" alt="{esc(co["short"])} mascot giving a thumbs up" loading="lazy">' if a.get("mascot") else ""
     main = f'''
 <section><div class="wrap split">
-  <div class="frame rv"><img src="{U(d, a["img"])}" alt="{esc(a["alt"])}" loading="lazy"><div class="tag">{esc(a["tag"])}</div></div>
+  <div class="frame rv{" has-mascot" if mascot else ""}"><img src="{U(d, a["img"])}" alt="{esc(a["alt"])}" loading="lazy"><div class="tag">{esc(a["tag"])}</div>{mascot}</div>
   <div class="rv d1 prose"><span class="eyebrow">Our story</span><h2>{esc(a["h2"])}</h2>{paras}<ul class="checks">{checks}</ul></div>
 </div></section>
 <section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">What we stand for</span><h2>How we work with {esc(co.get("place", co["city"]))} homeowners</h2></div><div class="vals" style="margin-top:0">{vals}</div></div></section>

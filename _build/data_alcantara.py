@@ -56,7 +56,7 @@ CO = dict(
     about=dict(
         meta="About Alcantara Hardwood Floors, LLC, a Lowell, MA flooring company with more than ten years of experience in hardwood installation, refinishing and repair.",
         hero="img/hero-about.webp", lead="A Lowell flooring company known for fast turnarounds, quick responses and hard work.",
-        img=P("open-plan-cherry"), alt="Open-plan room with glossy hardwood floors", tag="10+ years of experience",
+        img=P("open-plan-cherry"), alt="Open-plan room with glossy hardwood floors", tag="10+ years of experience", mascot="img/mascot.webp",
         h2="Floors done with dedication and care.",
         paras=[
             "Alcantara Hardwood Floors, LLC provides repairs, refinishing and installation of all types of hardwood, bamboo and laminate floors throughout Massachusetts. Our craftsmanship and professionalism come from more than ten years in the industry.",
