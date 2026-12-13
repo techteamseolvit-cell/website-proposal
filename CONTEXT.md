@@ -26,8 +26,8 @@ Los de Arnaldo NO se hacen. Nolascos Home Improvement ya está completado por ot
 | Castro's Construction Masonry (Lowell) | castrosgeneralconstructioninc.com | PENDIENTE, "Website not found" |
 | Solis Brothers Masonry & Landscaping (Saugus) | solisbrothersmasonrylandscapinginc.com | LISTO, lote 1 (`solis-brothers-masonry/`). Fotos de servicio completas (hero walkway con foto de personas) |
 | Alcantara Hardwood Floors (Lowell) | alcantarahardwood.com | LISTO, lote 1 (`alcantara-hardwood-floors/`). Fotos de servicio completas |
-| Linares Electric (Framingham) | ihiredlinares.com | LISTO, lote 1 (`linares-electric/`). Sin fotos propias: falta `svc-repairs-emergency-b`; telefono del sitio (508) 290-5045 vs hoja (508) 466-5528, confirmar |
-| J. Reyes Landscaping (Methuen) | jreyeslandscaping | LISTO, lote 2 (`jreyes-landscaping/`). Sin logo (wordmark), sin email; ciudad sitio Methuen vs hoja Lawrence. Faltan `svc-mulch-aerating-weeding-b` y `svc-pruning-hedges-b` |
+| Linares Electric (Framingham) | ihiredlinares.com | LISTO, lote 1 (`linares-electric/`). Sin fotos propias: fotos de servicio completas; telefono del sitio (508) 290-5045 vs hoja (508) 466-5528, confirmar |
+| J. Reyes Landscaping (Methuen) | jreyeslandscaping | LISTO, lote 2 (`jreyes-landscaping/`). Sin logo (wordmark), sin email; ciudad sitio Methuen vs hoja Lawrence. Fotos de servicio completas |
 | Aroldos Painting (Lynn) | aroldos painting | LISTO, lote 2 (`aroldos-painting/`). Faltan svc-power-washing-a/b, svc-gutters-a/b; areas inferidas |
 | Legacy Stoneworks (Framingham) | legacy stoneworks | LISTO, lote 2 (`legacy-stoneworks/`). Falta svc-pool-a/b (piscina precast); direccion y areas inferidas |
 
