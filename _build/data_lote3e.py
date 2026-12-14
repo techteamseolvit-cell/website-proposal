@@ -12,7 +12,7 @@ oscars = build(dict(
     pal=dict(ink="#17221A", bg="#F7F8F3", soft="#E8EFE0", dark="#16231A", accent="#1F6B3A", hi="#8FCB4A", aink="#1A5A31", on="#FFFFFF", mute="#4D5A50", line="#D6E0C8"),
     fonts="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap",
     head="'Bitter',Georgia,serif", sans="'Nunito Sans',system-ui,sans-serif",
-    bold=dict(c="#1F6B3A", em="#D5F2A6", tex="tex-turf"),
+    bold=dict(c="#1F6B3A", em="#D5F2A6", tex="tex-bark"),
     hv="split", hero="lift-street", hero_alt="Oscar's bucket truck trimming trees on a residential street",
     meta="Oscar's Landscaping and Tree Services in East Boston, MA: tree removal, trimming and pruning, stump grinding, lawn care and landscape design. Free estimates, 24/7 emergency service. Call (617) 460-6091.",
     eyebrow="Tree Service · Landscaping · East Boston", h1="Tree Removal and Landscaping You Can Trust in <em>East Boston</em>",

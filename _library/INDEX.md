@@ -183,3 +183,14 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | textures/painting__tex-canvas__alejandro-painting.webp | painting | canvas texture background | alejandro-painting | #DFD4C7 | 1672x941 |
 | textures/painting__tex-plaster__alejandro-painting.webp | painting | plaster texture background | alejandro-painting | #D9D0C4 | 1672x941 |
 | textures/painting__tex-wood__alejandro-painting.webp | painting | wood texture background | alejandro-painting | #E9E4DE | 1672x941 |
+| heroes/masonry-hardscape__hero-about__cesar-construction.webp | masonry-hardscape | about page hero (top-down flat lay, dark surface, objects on the right) | cesar-construction | #312E2F | 1672x941 |
+| heroes/masonry-hardscape__hero-projects__cesar-construction.webp | masonry-hardscape | projects page hero (top-down flat lay, dark surface, objects on the right) | cesar-construction | #353131 | 1672x941 |
+| heroes/masonry-hardscape__hero-contact__cesar-construction.webp | masonry-hardscape | contact page hero (top-down flat lay, dark surface, objects on the right) | cesar-construction | #3D3635 | 1672x941 |
+| textures/masonry-hardscape__tex-bluestone__cesar-construction.webp | masonry-hardscape | bluestone texture background | cesar-construction | #777B7F | 1672x941 |
+| textures/masonry-hardscape__tex-pavers__cesar-construction.webp | masonry-hardscape | herringbone pavers texture background | cesar-construction | #A08169 | 1672x941 |
+| textures/masonry-hardscape__tex-granite__cesar-construction.webp | masonry-hardscape | granite texture background | cesar-construction | #C4C2C1 | 1672x941 |
+| heroes/landscaping-tree__hero-about__oscars-landscaping.webp | landscaping-tree | about page hero (top-down flat lay, dark surface, objects on the right) | oscars-landscaping | #253026 | 1672x941 |
+| heroes/landscaping-tree__hero-projects__oscars-landscaping.webp | landscaping-tree | projects page hero (top-down flat lay, dark surface, objects on the right) | oscars-landscaping | #263420 | 1672x941 |
+| heroes/landscaping-tree__hero-contact__oscars-landscaping.webp | landscaping-tree | contact page hero (top-down flat lay, dark surface, objects on the right) | oscars-landscaping | #343D2D | 1672x941 |
+| textures/landscaping-tree__tex-mulch__oscars-landscaping.webp | landscaping-tree | mulch texture background | oscars-landscaping | #331D13 | 1672x941 |
+| textures/landscaping-tree__tex-bark__oscars-landscaping.webp | landscaping-tree | bark texture background | oscars-landscaping | #5B5340 | 1672x941 |

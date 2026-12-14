@@ -12,7 +12,7 @@ cesar_construction = build(dict(
     pal=dict(ink="#1E2024", bg="#FAF8F5", soft="#EFEAE3", dark="#23262B", accent="#C23A17", hi="#FF8A5C", aink="#A8310F", on="#FFFFFF", mute="#55565A", line="#E0D8CC"),
     fonts="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap",
     head="'Oswald',Impact,sans-serif", sans="'Source Sans 3',system-ui,sans-serif",
-    bold=dict(c="#C23A17", em="#FFE3C2", tex="tex-stone"),
+    bold=dict(c="#C23A17", em="#FFE3C2", tex="tex-bluestone"),
     hv="arch", hero="firepit-patio", hero_alt="Bluestone patio with a stone fire pit behind a fieldstone home",
     meta="Cesar Construction Inc in Framingham, MA: masonry, patios, walkways, fire pits, pavers and landscape construction since 2003. Call (508) 400-3476.",
     eyebrow="Masonry · Hardscape · Landscape", h1="Stone, Pavers and Patios Built Right in <em>Framingham, MA</em>",
@@ -40,7 +40,7 @@ cesar_construction = build(dict(
               ("pavers-stoop", "Paver patio and granite stoop at a back door", "Pavers and stoop", "pavers-driveways"),
               ("bluestone-patio-a", "Curved bluestone patio with new landscape beds", "Curved patio", "landscape-design"),
               ("firepit-patio", "Bluestone patio and fire pit beside a fieldstone home", "Fire pit patio", "patios")],
-    svc="tiles", cta_photo="img/tex-pavers.webp", cta_img="img/tex-pavers.webp", footer_img="img/tex-asphalt.webp", footer_bg="#1D1F22",
+    svc="tiles", cta_photo="img/tex-pavers.webp", cta_img="img/tex-pavers.webp", footer_img="img/tex-granite.webp", footer_bg="#1D1F22",
     marq="ticker", strip_v="cards", slides=["firepit-patio", "bluestone-patio-b", "granite-steps"],
     services=[
         sv("patios", "Patios", "Patios", "Bluestone and stone patios built flat, tight and made to last.", "Patio construction in Framingham and Greater Boston",

@@ -75,7 +75,7 @@
 .v-oscars-landscaping .g-tiles .card .more{color:#fff}
 
 /* bold home hero: strong brand color + texture */
-.v-oscars-landscaping .hero.hsplit{background:linear-gradient(color-mix(in srgb,#1F6B3A 84%,transparent),color-mix(in srgb,#1F6B3A 90%,transparent)),url(../img/tex-turf.webp) center/cover,#1F6B3A;color:#fff}
+.v-oscars-landscaping .hero.hsplit{background:linear-gradient(color-mix(in srgb,#1F6B3A 84%,transparent),color-mix(in srgb,#1F6B3A 90%,transparent)),url(../img/tex-bark.webp) center/cover,#1F6B3A;color:#fff}
 .v-oscars-landscaping .hsplit h1{color:#fff}.v-oscars-landscaping .hsplit h1 em{color:#D5F2A6}
 .v-oscars-landscaping .hsplit .lead{color:rgba(255,255,255,.94)}.v-oscars-landscaping .hsplit .eyebrow{color:#fff}
 .v-oscars-landscaping .hsplit .btn{background:#fff;color:#1F6B3A}.v-oscars-landscaping .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}

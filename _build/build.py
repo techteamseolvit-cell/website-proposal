@@ -643,6 +643,7 @@ def build_company(co):
     if lay.get("cta_photo"):  # pending sites: make the three texture photos visible as section backgrounds
         tx = [lay.get("cta_img"), lay.get("footer_img")]
         tx += [f"img/{f.name}" for f in sorted((out / "img").glob("tex-*.webp")) if f"img/{f.name}" not in tx][:1]
+        while len(tx) < 3: tx.append(tx[0])
         sc = f".v-{co['key']}"
         fb = lay.get("footer_bg", "var(--dark)")
         fo = (91, 95) if lay.get("footer_bg") else (74, 88)
