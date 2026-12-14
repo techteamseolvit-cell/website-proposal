@@ -490,14 +490,87 @@ def _nodash(t):
     return t
 
 
+
+_CUR = {"co": None}
+
+
+def rhythm(html):
+    """Pending sites: no two neighbouring sections share a background family, and every page gets one bold brand-color section."""
+    import re
+    rx = re.compile(r'<section(?P<a>[^>]*)>')
+    ms = list(rx.finditer(html))
+    info = []
+    for m in ms:
+        a = m.group("a")
+        c = re.search(r'class="([^"]*)"', a)
+        cl = (c.group(1) if c else "").split()
+        if any(x.startswith(("hero", "cta")) for x in cl) or "bold" in cl:
+            fam = "X"
+        elif "dark" in cl:
+            fam = "D"
+        elif "alt" in cl:
+            fam = "A"
+        else:
+            fam = "L"
+        info.append(dict(m=m, cl=cl, fam=fam, chg=fam in ("A", "L")))
+    if not info:
+        return html
+    ends = [mm.start() for mm in ms[1:]] + [html.find("<footer")]
+    for i, d in enumerate(info):
+        d["body"] = html[d["m"].end():ends[i] if ends[i] > 0 else len(html)]
+    if not any(d["fam"] == "X" and "bold" in d["cl"] for d in info):
+        best, score = None, 0
+        for i, d in enumerate(info):
+            if not d["chg"] or "<form" in d["body"] or "<details" in d["body"] or i == 0:
+                continue
+            if any(0 <= j < len(info) and info[j]["fam"] == "D" for j in (i - 1, i + 1)):
+                continue
+            s = 1 + 3 * ('class="steps' in d["body"]) + 3 * ('class="vals' in d["body"]) + 2 * ('class="related' in d["body"]) + 2 * ('class="chips' in d["body"])
+            if s > score:
+                best, score = i, s
+        if best is not None:
+            info[best]["fam"], info[best]["new"] = "B", "bold"
+    for i, d in enumerate(info):
+        if not d["chg"] or d["fam"] == "B":
+            continue
+        prev = info[i - 1]["fam"] if i else None
+        nxt = info[i + 1]["fam"] if i + 1 < len(info) else None
+        want = d["fam"]
+        if want == prev or want == nxt:
+            for c in (("A", "L") if want == "L" else ("L", "A")):
+                if c != prev and c != nxt:
+                    want = c
+                    break
+        d["fam"] = want
+        d["new"] = "alt" if want == "A" else "tint"
+    out, last = [], 0
+    for d in info:
+        if "new" not in d:
+            continue
+        a = d["m"].group("a")
+        keep = [x for x in d["cl"] if x not in ("alt", "tint", "bold")]
+        cls = " ".join(keep + [d["new"]])
+        if 'class="' in a:
+            a2 = re.sub(r'class="[^"]*"', f'class="{cls}"', a, count=1)
+        else:
+            a2 = f' class="{cls}"' + a
+        out.append(html[last:d["m"].start()] + f"<section{a2}>")
+        last = d["m"].end()
+    out.append(html[last:])
+    return "".join(out)
+
+
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     if str(path).endswith((".html", ".css")):
         content = _nodash(content)
+    if _CUR["co"] and str(path).endswith(".html"):
+        content = rhythm(content)
     path.write_text(content, encoding="utf-8")
 
 
 def build_company(co):
+    _CUR["co"] = co if co.get("lay", {}).get("cta_photo") else None
     out = ROOT / co["key"]
     old = out / "index.html"
     for s in co["services"]:  # optional hero-svc-<slug>.webp = service page hero; card falls back to it
@@ -524,6 +597,7 @@ def build_company(co):
                   f"{sc} footer{{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}}\n")
     write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co) + texcss + (HERE / "guard.css").read_text(encoding="utf-8"))
     shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
+    _CUR["co"] = None
     print(f'{co["key"]}: {5 + len(co["services"]) - 1} pages')
 
 
