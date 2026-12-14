@@ -1,0 +1,136 @@
+from lote_common import img_if, make_S
+
+KEY = "jreyes-landscaping"
+LOC = "Methuen, MA"
+CALL = "Call (978) 884-3281 or use the contact page and describe your property."
+S = make_S(CALL)
+I = lambda n: img_if(KEY, n)
+P = lambda n: f"img/{n}.webp"
+
+projects = [
+    dict(img=P("cleanup"), alt="Crew member clearing fall leaves from a lawn with a backpack blower", cap="Fall cleanup", cat="spring-fall-cleanups"),
+    dict(img=P("mowing"), alt="Riding mower cutting a large lawn", cap="Weekly mowing", cat="weekly-maintenance"),
+    dict(img=P("flower-bed"), alt="Mulched flower bed with shrubs in bloom beside a deck", cap="Planting and beds", cat="design-planting"),
+    dict(img=P("hedge"), alt="Long trimmed hedge beside a driveway", cap="Hedge trimming", cat="pruning-hedges"),
+]
+for nm, alt, cap, cat in [("svc-spring-fall-cleanups-b", "Yard after a spring cleanup", "Spring cleanup", "spring-fall-cleanups"),
+                          ("svc-weekly-maintenance-b", "Freshly edged lawn and beds", "Weekly care", "weekly-maintenance"),
+                          ("svc-design-planting-b", "New plantings in a front yard bed", "New plantings", "design-planting"),
+                          ("svc-pruning-hedges-b", "Neatly pruned shrubs along a house", "Shrub pruning", "pruning-hedges"),
+                          ("svc-sod-loam-seeding-b", "New sod laid on a prepared lawn", "New sod", "sod-loam-seeding"),
+                          ("svc-mulch-aerating-weeding-b", "Fresh mulch spread around shrubs", "Fresh mulch", "mulch-aerating-weeding")]:
+    if I(nm):
+        projects.append(dict(img=I(nm), alt=alt, cap=cap, cat=cat))
+
+CO = dict(
+    key=KEY, name="J. Reyes Landscaping, LLC", short="J. Reyes",
+    trade="Landscaping", city="Methuen", state="MA", loc=LOC, region="Methuen, Lawrence & Essex County",
+    areas=["Methuen", "Lawrence", "Andover", "North Andover", "Dracut", "Middleton", "Reading", "North Reading", "Windham, NH"],
+    phone="(978) 884-3281", tel="9788843281", email=None,
+    address=dict(street="", zip="01844"), hours=None, languages=None, social=[],
+    old_url="https://jreyeslandscapingservices.com/", schema_type="LandscapingBusiness",
+    cta="Request a Free Quote", cta_short="Free Quote", free=True,
+    logo=None,
+    footer_blurb="Landscape maintenance and design in Methuen, MA and Essex County. Spring and fall cleanups, weekly care, pruning, sod, mulch and planting, with over 20 years of experience.",
+    theme=dict(
+        fonts="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Karla:wght@400;500;700&display=swap",
+        vars={"ink": "#17261B", "bg": "#F6F2E7", "soft": "#E4EBD9", "dark": "#1F3D26", "accent": "#3D7A45", "accent-hi": "#A9D18C",
+              "accent-ink": "#2F6236", "on-accent": "#ffffff", "mute": "#4A5648", "r": "16px",
+              "head": "'Bitter',Georgia,serif", "sans": "'Karla',system-ui,sans-serif"}),
+    hero_variant="split", hero_alt="Mulched flower bed with shrubs in bloom beside a deck",
+    hero_img=P("flower-bed"), card_img=P("flower-bed"), projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
+    home=dict(
+        meta="J. Reyes Landscaping in Methuen, MA: spring and fall cleanups, weekly maintenance, pruning, sod, mulch and landscape design across Essex County. Over 20 years of experience. Call (978) 884-3281.",
+        eyebrow="Cleanups · Maintenance · Design",
+        h1="Landscaping in <em>Methuen, MA</em> and Essex County",
+        lead="Whatever the season, we keep your lawn, shrubs and beds looking their best, with more than twenty years of experience caring for local homes.",
+        strip=[("20+ years", "of landscaping experience"), ("6 services", "cleanups to planting"), ("Free quote", "request online"), ("One call", "(978) 884-3281")],
+        services_h2="Landscaping services in Methuen",
+        services_p="Your property is your biggest investment. We care for it all year, from the first cleanup to the last mowing.",
+        about_h2="Your yard, looked after all year.",
+        about_p="J. Reyes Landscaping has the skill and experience to get the job done in every season, and every service is meant to enhance the value of your home.",
+        why_h2="Why neighbors call J. Reyes.",
+        why=[]),
+    stats=[(20, "+", "years of experience", False), (6, "", "year-round services", False), (9, "", "towns served", False), (1, "", "call to get started", False)],
+    about=dict(
+        meta="About J. Reyes Landscaping, LLC, a Methuen, MA landscaping company with over twenty years of experience caring for homes across Essex County.",
+        hero="img/hero-about.webp", lead="A Methuen landscaping company with more than twenty years of experience in every season.",
+        img=P("mowing"), alt="Riding mower cutting a large lawn", tag="20+ years of experience",
+        h2="Landscaping done with skill, in every season.",
+        paras=[
+            "Whether you need hedge trimming in the summer or help during the fall, J. Reyes Landscaping in Essex County, Massachusetts has the skill and experience to get your job done.",
+            "Regardless of the season, we see to it that your home looks as beautiful as possible. We know that your property is your biggest investment, and we vow that any service you hire us to complete will enhance its value.",
+            "We take care of cleanups, weekly maintenance, pruning, sod, loam, seeding, mulch, planting and design for homes in Methuen, Lawrence, Andover and nearby towns.",
+        ],
+        checks=["Over 20 years of experience", "Cleanups, maintenance, pruning, sod and mulch", "Landscape design and planting", "Serving Methuen, Lawrence, Andover and nearby"],
+        values=[("Skill", "Experienced hands on every lawn, hedge and bed."), ("Care", "We treat your yard like the investment it is."), ("Reliability", "Steady weekly service you can count on.")]),
+    process=[("Request a quote", "Tell us about your property and what you need."),
+             ("We look at the job", "We review the yard and give you a clear price."),
+             ("Crew gets to work", "Careful, tidy work with the right equipment."),
+             ("Final walkthrough", "We check the result with you before we leave.")],
+    projects_intro="Cleanups, mowing, planting and hedge work from recent J. Reyes jobs.",
+    projects_meta="Photo gallery of landscaping work by J. Reyes Landscaping in Methuen, MA: cleanups, mowing, planting, hedges and mulch.",
+    projects=projects,
+    services=[
+        S("spring-fall-cleanups", "Spring & Fall Cleanups", "Spring & Fall Cleanups", P("cleanup"), "Crew member clearing fall leaves from a lawn with a backpack blower",
+          "Leaf, branch and debris removal that readies your yard for every season.",
+          "Spring and fall cleanups in Methuen, MA by J. Reyes Landscaping. Leaf and debris removal, bed cleanup. Call (978) 884-3281.",
+          "Spring and fall cleanups in Methuen, MA",
+          ["During spring cleanups, our team goes through your yard and prepares it for planting season. In the fall we clear leaves and debris before winter.",
+           "We clear away leaves, branches and clutter, haul away and compost the debris, mow the grass, and re-edge and clean garden and flower beds."],
+          ["Leaf and branch removal", "Hauling and composting debris", "Mowing and edging", "Garden and flower bed cleanup", "Spring and fall visits"],
+          "A thorough cleanup protects your lawn and sets up a better season.",
+          [("When should I book a cleanup?", "Spring as the ground thaws, and fall once the leaves are down."), ("Do you haul the debris away?", "Yes, we haul it away and compost it.")]),
+        S("weekly-maintenance", "Weekly Maintenance", "Weekly Landscape Maintenance", P("mowing"), "Riding mower cutting a large lawn",
+          "Weekly mowing and care that keeps plantings and hardscape healthy.",
+          "Weekly landscape maintenance in Methuen, MA by J. Reyes Landscaping. Mowing, edging and bed care. Call (978) 884-3281.",
+          "Weekly landscape maintenance in Methuen, MA",
+          ["Weekly maintenance of your landscape keeps your plantings and hardscape healthy and beautiful all season.",
+           "Our crew mows, edges, trims and tidies on a steady schedule, so the property always looks cared for."],
+          ["Weekly mowing", "Edging and trimming", "Weeding", "Bed tidy-up", "Seasonal schedule"],
+          "Consistent care costs less than fixing a neglected yard.",
+          [("Is weekly service seasonal?", "Yes, it runs through the growing season."), ("Can you handle large lawns?", "Yes, with the right equipment for the size of the property.")]),
+        S("design-planting", "Landscape Design & Planting", "Landscape Design & Planting", P("flower-bed"), "Mulched flower bed with shrubs in bloom beside a deck",
+          "Design and planting that turn your ideas into a yard you enjoy.",
+          "Landscape design and planting in Methuen, MA by J. Reyes Landscaping. Over 20 years of experience. Call (978) 884-3281.",
+          "Landscape design and planting in Methuen, MA",
+          ["With over twenty years of experience, we have the background and the equipment to make your landscape dreams a reality.",
+           "We plan beds, choose plants that suit your yard, and plant them properly, so they establish well and look good for years."],
+          ["Landscape design", "Shrub and flower planting", "New bed installation", "Mulching", "Planting advice"],
+          "A planned yard looks better and costs less to maintain.",
+          [("Do you design as well as plant?", "Yes, design and planting go together."), ("Can you redo an existing bed?", "Yes, we can refresh or rebuild beds.")]),
+        S("pruning-hedges", "Shrub Pruning & Hedge Trimming", "Shrub Pruning & Hedge Trimming", P("hedge"), "Long trimmed hedge beside a driveway",
+          "Expert pruning that keeps shrubs and hedges healthy, full and sharp.",
+          "Shrub pruning and hedge trimming in Methuen, MA by J. Reyes Landscaping. Call (978) 884-3281.",
+          "Shrub pruning and hedge trimming in Methuen, MA",
+          ["The best way to keep shrubs and trees healthy, full and radiant is pruning by an expert team.",
+           "We trim hedges to clean lines, shape shrubs, remove dead growth and clear brush, so the property looks sharp and the plants stay strong."],
+          ["Hedge trimming", "Shrub pruning and shaping", "Dead growth removal", "Brush clearing", "Cleanup and haul-away"],
+          "Regular pruning keeps plants healthy and your home looking cared for.",
+          [("When should hedges be trimmed?", "Through the growing season, depending on the plant."), ("Do you clear overgrown areas?", "Yes, brush clearing is part of our service.")]),
+        S("sod-loam-seeding", "Sod, Loam & Seeding", "Sod, Loam & Seeding", I("svc-sod-loam-seeding-a"), "New sod laid on a prepared lawn",
+          "New lawns and repairs with quality loam, sod and seed.",
+          "Sod, loam and seeding in Methuen, MA by J. Reyes Landscaping. New lawns, repairs and aeration. Call (978) 884-3281.",
+          "Sod, loam and seeding in Methuen, MA",
+          ["A strong lawn starts with good soil. We bring in loam, prepare the ground and lay sod or seed for a thick, even lawn.",
+           "We also repair thin or bare areas and detach thatch so new growth can take hold."],
+          ["Sod installation", "Loam delivery and grading", "Seeding", "Detaching", "Lawn repair"],
+          "Good soil and the right start give you a lawn that lasts.",
+          [("Sod or seed?", "Sod gives a lawn right away. Seed costs less and takes longer. We can advise."), ("Do you bring the loam?", "Yes, loam is part of the service.")]),
+        S("mulch-aerating-weeding", "Mulch, Aerating & Weeding", "Mulch, Aerating & Weeding", I("svc-mulch-aerating-weeding-a"), "Fresh mulch spread around shrubs",
+          "Bark mulch, aeration and weeding for beds and lawns that stay healthy.",
+          "Mulch, aerating and weeding in Methuen, MA by J. Reyes Landscaping. Call (978) 884-3281.",
+          "Mulch, aerating and weeding in Methuen, MA",
+          ["Fresh bark mulch keeps beds neat, holds moisture and slows weeds. We spread it evenly and edge the beds cleanly.",
+           "Aerating lets water and air reach the roots, and regular weeding keeps beds clean."],
+          ["Bark mulch", "Bed edging", "Lawn aerating", "Weeding", "Seasonal refresh"],
+          "Mulch, air and clean beds are simple steps that make a big difference.",
+          [("How often should I mulch?", "Most beds benefit from a fresh layer once a year."), ("Why aerate?", "It helps water and nutrients reach the roots.")]),
+    ],
+)
+
+CO["lay"] = dict(svc="cards", gal="feature", proc="big", stats="light", about_rev=True, cta="bleed", cta_photo="img/svc-design-planting-b.webp", mob="fab", gal_home="strip",
+                 cta_img="img/tex-lawn.webp", footer_img="img/tex-mulch.webp",
+                 bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))
+CO["lay"].update(marq="none", strip="pillrow")
+CO["hero_slides"] = ['img/svc-design-planting-b.webp', 'img/svc-weekly-maintenance-b.webp', 'img/svc-spring-fall-cleanups-b.webp']
