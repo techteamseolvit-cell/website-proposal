@@ -459,7 +459,7 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-cesars-hardwood-floors .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
 .v-cesars-hardwood-floors .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
 .v-cesars-hardwood-floors .marq span[aria-hidden]{color:var(--accent-ink)}
-.v-cesars-hardwood-floors .strip{background:linear-gradient(rgba(17,65,75,.58),rgba(17,65,75,.66)),var(--tex-c) center/cover,var(--dark);color:#fff}
+.v-cesars-hardwood-floors .strip{background:linear-gradient(rgba(17,65,75,.7),rgba(17,65,75,.76)),var(--tex-c) center/cover,var(--dark);color:#fff}
 .v-cesars-hardwood-floors .strip strong{color:var(--accent-hi);font-size:1.4rem}
 .v-cesars-hardwood-floors .strip span{color:#e6e0d4;opacity:1}
 .v-cesars-hardwood-floors section.alt{background:var(--soft)}
@@ -486,7 +486,7 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-cesars-hardwood-floors .flogo img{height:70px}
 .v-cesars-hardwood-floors .st-light{background:#fff!important}
 .v-cesars-hardwood-floors .st-light .stats strong{color:var(--accent-ink)}
-.v-cesars-hardwood-floors .cta-full{background:linear-gradient(rgba(17,65,75,.58),rgba(17,65,75,.66)),var(--cta-img) center/cover}
+.v-cesars-hardwood-floors .cta-full{background:linear-gradient(rgba(17,65,75,.7),rgba(17,65,75,.76)),var(--cta-img) center/cover}
 .v-cesars-hardwood-floors .s-big .step{border-top:5px solid var(--accent)}
 @media(max-width:960px){.v-cesars-hardwood-floors .hsplit .mask{max-width:420px;margin-inline:auto}.v-cesars-hardwood-floors .brand img{height:52px}}
 .v-cesars-hardwood-floors .hsplit .mask{clip-path:none}
@@ -509,7 +509,7 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-cesars-hardwood-floors .g-tiles .card .more{color:#fff}
 
 /* bold home hero: strong brand color + texture */
-.v-cesars-hardwood-floors .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#11414B 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#11414B 76%,transparent) 0%,color-mix(in srgb,#11414B 70%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#11414B 66%,#000) 84%,transparent) 100%),url(../img/tex-walnut.webp) center/cover,#11414B;color:#fff}
+.v-cesars-hardwood-floors .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#11414B 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#11414B 86%,transparent) 0%,color-mix(in srgb,#11414B 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#11414B 66%,#000) 84%,transparent) 100%),url(../img/tex-walnut.webp) center/cover,#11414B;color:#fff}
 .v-cesars-hardwood-floors .hsplit h1{color:#fff}.v-cesars-hardwood-floors .hsplit h1 em{color:#E8CD94}
 .v-cesars-hardwood-floors .hsplit .lead{color:rgba(255,255,255,.94)}.v-cesars-hardwood-floors .hsplit .eyebrow{color:#fff}
 .v-cesars-hardwood-floors .hsplit .btn{background:#fff;color:#11414B}.v-cesars-hardwood-floors .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
@@ -644,7 +644,7 @@ body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfa
 
 
 /* rhythm pass (pending sites): one bold brand-color section per page */
-section.bold{background:radial-gradient(800px 420px at 8% 0%,color-mix(in srgb,var(--accent) 100%,#fff 0%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 80%,transparent) 0%,color-mix(in srgb,var(--accent) 74%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,var(--accent) 68%,#000) 86%,transparent) 100%),var(--tex-b,none) center/cover,var(--accent);color:var(--on-accent,#fff)}
+section.bold{background:radial-gradient(800px 420px at 8% 0%,color-mix(in srgb,var(--accent) 100%,#fff 0%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 88%,transparent) 0%,color-mix(in srgb,var(--accent) 84%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,var(--accent) 68%,#000) 86%,transparent) 100%),var(--tex-b,none) center/cover,var(--accent);color:var(--on-accent,#fff)}
 section.bold .head h2,section.bold .head p,section.bold h2,section.bold>.wrap>p,section.bold .split p,section.bold .split li,section.bold .split h3{color:var(--on-accent,#fff)}
 section.bold .eyebrow{color:var(--on-accent,#fff);opacity:1}
 section.bold .step,section.bold .vals div,section.bold .related a,section.bold .card,section.bold .chips span,section.bold .chips a{background:#fff!important;color:var(--ink)!important;border:0!important;box-shadow:0 14px 28px -18px rgba(0,0,0,.5)}

@@ -92,9 +92,9 @@ def company_css(co):
     if co.get("lay", {}).get("cta_photo"):
         # pending sites: let the texture photo show through (lighter tint, brand color still readable)
         t = t.replace("url(../img/tex-blue.webp)", "var(--tex-c)")
-        t = re.sub(r"linear-gradient\(rgba\(([\d,]+),\.9\),rgba\(\1,\.9[23]\)\)", r"linear-gradient(rgba(\1,.58),rgba(\1,.66))", t)
+        t = re.sub(r"linear-gradient\(rgba\(([\d,]+),\.9\),rgba\(\1,\.9[23]\)\)", r"linear-gradient(rgba(\1,.7),rgba(\1,.76))", t)
         t = re.sub(r"linear-gradient\(rgba\(([\d,]+),\.93\),rgba\(\1,\.95\)\)", r"linear-gradient(rgba(\1,.74),rgba(\1,.8))", t)
-        t = re.sub(r"linear-gradient\(color-mix\(in srgb,([^,]+) 84%,transparent\),color-mix\(in srgb,\1 90%,transparent\)\)", r"linear-gradient(color-mix(in srgb,\1 70%,transparent),color-mix(in srgb,\1 78%,transparent))", t)
+        t = re.sub(r"linear-gradient\(color-mix\(in srgb,([^,]+) 84%,transparent\),color-mix\(in srgb,\1 90%,transparent\)\)", r"linear-gradient(color-mix(in srgb,\1 82%,transparent),color-mix(in srgb,\1 88%,transparent))", t)
     return t
 
 

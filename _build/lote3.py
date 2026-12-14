@@ -24,7 +24,7 @@ def write_theme(key, p, bold=None):
     if bold:
         c, em, tex, k = bold["c"], bold["em"], bold["tex"], f".v-{key}"
         t += (f"\n/* bold home hero: strong brand color + texture */\n"
-              f"{k} .hero.hsplit{{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,{c} 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,{c} 76%,transparent) 0%,color-mix(in srgb,{c} 70%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,{c} 66%,#000) 84%,transparent) 100%),url(../img/{tex}.webp) center/cover,{c};color:#fff}}\n"
+              f"{k} .hero.hsplit{{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,{c} 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,{c} 86%,transparent) 0%,color-mix(in srgb,{c} 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,{c} 66%,#000) 84%,transparent) 100%),url(../img/{tex}.webp) center/cover,{c};color:#fff}}\n"
               f"{k} .hsplit h1{{color:#fff}}{k} .hsplit h1 em{{color:{em}}}\n"
               f"{k} .hsplit .lead{{color:rgba(255,255,255,.94)}}{k} .hsplit .eyebrow{{color:#fff}}\n"
               f"{k} .hsplit .btn{{background:#fff;color:{c}}}{k} .hsplit .btn:hover{{background:var(--ink);color:#fff;box-shadow:none}}\n"

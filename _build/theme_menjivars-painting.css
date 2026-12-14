@@ -75,7 +75,7 @@
 .v-menjivars-painting .g-tiles .card .more{color:#fff}
 
 /* bold home hero: strong brand color + texture */
-.v-menjivars-painting .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#C4147A 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#C4147A 76%,transparent) 0%,color-mix(in srgb,#C4147A 70%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#C4147A 66%,#000) 84%,transparent) 100%),url(../img/tex-canvas.webp) center/cover,#C4147A;color:#fff}
+.v-menjivars-painting .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#C4147A 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#C4147A 86%,transparent) 0%,color-mix(in srgb,#C4147A 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#C4147A 66%,#000) 84%,transparent) 100%),url(../img/tex-canvas.webp) center/cover,#C4147A;color:#fff}
 .v-menjivars-painting .hsplit h1{color:#fff}.v-menjivars-painting .hsplit h1 em{color:#FFD6EC}
 .v-menjivars-painting .hsplit .lead{color:rgba(255,255,255,.94)}.v-menjivars-painting .hsplit .eyebrow{color:#fff}
 .v-menjivars-painting .hsplit .btn{background:#fff;color:#C4147A}.v-menjivars-painting .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
