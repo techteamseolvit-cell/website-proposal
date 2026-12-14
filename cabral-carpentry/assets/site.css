@@ -694,3 +694,26 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .brand .wm{display:flex;flex-direction:column;line-height:1.1}
 .brand .wm b{font-family:var(--head);font-size:1.45rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .brand .wm i{font-style:normal;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+/* pill strip: every item stacks value over label and centres, so mixed-length labels stay aligned */
+.strip.st-pillrow .wrap>div{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;gap:2px}.strip.st-pillrow .wrap>div strong,.strip.st-pillrow .wrap>div span{display:block}
+/* service cards: always complete rows (4+4, 3+3, 2+2) on desktop */
+@media(min-width:1000px){
+.grid[data-n="8"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid[data-n="6"]:not(.g-bento):not(.g-zigzag):not(.g-slider),.grid[data-n="3"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid[data-n="4"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid[data-n="2"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:600px) and (max-width:999px){.grid[data-n]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* odd counts: rows still fill the width (3+2, 4+3) */
+@media(min-width:1000px){
+.grid[data-n="5"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(6,minmax(0,1fr))}
+.grid[data-n="5"]:not(.g-bento):not(.g-zigzag):not(.g-slider)>*{grid-column:span 2}
+.grid[data-n="5"]:not(.g-bento):not(.g-zigzag):not(.g-slider)>:nth-child(n+4){grid-column:span 3}
+.grid[data-n="7"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(12,minmax(0,1fr))}
+.grid[data-n="7"]:not(.g-bento):not(.g-zigzag):not(.g-slider)>*{grid-column:span 3}
+.grid[data-n="7"]:not(.g-bento):not(.g-zigzag):not(.g-slider)>:nth-child(n+5){grid-column:span 4}
+}
+@media(min-width:1000px){
+.grid[data-n="5"].g-tiles>:nth-child(n+4){aspect-ratio:16/10}
+.grid[data-n="7"].g-tiles>:nth-child(n+5){aspect-ratio:1/1.1}
+}

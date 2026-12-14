@@ -515,10 +515,10 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-mendez-construction .hsplit .btn{background:#fff;color:#8F5C00}.v-mendez-construction .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
 .v-mendez-construction .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-mendez-construction .hsplit .btn.ghost:hover{background:#fff;color:#8F5C00}
 .v-mendez-construction .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}
-.v-mendez-construction{--tex-a:url(../img/tex-siding.webp);--tex-b:url(../img/tex-asphalt.webp);--tex-c:url(../img/tex-concrete.webp)}
-.v-mendez-construction section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 40%,transparent),color-mix(in srgb,var(--dark) 46%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-mendez-construction section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 79%,transparent),color-mix(in srgb,var(--soft) 85%,transparent)),var(--tex-c) center/cover,var(--soft)}
-.v-mendez-construction section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 30%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 38%,transparent)),var(--tex-b) center/cover,var(--accent)}
+.v-mendez-construction{--tex-a:url(../img/tex-wood.webp);--tex-b:url(../img/tex-asphalt.webp);--tex-c:url(../img/tex-siding.webp);--tex-d:url(../img/tex-wood.webp)}
+.v-mendez-construction section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 36%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-mendez-construction section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 87%,transparent),color-mix(in srgb,var(--soft) 93%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-mendez-construction section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 30%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 38%,transparent)),var(--tex-d) center/cover,var(--accent)}
 .v-mendez-construction section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-mendez-construction footer{background:linear-gradient(color-mix(in srgb,#23262A 91%,transparent),color-mix(in srgb,#23262A 95%,transparent)),var(--tex-b) center/cover,#23262A}
 .v-mendez-construction .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-mendez-construction .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}
@@ -684,3 +684,26 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .brand .wm{display:flex;flex-direction:column;line-height:1.1}
 .brand .wm b{font-family:var(--head);font-size:1.45rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .brand .wm i{font-style:normal;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+/* pill strip: every item stacks value over label and centres, so mixed-length labels stay aligned */
+.strip.st-pillrow .wrap>div{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;gap:2px}.strip.st-pillrow .wrap>div strong,.strip.st-pillrow .wrap>div span{display:block}
+/* service cards: always complete rows (4+4, 3+3, 2+2) on desktop */
+@media(min-width:1000px){
+.grid[data-n="8"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid[data-n="6"]:not(.g-bento):not(.g-zigzag):not(.g-slider),.grid[data-n="3"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid[data-n="4"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid[data-n="2"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:600px) and (max-width:999px){.grid[data-n]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* odd counts: rows still fill the width (3+2, 4+3) */
+@media(min-width:1000px){
+.grid[data-n="5"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(6,minmax(0,1fr))}
+.grid[data-n="5"]:not(.g-bento):not(.g-zigzag):not(.g-slider)>*{grid-column:span 2}
+.grid[data-n="5"]:not(.g-bento):not(.g-zigzag):not(.g-slider)>:nth-child(n+4){grid-column:span 3}
+.grid[data-n="7"]:not(.g-bento):not(.g-zigzag):not(.g-slider){grid-template-columns:repeat(12,minmax(0,1fr))}
+.grid[data-n="7"]:not(.g-bento):not(.g-zigzag):not(.g-slider)>*{grid-column:span 3}
+.grid[data-n="7"]:not(.g-bento):not(.g-zigzag):not(.g-slider)>:nth-child(n+5){grid-column:span 4}
+}
+@media(min-width:1000px){
+.grid[data-n="5"].g-tiles>:nth-child(n+4){aspect-ratio:16/10}
+.grid[data-n="7"].g-tiles>:nth-child(n+5){aspect-ratio:1/1.1}
+}
