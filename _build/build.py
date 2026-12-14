@@ -218,7 +218,7 @@ def page(co, depth, cur, title, desc, hero, main, schema=()):
 <link rel="stylesheet" href="{U(depth, "assets/site.css")}">
 <script>document.documentElement.classList.add('js')</script>
 {jsonld(business_schema(co), *schema)}</head>
-<body class="v-{co["key"]}{" lowres" if co.get("lowres") else ""}">
+<body class="v-{co["key"]}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="ribbon">Website redesign proposal by <b>SEOLVIT</b> — concept preview, not the live site</div>
 {nav(co, depth, cur)}
@@ -295,8 +295,6 @@ def gal_items(co, home):
                 cls = " c4"
             else:
                 n -= n % 3
-    elif g == "thumbs":
-        n = min(n, 12) if not home else 6
     elif home:
         n = min(n, 8 if g == "strip" else 6)
     return ps[:n], cls
@@ -756,13 +754,7 @@ if __name__ == "__main__":
     import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d, data_lote3e
     cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO, data_solis.CO, data_alcantara.CO, data_linares.CO, data_jreyes.CO, data_aroldos.CO, data_legacy.CO,
            data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera]
-    # Sitios con fotos del cliente de baja resolucion: en Proyectos van en miniatura (no se ven borrosas)
-    LOWRES = {"ortiz-rodas-landscaping", "antonios-landscaping", "chavez-construction", "cesars-hardwood-floors",
-              "aroldos-painting", "alcantara-hardwood-floors", "solis-brothers-masonry", "jreyes-landscaping"}
     for c in cos:
-        if c["key"] in LOWRES:
-            c["lowres"] = True
-            c.setdefault("lay", {}).update(gal="thumbs", gal_home="thumbs")
         build_company(c)
     build_index(cos[:10])
     build_index(cos[10:], pre="../", dest="pendientes/index.html", title="Propuestas pendientes",

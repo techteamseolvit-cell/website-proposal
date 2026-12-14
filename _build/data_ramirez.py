@@ -1,11 +1,6 @@
 LOC = "Lynn, MA"
 IMG = "img/"
 P = lambda n: f"{IMG}{n}.jpg"
-import pathlib
-_SITE = pathlib.Path(__file__).resolve().parent.parent / "ramirez-masonry"
-# Fotos fuera de Proyectos: si existe img/ai-<nombre>.webp (imagen hecha con IA) se usa esa;
-# mientras no exista, se usa la foto del cliente. En Proyectos siempre van las fotos del cliente, en miniatura.
-A = lambda n: f"{IMG}ai-{n}.webp" if (_SITE / "img" / f"ai-{n}.webp").exists() else P(n)
 
 
 def S(slug, name, kw, img, alt, summary, meta, h2, paras, includes, why, faqs):
@@ -30,9 +25,8 @@ CO = dict(
         vars={"ink": "#141110", "bg": "#f7f3ea", "soft": "#ece3d0", "dark": "#141110", "accent": "#bc0008", "accent-hi": "#f2c200",
               "accent-ink": "#960007", "on-accent": "#ffffff", "mute": "#5b5147", "r": "6px",
               "head": "'Alfa Slab One','Rockwell',Georgia,serif", "sans": "'Barlow',system-ui,sans-serif"}),
-    lowres=True,
-    hero_variant="collage", collage=[(A("fire-pit"), "Stone fire pit with Adirondack chairs"), (A("steps-granite"), "Granite steps with a stone-faced riser"), (A("patio-granite"), "Granite patio with a curved stone border")], hero_alt="Granite patio with a curved stone border built by Ramirez Masonry",
-    hero_img=A("patio-granite"), card_img=A("truck"), projects_hero=P("fire-pit"), contact_hero=P("walk-flagstone"),
+    hero_variant="collage", collage=[(P("fire-pit"), "Stone fire pit with Adirondack chairs"), (P("steps-granite"), "Granite steps with a stone-faced riser"), (P("patio-granite"), "Granite patio with a curved stone border")], hero_alt="Granite patio with a curved stone border built by Ramirez Masonry",
+    hero_img=P("patio-granite"), card_img=P("truck"), projects_hero=P("fire-pit"), contact_hero=P("walk-flagstone"),
     home=dict(
         meta="Ramirez Masonry builds patios, walkways, driveways, stone walls, stairs and concrete in Lynn, MA and the North Shore. Call 978-648-1986 for a quote.",
         eyebrow="Patios · Walkways · Driveways · Walls · Stairs · Concrete",
@@ -48,8 +42,8 @@ CO = dict(
     stats=[(6, "", "core masonry services", False), (8, "", "North Shore towns served", False), (1, "", "crew, dig to finish", False), (1, "", "call to get a quote", False)],
     about=dict(
         meta="About Ramirez Masonry, a Lynn, MA masonry contractor building patios, walkways, driveways, stone walls, stairs and concrete across the North Shore.",
-        hero=A("steps-granite"), lead="A Lynn masonry crew that builds patios, walls, stairs and concrete with real stone and real care.",
-        img=A("steps-granite"), alt="Granite steps with a stone veneer base beside a driveway", tag="Granite steps & veneer",
+        hero=P("steps-granite"), lead="A Lynn masonry crew that builds patios, walls, stairs and concrete with real stone and real care.",
+        img=P("steps-granite"), alt="Granite steps with a stone veneer base beside a driveway", tag="Granite steps & veneer",
         h2="Stone, pavers and concrete, done properly.",
         paras=[
             "Ramirez Masonry is a masonry contractor based in Lynn, Massachusetts. We build patios, walkways, driveways, walls, stairs and concrete work for homeowners across the North Shore.",
@@ -79,7 +73,7 @@ CO = dict(
         dict(img=P("wall-slope"), alt="Fieldstone retaining wall on a slope", cap="Retaining wall", cat="stone-walls"),
     ],
     services=[
-        S("patios", "Patios", "Patio Installation", A("patio-granite"), "Curved granite patio with a stone border",
+        S("patios", "Patios", "Patio Installation", P("patio-granite"), "Curved granite patio with a stone border",
           "Paver, granite and bluestone patios built on a base that stays flat.",
           "Patio installation in Lynn, MA by Ramirez Masonry. Paver, granite and bluestone patios on a solid base. Call 978-648-1986 for a quote.",
           "Patio installation in Lynn, MA",
@@ -90,7 +84,7 @@ CO = dict(
           [("What patio materials do you install?", "Pavers, granite and bluestone, among other natural stone."),
            ("Do you handle the base and drainage?", "Yes. Excavation, base and grading are part of the job."),
            ("How do I get a quote?", CALL)]),
-        S("walkways", "Walkways", "Walkway & Paver Installation", A("walk-flagstone"), "Flagstone walkway beside a garden",
+        S("walkways", "Walkways", "Walkway & Paver Installation", P("walk-flagstone"), "Flagstone walkway beside a garden",
           "Flagstone, paver and stone walkways that welcome guests and last.",
           "Walkway and paver installation in Lynn, MA by Ramirez Masonry. Flagstone, paver and stone walkways. Call 978-648-1986.",
           "Walkway and paver installation in Lynn, MA",
@@ -101,7 +95,7 @@ CO = dict(
           [("Can you match an existing walkway?", "We can match style and material where possible. Send photos."),
            ("Do you work in side yards?", "Yes, including tight access areas."),
            ("How do I get a quote?", CALL)]),
-        S("stone-walls", "Stone Walls", "Stone & Retaining Wall Construction", A("wall-fieldstone"), "Fieldstone retaining wall",
+        S("stone-walls", "Stone Walls", "Stone & Retaining Wall Construction", P("wall-fieldstone"), "Fieldstone retaining wall",
           "Fieldstone and retaining walls that hold the land and look the part.",
           "Stone wall and retaining wall construction in Lynn, MA by Ramirez Masonry. Fieldstone walls built to last. Call 978-648-1986.",
           "Stone and retaining wall construction in Lynn, MA",
@@ -112,7 +106,7 @@ CO = dict(
           [("Do you build retaining walls?", "Yes, in natural stone."),
            ("Can walls include steps?", "Yes. We build stairs into and alongside walls."),
            ("How do I get a quote?", CALL)]),
-        S("stairs", "Stairs", "Stone & Granite Stairs", A("steps-granite"), "Granite steps with a stone veneer base",
+        S("stairs", "Stairs", "Stone & Granite Stairs", P("steps-granite"), "Granite steps with a stone veneer base",
           "Granite, stone and brick stairs that are safe and built to last.",
           "Stone and granite stair construction in Lynn, MA by Ramirez Masonry. Entry steps and landscape stairs. Call 978-648-1986.",
           "Stone and granite stairs in Lynn, MA",
@@ -123,7 +117,7 @@ CO = dict(
           [("Can you replace worn entry steps?", "Yes. We remove old steps and rebuild."),
            ("What materials do you use?", "Granite, natural stone, brick and concrete."),
            ("How do I get a quote?", CALL)]),
-        S("concrete", "Concrete & Driveways", "Concrete & Driveway Installation", A("concrete-walk"), "Broom-finished concrete walkway to a front door",
+        S("concrete", "Concrete & Driveways", "Concrete & Driveway Installation", P("concrete-walk"), "Broom-finished concrete walkway to a front door",
           "Concrete walkways, sidewalks and driveways with a clean, even finish.",
           "Concrete and driveway work in Lynn, MA by Ramirez Masonry. Walkways, sidewalks and driveways. Call 978-648-1986.",
           "Concrete walkways and driveways in Lynn, MA",
@@ -134,7 +128,7 @@ CO = dict(
           [("Do you pour driveways?", "Yes. Concrete and driveway work are among our services."),
            ("Can you remove the old concrete?", "Yes, as part of the job."),
            ("How do I get a quote?", CALL)]),
-        S("fire-features", "Fire Pits & Chimneys", "Fire Pit & Chimney Masonry", A("fire-pit"), "Stone fire pit with flames and chairs",
+        S("fire-features", "Fire Pits & Chimneys", "Fire Pit & Chimney Masonry", P("fire-pit"), "Stone fire pit with flames and chairs",
           "Stone fire pits and brick or stone chimney masonry.",
           "Fire pit and chimney masonry in Lynn, MA by Ramirez Masonry. Stone fire pits and chimney work. Call 978-648-1986.",
           "Fire pits and chimney masonry in Lynn, MA",
@@ -148,6 +142,6 @@ CO = dict(
     ],
 )
 
-CO["lay"] = dict(svc="bento", gal="thumbs", proc="steps", stats="dark", about_rev=True, cta="truck", gal_home="thumbs", mob="fab",
+CO["lay"] = dict(svc="bento", gal="masonry", proc="steps", stats="dark", about_rev=True, cta="truck", gal_home="strip", mob="fab",
                  cta_img=IMG + "cta-truck.webp", cta_img_m=IMG + "cta-truck-m.webp",
                  bg=dict(sv="", ab="alt", st="dark", pj="", pr="tint", ar="alt"))
