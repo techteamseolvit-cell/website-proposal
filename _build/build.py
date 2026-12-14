@@ -31,6 +31,13 @@ def footer_logo(co):
     src = ROOT / co["key"] / (co["logo"] or "")
     if not co.get("logo") or not src.exists():
         return None
+    custom = ROOT / co["key"] / "img" / "logo-footer-src.png"
+    if custom.exists():  # hand-cleaned footer logo supplied by the team: use as is
+        ci = Image.open(custom).convert("RGBA")
+        bb = ci.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+        ci = ci.crop(bb) if bb else ci
+        ci.save(ROOT / co["key"] / "img" / "logo-footer.png", optimize=True)
+        return "img/logo-footer.png"
     im = Image.open(src).convert("RGBA")
     w, h = im.size
     px = im.load()
