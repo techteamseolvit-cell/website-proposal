@@ -150,3 +150,4 @@ aguilera = build(dict(
            ("What does the visit cover?", "Layout, materials and drainage."), ("How long does a walkway take?", "It depends on length and weather; we plan it with you."),
            img="img/walkway-after.webp"),
     ]))
+aguilera["footer_plate"] = True  # footer shows the real full-colour logo on a white plate

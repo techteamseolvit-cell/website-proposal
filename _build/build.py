@@ -228,7 +228,7 @@ def footer(co, depth):
     hours = f'<li>{esc(co["hours"])}</li>' if co.get("hours") else ""
     return f'''<footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="flogo" href="{U(depth)}">{logo_html(dict(co, logo=co["footer_logo"]) if co.get("footer_logo") else co, depth)}</a><p>{esc(co["footer_blurb"])}</p></div>
+    <div><a class="flogo{" plate" if co.get("footer_plate") else ""}" href="{U(depth)}">{logo_html(dict(co, logo=co["footer_logo"]) if co.get("footer_logo") else co, depth)}</a><p>{esc(co["footer_blurb"])}</p></div>
     <div><h2>Services</h2><ul>{sv}</ul></div>
     <div><h2>Company</h2><ul><li><a href="{U(depth)}">Home</a></li><li><a href="{U(depth, "about-us/")}">About Us</a></li><li><a href="{U(depth, "projects/")}">Projects</a></li><li><a href="{U(depth, "contact-us/")}">Contact Us</a></li></ul></div>
     <div><h2>Contact</h2><ul>{addr}<li><a class="tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a></li>{email}{hours}{soc}</ul></div>
@@ -686,7 +686,7 @@ def write(path, content):
 def build_company(co):
     _CUR["co"] = co if co.get("lay", {}).get("cta_photo") else None
     if _CUR["co"]:
-        co["footer_logo"] = footer_logo(co)
+        co["footer_logo"] = None if co.get("footer_plate") else footer_logo(co)
     out = ROOT / co["key"]
     old = out / "index.html"
     for s in co["services"]:  # optional hero-svc-<slug>.webp = service page hero; card falls back to it
