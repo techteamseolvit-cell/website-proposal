@@ -88,7 +88,7 @@ nelsons = build(dict(
     pal=dict(ink="#0F1A12", bg="#F5F8F4", soft="#E1EDDF", dark="#0F1A12", accent="#1E7F23", hi="#4BC653", aink="#176A1C", on="#FFFFFF", mute="#44554A", line="#CBDDC8"),
     fonts="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap",
     head="'Archivo',system-ui,sans-serif", sans="'Source Sans 3',system-ui,sans-serif",
-    hv="bg", hero="svc-hardscaping-b", hero_alt="Paver walkway beside a landscaped yard",
+    hv="center", hero="svc-hardscaping-b", hero_alt="Paver walkway beside a landscaped yard",
     meta="Nelson's Hardscape & Tree Service: tree removal, stump grinding, trimming, emergency storm cleanup, lawn care and hardscaping on the North Shore. Family owned. Call (978) 300-7370.",
     eyebrow="Tree Care · Hardscape · Lawn Care", h1="Tree Service and Hardscaping on the <em>North Shore</em>",
     lead="Reliable, family-owned tree care and hardscaping for homeowners across Peabody, Lynn and the surrounding towns, fully insured with guaranteed work.",

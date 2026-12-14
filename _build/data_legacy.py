@@ -53,7 +53,7 @@ CO = dict(
         vars={"ink": "#1A1D16", "bg": "#F4F3EE", "soft": "#E4E5DA", "dark": "#2A3020", "accent": "#363D28", "accent-hi": "#B2B59F",
               "accent-ink": "#363D28", "on-accent": "#ffffff", "mute": "#505447", "r": "4px",
               "head": "'Space Grotesk',system-ui,sans-serif", "sans": "'Figtree',system-ui,sans-serif"}),
-    hero_variant="bg", hero_alt="Paver driveway leading to a gray house with a garage",
+    hero_variant="center", hero_alt="Paver driveway leading to a gray house with a garage",
     hero_img=P("driveway-paver"), card_img=P("driveway-paver"), projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
     home=dict(
         meta="Legacy Stoneworks in Framingham, MA: paver patios, retaining walls, walkways, driveways, fire pits and pre-cast concrete pools. 100+ five-star Google reviews. Call (508) 400-1319.",

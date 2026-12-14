@@ -243,6 +243,13 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
         n = len(sl)
         slides = "".join(f'<i style="background-image:url({U(depth, s)});animation-delay:{i * 7}s"></i>' for i, s in enumerate(sl))
         slides_style = f"--n:{n};--dur:{n * 7}s;"
+    if variant == "half" and sl:
+        return f'''<section class="hero hhalf" style="padding:0"><div class="hh-txt"><div class="hh-in">{text}</div></div>
+  <div class="hh-img kb" role="img" aria-label="{esc(co["hero_alt"])}" style="{slides_style}">{slides}</div></section>'''
+    if variant == "mosaic" and sl:
+        cells = "".join(f'<div class="mc mc{i}" style="background-image:url({U(depth, x)});--d:{i * 3}s"></div>' for i, x in enumerate(sl[:3]))
+        return f'''<section class="hero hsplit hv-mosaic" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
+  <div class="media rv d2"><div class="mosaic" role="img" aria-label="{esc(co["hero_alt"])}">{cells}</div></div></div></section>'''
     if variant in ("split", "angle", "arch"):
         st = co["home"]["strip"]
         return f'''<section class="hero hsplit hv-{variant}" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
@@ -252,12 +259,15 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
         ims = "".join(f'<img src="{U(depth, c[0])}" alt="{esc(c[1])}">' for c in co["collage"])
         return f'''<section class="hero hcollage" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
   <div class="collage rv d2">{ims}<div class="sticker"><strong>{esc(co["home"]["strip"][0][0])}</strong><span>{esc(co["home"]["strip"][0][1])}</span></div></div></div></section>'''
-    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "") + ("" if img else " noimg") + (" ishome" if home else "")
+    hstats = ""
+    if home and variant == "center":
+        hstats = '<div class="hstats"><div class="wrap">' + "".join(f"<div><strong>{esc(x[0])}</strong><span>{esc(x[1])}</span></div>" for x in co["home"]["strip"][:4]) + "</div></div>"
+    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "") + ("" if img else " noimg") + (" ishome" if home else "") + (" hcenter" if home and variant == "center" else "")
     bgi = f' style="background-image:url({U(depth, img)})"' if img else ""
     if sl:
         bgi = f' style="{slides_style}background-image:url({U(depth, img)})"'
     return f'''<section class="{cls}" style="padding:0"><div class="bg{" kb" if sl else ""}"{bgi} role="img" aria-label="">{slides if sl else ""}</div>
-  <div class="wrap">{text}</div></section>'''
+  <div class="wrap">{text}</div>{hstats}</section>'''
 
 
 def gal_items(co, home):

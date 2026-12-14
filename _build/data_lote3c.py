@@ -12,7 +12,7 @@ alejandro = build(dict(
     fonts="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;700&display=swap",
     head="'Cormorant Garamond',Georgia,serif", sans="'Jost',system-ui,sans-serif",
     bold=dict(c="#2A2A2A", em="#E3C48C", tex="tex-wood"),
-    hv="split", hero="svc-remodeling-a", hero_alt="Remodeled kitchen with white cabinets and a bright window",
+    hv="half", hero="svc-remodeling-a", hero_alt="Remodeled kitchen with white cabinets and a bright window",
     meta="Alejandro Painting & Remodeling Inc in Somerville, MA: interior and exterior painting, drywall repair, trim carpentry and remodeling. Call (857) 928-1361.",
     eyebrow="Painting · Remodeling · Somerville", h1="Expert Painting and Remodeling in <em>Somerville, MA</em>",
     lead="Transforming spaces with expert craftsmanship and dedication, from a single room to a full remodel, with free quotes.",
