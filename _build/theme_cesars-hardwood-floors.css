@@ -75,7 +75,7 @@
 .v-cesars-hardwood-floors .g-tiles .card .more{color:#fff}
 
 /* bold home hero: strong brand color + texture */
-.v-cesars-hardwood-floors .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#11414B 82%,#fff 18%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#11414B 94%,transparent) 0%,color-mix(in srgb,#11414B 90%,transparent) 45%,color-mix(in srgb,#11414B 66%,#000 34%) 100%),url(../img/tex-walnut.webp) center/cover,#11414B;color:#fff}
+.v-cesars-hardwood-floors .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#11414B 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#11414B 94%,transparent) 0%,color-mix(in srgb,#11414B 90%,transparent) 45%,color-mix(in srgb,#11414B 66%,#000 34%) 100%),url(../img/tex-walnut.webp) center/cover,#11414B;color:#fff}
 .v-cesars-hardwood-floors .hsplit h1{color:#fff}.v-cesars-hardwood-floors .hsplit h1 em{color:#E8CD94}
 .v-cesars-hardwood-floors .hsplit .lead{color:rgba(255,255,255,.94)}.v-cesars-hardwood-floors .hsplit .eyebrow{color:#fff}
 .v-cesars-hardwood-floors .hsplit .btn{background:#fff;color:#11414B}.v-cesars-hardwood-floors .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}

@@ -75,7 +75,7 @@
 .v-mejias-construction .g-tiles .card .more{color:#fff}
 
 /* bold home hero: strong brand color + texture */
-.v-mejias-construction .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#B42C2C 82%,#fff 18%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#B42C2C 94%,transparent) 0%,color-mix(in srgb,#B42C2C 90%,transparent) 45%,color-mix(in srgb,#B42C2C 66%,#000 34%) 100%),url(../img/tex-brick.webp) center/cover,#B42C2C;color:#fff}
+.v-mejias-construction .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#B42C2C 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#B42C2C 94%,transparent) 0%,color-mix(in srgb,#B42C2C 90%,transparent) 45%,color-mix(in srgb,#B42C2C 66%,#000 34%) 100%),url(../img/tex-brick.webp) center/cover,#B42C2C;color:#fff}
 .v-mejias-construction .hsplit h1{color:#fff}.v-mejias-construction .hsplit h1 em{color:#FFE0DA}
 .v-mejias-construction .hsplit .lead{color:rgba(255,255,255,.94)}.v-mejias-construction .hsplit .eyebrow{color:#fff}
 .v-mejias-construction .hsplit .btn{background:#fff;color:#B42C2C}.v-mejias-construction .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
