@@ -105,6 +105,41 @@ def company_css(co):
     return t
 
 
+
+def _lum(c):
+    f = lambda v: (v / 255) / 12.92 if v / 255 <= .04045 else (((v / 255) + .055) / 1.055) ** 2.4
+    return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2])
+
+
+def _hex(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def tex_alpha(path, over, text, need=5.4, lo=.3, hi=.9):
+    """Smallest overlay opacity (lo..hi) that keeps `text` at >= need:1 contrast on the worst pixel of the texture,
+    so the photo's own colour stays as visible as the contrast rule allows."""
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    im.thumbnail((96, 96))
+    px = sorted(im.getdata(), key=_lum)
+    sample = [px[int(len(px) * q)] for q in (.01, .5, .99)]
+    lt = _lum(text)
+    a = lo
+    while a < hi:
+        ok = True
+        for c in sample:
+            m = tuple(c[i] * (1 - a) + over[i] * a for i in range(3))
+            Y = _lum(m)
+            r = (max(Y, lt) + .05) / (min(Y, lt) + .05)
+            if r < need:
+                ok = False
+        if ok:
+            return a
+        a += .02
+    return hi
+
+
 def pick_img(co, name, fallback):
     """Use an AI-generated hero (img/hero-<name>.jpg|jpeg|png|webp) when the client folder has one.
     Returns (path, tone): tone is None for a normal photo, else 'ink' (dark text on a light image),
@@ -193,7 +228,7 @@ def footer(co, depth):
     hours = f'<li>{esc(co["hours"])}</li>' if co.get("hours") else ""
     return f'''<footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="flogo" href="{U(depth)}">{logo_html(dict(co, logo=co["footer_logo"]) if co.get("footer_logo") else co, depth)}</a><p>{esc(co["footer_blurb"])}</p></div>
+    <div><a class="flogo{" plate" if co.get("footer_plate") else ""}" href="{U(depth)}">{logo_html(dict(co, logo=co["footer_logo"]) if co.get("footer_logo") else co, depth)}</a><p>{esc(co["footer_blurb"])}</p></div>
     <div><h2>Services</h2><ul>{sv}</ul></div>
     <div><h2>Company</h2><ul><li><a href="{U(depth)}">Home</a></li><li><a href="{U(depth, "about-us/")}">About Us</a></li><li><a href="{U(depth, "projects/")}">Projects</a></li><li><a href="{U(depth, "contact-us/")}">Contact Us</a></li></ul></div>
     <div><h2>Contact</h2><ul>{addr}<li><a class="tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a></li>{email}{hours}{soc}</ul></div>
@@ -280,6 +315,8 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
 def gal_items(co, home):
     """Pick a photo count that fills the gallery grid (no orphan tile on the last row)."""
     ps, g = co["projects"], (LAY(co, "gal_home") if home and LAY(co, "gal_home") else LAY(co, "gal", "masonry"))
+    if home:  # low-resolution photos stay on the Projects page only (small thumbnails there)
+        ps = [p for p in ps if not p.get("soft")] or ps
     n, cls = len(ps), ""
     if g == "feature":
         n = max(4, n - n % 4)
@@ -420,7 +457,7 @@ def build_home(co):
 <div class="strip st-{LAY(co, "strip", "bar")}"><div class="wrap">{strip}</div></div>
 <section{BG(co, "sv")}><div class="wrap">
   <div class="head rv"><span class="eyebrow">Our services</span><h2>{esc(h["services_h2"])}</h2><p>{esc(h["services_p"])}</p></div>
-  <div class="grid g-{LAY(co, "svc", "cards")}">{service_cards(co, d)}</div>
+  <div class="grid g-{LAY(co, "svc", "cards")}" data-n="{len(co["services"])}">{service_cards(co, d)}</div>
 </div></section>
 <section{cls(pick_bg(co.get("lay", {}).get("bg", {}).get("ab", "") or "alt", co.get("lay", {}).get("bg", {}).get("sv", "")))}><div class="wrap split{" rev" if LAY(co, "about_rev") else ""}">
   <div class="frame rv"><img src="{U(d, co["about"]["img"])}" alt="{esc(co["about"]["alt"])}" loading="lazy"><div class="tag">{esc(co["about"]["tag"])}</div></div>
@@ -651,7 +688,7 @@ def write(path, content):
 def build_company(co):
     _CUR["co"] = co if co.get("lay", {}).get("cta_photo") else None
     if _CUR["co"]:
-        co["footer_logo"] = footer_logo(co)
+        co["footer_logo"] = None if co.get("footer_plate") else footer_logo(co)
     out = ROOT / co["key"]
     old = out / "index.html"
     for s in co["services"]:  # optional hero-svc-<slug>.webp = service page hero; card falls back to it
@@ -668,15 +705,33 @@ def build_company(co):
     extra = "".join(f":root{{--{n}:url(../{lay[k]})}}\n" for k, n in (("cta_img", "cta-img"), ("cta_photo", "cta-photo"), ("cta_img_m", "cta-img-m"), ("footer_img", "footer-img")) if lay.get(k))
     texcss = ""
     if lay.get("cta_photo"):  # pending sites: make the three texture photos visible as section backgrounds
-        tx = [lay.get("cta_img"), lay.get("footer_img")]
-        tx += [f"img/{f.name}" for f in sorted((out / "img").glob("tex-*.webp")) if f"img/{f.name}" not in tx][:1]
-        while len(tx) < 3: tx.append(tx[0])
+        cp, ft = lay.get("cta_photo"), lay.get("footer_img")
+        alln = [f"img/{f.name}" for f in sorted((out / "img").glob("tex-*.webp"))]
+        alt_t = next((t for t in alln if t not in (cp, ft)), ft)          # alt sections: never the CTA band's or footer's texture
+        dark_t = next((t for t in alln if t not in (cp, ft, alt_t)), lay.get("cta_img") or alt_t)
+        bold_t = next((t for t in alln if t not in (cp, ft, alt_t, dark_t)), dark_t)
+        tx = [dark_t, ft, alt_t]
         sc = f".v-{co['key']}"
         fb = lay.get("footer_bg", "var(--dark)")
         fo = (91, 95) if lay.get("footer_bg") else (74, 88)
-        texcss = (f"{sc}{{--tex-a:url(../{tx[0]});--tex-b:url(../{tx[1]});--tex-c:url(../{tx[2]})}}\n"
-                  f"{sc} section.dark{{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}}\n"
-                  f"{sc} section.alt{{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}}\n"
+        v = co["theme"]["vars"]
+        acc, dk, sf, ink = _hex(v["accent"]), _hex(v["dark"]), _hex(v["soft"]), _hex(v["mute"])
+        on = _hex(v["on-accent"])
+        if _lum(on) > .4:   # light text on the brand colour: dark tint of it over the texture
+            bt = tuple(int(c * .42) for c in acc)
+            bt_css = "color-mix(in srgb,var(--accent) 42%,#000)"
+        else:               # dark text on a bright brand colour: light tint of it
+            bt = tuple(int(c * .35 + 255 * .65) for c in acc)
+            bt_css = "color-mix(in srgb,var(--accent) 35%,#fff)"
+        if lay.get("bold_c"):  # explicit neutral tint for the bold band (instead of a dark tint of the accent)
+            bt, bt_css = _hex(lay["bold_c"]), lay["bold_c"]
+        a_b = tex_alpha(out / bold_t, bt, on)
+        a_d = tex_alpha(out / tx[0], dk, (255, 255, 255))
+        a_a = tex_alpha(out / tx[2], sf, ink, need=5.4, lo=.45, hi=.95)
+        texcss = (f"{sc}{{--tex-a:url(../{tx[0]});--tex-b:url(../{tx[1]});--tex-c:url(../{tx[2]});--tex-d:url(../{bold_t})}}\n"
+                  f"{sc} section.dark{{background:linear-gradient(color-mix(in srgb,var(--dark) {a_d*100:.0f}%,transparent),color-mix(in srgb,var(--dark) {min(a_d+.06,.95)*100:.0f}%,transparent)),var(--tex-a) center/cover,var(--dark)}}\n"
+                  f"{sc} section.alt{{background:linear-gradient(color-mix(in srgb,var(--soft) {a_a*100:.0f}%,transparent),color-mix(in srgb,var(--soft) {min(a_a+.06,.95)*100:.0f}%,transparent)),var(--tex-c) center/cover,var(--soft)}}\n"
+                  f"{sc} section.bold{{background:linear-gradient(color-mix(in srgb,{bt_css} {a_b*100:.0f}%,transparent),color-mix(in srgb,{bt_css} {min(a_b+.08,.95)*100:.0f}%,transparent)),var(--tex-d) center/cover,var(--accent)}}\n"
                   f"{sc} section.alt .eyebrow{{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}}\n"
                   f"{sc} footer{{background:linear-gradient(color-mix(in srgb,{fb} {fo[0]}%,transparent),color-mix(in srgb,{fb} {fo[1]}%,transparent)),var(--tex-b) center/cover,{fb}}}\n"
                   f"{sc} .flogo{{background:none;padding:0;border-radius:0;box-shadow:none}}{sc} .flogo img{{height:auto;max-height:84px;max-width:250px;object-fit:contain}}\n"
@@ -690,7 +745,7 @@ def build_company(co):
 def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=None, with_deliv=True):
     ready = ""
     for c in cos:
-        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg?v=1214c)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
+        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg?v=1214d)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
     <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{pre}{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
     DELIV = [
         ("GS Garcia Custom Build", "GSCustomBuild", "Cape Cod, Martha's Vineyard & RI", "https://gscustombuild.com/"),
@@ -706,7 +761,7 @@ def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=N
     for nm, repo, loc, old in (DELIV if with_deliv else []):
         live = f"https://techteamseolvit-cell.github.io/{repo}/"
         before = f'<a class="before" href="{old}" target="_blank" rel="noopener"><small>Antes</small>Web anterior \u2197</a>' if old else '<a class="before" href="https://github.com/techteamseolvit-cell/' + repo + '" target="_blank" rel="noopener"><small>C\u00f3digo</small>Repositorio \u2197</a>'
-        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg?v=1214c)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
+        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg?v=1214d)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
     <div class="ba">{before}<a class="after" href="{live}" target="_blank" rel="noopener"><small>Despu\u00e9s</small>Nueva web \u2192</a></div></div></article>\n'''
     ready += pending
     pending = ""
@@ -751,9 +806,9 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 
 
 if __name__ == "__main__":
-    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d, data_lote3e
+    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d, data_lote3e, data_lote4
     cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO, data_solis.CO, data_alcantara.CO, data_linares.CO, data_jreyes.CO, data_aroldos.CO, data_legacy.CO,
-           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera]
+           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera, data_lote4.ventura, data_lote4.moises, data_lote4.bautista, data_lote4.orlandos, data_lote4.mendez, data_lote4.lemus, data_lote4.lopez, data_lote4.antonios_rem]
     for c in cos:
         build_company(c)
     build_index(cos[:10])

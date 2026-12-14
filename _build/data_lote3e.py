@@ -57,7 +57,7 @@ oscars = build(dict(
            ["Dead limb removal", "Crown thinning", "Clearance from roofs and wires", "Shaping", "Debris clean-up"],
            "Regular pruning prevents storm damage and keeps trees healthy.",
            ("When should I prune?", "Most trees can be pruned any season; call us to plan."), ("Do you trim hedges?", "Yes, hedges and shrubs too."),
-           img="img/lift-yard.webp"),
+           img="img/ai-pruning.webp"),
         sv("stump-grinding", "Stump Removal", "Stump Removal", "Stump removal that clears the yard for lawn or planting.", "Stump removal in East Boston and nearby cities",
            "Old stumps are tripping hazards and attract pests. We remove them so the space can be leveled, seeded or planted.",
            "We can fill and level the spot after removal.",
@@ -71,14 +71,14 @@ oscars = build(dict(
            ["Design and layout", "Planting beds", "Mulch and edging", "Sod and seed", "Seasonal clean-ups"],
            "A planned yard looks better and is easier to keep.",
            ("Do you plant shrubs and trees?", "Yes, design and installation."), ("Can you redo an old yard?", "Yes, from cleanup to new beds."),
-           img="img/lawn-edge.webp"),
+           img="img/ai-design.webp"),
         sv("emergency-tree-service", "Emergency Tree Service", "Emergency Tree Service", "24/7 emergency help for fallen or dangerous trees.", "Emergency tree service in East Boston and nearby cities",
            "When a storm drops a tree or limb on your home, driveway or yard, call us any hour. We respond quickly and make the area safe.",
            "We clear the road and driveway, remove the hazard and haul away the debris.",
            ["24/7 response", "Fallen trees and limbs", "Driveway and road clearing", "Hazard removal", "Debris haul-away"],
            "Fast, safe response limits damage and gets your property back to normal.",
            ("Do you answer after hours?", "Yes, 24/7 emergency service."), ("Can you remove a tree from a roof?", "Yes, with bucket truck access."),
-           img="img/lift-trees.webp"),
+           img="img/ai-storm.webp"),
         sv("lawn-care", "Lawn Care", "Lawn Care", "Lawn care that keeps grass thick, green and neat.", "Lawn care in East Boston and nearby cities",
            "A healthy lawn starts with regular care. We mow, edge, clean up and help new lawns get established.",
            "Seasonal clean-ups keep the yard tidy year-round.",
@@ -150,3 +150,7 @@ aguilera = build(dict(
            ("What does the visit cover?", "Layout, materials and drainage."), ("How long does a walkway take?", "It depends on length and weather; we plan it with you."),
            img="img/walkway-after.webp"),
     ]))
+aguilera["footer_plate"] = True  # footer shows the real full-colour logo on a white plate
+
+for _p in oscars["projects"]:
+    _p["soft"] = _p.get("soft") or any(_p["img"].endswith(n) for n in ("lift-yard.webp", "lift-trees.webp", "lawn-edge.webp"))

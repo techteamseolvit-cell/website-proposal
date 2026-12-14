@@ -13,7 +13,7 @@ projects = [
     dict(img=P("living-stone"), alt="Living room with honey hardwood floors and a stone fireplace", cap="Living room", cat="sand-refinish"),
     dict(img=P("living-oak"), alt="Living room with refinished oak floors and a fireplace", cap="Refinished oak", cat="sand-refinish"),
     dict(img=P("dining-kitchen"), alt="Dining area and kitchen with natural wood floors", cap="Dining and kitchen", cat="hardwood-floors"),
-    dict(img=P("open-plan-cherry"), alt="Open-plan room with glossy cherry-toned hardwood floors", cap="Open plan", cat="sand-refinish"),
+    dict(img=P("open-plan-cherry"), alt="Open-plan room with glossy cherry-toned hardwood floors", cap="Open plan", cat="sand-refinish", soft=True),
     dict(img=P("floor-bedroom"), alt="Wide-plank wood flooring running through a bedroom", cap="Wide plank", cat="laminate-flooring"),
     dict(img=P("svc-flooring-b"), alt="Hardwood floor installation in a finished room", cap="Floor installation", cat="hardwood-floors"),
 ]
@@ -56,7 +56,7 @@ CO = dict(
     about=dict(
         meta="About Alcantara Hardwood Floors, LLC, a Lowell, MA flooring company with more than ten years of experience in hardwood installation, refinishing and repair.",
         hero="img/hero-about.webp", lead="A Lowell flooring company known for fast turnarounds, quick responses and hard work.",
-        img=P("open-plan-cherry"), alt="Open-plan room with glossy hardwood floors", tag="10+ years of experience", mascot="img/mascot.webp",
+        img=P("ai-living-floor"), alt="Bright living room with new hardwood-look floors", tag="10+ years of experience", mascot="img/mascot.webp",
         h2="Floors done with dedication and care.",
         paras=[
             "Alcantara Hardwood Floors, LLC provides repairs, refinishing and installation of all types of hardwood, bamboo and laminate floors throughout Massachusetts. Our craftsmanship and professionalism come from more than ten years in the industry.",

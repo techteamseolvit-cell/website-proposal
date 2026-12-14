@@ -8,14 +8,14 @@ I = lambda n: img_if(KEY, n)
 P = lambda n: f"img/{n}.webp"
 
 projects = [
-    dict(img=P("interior-living"), alt="Living room with freshly painted walls and trim", cap="Living room", cat="interior-painting"),
+    dict(img=P("interior-living"), alt="Living room with freshly painted walls and trim", cap="Living room", cat="interior-painting", soft=True),
     dict(img=P("house-porch"), alt="Blue house with a wraparound porch after repainting", cap="Exterior repaint", cat="exterior-painting"),
     dict(img=P("interior-bedroom"), alt="Painted bedroom with light walls and dark doors", cap="Bedroom", cat="interior-painting"),
-    dict(img=P("house-gray"), alt="Gray house with white trim after painting", cap="Gray exterior", cat="exterior-painting"),
-    dict(img=P("deck-stained"), alt="Porch deck stained a rich red-brown", cap="Stained deck", cat="carpentry-decks"),
+    dict(img=P("house-gray"), alt="Gray house with white trim after painting", cap="Gray exterior", cat="exterior-painting", soft=True),
+    dict(img=P("deck-stained"), alt="Porch deck stained a rich red-brown", cap="Stained deck", cat="carpentry-decks", soft=True),
     dict(img=P("walls-empty"), alt="Empty room with smooth, freshly finished walls", cap="Finished walls", cat="drywall-plastering"),
-    dict(img=P("interior-library"), alt="Small study with painted walls and a bookcase", cap="Study", cat="interior-painting"),
-    dict(img=P("house-gray-porch"), alt="Two-story gray house with a white porch rail", cap="Porch and trim", cat="exterior-painting"),
+    dict(img=P("interior-library"), alt="Small study with painted walls and a bookcase", cap="Study", cat="interior-painting", soft=True),
+    dict(img=P("house-gray-porch"), alt="Two-story gray house with a white porch rail", cap="Porch and trim", cat="exterior-painting", soft=True),
     dict(img=P("house-deck"), alt="White house with a new deck and railing", cap="New deck", cat="carpentry-decks"),
     dict(img=P("interior-prep"), alt="Living room prepped with drop cloths before painting", cap="Prep work", cat="interior-painting"),
     dict(img=P("walls-closet"), alt="Smooth finished wall with two white closet doors", cap="Smooth walls", cat="drywall-plastering"),
@@ -42,7 +42,7 @@ CO = dict(
               "accent-ink": "#0A639F", "on-accent": "#101820", "mute": "#46566A", "r": "12px",
               "head": "'Roboto Slab',Georgia,serif", "sans": "'Nunito Sans',system-ui,sans-serif"}),
     hero_variant="angle", hero_alt="Living room with freshly painted walls and trim",
-    hero_img=P("interior-living"), card_img=P("interior-living"), projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
+    hero_img=P("ai-interior"), card_img=P("ai-interior"), projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
     home=dict(
         meta="Aroldo's Painting in Lynn, MA: interior and exterior painting, level 5 drywall finishing, carpentry, power washing and gutters. Fully licensed and insured. Call (978) 386-8002.",
         eyebrow="Interior · Exterior · Drywall",
@@ -76,7 +76,7 @@ CO = dict(
     projects_meta="Photo gallery of painting projects by Aroldo's Painting in Lynn, MA: interior and exterior painting, drywall finishing and decks.",
     projects=projects,
     services=[
-        S("interior-painting", "Interior Painting", "Interior Painting", P("interior-living"), "Living room with freshly painted walls and trim",
+        S("interior-painting", "Interior Painting", "Interior Painting", P("ai-interior"), "Freshly painted living room with clean trim",
           "Residential and commercial interior painting with clean lines and lasting color.",
           "Interior painting in Lynn, MA by Aroldo's Painting. Residential and commercial. Free quotes. Call (978) 386-8002.",
           "Interior painting in Lynn, MA",
@@ -103,7 +103,7 @@ CO = dict(
           ["Drywall installation", "Drywall repair", "Plastering", "Level 5 finishing", "Prime and paint"],
           "Smooth walls are what make a paint job look professional.",
           [("What is a level 5 finish?", "The smoothest drywall finish, with a skim coat over the whole surface."), ("Can you repair water or crack damage?", "Yes, we repair and refinish damaged drywall.")]),
-        S("carpentry-decks", "Carpentry & Decks", "Carpentry & Deck Work", P("deck-stained"), "Porch deck stained a rich red-brown",
+        S("carpentry-decks", "Carpentry & Decks", "Carpentry & Deck Work", P("ai-deck"), "Wood deck stained a rich red-brown",
           "Carpentry, door repair, decks and railings that look and feel solid.",
           "Carpentry and deck work in Lynn, MA by Aroldo's Painting. Doors, trim and decks. Call (978) 386-8002.",
           "Carpentry and deck work in Lynn, MA",
@@ -137,6 +137,6 @@ CO["lay"] = dict(svc="tiles", gal="masonry", proc="steps", stats="dark", about_r
                  cta_img="img/tex-blue.webp", footer_img="img/tex-siding.webp",
                  bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))
 CO["lay"].update(marq="pills", strip="cards")
-CO["hero_slides"] = ['img/interior-living.webp', 'img/interior-bedroom.webp', 'img/svc-power-washing-b.webp']
+CO["hero_slides"] = ['img/ai-interior.webp', 'img/interior-bedroom.webp', 'img/svc-power-washing-b.webp']
 
 CO["lay"]["footer_bg"] = "#1D1F22"

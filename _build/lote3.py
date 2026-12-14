@@ -47,7 +47,7 @@ def build(s):
         services.append(S(slug, sv["name"], sv["kw"], card, sv.get("alt", sv["name"]), sv["summary"],
                           f"{sv['name']} in {s['loc']} by {s['name']}. {s['cta_tail']}", sv["h2"], sv["paras"],
                           sv["inc"], sv["why"], sv["faq"]))
-    projects = [dict(img=P(n), alt=a, cap=c, cat=cat) for n, a, c, cat in s["projects"]]
+    projects = [dict(img=P(n), alt=a, cap=c, cat=cat, soft=n in s.get("soft_imgs", ())) for n, a, c, cat in s["projects"]]
     for sv in s["services"]:
         b = I(f"svc-{sv['slug']}-b")
         if b:
@@ -76,5 +76,7 @@ def build(s):
                      bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"), marq=s["marq"], strip=s["strip_v"])
     if s.get("footer_bg"):
         co["lay"]["footer_bg"] = s["footer_bg"]
+    if s.get("bold_c"):
+        co["lay"]["bold_c"] = s["bold_c"]
     co["hero_slides"] = [P(n) if not n.startswith("img/") else n for n in s["slides"]]
     return co

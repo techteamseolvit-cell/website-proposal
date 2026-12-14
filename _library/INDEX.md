@@ -239,3 +239,61 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | services/painting__svc-exterior-painting-a__alejandro-painting.webp | painting | painted gray house exterior | alejandro-painting | #869486 | 1448x1086 |
 | services/painting__svc-exterior-painting-b__alejandro-painting.webp | painting | painted trim and siding close-up | alejandro-painting | #AAB0AB | 1448x1086 |
 | services/painting__svc-drywall-repair-b__alejandro-painting.webp | painting | repaired drywall primed patch | alejandro-painting | #AAA59D | 1448x1086 |
+
+## Lote 4 (agregado)
+
+| Archivo | Oficio | Tema | Origen | Color | Tamaño |
+|---|---|---|---|---|---|
+| heroes/general-construction__hero-about__ventura-and-sons.webp | general-construction | about page hero (top-down flat lay, dark surface, objects on the right) | ventura-and-sons | #2D4A47 | 1672x941 |
+| heroes/general-construction__hero-projects__ventura-and-sons.webp | general-construction | projects page hero (top-down flat lay, dark surface, objects on the right) | ventura-and-sons | #3C4C42 | 1672x941 |
+| heroes/general-construction__hero-contact__ventura-and-sons.webp | general-construction | contact page hero (top-down flat lay, dark surface, objects on the right) | ventura-and-sons | #364747 | 1672x941 |
+| textures/general-construction__tex-wood__ventura-and-sons.webp | general-construction | wood texture background | ventura-and-sons | #C99F6F | 1672x941 |
+| textures/general-construction__tex-concrete__ventura-and-sons.webp | general-construction | concrete texture background | ventura-and-sons | #91A4A5 | 1672x941 |
+| textures/general-construction__tex-tile__ventura-and-sons.webp | general-construction | tile texture background | ventura-and-sons | #0F5B53 | 1672x941 |
+| heroes/landscaping__hero-about__moises-ramirez-landscaping.webp | landscaping | about page hero (top-down flat lay, dark surface, objects on the right) | moises-ramirez-landscaping | #2B3420 | 1672x941 |
+| heroes/landscaping__hero-projects__moises-ramirez-landscaping.webp | landscaping | projects page hero (top-down flat lay, dark surface, objects on the right) | moises-ramirez-landscaping | #4B5040 | 1672x941 |
+| heroes/landscaping__hero-contact__moises-ramirez-landscaping.webp | landscaping | contact page hero (top-down flat lay, dark surface, objects on the right) | moises-ramirez-landscaping | #343E2E | 1672x941 |
+| textures/landscaping__tex-lawn__moises-ramirez-landscaping.webp | landscaping | lawn texture background | moises-ramirez-landscaping | #336E0D | 1672x941 |
+| textures/landscaping__tex-mulch__moises-ramirez-landscaping.webp | landscaping | mulch texture background | moises-ramirez-landscaping | #472314 | 1672x941 |
+| textures/landscaping__tex-pavers__moises-ramirez-landscaping.webp | landscaping | pavers texture background | moises-ramirez-landscaping | #91877D | 1672x941 |
+| heroes/masonry__hero-about__bautista-masonry.webp | masonry | about page hero (top-down flat lay, dark surface, objects on the right) | bautista-masonry | #3F3126 | 1672x941 |
+| heroes/masonry__hero-projects__bautista-masonry.webp | masonry | projects page hero (top-down flat lay, dark surface, objects on the right) | bautista-masonry | #493F35 | 1672x941 |
+| heroes/masonry__hero-contact__bautista-masonry.webp | masonry | contact page hero (top-down flat lay, dark surface, objects on the right) | bautista-masonry | #392E24 | 1672x941 |
+| textures/masonry__tex-stone__bautista-masonry.webp | masonry | stone texture background | bautista-masonry | #937E69 | 1672x941 |
+| textures/masonry__tex-granite__bautista-masonry.webp | masonry | granite texture background | bautista-masonry | #AEAFB1 | 1672x941 |
+| textures/masonry__tex-brick__bautista-masonry.webp | masonry | brick texture background | bautista-masonry | #925032 | 1672x941 |
+| heroes/painting__hero-about__orlandos-painting.webp | painting | about page hero (top-down flat lay, dark surface, objects on the right) | orlandos-painting | #443532 | 1672x941 |
+| heroes/painting__hero-projects__orlandos-painting.webp | painting | projects page hero (top-down flat lay, dark surface, objects on the right) | orlandos-painting | #524F4D | 1672x941 |
+| heroes/painting__hero-contact__orlandos-painting.webp | painting | contact page hero (top-down flat lay, dark surface, objects on the right) | orlandos-painting | #34302E | 1672x941 |
+| textures/painting__tex-plaster__orlandos-painting.webp | painting | plaster texture background | orlandos-painting | #EDE4DA | 1672x941 |
+| textures/painting__tex-canvas__orlandos-painting.webp | painting | canvas texture background | orlandos-painting | #E9DED2 | 1672x941 |
+| textures/painting__tex-dark__orlandos-painting.webp | painting | dark texture background | orlandos-painting | #201E1E | 1672x941 |
+
+## Lote 5 (agregado)
+
+| Archivo | Oficio | Tema | Origen | Color | Tamaño |
+|---|---|---|---|---|---|
+| heroes/roofing-construction__hero-about__mendez-construction.webp | roofing-construction | about page hero (top-down flat lay, dark surface, objects on the right) | mendez-construction | #393633 | 1672x941 |
+| heroes/roofing-construction__hero-projects__mendez-construction.webp | roofing-construction | projects page hero (top-down flat lay, dark surface, objects on the right) | mendez-construction | #49423E | 1672x941 |
+| heroes/roofing-construction__hero-contact__mendez-construction.webp | roofing-construction | contact page hero (top-down flat lay, dark surface, objects on the right) | mendez-construction | #474545 | 1672x941 |
+| textures/roofing-construction__tex-asphalt__mendez-construction.webp | roofing-construction | asphalt texture background | mendez-construction | #292A2D | 1672x941 |
+| textures/roofing-construction__tex-siding__mendez-construction.webp | roofing-construction | siding texture background | mendez-construction | #79726C | 1672x941 |
+| textures/roofing-construction__tex-concrete__mendez-construction.webp | roofing-construction | concrete texture background | mendez-construction | #878686 | 1672x941 |
+| heroes/painting__hero-about__ab-lemus-painting.webp | painting | about page hero (top-down flat lay, dark surface, objects on the right) | ab-lemus-painting | #353948 | 1672x941 |
+| heroes/painting__hero-projects__ab-lemus-painting.webp | painting | projects page hero (top-down flat lay, dark surface, objects on the right) | ab-lemus-painting | #3B4456 | 1672x941 |
+| heroes/painting__hero-contact__ab-lemus-painting.webp | painting | contact page hero (top-down flat lay, dark surface, objects on the right) | ab-lemus-painting | #292E41 | 1672x941 |
+| textures/painting__tex-blue__ab-lemus-painting.webp | painting | blue texture background | ab-lemus-painting | #173869 | 1672x941 |
+| textures/painting__tex-canvas__ab-lemus-painting.webp | painting | canvas texture background | ab-lemus-painting | #EADFD3 | 1672x941 |
+| textures/painting__tex-plaster__ab-lemus-painting.webp | painting | plaster texture background | ab-lemus-painting | #D9D8D8 | 1672x941 |
+| heroes/flooring__hero-about__lopez-brothers-flooring.webp | flooring | about page hero (top-down flat lay, dark surface, objects on the right) | lopez-brothers-flooring | #583A29 | 1672x941 |
+| heroes/flooring__hero-projects__lopez-brothers-flooring.webp | flooring | projects page hero (top-down flat lay, dark surface, objects on the right) | lopez-brothers-flooring | #472C1A | 1672x941 |
+| heroes/flooring__hero-contact__lopez-brothers-flooring.webp | flooring | contact page hero (top-down flat lay, dark surface, objects on the right) | lopez-brothers-flooring | #4A3426 | 1672x941 |
+| textures/flooring__tex-walnut__lopez-brothers-flooring.webp | flooring | walnut texture background | lopez-brothers-flooring | #562711 | 1672x941 |
+| textures/flooring__tex-oak__lopez-brothers-flooring.webp | flooring | oak texture background | lopez-brothers-flooring | #D19654 | 1672x941 |
+| textures/flooring__tex-herringbone__lopez-brothers-flooring.webp | flooring | herringbone texture background | lopez-brothers-flooring | #8B562E | 1672x941 |
+| heroes/remodeling__hero-about__antonios-remodeling.webp | remodeling | about page hero (top-down flat lay, dark surface, objects on the right) | antonios-remodeling | #4E6463 | 1672x941 |
+| heroes/remodeling__hero-projects__antonios-remodeling.webp | remodeling | projects page hero (top-down flat lay, dark surface, objects on the right) | antonios-remodeling | #445F58 | 1672x941 |
+| heroes/remodeling__hero-contact__antonios-remodeling.webp | remodeling | contact page hero (top-down flat lay, dark surface, objects on the right) | antonios-remodeling | #345755 | 1672x941 |
+| textures/remodeling__tex-wood__antonios-remodeling.webp | remodeling | wood texture background | antonios-remodeling | #D1965D | 1672x941 |
+| textures/remodeling__tex-concrete__antonios-remodeling.webp | remodeling | concrete texture background | antonios-remodeling | #BFBDBA | 1672x941 |
+| textures/remodeling__tex-blue__antonios-remodeling.webp | remodeling | blue texture background | antonios-remodeling | #035458 | 1672x941 |
