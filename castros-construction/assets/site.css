@@ -665,3 +665,4 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .hcenter .hstats strong{display:block;color:#fff;font-size:1.05rem}.hcenter .hstats span{color:rgba(255,255,255,.88);font-size:.86rem}
 @media(max-width:760px){.hcenter .hstats .wrap{grid-template-columns:1fr 1fr}.hcenter>.wrap{padding:4.5rem 0 11rem}}
 .hcenter h1 em{color:color-mix(in srgb,var(--accent-hi) 72%,#fff)!important}.hcenter h1,.hcenter .lead{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero.hcenter::after{background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 84%,transparent),color-mix(in srgb,var(--dark) 78%,transparent) 55%,color-mix(in srgb,var(--dark) 88%,transparent))!important}.hcenter h1 em{color:color-mix(in srgb,var(--accent-hi) 40%,#fff)!important}.hcenter .eyebrow{color:color-mix(in srgb,var(--accent-hi) 45%,#fff)!important}
