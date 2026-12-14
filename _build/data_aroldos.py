@@ -138,3 +138,5 @@ CO["lay"] = dict(svc="tiles", gal="masonry", proc="steps", stats="dark", about_r
                  bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))
 CO["lay"].update(marq="pills", strip="cards")
 CO["hero_slides"] = ['img/interior-living.webp', 'img/interior-bedroom.webp', 'img/svc-power-washing-b.webp']
+
+CO["lay"]["footer_bg"] = "#1D1F22"

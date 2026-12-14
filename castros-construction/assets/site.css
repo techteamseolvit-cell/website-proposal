@@ -629,8 +629,6 @@ body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfa
 .alink{margin-top:1.4rem}
 .strip.st-cards span,.strip.st-dividers span,.strip.st-pillrow span{color:var(--mute);opacity:1}.strip.st-tiles span{color:#e8e8e4;opacity:1}
 
-/* footer wordmark sits on a white plate */
-.flogo .wm b,.flogo .wm i{color:#1b1b1b!important;text-shadow:none}
 
 /* rhythm pass (pending sites): one bold brand-color section per page */
 section.bold{background:linear-gradient(color-mix(in srgb,var(--accent) 91%,transparent),color-mix(in srgb,var(--accent) 95%,transparent)),var(--tex-b,none) center/cover,var(--accent);color:var(--on-accent,#fff)}

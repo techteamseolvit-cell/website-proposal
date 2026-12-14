@@ -74,5 +74,7 @@ def build(s):
     co["lay"] = dict(svc=s["svc"], gal="masonry", proc="steps", stats="dark", about_rev=False, cta="bleed", cta_photo=s["cta_photo"],
                      mob="pill", gal_home="strip", cta_img=s["cta_img"], footer_img=s["footer_img"],
                      bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"), marq=s["marq"], strip=s["strip_v"])
+    if s.get("footer_bg"):
+        co["lay"]["footer_bg"] = s["footer_bg"]
     co["hero_slides"] = [P(n) if not n.startswith("img/") else n for n in s["slides"]]
     return co

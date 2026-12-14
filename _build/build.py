@@ -21,6 +21,58 @@ def logo_html(co, depth):
         return f'<img src="{U(depth, co["logo"])}" alt="{esc(co["name"])} logo">'
     return f'<span class="wm"><b>{esc(co["short"])}</b><i>{esc(co["trade"])} · {esc(co["city"])}, {co["state"]}</i></span>'
 
+FOOT_RECOLOR = {"solis-brothers-masonry", "aroldos-painting", "legacy-stoneworks", "cesars-hardwood-floors"}
+
+
+def footer_logo(co):
+    """Pending sites: transparent footer logo (no white plate). Flood-removes a flat white/black backdrop; near-black art is lightened so it reads on dark."""
+    from PIL import Image
+    src = ROOT / co["key"] / (co["logo"] or "")
+    if not co.get("logo") or not src.exists():
+        return None
+    im = Image.open(src).convert("RGBA")
+    w, h = im.size
+    px = im.load()
+    # flood fill from the border over pixels close to the backdrop colour
+    seeds = [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
+    for sx, sy in seeds:
+        base = px[sx, sy]
+        if base[3] < 250:
+            continue
+        stack, seen = [(sx, sy)], set()
+        while stack:
+            x, y = stack.pop()
+            if (x, y) in seen or not (0 <= x < w and 0 <= y < h):
+                continue
+            seen.add((x, y))
+            p = px[x, y]
+            if p[3] and sum(abs(p[i] - base[i]) for i in range(3)) < 90:
+                px[x, y] = (p[0], p[1], p[2], 0)
+                stack += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    # soften the white fringe left around anti-aliased edges
+    from PIL import ImageFilter
+    near = im.getchannel("A").point(lambda v: 255 if v == 0 else 0).filter(ImageFilter.MaxFilter(5))
+    npx = near.load()
+    for y in range(h):
+        for x in range(w):
+            if npx[x, y] and px[x, y][3]:
+                r, g, b, a = px[x, y]
+                m = min(r, g, b)
+                if m > 170:
+                    px[x, y] = (r, g, b, int(a * max(0, 255 - m) / 85))
+    if co["key"] in FOOT_RECOLOR:
+        for y in range(h):
+            for x in range(w):
+                r, g, b, a = px[x, y]
+                if a and (.299 * r + .587 * g + .114 * b) < 95:
+                    px[x, y] = (244, 241, 234, a)
+    bbox = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    dst = ROOT / co["key"] / "img" / "logo-footer.png"
+    im.save(dst, optimize=True)
+    return "img/logo-footer.png"
+
 
 def U(depth, url=""):
     return ("../" * depth + url) if (depth or url) else "./"
@@ -124,7 +176,7 @@ def footer(co, depth):
     hours = f'<li>{esc(co["hours"])}</li>' if co.get("hours") else ""
     return f'''<footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="flogo" href="{U(depth)}">{logo_html(co, depth)}</a><p>{esc(co["footer_blurb"])}</p></div>
+    <div><a class="flogo" href="{U(depth)}">{logo_html(dict(co, logo=co["footer_logo"]) if co.get("footer_logo") else co, depth)}</a><p>{esc(co["footer_blurb"])}</p></div>
     <div><h2>Services</h2><ul>{sv}</ul></div>
     <div><h2>Company</h2><ul><li><a href="{U(depth)}">Home</a></li><li><a href="{U(depth, "about-us/")}">About Us</a></li><li><a href="{U(depth, "projects/")}">Projects</a></li><li><a href="{U(depth, "contact-us/")}">Contact Us</a></li></ul></div>
     <div><h2>Contact</h2><ul>{addr}<li><a class="tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a></li>{email}{hours}{soc}</ul></div>
@@ -571,6 +623,8 @@ def write(path, content):
 
 def build_company(co):
     _CUR["co"] = co if co.get("lay", {}).get("cta_photo") else None
+    if _CUR["co"]:
+        co["footer_logo"] = footer_logo(co)
     out = ROOT / co["key"]
     old = out / "index.html"
     for s in co["services"]:  # optional hero-svc-<slug>.webp = service page hero; card falls back to it
@@ -590,11 +644,15 @@ def build_company(co):
         tx = [lay.get("cta_img"), lay.get("footer_img")]
         tx += [f"img/{f.name}" for f in sorted((out / "img").glob("tex-*.webp")) if f"img/{f.name}" not in tx][:1]
         sc = f".v-{co['key']}"
+        fb = lay.get("footer_bg", "var(--dark)")
+        fo = (91, 95) if lay.get("footer_bg") else (74, 88)
         texcss = (f"{sc}{{--tex-a:url(../{tx[0]});--tex-b:url(../{tx[1]});--tex-c:url(../{tx[2]})}}\n"
                   f"{sc} section.dark{{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}}\n"
                   f"{sc} section.alt{{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}}\n"
                   f"{sc} section.alt .eyebrow{{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}}\n"
-                  f"{sc} footer{{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}}\n")
+                  f"{sc} footer{{background:linear-gradient(color-mix(in srgb,{fb} {fo[0]}%,transparent),color-mix(in srgb,{fb} {fo[1]}%,transparent)),var(--tex-b) center/cover,{fb}}}\n"
+                  f"{sc} .flogo{{background:none;padding:0;border-radius:0;box-shadow:none}}{sc} .flogo img{{height:auto;max-height:84px;max-width:250px;object-fit:contain}}\n"
+                  f"{sc} .flogo .wm b,{sc} .flogo .wm i{{color:#fff!important}}\n")
     write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co) + texcss + (HERE / "guard.css").read_text(encoding="utf-8"))
     shutil.copyfile(HERE / "site.js", out / "assets" / "site.js")
     _CUR["co"] = None

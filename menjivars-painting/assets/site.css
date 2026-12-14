@@ -1,7 +1,7 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#1B1B1F;--bg:#FAF7FA;--soft:#F3E4EE;--dark:#1B1B1F;--accent:#C4147A;--accent-hi:#FF6AB4;--accent-ink:#A10F66;--on-accent:#FFFFFF;--mute:#56525B;--r:12px;--head:'Outfit',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif}
-:root{--cta-img:url(../img/tex-dark.webp)}
+:root{--cta-img:url(../img/tex-blue.webp)}
 :root{--cta-photo:url(../img/svc-pressure-washing-b.webp)}
-:root{--footer-img:url(../img/tex-blue.webp)}
+:root{--footer-img:url(../img/tex-dark.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -515,11 +515,13 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-menjivars-painting .hsplit .btn{background:#fff;color:#C4147A}.v-menjivars-painting .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
 .v-menjivars-painting .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-menjivars-painting .hsplit .btn.ghost:hover{background:#fff;color:#C4147A}
 .v-menjivars-painting .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}
-.v-menjivars-painting{--tex-a:url(../img/tex-dark.webp);--tex-b:url(../img/tex-blue.webp);--tex-c:url(../img/tex-canvas.webp)}
+.v-menjivars-painting{--tex-a:url(../img/tex-blue.webp);--tex-b:url(../img/tex-dark.webp);--tex-c:url(../img/tex-canvas.webp)}
 .v-menjivars-painting section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
 .v-menjivars-painting section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
 .v-menjivars-painting section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-menjivars-painting footer{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}
+.v-menjivars-painting .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-menjivars-painting .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}
+.v-menjivars-painting .flogo .wm b,.v-menjivars-painting .flogo .wm i{color:#fff!important}
 
 /* v5 typography guard: minimum readable sizes, loaded after every theme */
 .eyebrow{font-size:.84rem!important}
@@ -640,8 +642,6 @@ body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfa
 .alink{margin-top:1.4rem}
 .strip.st-cards span,.strip.st-dividers span,.strip.st-pillrow span{color:var(--mute);opacity:1}.strip.st-tiles span{color:#e8e8e4;opacity:1}
 
-/* footer wordmark sits on a white plate */
-.flogo .wm b,.flogo .wm i{color:#1b1b1b!important;text-shadow:none}
 
 /* rhythm pass (pending sites): one bold brand-color section per page */
 section.bold{background:linear-gradient(color-mix(in srgb,var(--accent) 91%,transparent),color-mix(in srgb,var(--accent) 95%,transparent)),var(--tex-b,none) center/cover,var(--accent);color:var(--on-accent,#fff)}

@@ -150,3 +150,5 @@ CO["lay"] = dict(svc="bento", gal="grid", proc="steps", stats="dark", about_rev=
                  bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"))
 CO["lay"].update(marq="index", strip="dividers")
 CO["hero_slides"] = ['img/driveway-paver.webp', 'img/patio-lawn.webp', 'img/walkway-garden.webp']
+
+CO["lay"]["footer_bg"] = "#1C2128"

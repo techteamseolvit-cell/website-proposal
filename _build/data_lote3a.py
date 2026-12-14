@@ -40,7 +40,7 @@ menjivars = build(dict(
     pj_intro="Painting and finishing from recent Menjivar's Painting jobs.", pj_meta="Photo gallery of painting projects by Menjivar's Painting in Revere, MA.",
     projects=[("interior-kitchen", "Bright kitchen with freshly painted walls and beams", "Kitchen", "interior-painting"),
               ("house-exterior", "White colonial house with a freshly painted exterior", "Colonial exterior", "exterior-painting")],
-    svc="cards", cta_photo="img/svc-pressure-washing-b.webp", cta_img="img/tex-dark.webp", footer_img="img/tex-blue.webp",
+    svc="cards", cta_photo="img/svc-pressure-washing-b.webp", cta_img="img/tex-blue.webp", footer_img="img/tex-dark.webp",
     marq="ticker", strip_v="tiles", slides=["house-exterior", "interior-kitchen", "svc-pressure-washing-b"],
     services=[
         sv("interior-painting", "Interior Painting", "Interior Painting", "Interior painting that gives every room a fresh splash of color.",
@@ -127,8 +127,8 @@ antonios = build(dict(
               ("planting-brick-house", "Garden bed with shaped shrubs", "Garden bed", "landscape-design"), ("paver-walkway", "Paver walkway with granite border", "Walkway", "patios-walkways"),
               ("fence-gate", "Wood privacy fence with a gate", "Fence and gate", "fences"), ("stone-path", "Stone path with granite edging", "Stone path", "patios-walkways"),
               ("design-deck", "Backyard deck with colorful plantings", "Deck and plantings", "landscape-design"), ("mulch-beds", "Mulched beds with a stone edge", "Mulch beds", "mulching-cleanups")],
-    svc="zigzag", cta_photo="img/svc-mulching-cleanups-a.webp", cta_img="img/tex-soil.webp", footer_img="img/tex-turf.webp",
-    marq="pills", strip_v="pillrow", slides=["svc-mulching-cleanups-a", "svc-lawn-care-a", "svc-mulching-cleanups-b"],
+    svc="zigzag", cta_photo="img/svc-mulching-cleanups-a.webp", cta_img="img/tex-turf.webp", footer_img="img/tex-soil.webp",
+    footer_bg="#1B1B18", marq="pills", strip_v="pillrow", slides=["svc-mulching-cleanups-a", "svc-lawn-care-a", "svc-mulching-cleanups-b"],
     services=[
         sv("landscape-design", "Landscape Design", "Landscape Design", "Landscape design with hardscaping that makes the most of your outdoor space.",
            "Landscape design in Lynn, MA",

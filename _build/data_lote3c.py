@@ -8,7 +8,7 @@ alejandro = build(dict(
     old_url="https://alejandropaintingremodelinginc.com/", schema="HousePainter", call="Call (857) 928-1361 or use the contact page and describe your project.",
     cta_tail="Free quotes. Call (857) 928-1361.", logo="img/logo.png",
     blurb="Interior and exterior painting, drywall repair, trim carpentry and remodeling in Somerville, MA and Greater Boston.",
-    pal=dict(ink="#242424", bg="#F8F5EF", soft="#ECE6DB", dark="#2A2A2A", accent="#8C6A32", hi="#DDBB82", aink="#765727", on="#FFFFFF", mute="#55524C", line="#DDD4C3"),
+    pal=dict(ink="#242424", bg="#F8F5EF", soft="#ECE6DB", dark="#2A2A2A", accent="#7A5A28", hi="#DDBB82", aink="#6A4E22", on="#FFFFFF", mute="#55524C", line="#DDD4C3"),
     fonts="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;700&display=swap",
     head="'Cormorant Garamond',Georgia,serif", sans="'Jost',system-ui,sans-serif",
     bold=dict(c="#2A2A2A", em="#E3C48C", tex="tex-wood"),
