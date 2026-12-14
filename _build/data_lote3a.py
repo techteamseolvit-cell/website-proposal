@@ -136,7 +136,7 @@ antonios = build(dict(
            "We plan planting, paths and structure together, so the finished yard works and looks right.",
            ["Planting design", "Patios and walkways", "Stone walls and steps", "Mulching and edging", "Seasonal color"],
            "A plan up front saves money and avoids rework.",
-           ("Do you design for small yards?", "Yes, every size property."), ("Can design and construction be done together?", "Yes, one crew handles both."), img="img/design-deck.webp"),
+           ("Do you design for small yards?", "Yes, every size property."), ("Can design and construction be done together?", "Yes, one crew handles both."), img="img/ai-planting.webp"),
         sv("patios-walkways", "Patios & Walkways", "Patios, Walkways & Driveways", "Patios, walkways and driveways in stone and pavers.",
            "Patios, walkways and driveways in Lynn, MA",
            "Stone and pavers give a yard lasting structure. We build patios, walkways, driveway aprons and steps with a solid base so they stay level.",
@@ -246,3 +246,6 @@ mejias = build(dict(
            "Heavy hauling is easier with one crew who does the work.",
            ("Do you remove old furniture?", "Yes, junk removal is available."), ("Do you build fences?", "Yes, wood and other styles.")),
     ]))
+
+for _p in antonios["projects"]:
+    _p["soft"] = _p.get("soft") or _p["img"].endswith("design-deck.webp")

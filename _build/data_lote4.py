@@ -85,7 +85,7 @@ ventura = build(dict(
            ["Fieldstone chimneys", "Brick repairs", "Stone veneer", "Retaining walls", "Repointing"],
            "Good masonry repairs blend in and last.",
            ("Can you repair an old chimney?", "Yes, after a structural check."), ("Do you do stone veneer?", "Yes, interior and exterior."),
-           img="img/brick-cottage.webp"),
+           img="img/ai-stone-patio.webp"),
     ]))
 
 # ---------------------------------------------------------------- Moises Ramirez Landscaping (Waltham)
@@ -110,7 +110,7 @@ moises = build(dict(
     why_h2="Why neighbors call Moises Ramirez.",
     stats=[(6, "", "landscaping services", False), (8, "", "towns served", False), (2, "", "seasons of clean-up work", False), (100, "%", "free estimates", False)],
     about_meta="About Moises Ramirez Landscaping Inc., a lawn care and landscaping company in Waltham, MA.",
-    about_lead="A local landscaping company for Waltham and the western suburbs.", about_img="patio-lawn",
+    about_lead="A local landscaping company for Waltham and the western suburbs.", about_img="ai-hedges",
     about_alt="Stone fire pit and patio at the edge of a lawn", tag="Locally owned", about_h2b="A yard that works for your family.",
     about_paras=["Moises Ramirez Landscaping Inc. is a Waltham landscaping company caring for lawns, garden beds, stone patios and fire pits.",
                  "We mow, edge, plant, mulch and build, and we keep the yard tidy through every season.",
@@ -127,9 +127,14 @@ moises = build(dict(
               ("flowers", "Colorful flower bed beside a green lawn", "Flower border", "garden-design"),
               ("topiary", "Pruned garden trees in a landscaped yard", "Pruned garden trees", "garden-design"),
               ("paver-cleanup", "Paver driveway border after a spring clean-up", "Spring clean-up", "seasonal-cleanups"),
-              ("lawn-cleanup", "Fresh lawn and mulched bed after clean-up", "Fresh lawn and beds", "seasonal-cleanups")],
+              ("lawn-cleanup", "Fresh lawn and mulched bed after clean-up", "Fresh lawn and beds", "seasonal-cleanups"),
+              ("ai-planting-design", "Planting design with layered shrubs and mulch", "Planting design", "garden-design"),
+              ("ai-sod-lawn", "Fresh sod lawn with clean edges", "Fresh sod lawn", "lawn-care"),
+              ("ai-hedges", "Trimmed hedges along a lawn", "Trimmed hedges", "garden-design"),
+              ("ai-planting-bed", "Mulched planting bed with shrubs", "Planting bed", "garden-design")],
+    soft_imgs=("firepit-patio", "patio-lawn", "garden-wall", "lawn-walkway", "flowers", "topiary"),
     svc="tiles", cta_photo="img/tex-lawn.webp", cta_img="img/tex-mulch.webp", footer_img="img/tex-pavers.webp", footer_bg="#14261A",
-    marq="ticker", strip_v="pillrow", slides=["ai-planting-design", "ai-sod-lawn", "firepit-patio", "ai-planting-bed"],
+    marq="ticker", strip_v="pillrow", slides=["ai-planting-design", "ai-sod-lawn", "ai-hedges", "ai-planting-bed"],
     services=[
         sv("lawn-care", "Lawn Care", "Lawn Care", "Mowing, edging and lawn care that keeps grass thick and neat.", "Lawn care in Waltham, MA",
            "A healthy lawn starts with regular care. We mow, edge and tidy so the yard always looks cared for.",
@@ -137,21 +142,21 @@ moises = build(dict(
            ["Weekly mowing", "Edging and trimming", "Leaf and debris removal", "Fertilizing and seeding advice", "Clean-up after each visit"],
            "Consistent care keeps lawns thick and weeds out.",
            ("Do you offer weekly service?", "Yes, weekly or one-time visits."), ("Can you fix a thin lawn?", "Yes, we plan seeding and care."),
-           img="img/lawn-walkway.webp"),
+           img="img/ai-sod-lawn.webp"),
         sv("garden-design", "Garden Design & Planting", "Garden Design & Planting", "Garden beds, shrubs and flowers planned for color in every season.", "Garden design in Waltham, MA",
            "We design and plant beds with shrubs, perennials and flowers that fit your light, soil and style.",
            "Mulch and clean edges finish the look.",
            ["New garden beds", "Shrubs and perennials", "Flower borders", "Mulching", "Pruning and shaping"],
            "A planned garden looks good all year and takes less work.",
            ("Do you plant flowers?", "Yes, beds and borders."), ("Can you redo an old bed?", "Yes, from clean-out to new planting."),
-           img="img/garden-wall.webp"),
+           img="img/ai-planting-bed.webp"),
         sv("patios-hardscape", "Patios & Fire Pits", "Patios & Fire Pits", "Stone patios, seat walls and fire pits for outdoor living.", "Patios and fire pits in Waltham, MA",
            "Paver patios, stone seat walls and fire pits make the yard an extra room of the house.",
            "We prepare a solid base so the surface stays flat through New England winters.",
            ["Paver patios", "Stone seat walls", "Fire pits", "Walkways", "Edging and borders"],
            "A good base keeps stonework level for decades.",
            ("How long does a patio take?", "It depends on size; we plan it in the estimate."), ("Can you add a fire pit later?", "Yes, we can design for it."),
-           img="img/firepit-patio.webp"),
+           img="img/ai-firepit-patio.webp"),
         sv("seasonal-cleanups", "Seasonal Clean-ups", "Seasonal Clean-ups", "Spring and fall clean-ups that reset the yard.", "Seasonal clean-ups in Waltham, MA",
            "Leaves, branches and winter debris come off the lawn and beds, and the yard is ready for the season.",
            "We haul everything away and blow the paths clean.",
@@ -678,3 +683,6 @@ antonios_rem = build(dict(
            ("Trex or wood?", "We build both and can advise."), ("Can you enclose a porch?", "Yes."),
            img="img/deck-a.webp"),
     ]))
+
+for _p in ventura["projects"]:
+    _p["soft"] = _p.get("soft") or _p["img"].endswith("brick-cottage.webp")

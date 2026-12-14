@@ -315,6 +315,8 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
 def gal_items(co, home):
     """Pick a photo count that fills the gallery grid (no orphan tile on the last row)."""
     ps, g = co["projects"], (LAY(co, "gal_home") if home and LAY(co, "gal_home") else LAY(co, "gal", "masonry"))
+    if home:  # low-resolution photos stay on the Projects page only (small thumbnails there)
+        ps = [p for p in ps if not p.get("soft")] or ps
     n, cls = len(ps), ""
     if g == "feature":
         n = max(4, n - n % 4)
