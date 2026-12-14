@@ -41,7 +41,7 @@ cesar_construction = build(dict(
               ("bluestone-patio-a", "Curved bluestone patio with new landscape beds", "Curved patio", "landscape-design"),
               ("firepit-patio", "Bluestone patio and fire pit beside a fieldstone home", "Fire pit patio", "patios")],
     svc="tiles", cta_photo="img/tex-pavers.webp", cta_img="img/tex-pavers.webp", footer_img="img/tex-granite.webp", footer_bg="#1D1F22",
-    marq="ticker", strip_v="cards", slides=["firepit-patio", "bluestone-patio-b", "granite-steps"],
+    marq="ticker", strip_v="cards", slides=["firepit-patio", "bluestone-patio-b", "granite-steps", "pavers-stoop"],
     services=[
         sv("patios", "Patios", "Patios", "Bluestone and stone patios built flat, tight and made to last.", "Patio construction in Framingham and Greater Boston",
            "A good patio starts underground. We excavate, build a compacted base and set bluestone, pavers or natural stone with tight joints and proper drainage.",

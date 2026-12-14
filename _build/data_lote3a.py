@@ -41,7 +41,7 @@ menjivars = build(dict(
     projects=[("interior-kitchen", "Bright kitchen with freshly painted walls and beams", "Kitchen", "interior-painting"),
               ("house-exterior", "White colonial house with a freshly painted exterior", "Colonial exterior", "exterior-painting")],
     svc="cards", cta_photo="img/svc-pressure-washing-b.webp", cta_img="img/tex-blue.webp", footer_img="img/tex-dark.webp",
-    marq="ticker", strip_v="tiles", slides=["house-exterior", "interior-kitchen", "svc-pressure-washing-b"],
+    marq="ticker", strip_v="tiles", slides=["house-exterior", "interior-kitchen", "svc-deck-staining-a", "svc-garage-floor-epoxy-b"],
     services=[
         sv("interior-painting", "Interior Painting", "Interior Painting", "Interior painting that gives every room a fresh splash of color.",
            "Interior painting in Revere, MA",
@@ -186,7 +186,7 @@ mejias = build(dict(
     fonts="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;700&display=swap",
     head="'Barlow Condensed',Impact,sans-serif", sans="'Barlow',system-ui,sans-serif",
     bold=dict(c="#B42C2C", em="#FFE0DA", tex="tex-brick"),
-    hv="angle", hero="trucks", hero_alt="Mejia's Construction work trucks",
+    hv="angle", hero="svc-carpentry-a", hero_alt="Front porch with a new wood deck, railing and steps",
     meta="Mejia's Construction Corp in Lynn, MA: carpentry, masonry, kitchen and bathroom remodeling, painting, fencing and gutters. Licensed Home Improvement Contractor. Call (857) 334-5321.",
     eyebrow="Carpentry · Masonry · Remodeling", h1="Licensed Contractor in <em>Lynn, MA</em>",
     lead="Carpentry, masonry, remodeling and exterior work for Lynn homes, done by a licensed Home Improvement Contractor with free estimates.",
@@ -208,7 +208,7 @@ mejias = build(dict(
     pj_intro="Recent jobs from Mejia's Construction Corp.", pj_meta="Photo gallery of construction projects by Mejia's Construction Corp in Lynn, MA.",
     projects=[("job-stump", "Removing old concrete beside a house stairway", "Masonry demolition", "masonry"), ("trucks", "Mejia's Construction trucks ready for a job", "Our crew", "carpentry")],
     svc="bento", cta_photo="img/svc-gutters-a.webp", cta_img="img/tex-wood.webp", footer_img="img/tex-concrete.webp",
-    marq="outline", strip_v="dividers", slides=["svc-gutters-a", "trucks", "svc-gutters-b"],
+    marq="outline", strip_v="dividers", slides=["svc-carpentry-a", "svc-masonry-a", "svc-gutters-a", "svc-remodeling-a"],
     services=[
         sv("carpentry", "Carpentry", "Carpentry", "Carpentry for stairs, porches, trim, doors and framing.", "Carpentry in Lynn, MA",
            "Good carpentry is the base of every remodel. We frame, repair and finish stairs, porches, decks, trim and doors.",

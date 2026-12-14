@@ -127,7 +127,7 @@ aguilera = build(dict(
               ("walkway-after", "Finished paver walkway at a front entrance", "Paver walkway", "patios-walkways"),
               ("walkway-before", "Walkway base and gravel before the pavers", "Walkway base", "patios-walkways")],
     svc="tiles", cta_photo="img/tex-brick.webp", cta_img="img/tex-brick.webp", footer_img="img/tex-hex.webp", footer_bg="#2B3640",
-    marq="index", strip_v="pillrow", slides=["walkway-after", "tile-hex-shower", "tile-marble-bay"],
+    marq="index", strip_v="pillrow", slides=["walkway-after", "svc-masonry-b", "tile-hex-shower", "svc-masonry-a"],
     services=[
         sv("tile-ceramic", "Tile & Ceramic", "Tile & Ceramic", "Shower, bathroom, floor and kitchen tile with clean layouts and tight grout.", "Tile and ceramic work in the Boston area",
            "Ceramic, porcelain and stone tile for showers, bathrooms, floors and kitchen backsplashes, with straight lines, tight grout and level surfaces.",

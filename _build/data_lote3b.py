@@ -37,7 +37,7 @@ cesars = build(dict(
               ("living-room", "Open living room with warm hardwood floors", "Living room", "floor-installation"), ("floor-oak-hall", "Oak plank floor in sunlight", "Oak floor", "floor-repair"),
               ("floor-cabin", "Hardwood floor in a wood-paneled dining room", "Dining room", "floor-sanding-staining"), ("floor-gray-plank", "Gray plank floor in a bedroom", "Gray planks", "floor-installation")],
     svc="tiles", cta_photo="img/svc-floor-refinishing-a.webp", cta_img="img/tex-walnut.webp", footer_img="img/tex-oak.webp",
-    marq="index", strip_v="cards", slides=["living-room", "svc-floor-refinishing-a", "svc-floor-installation-b"],
+    marq="index", strip_v="cards", slides=["living-room", "svc-floor-refinishing-a", "svc-floor-repair-b", "svc-floor-installation-b"],
     services=[
         sv("floor-refinishing", "Floor Refinishing", "Floor Refinishing", "Floor refinishing that restores worn hardwood to a like-new finish.", "Floor refinishing in Lynn and Greater Boston",
            "Scratches and wear dull even good hardwood. Refinishing sands away the damage and seals the wood with a fresh, durable finish.",
@@ -111,7 +111,7 @@ nelsons = build(dict(
     projects=[("tree-climb", "Arborist climbing a tree trunk against a clear sky", "Tree removal", "tree-removal"), ("lawn-sod", "Fresh sod laid beside a wood fence", "New sod lawn", "lawn-care"),
               ("lawn-yard", "Fresh sod and mulch bed in a small yard", "Yard renewal", "lawn-care")],
     svc="cards", cta_photo="img/svc-hardscaping-b.webp", cta_img="img/tex-bark.webp", footer_img="img/tex-mulch.webp",
-    marq="split", strip_v="bar", slides=["svc-hardscaping-b", "svc-lawn-care-a", "lawn-sod"],
+    marq="split", strip_v="bar", slides=["svc-hardscaping-b", "svc-lawn-care-a", "svc-stump-grinding-a", "svc-emergency-storm-a"],
     services=[
         sv("tree-removal", "Tree Removal", "Tree Removal", "Safe tree removal for dead, damaged or unwanted trees.", "Tree removal on the North Shore",
            "Dead, leaning or storm-damaged trees put your home at risk. We remove trees safely, in sections when needed, and clear the debris.",
