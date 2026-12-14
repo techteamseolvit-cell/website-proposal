@@ -21,7 +21,7 @@ def logo_html(co, depth):
         return f'<img src="{U(depth, co["logo"])}" alt="{esc(co["name"])} logo">'
     return f'<span class="wm"><b>{esc(co["short"])}</b><i>{esc(co["trade"])} · {esc(co["city"])}, {co["state"]}</i></span>'
 
-FOOT_RECOLOR = {"solis-brothers-masonry", "aroldos-painting", "legacy-stoneworks", "cesars-hardwood-floors"}
+FOOT_RECOLOR = {"solis-brothers-masonry", "aroldos-painting", "legacy-stoneworks", "cesars-hardwood-floors", "aguilera-construction"}
 
 
 def footer_logo(co):
@@ -723,9 +723,9 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 
 
 if __name__ == "__main__":
-    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d
+    import data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d, data_lote3e
     cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO, data_solis.CO, data_alcantara.CO, data_linares.CO, data_jreyes.CO, data_aroldos.CO, data_legacy.CO,
-           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction]
+           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera]
     for c in cos:
         build_company(c)
     build_index(cos[:10])
