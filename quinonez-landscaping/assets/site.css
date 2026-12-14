@@ -643,3 +643,4 @@ section.bold .btn{background:#fff;color:var(--accent-ink)}
 section.bold .btn:hover{background:var(--ink);color:#fff}
 section.bold a.more,section.bold .more{color:var(--on-accent,#fff)}
 section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
+.st-dark .eyebrow{color:#fff!important}
