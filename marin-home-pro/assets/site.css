@@ -295,6 +295,13 @@ section.photo{background:var(--dark) center/cover;color:#fff;position:relative}
 .g-slider .card{flex:0 0 min(350px,84%);scroll-snap-align:start}
 
 /* gallery layouts */
+/* thumbs: fotos de baja resolucion se muestran pequenas para que no se vean borrosas */
+.g-thumbs{columns:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem}
+.g-thumbs figure{margin:0;aspect-ratio:1;border-radius:12px}
+.g-thumbs img{height:100%;object-fit:cover}
+@media(max-width:1000px){.g-thumbs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.g-thumbs{grid-template-columns:repeat(2,1fr)}}
+.lowres .lb img{max-height:70vh;max-width:min(92vw,720px)}
 .g-grid{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .g-grid figure{margin:0;aspect-ratio:1}
 .g-grid img{height:100%;object-fit:cover}
