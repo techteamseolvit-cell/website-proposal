@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#1E1B16;--bg:#FAF8F3;--soft:#EFE9DC;--dark:#1E1B16;--accent:#8F6610;--accent-hi:#E6C26A;--accent-ink:#6F4E0C;--on-accent:#FFFFFF;--mute:#433E35;--r:12px;--head:'Libre Baskerville',Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-pavers.webp)}
-:root{--cta-photo:url(../img/tex-granite.webp)}
+:root{--cta-photo:url(../img/stone-wall-corner.webp)}
 :root{--footer-img:url(../img/tex-stone.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
