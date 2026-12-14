@@ -13,7 +13,7 @@ cesar_construction = build(dict(
     fonts="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap",
     head="'Oswald',Impact,sans-serif", sans="'Source Sans 3',system-ui,sans-serif",
     bold=dict(c="#C23A17", em="#FFE3C2", tex="tex-bluestone"),
-    hv="arch", hero="firepit-patio", hero_alt="Bluestone patio with a stone fire pit behind a fieldstone home",
+    hv="mosaic", hero="firepit-patio", hero_alt="Bluestone patio with a stone fire pit behind a fieldstone home",
     meta="Cesar Construction Inc in Framingham, MA: masonry, patios, walkways, fire pits, pavers and landscape construction since 2003. Call (508) 400-3476.",
     eyebrow="Masonry · Hardscape · Landscape", h1="Stone, Pavers and Patios Built Right in <em>Framingham, MA</em>",
     lead="Established in 2003, we design and build patios, walkways, steps, fire pits and landscapes for homes and businesses across Greater Boston.",
@@ -41,7 +41,7 @@ cesar_construction = build(dict(
               ("bluestone-patio-a", "Curved bluestone patio with new landscape beds", "Curved patio", "landscape-design"),
               ("firepit-patio", "Bluestone patio and fire pit beside a fieldstone home", "Fire pit patio", "patios")],
     svc="tiles", cta_photo="img/tex-pavers.webp", cta_img="img/tex-pavers.webp", footer_img="img/tex-granite.webp", footer_bg="#1D1F22",
-    marq="ticker", strip_v="cards", slides=["firepit-patio", "bluestone-patio-b", "granite-steps"],
+    marq="ticker", strip_v="cards", slides=["firepit-patio", "bluestone-patio-b", "granite-steps", "pavers-stoop"],
     services=[
         sv("patios", "Patios", "Patios", "Bluestone and stone patios built flat, tight and made to last.", "Patio construction in Framingham and Greater Boston",
            "A good patio starts underground. We excavate, build a compacted base and set bluestone, pavers or natural stone with tight joints and proper drainage.",

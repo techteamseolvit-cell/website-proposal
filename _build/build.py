@@ -31,6 +31,13 @@ def footer_logo(co):
     src = ROOT / co["key"] / (co["logo"] or "")
     if not co.get("logo") or not src.exists():
         return None
+    custom = ROOT / co["key"] / "img" / "logo-footer-src.png"
+    if custom.exists():  # hand-cleaned footer logo supplied by the team: use as is
+        ci = Image.open(custom).convert("RGBA")
+        bb = ci.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+        ci = ci.crop(bb) if bb else ci
+        ci.save(ROOT / co["key"] / "img" / "logo-footer.png", optimize=True)
+        return "img/logo-footer.png"
     im = Image.open(src).convert("RGBA")
     w, h = im.size
     px = im.load()
@@ -243,6 +250,13 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
         n = len(sl)
         slides = "".join(f'<i style="background-image:url({U(depth, s)});animation-delay:{i * 7}s"></i>' for i, s in enumerate(sl))
         slides_style = f"--n:{n};--dur:{n * 7}s;"
+    if variant == "half" and sl:
+        return f'''<section class="hero hhalf" style="padding:0"><div class="hh-txt"><div class="hh-in">{text}</div></div>
+  <div class="hh-img kb" role="img" aria-label="{esc(co["hero_alt"])}" style="{slides_style}">{slides}</div></section>'''
+    if variant == "mosaic" and sl:
+        cells = "".join(f'<div class="mc mc{i}" style="background-image:url({U(depth, x)});--d:{i * 3}s"></div>' for i, x in enumerate(sl[:3]))
+        return f'''<section class="hero hsplit hv-mosaic" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
+  <div class="media rv d2"><div class="mosaic" role="img" aria-label="{esc(co["hero_alt"])}">{cells}</div></div></div></section>'''
     if variant in ("split", "angle", "arch"):
         st = co["home"]["strip"]
         return f'''<section class="hero hsplit hv-{variant}" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
@@ -252,12 +266,15 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
         ims = "".join(f'<img src="{U(depth, c[0])}" alt="{esc(c[1])}">' for c in co["collage"])
         return f'''<section class="hero hcollage" style="padding:0"><div class="wrap"><div class="txt">{text}</div>
   <div class="collage rv d2">{ims}<div class="sticker"><strong>{esc(co["home"]["strip"][0][0])}</strong><span>{esc(co["home"]["strip"][0][1])}</span></div></div></div></section>'''
-    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "") + ("" if img else " noimg") + (" ishome" if home else "")
+    hstats = ""
+    if home and variant == "center":
+        hstats = '<div class="hstats"><div class="wrap">' + "".join(f"<div><strong>{esc(x[0])}</strong><span>{esc(x[1])}</span></div>" for x in co["home"]["strip"][:4]) + "</div></div>"
+    cls = "hero" + (" sm" if small else "") + (f" gen gen-{gen}" if gen else "") + ("" if img else " noimg") + (" ishome" if home else "") + (" hcenter" if home and variant == "center" else "")
     bgi = f' style="background-image:url({U(depth, img)})"' if img else ""
     if sl:
         bgi = f' style="{slides_style}background-image:url({U(depth, img)})"'
     return f'''<section class="{cls}" style="padding:0"><div class="bg{" kb" if sl else ""}"{bgi} role="img" aria-label="">{slides if sl else ""}</div>
-  <div class="wrap">{text}</div></section>'''
+  <div class="wrap">{text}</div>{hstats}</section>'''
 
 
 def gal_items(co, home):
@@ -673,7 +690,7 @@ def build_company(co):
 def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=None, with_deliv=True):
     ready = ""
     for c in cos:
-        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
+        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg?v=1214c)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
     <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{pre}{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
     DELIV = [
         ("GS Garcia Custom Build", "GSCustomBuild", "Cape Cod, Martha's Vineyard & RI", "https://gscustombuild.com/"),
@@ -689,7 +706,7 @@ def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=N
     for nm, repo, loc, old in (DELIV if with_deliv else []):
         live = f"https://techteamseolvit-cell.github.io/{repo}/"
         before = f'<a class="before" href="{old}" target="_blank" rel="noopener"><small>Antes</small>Web anterior \u2197</a>' if old else '<a class="before" href="https://github.com/techteamseolvit-cell/' + repo + '" target="_blank" rel="noopener"><small>C\u00f3digo</small>Repositorio \u2197</a>'
-        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
+        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg?v=1214c)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
     <div class="ba">{before}<a class="after" href="{live}" target="_blank" rel="noopener"><small>Despu\u00e9s</small>Nueva web \u2192</a></div></div></article>\n'''
     ready += pending
     pending = ""

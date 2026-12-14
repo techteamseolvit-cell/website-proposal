@@ -38,7 +38,7 @@ CO = dict(
         vars={"ink": "#231C17", "bg": "#F7F1E7", "soft": "#EBDFCB", "dark": "#231C17", "accent": "#8A4F25", "accent-hi": "#E0A458",
               "accent-ink": "#7A4520", "on-accent": "#ffffff", "mute": "#5A4B40", "r": "4px",
               "head": "'Playfair Display',Georgia,serif", "sans": "'Lato',system-ui,sans-serif"}),
-    hero_variant="split", hero_alt="Living room with honey hardwood floors and a stone fireplace",
+    hero_variant="half", hero_alt="Living room with honey hardwood floors and a stone fireplace",
     hero_img=P("living-stone"), card_img=P("living-stone"), projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
     home=dict(
         meta="Alcantara Hardwood Floors in Lowell, MA: hardwood installation, sanding and refinishing, laminate and vinyl plank flooring. Over ten years of experience. Call 978-648-1179.",
