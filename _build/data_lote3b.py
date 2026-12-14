@@ -12,6 +12,7 @@ cesars = build(dict(
     pal=dict(ink="#14282C", bg="#FAF7F3", soft="#EFE6DA", dark="#11414B", accent="#8A5A2B", hi="#D9B97A", aink="#75481F", on="#FFFFFF", mute="#4F5A5C", line="#E3D6C4"),
     fonts="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@400;700&display=swap",
     head="'Playfair Display',Georgia,serif", sans="'Lato',system-ui,sans-serif",
+    bold=dict(c="#11414B", em="#E8CD94", tex="tex-walnut"),
     hv="arch", hero="living-room", hero_alt="Living room with warm hardwood floors",
     meta="Cesar's Hardwood Floors: hardwood floor installation, refinishing, sanding, staining and repair across Greater Boston. Over 10 years of experience, available 24/7. Call (781) 513-2374.",
     eyebrow="Install · Sand · Stain · Refinish", h1="Hardwood Floors Done Right in <em>Greater Boston</em>",

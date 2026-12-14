@@ -11,7 +11,7 @@ def _rgb(h):
     return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
 
 
-def write_theme(key, p):
+def write_theme(key, p, bold=None):
     t = TEMPLATE.replace("aroldos-painting", key)
     t = t.replace(".btn{color:#101820}", ".btn{color:var(--on-accent)}")
     t = t.replace(".checks li::before{color:#101820}", ".checks li::before{color:var(--on-accent)}")
@@ -21,12 +21,21 @@ def write_theme(key, p):
     t = t.replace("#101820", "var(--ink)").replace("#3CB4FC", "var(--accent-hi)").replace("#0A639F", "var(--accent-ink)")
     t = t.replace("rgba(18,48,77,", f"rgba({_rgb(p['dark'])},").replace("#dcecf8", p["soft"]).replace("#cfe0ee", p["line"])
     t = t.replace("/* AROLDO: sky blue, navy, white. Bright, crisp, angled hero */", f"/* {key} (lote 3) */")
+    if bold:
+        c, em, tex, k = bold["c"], bold["em"], bold["tex"], f".v-{key}"
+        t += (f"\n/* bold home hero: strong brand color + texture */\n"
+              f"{k} .hero.hsplit{{background:linear-gradient(color-mix(in srgb,{c} 84%,transparent),color-mix(in srgb,{c} 90%,transparent)),url(../img/{tex}.webp) center/cover,{c};color:#fff}}\n"
+              f"{k} .hsplit h1{{color:#fff}}{k} .hsplit h1 em{{color:{em}}}\n"
+              f"{k} .hsplit .lead{{color:rgba(255,255,255,.94)}}{k} .hsplit .eyebrow{{color:#fff}}\n"
+              f"{k} .hsplit .btn{{background:#fff;color:{c}}}{k} .hsplit .btn:hover{{background:var(--ink);color:#fff;box-shadow:none}}\n"
+              f"{k} .hsplit .btn.ghost{{background:transparent;color:#fff;border-color:#fff}}{k} .hsplit .btn.ghost:hover{{background:#fff;color:{c}}}\n"
+              f"{k} .hsplit .mask{{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}}\n")
     (HERE / f"theme_{key}.css").write_text(t, encoding="utf-8")
 
 
 def build(s):
     key = s["key"]
-    write_theme(key, s["pal"])
+    write_theme(key, s["pal"], s.get("bold"))
     p = s["pal"]
     S = make_S(s["call"])
     I = lambda n: img_if(key, n)
