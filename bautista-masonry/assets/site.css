@@ -1,5 +1,5 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#1E1B16;--bg:#FAF8F3;--soft:#EFE9DC;--dark:#1E1B16;--accent:#8F6610;--accent-hi:#E6C26A;--accent-ink:#6F4E0C;--on-accent:#FFFFFF;--mute:#433E35;--r:12px;--head:'Libre Baskerville',Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
-:root{--cta-img:url(../img/tex-pavers.webp)}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#1E1B16;--bg:#FAF8F3;--soft:#EFE9DC;--dark:#1E1B16;--accent:#855D0D;--accent-hi:#E6C26A;--accent-ink:#6F4E0C;--on-accent:#FFFFFF;--mute:#352F27;--r:12px;--head:'Libre Baskerville',Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
+:root{--cta-img:url(../img/tex-brick.webp)}
 :root{--cta-photo:url(../img/stone-wall-corner.webp)}
 :root{--footer-img:url(../img/tex-stone.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
@@ -509,13 +509,13 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-bautista-masonry .g-tiles .card .more{color:#fff}
 
 /* bold home hero: strong brand color + texture */
-.v-bautista-masonry .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#8F6610 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#8F6610 86%,transparent) 0%,color-mix(in srgb,#8F6610 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#8F6610 66%,#000) 84%,transparent) 100%),url(../img/tex-stone.webp) center/cover,#8F6610;color:#fff}
+.v-bautista-masonry .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#855D0D 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#855D0D 86%,transparent) 0%,color-mix(in srgb,#855D0D 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#855D0D 66%,#000) 84%,transparent) 100%),url(../img/tex-stone.webp) center/cover,#855D0D;color:#fff}
 .v-bautista-masonry .hsplit h1{color:#fff}.v-bautista-masonry .hsplit h1 em{color:#FFE9B0}
 .v-bautista-masonry .hsplit .lead{color:rgba(255,255,255,.94)}.v-bautista-masonry .hsplit .eyebrow{color:#fff}
-.v-bautista-masonry .hsplit .btn{background:#fff;color:#8F6610}.v-bautista-masonry .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
-.v-bautista-masonry .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-bautista-masonry .hsplit .btn.ghost:hover{background:#fff;color:#8F6610}
+.v-bautista-masonry .hsplit .btn{background:#fff;color:#855D0D}.v-bautista-masonry .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-bautista-masonry .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-bautista-masonry .hsplit .btn.ghost:hover{background:#fff;color:#855D0D}
 .v-bautista-masonry .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}
-.v-bautista-masonry{--tex-a:url(../img/tex-pavers.webp);--tex-b:url(../img/tex-stone.webp);--tex-c:url(../img/tex-granite.webp)}
+.v-bautista-masonry{--tex-a:url(../img/tex-brick.webp);--tex-b:url(../img/tex-stone.webp);--tex-c:url(../img/tex-granite.webp)}
 .v-bautista-masonry section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
 .v-bautista-masonry section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
 .v-bautista-masonry section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
