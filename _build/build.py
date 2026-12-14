@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generates the multi-page proposal sites. Run:  python3 _build/build.py
 Every company shares the same page structure; only data_<company>.py (content, palette, fonts) differs."""
+import re
 import html, json, pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -85,7 +86,16 @@ def theme_css(t):
 
 def company_css(co):
     f = HERE / f"theme_{co['key']}.css"
-    return f.read_text(encoding="utf-8") if f.exists() else ""
+    if not f.exists():
+        return ""
+    t = f.read_text(encoding="utf-8")
+    if co.get("lay", {}).get("cta_photo"):
+        # pending sites: let the texture photo show through (lighter tint, brand color still readable)
+        t = t.replace("url(../img/tex-blue.webp)", "var(--tex-c)")
+        t = re.sub(r"linear-gradient\(rgba\(([\d,]+),\.9\),rgba\(\1,\.9[23]\)\)", r"linear-gradient(rgba(\1,.58),rgba(\1,.66))", t)
+        t = re.sub(r"linear-gradient\(rgba\(([\d,]+),\.93\),rgba\(\1,\.95\)\)", r"linear-gradient(rgba(\1,.74),rgba(\1,.8))", t)
+        t = re.sub(r"linear-gradient\(color-mix\(in srgb,([^,]+) 84%,transparent\),color-mix\(in srgb,\1 90%,transparent\)\)", r"linear-gradient(color-mix(in srgb,\1 70%,transparent),color-mix(in srgb,\1 78%,transparent))", t)
+    return t
 
 
 def pick_img(co, name, fallback):

@@ -75,7 +75,7 @@
 .v-cesar-construction .g-tiles .card .more{color:#fff}
 
 /* bold home hero: strong brand color + texture */
-.v-cesar-construction .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#C23A17 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#C23A17 94%,transparent) 0%,color-mix(in srgb,#C23A17 90%,transparent) 45%,color-mix(in srgb,#C23A17 66%,#000 34%) 100%),url(../img/tex-bluestone.webp) center/cover,#C23A17;color:#fff}
+.v-cesar-construction .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#C23A17 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#C23A17 76%,transparent) 0%,color-mix(in srgb,#C23A17 70%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#C23A17 66%,#000) 84%,transparent) 100%),url(../img/tex-bluestone.webp) center/cover,#C23A17;color:#fff}
 .v-cesar-construction .hsplit h1{color:#fff}.v-cesar-construction .hsplit h1 em{color:#FFE3C2}
 .v-cesar-construction .hsplit .lead{color:rgba(255,255,255,.94)}.v-cesar-construction .hsplit .eyebrow{color:#fff}
 .v-cesar-construction .hsplit .btn{background:#fff;color:#C23A17}.v-cesar-construction .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}

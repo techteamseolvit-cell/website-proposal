@@ -459,7 +459,7 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-alcantara-hardwood-floors .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
 .v-alcantara-hardwood-floors .marq{background:var(--accent-hi);color:#231C17;font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
 .v-alcantara-hardwood-floors .marq span[aria-hidden]{color:var(--accent-ink)}
-.v-alcantara-hardwood-floors .strip{background:linear-gradient(rgba(35,28,23,.9),rgba(35,28,23,.93)),url(../img/tex-walnut.webp) center/cover,var(--dark);color:#fff}
+.v-alcantara-hardwood-floors .strip{background:linear-gradient(rgba(35,28,23,.58),rgba(35,28,23,.66)),url(../img/tex-walnut.webp) center/cover,var(--dark);color:#fff}
 .v-alcantara-hardwood-floors .strip strong{color:var(--accent-hi);font-size:1.4rem}
 .v-alcantara-hardwood-floors .strip span{color:#e6e0d4;opacity:1}
 .v-alcantara-hardwood-floors section.alt{background:var(--soft)}
@@ -481,12 +481,12 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-alcantara-hardwood-floors .band .ph{color:var(--accent-hi)}
 .v-alcantara-hardwood-floors .cbox{border-radius:10px;box-shadow:0 26px 44px -28px rgba(35,28,23,.5)}
 .v-alcantara-hardwood-floors input,.v-alcantara-hardwood-floors select,.v-alcantara-hardwood-floors textarea{border-radius:8px;border:1.5px solid #c9b79a;background:#fff}
-.v-alcantara-hardwood-floors footer{background:linear-gradient(rgba(35,28,23,.93),rgba(35,28,23,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-alcantara-hardwood-floors footer{background:linear-gradient(rgba(35,28,23,.74),rgba(35,28,23,.8)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
 .v-alcantara-hardwood-floors .flogo{background:#fff;border-radius:10px;padding:.5rem .8rem}
 .v-alcantara-hardwood-floors .flogo img{height:72px}
 .v-alcantara-hardwood-floors .st-light{background:#fff!important}
 .v-alcantara-hardwood-floors .st-light .stats strong{color:var(--accent-ink)}
-.v-alcantara-hardwood-floors .cta-full{background:linear-gradient(rgba(35,28,23,.9),rgba(35,28,23,.92)),var(--cta-img) center/cover}
+.v-alcantara-hardwood-floors .cta-full{background:linear-gradient(rgba(35,28,23,.58),rgba(35,28,23,.66)),var(--cta-img) center/cover}
 .v-alcantara-hardwood-floors .s-big .step{border-top:5px solid var(--accent)}
 @media(max-width:960px){.v-alcantara-hardwood-floors .hsplit .mask{max-width:420px;margin-inline:auto}.v-alcantara-hardwood-floors .brand img{height:50px}}
 .v-alcantara-hardwood-floors .hsplit .mask{clip-path:none}
@@ -624,7 +624,7 @@ body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfa
 
 
 /* rhythm pass (pending sites): one bold brand-color section per page */
-section.bold{background:radial-gradient(800px 420px at 8% 0%,color-mix(in srgb,var(--accent) 100%,#fff 0%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 100%,transparent) 0%,color-mix(in srgb,var(--accent) 97%,transparent) 45%,color-mix(in srgb,var(--accent) 68%,#000 32%) 100%),var(--tex-b,none) center/cover,var(--accent);color:var(--on-accent,#fff)}
+section.bold{background:radial-gradient(800px 420px at 8% 0%,color-mix(in srgb,var(--accent) 100%,#fff 0%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 80%,transparent) 0%,color-mix(in srgb,var(--accent) 74%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,var(--accent) 68%,#000) 86%,transparent) 100%),var(--tex-b,none) center/cover,var(--accent);color:var(--on-accent,#fff)}
 section.bold .head h2,section.bold .head p,section.bold h2,section.bold>.wrap>p,section.bold .split p,section.bold .split li,section.bold .split h3{color:var(--on-accent,#fff)}
 section.bold .eyebrow{color:var(--on-accent,#fff);opacity:1}
 section.bold .step,section.bold .vals div,section.bold .related a,section.bold .card,section.bold .chips span,section.bold .chips a{background:#fff!important;color:var(--ink)!important;border:0!important;box-shadow:0 14px 28px -18px rgba(0,0,0,.5)}

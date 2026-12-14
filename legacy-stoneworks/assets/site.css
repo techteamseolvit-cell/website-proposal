@@ -459,7 +459,7 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-legacy-stoneworks .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
 .v-legacy-stoneworks .marq{background:var(--accent-hi);color:#2A3020;font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
 .v-legacy-stoneworks .marq span[aria-hidden]{color:var(--accent-ink)}
-.v-legacy-stoneworks .strip{background:linear-gradient(rgba(42,48,32,.9),rgba(42,48,32,.93)),url(../img/tex-pavers.webp) center/cover,var(--dark);color:#fff}
+.v-legacy-stoneworks .strip{background:linear-gradient(rgba(42,48,32,.58),rgba(42,48,32,.66)),url(../img/tex-pavers.webp) center/cover,var(--dark);color:#fff}
 .v-legacy-stoneworks .strip strong{color:var(--accent-hi);font-size:1.4rem}
 .v-legacy-stoneworks .strip span{color:#e6e0d4;opacity:1}
 .v-legacy-stoneworks section.alt{background:var(--soft)}
@@ -481,12 +481,12 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-legacy-stoneworks .band .ph{color:var(--accent-hi)}
 .v-legacy-stoneworks .cbox{border-radius:8px;box-shadow:0 26px 44px -28px rgba(42,48,32,.5)}
 .v-legacy-stoneworks input,.v-legacy-stoneworks select,.v-legacy-stoneworks textarea{border-radius:6px;border:1.5px solid #bdb8a8;background:#fff}
-.v-legacy-stoneworks footer{background:linear-gradient(rgba(42,48,32,.93),rgba(42,48,32,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-legacy-stoneworks footer{background:linear-gradient(rgba(42,48,32,.74),rgba(42,48,32,.8)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
 .v-legacy-stoneworks .flogo{background:#fff;border-radius:8px;padding:.5rem .8rem}
 .v-legacy-stoneworks .flogo img{height:70px}
 .v-legacy-stoneworks .st-light{background:#fff!important}
 .v-legacy-stoneworks .st-light .stats strong{color:var(--accent-ink)}
-.v-legacy-stoneworks .cta-full{background:linear-gradient(rgba(42,48,32,.9),rgba(42,48,32,.92)),var(--cta-img) center/cover}
+.v-legacy-stoneworks .cta-full{background:linear-gradient(rgba(42,48,32,.58),rgba(42,48,32,.66)),var(--cta-img) center/cover}
 .v-legacy-stoneworks .s-big .step{border-top:5px solid var(--accent)}
 @media(max-width:960px){.v-legacy-stoneworks .hsplit .mask{max-width:420px;margin-inline:auto}.v-legacy-stoneworks .brand img{height:52px}}
 .v-legacy-stoneworks .hsplit .mask{clip-path:none}
@@ -628,7 +628,7 @@ body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfa
 
 
 /* rhythm pass (pending sites): one bold brand-color section per page */
-section.bold{background:radial-gradient(800px 420px at 8% 0%,color-mix(in srgb,var(--accent) 100%,#fff 0%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 100%,transparent) 0%,color-mix(in srgb,var(--accent) 97%,transparent) 45%,color-mix(in srgb,var(--accent) 68%,#000 32%) 100%),var(--tex-b,none) center/cover,var(--accent);color:var(--on-accent,#fff)}
+section.bold{background:radial-gradient(800px 420px at 8% 0%,color-mix(in srgb,var(--accent) 100%,#fff 0%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 80%,transparent) 0%,color-mix(in srgb,var(--accent) 74%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,var(--accent) 68%,#000) 86%,transparent) 100%),var(--tex-b,none) center/cover,var(--accent);color:var(--on-accent,#fff)}
 section.bold .head h2,section.bold .head p,section.bold h2,section.bold>.wrap>p,section.bold .split p,section.bold .split li,section.bold .split h3{color:var(--on-accent,#fff)}
 section.bold .eyebrow{color:var(--on-accent,#fff);opacity:1}
 section.bold .step,section.bold .vals div,section.bold .related a,section.bold .card,section.bold .chips span,section.bold .chips a{background:#fff!important;color:var(--ink)!important;border:0!important;box-shadow:0 14px 28px -18px rgba(0,0,0,.5)}

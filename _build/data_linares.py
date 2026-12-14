@@ -19,7 +19,7 @@ SVC = [  # (slug, gallery caption, gallery alt)
 projects = [dict(img=I(f"svc-{s}-b"), alt=a, cap=c, cat=s) for s, c, a in SVC if I(f"svc-{s}-b")]
 if len(projects) < 4:  # provisional layout previews until the real service photos arrive
     projects = [
-        dict(img=P("hero-projects"), alt="Photos of a panel, an EV charger and lighting pinned on a dark desk", cap="Panels & chargers", cat="panels-breakers"),
+        dict(img=P("svc-panels-breakers-b"), alt="Electrical panel with labeled breakers", cap="Panels & chargers", cat="panels-breakers"),
         dict(img=P("hero-about"), alt="Wire strippers, tester and cable on a charcoal surface", cap="Wiring & rewiring", cat="wiring-rewiring"),
         dict(img=P("tex-copper"), alt="Copper wire strands with warm highlights", cap="Repairs & emergency", cat="repairs-emergency"),
     ]
@@ -40,7 +40,7 @@ CO = dict(
               "accent-ink": "#7B1E2B", "on-accent": "#ffffff", "mute": "#4D4B47", "r": "2px",
               "head": "'Barlow Condensed',system-ui,sans-serif", "sans": "'Barlow',system-ui,sans-serif"}),
     hero_variant="bg", hero_alt="Electric vehicle charging at a Framingham home",
-    hero_img="img/svc-ev-chargers-a.webp", card_img="img/hero-about.webp", projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
+    hero_img="img/svc-ev-chargers-a.webp", card_img="img/svc-ev-chargers-a.webp", projects_hero="img/hero-projects.webp", contact_hero="img/hero-contact.webp",
     home=dict(
         meta="Linares Electric in Framingham, MA: licensed electricians for panels, wiring, outlets, lighting, EV chargers, repairs and emergencies. Family owned since 2010. Call (508) 290-5045.",
         eyebrow="Licensed · Insured · Family owned",
@@ -57,7 +57,7 @@ CO = dict(
     about=dict(
         meta="About Linares Electric, a family-owned residential and light commercial electrical company in Framingham, MA serving MetroWest and Greater Boston since 2010.",
         hero="img/hero-about.webp", lead="A family-owned Framingham electrical company serving MetroWest homes and small businesses since 2010.",
-        img="img/hero-projects.webp", alt="Electrician tools laid out on a dark workbench", tag="Since 2010",
+        img="img/svc-lighting-a.webp", alt="Recessed lighting installed in a finished room", tag="Since 2010",
         h2="Local electricians you can depend on.",
         paras=[
             "Linares Electric has been providing the greater Boston area with trusted electrical work since we opened our doors in 2010. We have helped thousands of homes and light commercial properties, and there is little we have not seen and fixed.",
