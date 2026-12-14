@@ -11,7 +11,7 @@
 .v-orlandos-painting .btn:hover{background:var(--accent-ink)}
 .v-orlandos-painting .btn.ghost{border-color:currentColor;box-shadow:none}
 .v-orlandos-painting .navphone{background:var(--dark);color:#fff;border-radius:10px}
-.v-orlandos-painting .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#F3E6E3,transparent 70%),var(--bg);color:var(--ink)}
+.v-orlandos-painting .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#EEEEEE,transparent 70%),var(--bg);color:var(--ink)}
 .v-orlandos-painting .hsplit .lead{color:var(--mute);font-size:1.15rem}
 .v-orlandos-painting .hsplit .eyebrow{color:var(--accent-ink)}
 .v-orlandos-painting .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(26,26,26,.6);border:0}
@@ -31,13 +31,13 @@
 .v-orlandos-painting section.alt{background:var(--soft)}
 .v-orlandos-painting section.tint{background:#fff}
 .v-orlandos-painting section.dark{background:var(--dark)}
-.v-orlandos-painting .card{border-radius:14px;background:#fff;border:1px solid #E8D8D4;box-shadow:0 18px 34px -24px rgba(26,26,26,.5)}
+.v-orlandos-painting .card{border-radius:14px;background:#fff;border:1px solid #D9D9D9;box-shadow:0 18px 34px -24px rgba(26,26,26,.5)}
 .v-orlandos-painting .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(26,26,26,.55)}
 .v-orlandos-painting .more{font-weight:700;color:var(--accent-ink)}
 .v-orlandos-painting .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(26,26,26,.6)}
 .v-orlandos-painting .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
 .v-orlandos-painting .stats div{border-radius:14px}
-.v-orlandos-painting .step,.v-orlandos-painting .vals div,.v-orlandos-painting details,.v-orlandos-painting .related a{border-radius:14px;background:#fff;border:1px solid #E8D8D4}
+.v-orlandos-painting .step,.v-orlandos-painting .vals div,.v-orlandos-painting details,.v-orlandos-painting .related a{border-radius:14px;background:#fff;border:1px solid #D9D9D9}
 .v-orlandos-painting .step::before{color:var(--accent);font-weight:800}
 .v-orlandos-painting .checks li::before{background:var(--accent);color:#fff}
 .v-orlandos-painting .chips span,.v-orlandos-painting .chips a,.v-orlandos-painting .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
@@ -76,7 +76,7 @@
 
 /* bold home hero: strong brand color + texture */
 .v-orlandos-painting .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#B3141B 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#B3141B 86%,transparent) 0%,color-mix(in srgb,#B3141B 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#B3141B 66%,#000) 84%,transparent) 100%),url(../img/tex-plaster.webp) center/cover,#B3141B;color:#fff}
-.v-orlandos-painting .hsplit h1{color:#fff}.v-orlandos-painting .hsplit h1 em{color:#FFE0DA}
+.v-orlandos-painting .hsplit h1{color:#fff}.v-orlandos-painting .hsplit h1 em{color:#F2F2F2}
 .v-orlandos-painting .hsplit .lead{color:rgba(255,255,255,.94)}.v-orlandos-painting .hsplit .eyebrow{color:#fff}
 .v-orlandos-painting .hsplit .btn{background:#fff;color:#B3141B}.v-orlandos-painting .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
 .v-orlandos-painting .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-orlandos-painting .hsplit .btn.ghost:hover{background:#fff;color:#B3141B}

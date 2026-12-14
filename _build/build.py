@@ -721,6 +721,8 @@ def build_company(co):
         else:               # dark text on a bright brand colour: light tint of it
             bt = tuple(int(c * .35 + 255 * .65) for c in acc)
             bt_css = "color-mix(in srgb,var(--accent) 35%,#fff)"
+        if lay.get("bold_c"):  # explicit neutral tint for the bold band (instead of a dark tint of the accent)
+            bt, bt_css = _hex(lay["bold_c"]), lay["bold_c"]
         a_b = tex_alpha(out / bold_t, bt, on)
         a_d = tex_alpha(out / tx[0], dk, (255, 255, 255))
         a_a = tex_alpha(out / tx[2], sf, ink, need=5.4, lo=.45, hi=.95)

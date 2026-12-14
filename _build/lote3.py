@@ -76,5 +76,7 @@ def build(s):
                      bg=dict(sv="", ab="alt", st="", pj="tint", pr="", ar="alt"), marq=s["marq"], strip=s["strip_v"])
     if s.get("footer_bg"):
         co["lay"]["footer_bg"] = s["footer_bg"]
+    if s.get("bold_c"):
+        co["lay"]["bold_c"] = s["bold_c"]
     co["hero_slides"] = [P(n) if not n.startswith("img/") else n for n in s["slides"]]
     return co
