@@ -194,3 +194,45 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | heroes/landscaping-tree__hero-contact__oscars-landscaping.webp | landscaping-tree | contact page hero (top-down flat lay, dark surface, objects on the right) | oscars-landscaping | #343D2D | 1672x941 |
 | textures/landscaping-tree__tex-mulch__oscars-landscaping.webp | landscaping-tree | mulch texture background | oscars-landscaping | #331D13 | 1672x941 |
 | textures/landscaping-tree__tex-bark__oscars-landscaping.webp | landscaping-tree | bark texture background | oscars-landscaping | #5B5340 | 1672x941 |
+| heroes/tile-masonry__hero-about__aguilera-construction.webp | tile-masonry | about hero, tile tools flat lay | aguilera-construction | #332E2D | 1672x941 |
+| heroes/tile-masonry__hero-projects__aguilera-construction.webp | tile-masonry | projects hero, tile/brick samples flat lay | aguilera-construction | #433F3D | 1672x941 |
+| heroes/tile-masonry__hero-contact__aguilera-construction.webp | tile-masonry | contact hero, coffee, tape, gloves | aguilera-construction | #312C2B | 1672x941 |
+| textures/tile-masonry__tex-brick__aguilera-construction.webp | tile-masonry | red brick texture | aguilera-construction | #A16149 | 1672x941 |
+| textures/tile-masonry__tex-marble__aguilera-construction.webp | tile-masonry | white marble tile texture | aguilera-construction | #F1ECE8 | 1672x941 |
+| textures/tile-masonry__tex-hex__aguilera-construction.webp | tile-masonry | gray hexagon tile texture | aguilera-construction | #6A6C6F | 1672x941 |
+| textures/landscaping-tree__tex-turf__oscars-landscaping.webp | landscaping-tree | lawn grass texture | oscars-landscaping | #215106 | 1672x941 |
+| services/painting__svc-deck-staining-a__menjivars-painting.webp | painting | stained wood deck | menjivars-painting | #827056 | 1448x1086 |
+| services/painting__svc-deck-staining-b__menjivars-painting.webp | painting | stained wood deck | menjivars-painting | #96735D | 1448x1086 |
+| services/painting__svc-drywall-repair-a__menjivars-painting.webp | painting | drywall patch | menjivars-painting | #A09A90 | 1447x1087 |
+| services/painting__svc-drywall-repair-b__menjivars-painting.webp | painting | drywall patch | menjivars-painting | #B9B8B3 | 1448x1086 |
+| services/painting__svc-garage-floor-epoxy-a__menjivars-painting.webp | painting | epoxy garage floor | menjivars-painting | #949898 | 1448x1086 |
+| services/painting__svc-garage-floor-epoxy-b__menjivars-painting.webp | painting | epoxy garage floor | menjivars-painting | #858B93 | 1448x1086 |
+| services/construction__svc-carpentry-a__mejias-construction.webp | construction | porch and built-ins | mejias-construction | #857F6A | 1448x1086 |
+| services/construction__svc-carpentry-b__mejias-construction.webp | construction | porch and built-ins | mejias-construction | #9A9689 | 1448x1086 |
+| services/construction__svc-fencing-cleanouts-a__mejias-construction.webp | construction | fence and dumpster cleanout | mejias-construction | #847B41 | 1448x1086 |
+| services/construction__svc-fencing-cleanouts-b__mejias-construction.webp | construction | fence and dumpster cleanout | mejias-construction | #7C7C6E | 1448x1086 |
+| services/construction__svc-masonry-a__mejias-construction.webp | construction | brick wall and steps | mejias-construction | #787057 | 1448x1086 |
+| services/construction__svc-masonry-b__mejias-construction.webp | construction | brick wall and steps | mejias-construction | #7B7169 | 1448x1086 |
+| services/construction__svc-painting-a__mejias-construction.webp | construction | house painting | mejias-construction | #7B8571 | 1448x1086 |
+| services/construction__svc-painting-b__mejias-construction.webp | construction | house painting | mejias-construction | #A39585 | 1448x1086 |
+| services/construction__svc-remodeling-a__mejias-construction.webp | construction | kitchen and bath remodel | mejias-construction | #B1A599 | 1448x1086 |
+| services/construction__svc-remodeling-b__mejias-construction.webp | construction | kitchen and bath remodel | mejias-construction | #9B9990 | 1448x1086 |
+| services/flooring__svc-floor-repair-a__cesars-hardwood-floors.webp | flooring | hardwood floor | cesars-hardwood-floors | #937C69 | 1448x1086 |
+| services/flooring__svc-floor-repair-b__cesars-hardwood-floors.webp | flooring | hardwood floor | cesars-hardwood-floors | #A97C54 | 1448x1086 |
+| services/flooring__svc-tile-installation-a__cesars-hardwood-floors.webp | flooring | tile floor | cesars-hardwood-floors | #979795 | 1448x1086 |
+| services/flooring__svc-tile-installation-b__cesars-hardwood-floors.webp | flooring | tile floor | cesars-hardwood-floors | #A49889 | 1448x1086 |
+| services/flooring__svc-remodeling-painting-a__cesars-hardwood-floors.webp | flooring | bedroom and hallway | cesars-hardwood-floors | #8D8A81 | 1448x1086 |
+| services/flooring__svc-remodeling-painting-b__cesars-hardwood-floors.webp | flooring | bedroom and hallway | cesars-hardwood-floors | #AFA390 | 1448x1086 |
+| services/tree-service__svc-emergency-storm-a__nelsons-hardscape-tree.webp | tree-service | storm tree damage | nelsons-hardscape-tree | #657449 | 1448x1086 |
+| services/tree-service__svc-emergency-storm-b__nelsons-hardscape-tree.webp | tree-service | storm tree damage | nelsons-hardscape-tree | #5C7541 | 1448x1086 |
+| services/tree-service__svc-stump-grinding-a__nelsons-hardscape-tree.webp | tree-service | stump grinding | nelsons-hardscape-tree | #5A6F45 | 1448x1086 |
+| services/tree-service__svc-stump-grinding-b__nelsons-hardscape-tree.webp | tree-service | stump grinding | nelsons-hardscape-tree | #6D753C | 1448x1086 |
+| services/painting__svc-drywall-repair-a__alejandro-painting.webp | painting | drywall patch | alejandro-painting | #A79F98 | 1448x1086 |
+| services/painting__svc-interior-painting-a__alejandro-painting.webp | painting | interior painting | alejandro-painting | #B6B3AC | 1448x1086 |
+| services/painting__svc-interior-painting-b__alejandro-painting.webp | painting | interior painting | alejandro-painting | #9B9284 | 1448x1086 |
+| services/painting__svc-remodeling-a__alejandro-painting.webp | painting | bath and kitchen remodel | alejandro-painting | #B5ADA7 | 1448x1086 |
+| services/painting__svc-remodeling-b__alejandro-painting.webp | painting | bath and kitchen remodel | alejandro-painting | #9E9287 | 1448x1086 |
+| services/painting__svc-trim-carpentry-a__alejandro-painting.webp | painting | baseboard trim | alejandro-painting | #BDAFA4 | 1448x1086 |
+| services/painting__svc-trim-carpentry-b__alejandro-painting.webp | painting | baseboard trim | alejandro-painting | #BEB4AF | 1448x1086 |
+| services/tile-masonry__svc-masonry-a__aguilera-construction.webp | tile-masonry | brick chimney and steps | aguilera-construction | #7E8287 | 1448x1086 |
+| services/tile-masonry__svc-masonry-b__aguilera-construction.webp | tile-masonry | brick chimney and steps | aguilera-construction | #897767 | 1448x1086 |

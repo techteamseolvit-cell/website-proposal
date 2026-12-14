@@ -75,7 +75,7 @@
 .v-alejandro-painting .g-tiles .card .more{color:#fff}
 
 /* bold home hero: strong brand color + texture */
-.v-alejandro-painting .hero.hsplit{background:linear-gradient(color-mix(in srgb,#2A2A2A 84%,transparent),color-mix(in srgb,#2A2A2A 90%,transparent)),url(../img/tex-wood.webp) center/cover,#2A2A2A;color:#fff}
+.v-alejandro-painting .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#2A2A2A 82%,#fff 18%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#2A2A2A 94%,transparent) 0%,color-mix(in srgb,#2A2A2A 90%,transparent) 45%,color-mix(in srgb,#2A2A2A 66%,#000 34%) 100%),url(../img/tex-wood.webp) center/cover,#2A2A2A;color:#fff}
 .v-alejandro-painting .hsplit h1{color:#fff}.v-alejandro-painting .hsplit h1 em{color:#E3C48C}
 .v-alejandro-painting .hsplit .lead{color:rgba(255,255,255,.94)}.v-alejandro-painting .hsplit .eyebrow{color:#fff}
 .v-alejandro-painting .hsplit .btn{background:#fff;color:#2A2A2A}.v-alejandro-painting .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
