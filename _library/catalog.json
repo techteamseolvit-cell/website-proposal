@@ -2676,5 +2676,44 @@
   "dominant_color": "#897767",
   "ai_generated": true,
   "note": "no people, no logos, no text"
+ },
+ {
+  "file": "services/painting__svc-exterior-painting-a__alejandro-painting.webp",
+  "kind": "service-photo",
+  "trade": "painting",
+  "subject": "painted gray house exterior",
+  "source_site": "alejandro-painting",
+  "width": 1448,
+  "height": 1086,
+  "orientation": "landscape",
+  "dominant_color": "#869486",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "services/painting__svc-exterior-painting-b__alejandro-painting.webp",
+  "kind": "service-photo",
+  "trade": "painting",
+  "subject": "painted trim and siding close-up",
+  "source_site": "alejandro-painting",
+  "width": 1448,
+  "height": 1086,
+  "orientation": "landscape",
+  "dominant_color": "#AAB0AB",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "services/painting__svc-drywall-repair-b__alejandro-painting.webp",
+  "kind": "service-photo",
+  "trade": "painting",
+  "subject": "repaired drywall primed patch",
+  "source_site": "alejandro-painting",
+  "width": 1448,
+  "height": 1086,
+  "orientation": "landscape",
+  "dominant_color": "#AAA59D",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
  }
 ]

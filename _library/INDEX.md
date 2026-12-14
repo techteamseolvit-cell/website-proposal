@@ -236,3 +236,6 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | services/painting__svc-trim-carpentry-b__alejandro-painting.webp | painting | baseboard trim | alejandro-painting | #BEB4AF | 1448x1086 |
 | services/tile-masonry__svc-masonry-a__aguilera-construction.webp | tile-masonry | brick chimney and steps | aguilera-construction | #7E8287 | 1448x1086 |
 | services/tile-masonry__svc-masonry-b__aguilera-construction.webp | tile-masonry | brick chimney and steps | aguilera-construction | #897767 | 1448x1086 |
+| services/painting__svc-exterior-painting-a__alejandro-painting.webp | painting | painted gray house exterior | alejandro-painting | #869486 | 1448x1086 |
+| services/painting__svc-exterior-painting-b__alejandro-painting.webp | painting | painted trim and siding close-up | alejandro-painting | #AAB0AB | 1448x1086 |
+| services/painting__svc-drywall-repair-b__alejandro-painting.webp | painting | repaired drywall primed patch | alejandro-painting | #AAA59D | 1448x1086 |
