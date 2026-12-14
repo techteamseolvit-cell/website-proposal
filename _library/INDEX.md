@@ -144,3 +144,38 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 - services/landscaping__hedge-trimmed-spare.webp: trimmed hedge along a lawn (spare)
 - services/landscaping__planting-bed-spare.webp: new planting bed with hydrangeas and stone edging (spare)
 - services/flooring__living-room-floor-spare.webp: empty living room with new wood-look floor (spare)
+
+## Lote 3 (agregado)
+
+| heroes/painting__hero-about__menjivars-painting.webp | painting | about page hero (top-down flat lay, dark surface, objects on the right) | menjivars-painting | #302C31 | 1672x941 |
+| heroes/painting__hero-contact__menjivars-painting.webp | painting | contact page hero (top-down flat lay, dark surface, objects on the right) | menjivars-painting | #3A353B | 1672x941 |
+| heroes/painting__hero-projects__menjivars-painting.webp | painting | projects page hero (top-down flat lay, dark surface, objects on the right) | menjivars-painting | #333039 | 1672x941 |
+| textures/painting__tex-blue__menjivars-painting.webp | painting | blue texture background | menjivars-painting | #C2CFDD | 1672x941 |
+| textures/painting__tex-canvas__menjivars-painting.webp | painting | canvas texture background | menjivars-painting | #DED1C3 | 1672x941 |
+| textures/painting__tex-dark__menjivars-painting.webp | painting | dark texture background | menjivars-painting | #1F1D1F | 1672x941 |
+| heroes/landscaping__hero-about__antonios-landscaping.webp | landscaping | about page hero (top-down flat lay, dark surface, objects on the right) | antonios-landscaping | #2D3927 | 1672x941 |
+| heroes/landscaping__hero-contact__antonios-landscaping.webp | landscaping | contact page hero (top-down flat lay, dark surface, objects on the right) | antonios-landscaping | #404536 | 1672x941 |
+| heroes/landscaping__hero-projects__antonios-landscaping.webp | landscaping | projects page hero (top-down flat lay, dark surface, objects on the right) | antonios-landscaping | #333A2B | 1672x941 |
+| textures/landscaping__tex-soil__antonios-landscaping.webp | landscaping | soil texture background | antonios-landscaping | #23130C | 1672x941 |
+| textures/landscaping__tex-stone__antonios-landscaping.webp | landscaping | stone texture background | antonios-landscaping | #B6AA9C | 1672x941 |
+| textures/landscaping__tex-turf__antonios-landscaping.webp | landscaping | turf texture background | antonios-landscaping | #2F670B | 1672x941 |
+| heroes/general-construction__hero-about__mejias-construction.webp | general-construction | about page hero (top-down flat lay, dark surface, objects on the right) | mejias-construction | #413A39 | 1672x941 |
+| heroes/general-construction__hero-contact__mejias-construction.webp | general-construction | contact page hero (top-down flat lay, dark surface, objects on the right) | mejias-construction | #3D3935 | 1672x941 |
+| heroes/general-construction__hero-projects__mejias-construction.webp | general-construction | projects page hero (top-down flat lay, dark surface, objects on the right) | mejias-construction | #574D47 | 1672x941 |
+| textures/general-construction__tex-brick__mejias-construction.webp | general-construction | brick texture background | mejias-construction | #7B4A34 | 1672x941 |
+| textures/general-construction__tex-concrete__mejias-construction.webp | general-construction | concrete texture background | mejias-construction | #8B8884 | 1672x941 |
+| textures/general-construction__tex-wood__mejias-construction.webp | general-construction | wood texture background | mejias-construction | #413226 | 1672x941 |
+| heroes/flooring__hero-about__cesars-hardwood-floors.webp | flooring | about page hero (top-down flat lay, dark surface, objects on the right) | cesars-hardwood-floors | #3A4F49 | 1672x941 |
+| heroes/flooring__hero-contact__cesars-hardwood-floors.webp | flooring | contact page hero (top-down flat lay, dark surface, objects on the right) | cesars-hardwood-floors | #2C4746 | 1672x941 |
+| heroes/flooring__hero-projects__cesars-hardwood-floors.webp | flooring | projects page hero (top-down flat lay, dark surface, objects on the right) | cesars-hardwood-floors | #394C4A | 1672x941 |
+| textures/flooring__tex-herringbone__cesars-hardwood-floors.webp | flooring | herringbone texture background | cesars-hardwood-floors | #8C572E | 1672x941 |
+| textures/flooring__tex-oak__cesars-hardwood-floors.webp | flooring | oak texture background | cesars-hardwood-floors | #BD7833 | 1672x941 |
+| textures/flooring__tex-walnut__cesars-hardwood-floors.webp | flooring | walnut texture background | cesars-hardwood-floors | #4E3126 | 1672x941 |
+| heroes/tree-hardscape__hero-about__nelsons-hardscape-tree.webp | tree-hardscape | about page hero (top-down flat lay, dark surface, objects on the right) | nelsons-hardscape-tree | #273027 | 1672x941 |
+| heroes/tree-hardscape__hero-contact__nelsons-hardscape-tree.webp | tree-hardscape | contact page hero (top-down flat lay, dark surface, objects on the right) | nelsons-hardscape-tree | #42473D | 1672x941 |
+| heroes/tree-hardscape__hero-projects__nelsons-hardscape-tree.webp | tree-hardscape | projects page hero (top-down flat lay, dark surface, objects on the right) | nelsons-hardscape-tree | #363526 | 1672x941 |
+| textures/tree-hardscape__tex-bark__nelsons-hardscape-tree.webp | tree-hardscape | bark texture background | nelsons-hardscape-tree | #322014 | 1672x941 |
+| textures/tree-hardscape__tex-mulch__nelsons-hardscape-tree.webp | tree-hardscape | mulch texture background | nelsons-hardscape-tree | #703F24 | 1672x941 |
+| textures/tree-hardscape__tex-pavers__nelsons-hardscape-tree.webp | tree-hardscape | pavers texture background | nelsons-hardscape-tree | #8B8B86 | 1672x941 |
+| heroes/painting__hero-about__alejandro-painting.webp | painting | about page hero (top-down flat lay, dark surface, objects on the right) | alejandro-painting | #3C3833 | 1672x941 |
+| heroes/painting__hero-projects__alejandro-painting.webp | painting | projects page hero (top-down flat lay, dark surface, objects on the right) | alejandro-painting | #524B46 | 1672x941 |
