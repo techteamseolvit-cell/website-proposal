@@ -847,3 +847,4 @@ button.city{font:inherit;font-weight:500;font-size:var(--fs-sm);color:inherit;cu
 .dim.on::after,.dim:focus-visible::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .dim__glow{display:none}
 .dim img{transition:filter .5s var(--ease),transform 1s var(--ease)}
+.hx .cta-row{margin-top:.9rem}
