@@ -493,8 +493,9 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-linares-electric .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
 .v-linares-electric .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
 .v-linares-electric{--tex-a:url(../img/tex-slate.webp);--tex-b:url(../img/tex-steel.webp);--tex-c:url(../img/tex-copper.webp)}
-.v-linares-electric section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-linares-electric section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-linares-electric section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 36%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-linares-electric section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 91%,transparent),color-mix(in srgb,var(--soft) 95%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-linares-electric section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 42%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 50%,transparent)),var(--tex-b) center/cover,var(--accent)}
 .v-linares-electric section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-linares-electric footer{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}
 .v-linares-electric .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-linares-electric .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}

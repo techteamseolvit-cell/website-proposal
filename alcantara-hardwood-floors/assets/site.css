@@ -496,8 +496,9 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 @media(min-width:640px) and (max-width:1099px){.v-alcantara-hardwood-floors .g-cards{grid-template-columns:1fr 1fr}}
 .v-alcantara-hardwood-floors .st-light .stats div{background:var(--bg);border:1px solid #dccdb4}
 .v-alcantara-hardwood-floors{--tex-a:url(../img/tex-walnut.webp);--tex-b:url(../img/tex-oak.webp);--tex-c:url(../img/tex-maple.webp)}
-.v-alcantara-hardwood-floors section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-alcantara-hardwood-floors section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-alcantara-hardwood-floors section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 36%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-alcantara-hardwood-floors section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 85%,transparent),color-mix(in srgb,var(--soft) 91%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-alcantara-hardwood-floors section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 36%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 44%,transparent)),var(--tex-b) center/cover,var(--accent)}
 .v-alcantara-hardwood-floors section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-alcantara-hardwood-floors footer{background:linear-gradient(color-mix(in srgb,#1D2024 91%,transparent),color-mix(in srgb,#1D2024 95%,transparent)),var(--tex-b) center/cover,#1D2024}
 .v-alcantara-hardwood-floors .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-alcantara-hardwood-floors .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}

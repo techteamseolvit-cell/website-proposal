@@ -508,8 +508,9 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-aroldos-painting .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:#101820}
 .v-aroldos-painting .g-tiles .card .more{color:#fff}
 .v-aroldos-painting{--tex-a:url(../img/tex-blue.webp);--tex-b:url(../img/tex-siding.webp);--tex-c:url(../img/tex-canvas.webp)}
-.v-aroldos-painting section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-aroldos-painting section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-aroldos-painting section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 56%,transparent),color-mix(in srgb,var(--dark) 62%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-aroldos-painting section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 83%,transparent),color-mix(in srgb,var(--soft) 89%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-aroldos-painting section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 35%,#fff) 30%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 35%,#fff) 38%,transparent)),var(--tex-b) center/cover,var(--accent)}
 .v-aroldos-painting section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-aroldos-painting footer{background:linear-gradient(color-mix(in srgb,#1D1F22 91%,transparent),color-mix(in srgb,#1D1F22 95%,transparent)),var(--tex-b) center/cover,#1D1F22}
 .v-aroldos-painting .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-aroldos-painting .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}

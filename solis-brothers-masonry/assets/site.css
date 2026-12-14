@@ -496,8 +496,9 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-solis-brothers-masonry .g-zigzag .card .im{height:260px}
 @media(max-width:960px){.v-solis-brothers-masonry .g-zigzag .card .im{height:auto}}
 .v-solis-brothers-masonry{--tex-a:url(../img/tex-stone.webp);--tex-b:url(../img/tex-asphalt.webp);--tex-c:url(../img/tex-mulch.webp)}
-.v-solis-brothers-masonry section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-solis-brothers-masonry section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-solis-brothers-masonry section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 56%,transparent),color-mix(in srgb,var(--dark) 62%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-solis-brothers-masonry section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 91%,transparent),color-mix(in srgb,var(--soft) 95%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-solis-brothers-masonry section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 30%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 38%,transparent)),var(--tex-b) center/cover,var(--accent)}
 .v-solis-brothers-masonry section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-solis-brothers-masonry footer{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}
 .v-solis-brothers-masonry .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-solis-brothers-masonry .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}

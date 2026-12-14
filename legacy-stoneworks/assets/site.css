@@ -500,8 +500,9 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-legacy-stoneworks .btn.dark{background:var(--dark);color:#fff}
 .v-legacy-stoneworks .hero:not(.hsplit) .eyebrow{color:#fff}
 .v-legacy-stoneworks{--tex-a:url(../img/tex-stone.webp);--tex-b:url(../img/tex-asphalt.webp);--tex-c:url(../img/tex-pavers.webp)}
-.v-legacy-stoneworks section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-legacy-stoneworks section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-legacy-stoneworks section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 56%,transparent),color-mix(in srgb,var(--dark) 62%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-legacy-stoneworks section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 91%,transparent),color-mix(in srgb,var(--soft) 95%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-legacy-stoneworks section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 30%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 38%,transparent)),var(--tex-b) center/cover,var(--accent)}
 .v-legacy-stoneworks section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-legacy-stoneworks footer{background:linear-gradient(color-mix(in srgb,#1C2128 91%,transparent),color-mix(in srgb,#1C2128 95%,transparent)),var(--tex-b) center/cover,#1C2128}
 .v-legacy-stoneworks .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-legacy-stoneworks .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}

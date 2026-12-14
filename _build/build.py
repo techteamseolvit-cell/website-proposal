@@ -105,6 +105,41 @@ def company_css(co):
     return t
 
 
+
+def _lum(c):
+    f = lambda v: (v / 255) / 12.92 if v / 255 <= .04045 else (((v / 255) + .055) / 1.055) ** 2.4
+    return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2])
+
+
+def _hex(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def tex_alpha(path, over, text, need=5.4, lo=.3, hi=.9):
+    """Smallest overlay opacity (lo..hi) that keeps `text` at >= need:1 contrast on the worst pixel of the texture,
+    so the photo's own colour stays as visible as the contrast rule allows."""
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    im.thumbnail((96, 96))
+    px = sorted(im.getdata(), key=_lum)
+    sample = [px[int(len(px) * q)] for q in (.01, .5, .99)]
+    lt = _lum(text)
+    a = lo
+    while a < hi:
+        ok = True
+        for c in sample:
+            m = tuple(c[i] * (1 - a) + over[i] * a for i in range(3))
+            Y = _lum(m)
+            r = (max(Y, lt) + .05) / (min(Y, lt) + .05)
+            if r < need:
+                ok = False
+        if ok:
+            return a
+        a += .02
+    return hi
+
+
 def pick_img(co, name, fallback):
     """Use an AI-generated hero (img/hero-<name>.jpg|jpeg|png|webp) when the client folder has one.
     Returns (path, tone): tone is None for a normal photo, else 'ink' (dark text on a light image),
@@ -674,9 +709,22 @@ def build_company(co):
         sc = f".v-{co['key']}"
         fb = lay.get("footer_bg", "var(--dark)")
         fo = (91, 95) if lay.get("footer_bg") else (74, 88)
+        v = co["theme"]["vars"]
+        acc, dk, sf, ink = _hex(v["accent"]), _hex(v["dark"]), _hex(v["soft"]), _hex(v["mute"])
+        on = _hex(v["on-accent"])
+        if _lum(on) > .4:   # light text on the brand colour: dark tint of it over the texture
+            bt = tuple(int(c * .42) for c in acc)
+            bt_css = "color-mix(in srgb,var(--accent) 42%,#000)"
+        else:               # dark text on a bright brand colour: light tint of it
+            bt = tuple(int(c * .35 + 255 * .65) for c in acc)
+            bt_css = "color-mix(in srgb,var(--accent) 35%,#fff)"
+        a_b = tex_alpha(out / tx[1], bt, on)
+        a_d = tex_alpha(out / tx[0], dk, (255, 255, 255))
+        a_a = tex_alpha(out / tx[2], sf, ink, need=5.4, lo=.45, hi=.95)
         texcss = (f"{sc}{{--tex-a:url(../{tx[0]});--tex-b:url(../{tx[1]});--tex-c:url(../{tx[2]})}}\n"
-                  f"{sc} section.dark{{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}}\n"
-                  f"{sc} section.alt{{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}}\n"
+                  f"{sc} section.dark{{background:linear-gradient(color-mix(in srgb,var(--dark) {a_d*100:.0f}%,transparent),color-mix(in srgb,var(--dark) {min(a_d+.06,.95)*100:.0f}%,transparent)),var(--tex-a) center/cover,var(--dark)}}\n"
+                  f"{sc} section.alt{{background:linear-gradient(color-mix(in srgb,var(--soft) {a_a*100:.0f}%,transparent),color-mix(in srgb,var(--soft) {min(a_a+.06,.95)*100:.0f}%,transparent)),var(--tex-c) center/cover,var(--soft)}}\n"
+                  f"{sc} section.bold{{background:linear-gradient(color-mix(in srgb,{bt_css} {a_b*100:.0f}%,transparent),color-mix(in srgb,{bt_css} {min(a_b+.08,.95)*100:.0f}%,transparent)),var(--tex-b) center/cover,var(--accent)}}\n"
                   f"{sc} section.alt .eyebrow{{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}}\n"
                   f"{sc} footer{{background:linear-gradient(color-mix(in srgb,{fb} {fo[0]}%,transparent),color-mix(in srgb,{fb} {fo[1]}%,transparent)),var(--tex-b) center/cover,{fb}}}\n"
                   f"{sc} .flogo{{background:none;padding:0;border-radius:0;box-shadow:none}}{sc} .flogo img{{height:auto;max-height:84px;max-width:250px;object-fit:contain}}\n"
@@ -690,7 +738,7 @@ def build_company(co):
 def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=None, with_deliv=True):
     ready = ""
     for c in cos:
-        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg?v=1214c)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
+        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg?v=1214d)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
     <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{pre}{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
     DELIV = [
         ("GS Garcia Custom Build", "GSCustomBuild", "Cape Cod, Martha's Vineyard & RI", "https://gscustombuild.com/"),
@@ -706,7 +754,7 @@ def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=N
     for nm, repo, loc, old in (DELIV if with_deliv else []):
         live = f"https://techteamseolvit-cell.github.io/{repo}/"
         before = f'<a class="before" href="{old}" target="_blank" rel="noopener"><small>Antes</small>Web anterior \u2197</a>' if old else '<a class="before" href="https://github.com/techteamseolvit-cell/' + repo + '" target="_blank" rel="noopener"><small>C\u00f3digo</small>Repositorio \u2197</a>'
-        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg?v=1214c)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
+        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg?v=1214d)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
     <div class="ba">{before}<a class="after" href="{live}" target="_blank" rel="noopener"><small>Despu\u00e9s</small>Nueva web \u2192</a></div></div></article>\n'''
     ready += pending
     pending = ""

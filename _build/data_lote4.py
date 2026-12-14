@@ -386,7 +386,7 @@ mendez = build(dict(
               ("addition-a", "Home addition interior", "Addition", "framing-additions"), ("siding-a", "House exterior with fresh siding and paint", "Siding", "siding"),
               ("siding-b", "Exterior wall with new siding", "Exterior refresh", "siding"), ("roof-a", "Roof edge with gutters", "Roof edge", "roofing"),
               ("demo-a", "Site cleared after demolition", "Demolition", "demolition")],
-    svc="tiles", cta_photo="img/tex-concrete.webp", cta_img="img/tex-wood.webp", footer_img="img/tex-asphalt.webp", footer_bg="#23262A",
+    svc="tiles", cta_photo="img/tex-concrete.webp", cta_img="img/tex-siding.webp", footer_img="img/tex-asphalt.webp", footer_bg="#23262A",
     marq="outline", strip_v="pillrow", slides=["remodel-a", "siding-a", "framing-a", "roof-a"],
     services=[
         sv("roofing", "Roofing", "Roofing", "Roof repair and replacement that keeps water out.", "Roofing in Lynn, MA",

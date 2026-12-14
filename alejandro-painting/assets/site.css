@@ -516,8 +516,9 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-alejandro-painting .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-alejandro-painting .hsplit .btn.ghost:hover{background:#fff;color:#2A2A2A}
 .v-alejandro-painting .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}
 .v-alejandro-painting{--tex-a:url(../img/tex-plaster.webp);--tex-b:url(../img/tex-canvas.webp);--tex-c:url(../img/tex-wood.webp)}
-.v-alejandro-painting section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-alejandro-painting section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-alejandro-painting section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 64%,transparent),color-mix(in srgb,var(--dark) 70%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-alejandro-painting section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 81%,transparent),color-mix(in srgb,var(--soft) 87%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-alejandro-painting section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 64%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 72%,transparent)),var(--tex-b) center/cover,var(--accent)}
 .v-alejandro-painting section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-alejandro-painting footer{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}
 .v-alejandro-painting .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-alejandro-painting .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}

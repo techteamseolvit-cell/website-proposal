@@ -516,8 +516,9 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-mejias-construction .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-mejias-construction .hsplit .btn.ghost:hover{background:#fff;color:#B42C2C}
 .v-mejias-construction .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}
 .v-mejias-construction{--tex-a:url(../img/tex-wood.webp);--tex-b:url(../img/tex-concrete.webp);--tex-c:url(../img/tex-brick.webp)}
-.v-mejias-construction section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 88%,transparent),color-mix(in srgb,var(--dark) 92%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-mejias-construction section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 84%,transparent),color-mix(in srgb,var(--soft) 90%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-mejias-construction section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 36%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-mejias-construction section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 93%,transparent),color-mix(in srgb,var(--soft) 95%,transparent)),var(--tex-c) center/cover,var(--soft)}
+.v-mejias-construction section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 36%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 44%,transparent)),var(--tex-b) center/cover,var(--accent)}
 .v-mejias-construction section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
 .v-mejias-construction footer{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}
 .v-mejias-construction .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-mejias-construction .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}
