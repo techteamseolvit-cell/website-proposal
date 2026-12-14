@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#1B2E35;--bg:#F5F3E8;--soft:#E9E5CE;--dark:#23414B;--accent:#437383;--accent-hi:#A9D3E0;--accent-ink:#2F5F70;--on-accent:#FFFFFF;--mute:#3A4A50;--r:12px;--head:'EB Garamond',Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#1B2E35;--bg:#F5F3E8;--soft:#E9E5CE;--dark:#23414B;--accent:#437383;--accent-hi:#A9D3E0;--accent-ink:#2F5F70;--on-accent:#FFFFFF;--mute:#2F3F45;--r:12px;--head:'EB Garamond',Georgia,serif;--sans:'Source Sans 3',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-wood.webp)}
 :root{--cta-photo:url(../img/tex-concrete.webp)}
 :root{--footer-img:url(../img/tex-blue.webp)}

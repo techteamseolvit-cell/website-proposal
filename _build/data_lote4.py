@@ -594,7 +594,7 @@ antonios_rem = build(dict(
     old_url="https://www.antoniosremodeling.com/", schema="GeneralContractor", call="Call (781) 961-2156 or use the contact page and describe your project.",
     cta_tail="Licensed and insured. Call (781) 961-2156.", logo=None,
     blurb="Licensed and insured remodeling and home improvement: additions, basements, kitchens, baths, decks, siding and roof repairs. Let us do your homework.",
-    pal=dict(ink="#1B2E35", bg="#F5F3E8", soft="#E9E5CE", dark="#23414B", accent="#437383", hi="#A9D3E0", aink="#2F5F70", on="#FFFFFF", mute="#3A4A50", line="#D6CFB0"),
+    pal=dict(ink="#1B2E35", bg="#F5F3E8", soft="#E9E5CE", dark="#23414B", accent="#437383", hi="#A9D3E0", aink="#2F5F70", on="#FFFFFF", mute="#2F3F45", line="#D6CFB0"),
     fonts="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap",
     head="'EB Garamond',Georgia,serif", sans="'Source Sans 3',system-ui,sans-serif",
     bold=dict(c="#437383", em="#E2E1CA", tex="tex-blue"),
