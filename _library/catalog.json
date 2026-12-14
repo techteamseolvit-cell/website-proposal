@@ -1935,5 +1935,57 @@
   "dominant_color": "#524B46",
   "ai_generated": true,
   "note": "no people, no logos, no text"
+ },
+ {
+  "file": "heroes/painting__hero-contact__alejandro-painting.webp",
+  "kind": "hero",
+  "trade": "painting",
+  "subject": "contact page hero (top-down flat lay, dark surface, objects on the right)",
+  "source_site": "alejandro-painting",
+  "width": 1672,
+  "height": 941,
+  "orientation": "landscape",
+  "dominant_color": "#48433E",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "textures/painting__tex-canvas__alejandro-painting.webp",
+  "kind": "texture",
+  "trade": "painting",
+  "subject": "canvas texture background",
+  "source_site": "alejandro-painting",
+  "width": 1672,
+  "height": 941,
+  "orientation": "landscape",
+  "dominant_color": "#DFD4C7",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "textures/painting__tex-plaster__alejandro-painting.webp",
+  "kind": "texture",
+  "trade": "painting",
+  "subject": "plaster texture background",
+  "source_site": "alejandro-painting",
+  "width": 1672,
+  "height": 941,
+  "orientation": "landscape",
+  "dominant_color": "#D9D0C4",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "textures/painting__tex-wood__alejandro-painting.webp",
+  "kind": "texture",
+  "trade": "painting",
+  "subject": "wood texture background",
+  "source_site": "alejandro-painting",
+  "width": 1672,
+  "height": 941,
+  "orientation": "landscape",
+  "dominant_color": "#E9E4DE",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
  }
 ]

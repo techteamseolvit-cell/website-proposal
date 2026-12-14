@@ -179,3 +179,7 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | textures/tree-hardscape__tex-pavers__nelsons-hardscape-tree.webp | tree-hardscape | pavers texture background | nelsons-hardscape-tree | #8B8B86 | 1672x941 |
 | heroes/painting__hero-about__alejandro-painting.webp | painting | about page hero (top-down flat lay, dark surface, objects on the right) | alejandro-painting | #3C3833 | 1672x941 |
 | heroes/painting__hero-projects__alejandro-painting.webp | painting | projects page hero (top-down flat lay, dark surface, objects on the right) | alejandro-painting | #524B46 | 1672x941 |
+| heroes/painting__hero-contact__alejandro-painting.webp | painting | contact page hero (top-down flat lay, dark surface, objects on the right) | alejandro-painting | #48433E | 1672x941 |
+| textures/painting__tex-canvas__alejandro-painting.webp | painting | canvas texture background | alejandro-painting | #DFD4C7 | 1672x941 |
+| textures/painting__tex-plaster__alejandro-painting.webp | painting | plaster texture background | alejandro-painting | #D9D0C4 | 1672x941 |
+| textures/painting__tex-wood__alejandro-painting.webp | painting | wood texture background | alejandro-painting | #E9E4DE | 1672x941 |
