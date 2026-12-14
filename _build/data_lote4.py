@@ -98,7 +98,7 @@ moises = build(dict(
     region="Waltham & Greater Boston", areas=["Waltham", "Newton", "Watertown", "Belmont", "Lexington", "Weston", "Lincoln", "Wellesley"],
     phone="(857) 251-2425", email="admin@moisesramirezlandscapinginc.com", address=None,
     old_url="https://moisesramirezlandscapinginc.com/", schema="HomeAndConstructionBusiness", call="Call (857) 251-2425 or use the contact page and describe your yard.",
-    cta_tail="Free estimates. Call (857) 251-2425.", logo=None,
+    cta_tail="Free estimates. Call (857) 251-2425.", logo="img/logo.png",
     blurb="Lawn care, garden design, patios and seasonal clean-ups for homes in Waltham and the western suburbs of Boston. Free estimates.",
     pal=dict(ink="#17241B", bg="#F6F9F3", soft="#E4EEDC", dark="#14261A", accent="#2E6B3F", hi="#A5DB8E", aink="#245532", on="#FFFFFF", mute="#40503F", line="#D2E0C8"),
     fonts="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap",
