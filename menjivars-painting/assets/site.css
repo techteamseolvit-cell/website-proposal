@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#1B1B1F;--bg:#FAF7FA;--soft:#F3E4EE;--dark:#1B1B1F;--accent:#C4147A;--accent-hi:#F04DA0;--accent-ink:#A10F66;--on-accent:#FFFFFF;--mute:#56525B;--r:12px;--head:'Outfit',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#1B1B1F;--bg:#FAF7FA;--soft:#F3E4EE;--dark:#1B1B1F;--accent:#C4147A;--accent-hi:#FF6AB4;--accent-ink:#A10F66;--on-accent:#FFFFFF;--mute:#56525B;--r:12px;--head:'Outfit',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-dark.webp)}
 :root{--cta-photo:url(../img/svc-pressure-washing-b.webp)}
 :root{--footer-img:url(../img/tex-blue.webp)}
@@ -631,3 +631,6 @@ body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfa
 @media(max-width:820px){.strip.st-dividers .wrap>div:nth-child(odd){border-left:0;padding-left:0}}
 .alink{margin-top:1.4rem}
 .strip.st-cards span,.strip.st-dividers span,.strip.st-pillrow span{color:var(--mute);opacity:1}.strip.st-tiles span{color:#e8e8e4;opacity:1}
+
+/* footer wordmark sits on a white plate */
+.flogo .wm b,.flogo .wm i{color:#1b1b1b!important;text-shadow:none}

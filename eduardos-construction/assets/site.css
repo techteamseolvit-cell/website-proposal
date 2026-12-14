@@ -620,3 +620,6 @@ body:has(.menu.open) .float,body:has(.menu.open) .mbar,body:has(.menu.open) .mfa
 @media(max-width:820px){.strip.st-dividers .wrap>div:nth-child(odd){border-left:0;padding-left:0}}
 .alink{margin-top:1.4rem}
 .strip.st-cards span,.strip.st-dividers span,.strip.st-pillrow span{color:var(--mute);opacity:1}.strip.st-tiles span{color:#e8e8e4;opacity:1}
+
+/* footer wordmark sits on a white plate */
+.flogo .wm b,.flogo .wm i{color:#1b1b1b!important;text-shadow:none}
