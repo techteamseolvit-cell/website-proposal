@@ -269,6 +269,14 @@ def page(co, depth, cur, title, desc, hero, main, schema=()):
 '''
 
 
+HERO_VAR = {  # image-first hero compositions, spread so neighbouring sites never repeat the same layout
+    "acevedos-masonry": "card", "jreyes-landscaping": "card", "quinonez-landscaping": "card", "aroldos-painting": "card", "cesars-hardwood-floors": "card", "solis-brothers-masonry": "card",
+    "cesar-construction": "tri", "aguilera-construction": "tri", "oscars-landscaping": "tri", "mendez-construction": "tri", "ortiz-rodas-landscaping": "tri",
+    "castros-construction": "diag", "chavez-construction": "diag", "marin-home-pro": "diag", "menjivars-painting": "diag",
+    "cabral-carpentry": "grid", "ramirez-masonry": "grid", "ab-lemus-painting": "grid", "alejandro-painting": "grid",
+}
+
+
 def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas=True, gen=False, home=False):
     cr = ""
     if crumbs:
@@ -279,12 +287,37 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
     cta = (f'<div class="cta rv d3"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a>'
            f'<a class="btn ghost tn" href="tel:{co["tel"]}">Call {esc(co["phone"])}</a></div>') if ctas else ""
     text = f'{cr}{ey}<h1 class="rv d1">{h1}</h1>{ld}{cta}'
-    variant = co.get("hero_variant", "bg") if home else "bg"
+    variant = HERO_VAR.get(co["key"], co.get("hero_variant", "bg")) if home else "bg"
     sl = co.get("hero_slides") if home else None
+    if home and variant in ("card", "tri", "diag", "grid"):
+        BAD = ("ai-interior.", "interior-a.", "walls-empty.", "interior-b.")
+        pool = [x for x in (sl or []) if not any(b in x for b in BAD)]
+        for x in [img] + [p["img"] for p in co["projects"] if not p.get("soft")]:
+            if x and x not in pool and not any(b in x for b in BAD):
+                pool.append(x)
+        sl = pool[:4]
+        img = sl[0]
+        if variant in ("tri", "grid") and len(sl) < 4:
+            sl = (sl * 4)[:4]
     if sl:
         n = len(sl)
         slides = "".join(f'<i style="background-image:url({U(depth, s)});animation-delay:{i * 7}s"></i>' for i, s in enumerate(sl))
         slides_style = f"--n:{n};--dur:{n * 7}s;"
+    if variant in ("card", "tri", "diag", "grid"):
+        ph = "".join(f'<i style="background-image:url({U(depth, x)})"></i>' for x in sl)
+        al = esc(co.get("hero_alt") or co["name"])
+        ph3 = "".join(f'<i style="background-image:url({U(depth, x)})"></i>' for x in sl[:3])
+        if variant == "tri":
+            return f'''<section class="hero hnew hn-tri" style="padding:0"><div class="hn-ph" role="img" aria-label="{al}">{ph3}</div>
+  <div class="wrap"><div class="hn-txt">{text}</div></div></section>'''
+        if variant == "grid":
+            return f'''<section class="hero hnew hn-grid" style="padding:0"><div class="hn-ph" role="img" aria-label="{al}">{ph}</div>
+  <div class="wrap"><div class="hn-txt">{text}</div></div></section>'''
+        n = len(sl)
+        slides = "".join(f'<i style="background-image:url({U(depth, x)});animation-delay:{i * 7}s"></i>' for i, x in enumerate(sl))
+        st = f"--n:{n};--dur:{n * 7}s;"
+        return f'''<section class="hero hnew hn-{variant}" style="padding:0"><div class="hn-bg kb" role="img" aria-label="{al}" style="{st}background-image:url({U(depth, sl[0])})">{slides}</div>
+  <div class="wrap"><div class="hn-txt">{text}</div></div></section>'''
     if variant == "half" and sl:
         return f'''<section class="hero hhalf" style="padding:0"><div class="hh-txt"><div class="hh-in">{text}</div></div>
   <div class="hh-img kb" role="img" aria-label="{esc(co["hero_alt"])}" style="{slides_style}">{slides}</div></section>'''
