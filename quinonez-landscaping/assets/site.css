@@ -746,7 +746,7 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
  .hn-card .hn-txt{padding:1.6rem;max-width:none;border-radius:14px}
  .hn-diag::before{width:100%;clip-path:none;background:color-mix(in srgb,var(--dark) 84%,transparent)}
  .hn-tri .hn-ph{grid-template-columns:1fr}.hn-tri .hn-ph i:nth-child(n+2){display:none}
- .hn-tri .hn-ph::after{background:color-mix(in srgb,var(--dark) 78%,transparent)}
- .hn-grid .hn-ph{left:0;grid-template-columns:1fr 1fr}.hn-grid .hn-ph::after{background:color-mix(in srgb,var(--dark) 80%,transparent)}
+ .hn-tri .hn-ph::after{background:color-mix(in srgb,var(--dark) 93%,transparent)}
+ .hn-grid .hn-ph{left:0;grid-template-columns:1fr 1fr}.hn-grid .hn-ph::after{background:color-mix(in srgb,var(--dark) 93%,transparent)}
 }
 @media(prefers-reduced-motion:reduce){.hnew .hn-bg i{animation:none}}
