@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#23231F;--bg:#F8F6F3;--soft:#ECE8E1;--dark:#2D2D29;--accent:#C13232;--accent-hi:#F5706F;--accent-ink:#A12626;--on-accent:#FFFFFF;--mute:#55544E;--r:12px;--head:'Barlow Condensed',Impact,sans-serif;--sans:'Barlow',system-ui,sans-serif}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#23231F;--bg:#F7F7F7;--soft:#EDEDED;--dark:#2D2D29;--accent:#C13232;--accent-hi:#F5706F;--accent-ink:#A12626;--on-accent:#FFFFFF;--mute:#52524F;--r:12px;--head:'Barlow Condensed',Impact,sans-serif;--sans:'Barlow',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-wood.webp)}
 :root{--cta-photo:url(../img/svc-gutters-a.webp)}
 :root{--footer-img:url(../img/tex-concrete.webp)}
@@ -445,7 +445,7 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-mejias-construction .btn:hover{background:var(--accent-ink)}
 .v-mejias-construction .btn.ghost{border-color:currentColor;box-shadow:none}
 .v-mejias-construction .navphone{background:var(--dark);color:#fff;border-radius:10px}
-.v-mejias-construction .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#ECE8E1,transparent 70%),var(--bg);color:var(--ink)}
+.v-mejias-construction .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#EDEDED,transparent 70%),var(--bg);color:var(--ink)}
 .v-mejias-construction .hsplit .lead{color:var(--mute);font-size:1.15rem}
 .v-mejias-construction .hsplit .eyebrow{color:var(--accent-ink)}
 .v-mejias-construction .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(45,45,41,.6);border:0}
@@ -465,13 +465,13 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-mejias-construction section.alt{background:var(--soft)}
 .v-mejias-construction section.tint{background:#fff}
 .v-mejias-construction section.dark{background:var(--dark)}
-.v-mejias-construction .card{border-radius:14px;background:#fff;border:1px solid #DDD7CC;box-shadow:0 18px 34px -24px rgba(45,45,41,.5)}
+.v-mejias-construction .card{border-radius:14px;background:#fff;border:1px solid #D8D8D8;box-shadow:0 18px 34px -24px rgba(45,45,41,.5)}
 .v-mejias-construction .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(45,45,41,.55)}
 .v-mejias-construction .more{font-weight:700;color:var(--accent-ink)}
 .v-mejias-construction .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(45,45,41,.6)}
 .v-mejias-construction .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
 .v-mejias-construction .stats div{border-radius:14px}
-.v-mejias-construction .step,.v-mejias-construction .vals div,.v-mejias-construction details,.v-mejias-construction .related a{border-radius:14px;background:#fff;border:1px solid #DDD7CC}
+.v-mejias-construction .step,.v-mejias-construction .vals div,.v-mejias-construction details,.v-mejias-construction .related a{border-radius:14px;background:#fff;border:1px solid #D8D8D8}
 .v-mejias-construction .step::before{color:var(--accent);font-weight:800}
 .v-mejias-construction .checks li::before{background:var(--accent);color:#fff}
 .v-mejias-construction .chips span,.v-mejias-construction .chips a,.v-mejias-construction .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
@@ -510,17 +510,17 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 
 /* bold home hero: strong brand color + texture */
 .v-mejias-construction .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#B42C2C 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#B42C2C 86%,transparent) 0%,color-mix(in srgb,#B42C2C 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#B42C2C 66%,#000) 84%,transparent) 100%),url(../img/tex-brick.webp) center/cover,#B42C2C;color:#fff}
-.v-mejias-construction .hsplit h1{color:#fff}.v-mejias-construction .hsplit h1 em{color:#FFE0DA}
+.v-mejias-construction .hsplit h1{color:#fff}.v-mejias-construction .hsplit h1 em{color:#FFFFFF}
 .v-mejias-construction .hsplit .lead{color:rgba(255,255,255,.94)}.v-mejias-construction .hsplit .eyebrow{color:#fff}
 .v-mejias-construction .hsplit .btn{background:#fff;color:#B42C2C}.v-mejias-construction .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
 .v-mejias-construction .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-mejias-construction .hsplit .btn.ghost:hover{background:#fff;color:#B42C2C}
 .v-mejias-construction .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}
-.v-mejias-construction{--tex-a:url(../img/tex-extra.webp);--tex-b:url(../img/tex-concrete.webp);--tex-c:url(../img/tex-brick.webp);--tex-d:url(../img/tex-wood.webp)}
-.v-mejias-construction section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 48%,transparent),color-mix(in srgb,var(--dark) 54%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-mejias-construction section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 93%,transparent),color-mix(in srgb,var(--soft) 95%,transparent)),var(--tex-c) center/cover,var(--soft)}
-.v-mejias-construction section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 30%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 38%,transparent)),var(--tex-d) center/cover,var(--accent)}
+.v-mejias-construction{--tex-a:url(../img/tex-brick.webp);--tex-b:url(../img/tex-concrete.webp);--tex-c:url(../img/tex-extra.webp);--tex-d:url(../img/tex-wood.webp)}
+.v-mejias-construction section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 36%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-mejias-construction section.alt{background:var(--soft)}
+.v-mejias-construction section.bold{background:#2B2B2B}
 .v-mejias-construction section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
-.v-mejias-construction footer{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}
+.v-mejias-construction footer{background:var(--dark)}
 .v-mejias-construction .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-mejias-construction .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}
 .v-mejias-construction .flogo .wm b,.v-mejias-construction .flogo .wm i{color:#fff!important}
 
@@ -714,3 +714,8 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .v-orlandos-painting .strip.st-pillrow .wrap>div{border-color:#BDBDBD;background:#EEEEEE}
 .v-orlandos-painting .marq span{color:#fff}
 .v-orlandos-painting section.dark strong,.v-orlandos-painting section.dark .num{color:#fff}
+/* Cesar Construction: footer is the logo's own orange; dark text keeps AA contrast on it */
+.v-cesar-construction footer,.v-cesar-construction footer a,.v-cesar-construction footer li,.v-cesar-construction footer p,.v-cesar-construction footer span,.v-cesar-construction footer .fb,.v-cesar-construction footer small{color:#160F0C}
+.v-cesar-construction footer h2,.v-cesar-construction footer h3,.v-cesar-construction footer h4{color:#160F0C}
+.v-cesar-construction footer{border-top:0}
+.v-cesar-construction footer .flogo img{max-height:110px;max-width:300px}

@@ -492,12 +492,12 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-linares-electric .hsplit .mask{clip-path:none}
 .v-linares-electric .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
 .v-linares-electric .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
-.v-linares-electric{--tex-a:url(../img/tex-extra.webp);--tex-b:url(../img/tex-steel.webp);--tex-c:url(../img/tex-copper.webp);--tex-d:url(../img/tex-slate.webp)}
-.v-linares-electric section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 36%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-linares-electric section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 91%,transparent),color-mix(in srgb,var(--soft) 95%,transparent)),var(--tex-c) center/cover,var(--soft)}
-.v-linares-electric section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 30%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 42%,#000) 38%,transparent)),var(--tex-d) center/cover,var(--accent)}
+.v-linares-electric{--tex-a:url(../img/tex-copper.webp);--tex-b:url(../img/tex-steel.webp);--tex-c:url(../img/tex-extra.webp);--tex-d:url(../img/tex-slate.webp)}
+.v-linares-electric section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 52%,transparent),color-mix(in srgb,var(--dark) 58%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-linares-electric section.alt{background:var(--soft)}
+.v-linares-electric section.bold{background:color-mix(in srgb,var(--accent) 42%,#000)}
 .v-linares-electric section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
-.v-linares-electric footer{background:linear-gradient(color-mix(in srgb,var(--dark) 74%,transparent),color-mix(in srgb,var(--dark) 88%,transparent)),var(--tex-b) center/cover,var(--dark)}
+.v-linares-electric footer{background:var(--dark)}
 .v-linares-electric .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-linares-electric .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}
 .v-linares-electric .flogo .wm b,.v-linares-electric .flogo .wm i{color:#fff!important}
 
@@ -691,3 +691,8 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .v-orlandos-painting .strip.st-pillrow .wrap>div{border-color:#BDBDBD;background:#EEEEEE}
 .v-orlandos-painting .marq span{color:#fff}
 .v-orlandos-painting section.dark strong,.v-orlandos-painting section.dark .num{color:#fff}
+/* Cesar Construction: footer is the logo's own orange; dark text keeps AA contrast on it */
+.v-cesar-construction footer,.v-cesar-construction footer a,.v-cesar-construction footer li,.v-cesar-construction footer p,.v-cesar-construction footer span,.v-cesar-construction footer .fb,.v-cesar-construction footer small{color:#160F0C}
+.v-cesar-construction footer h2,.v-cesar-construction footer h3,.v-cesar-construction footer h4{color:#160F0C}
+.v-cesar-construction footer{border-top:0}
+.v-cesar-construction footer .flogo img{max-height:110px;max-width:300px}

@@ -702,3 +702,8 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .v-orlandos-painting .strip.st-pillrow .wrap>div{border-color:#BDBDBD;background:#EEEEEE}
 .v-orlandos-painting .marq span{color:#fff}
 .v-orlandos-painting section.dark strong,.v-orlandos-painting section.dark .num{color:#fff}
+/* Cesar Construction: footer is the logo's own orange; dark text keeps AA contrast on it */
+.v-cesar-construction footer,.v-cesar-construction footer a,.v-cesar-construction footer li,.v-cesar-construction footer p,.v-cesar-construction footer span,.v-cesar-construction footer .fb,.v-cesar-construction footer small{color:#160F0C}
+.v-cesar-construction footer h2,.v-cesar-construction footer h3,.v-cesar-construction footer h4{color:#160F0C}
+.v-cesar-construction footer{border-top:0}
+.v-cesar-construction footer .flogo img{max-height:110px;max-width:300px}

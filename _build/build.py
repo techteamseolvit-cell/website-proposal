@@ -688,7 +688,7 @@ def write(path, content):
 def build_company(co):
     _CUR["co"] = co if co.get("lay", {}).get("cta_photo") else None
     if _CUR["co"]:
-        co["footer_logo"] = None if co.get("footer_plate") else footer_logo(co)
+        co["footer_logo"] = None if (co.get("footer_plate") or co.get("footer_orig_logo")) else footer_logo(co)
     out = ROOT / co["key"]
     old = out / "index.html"
     for s in co["services"]:  # optional hero-svc-<slug>.webp = service page hero; card falls back to it
@@ -707,7 +707,10 @@ def build_company(co):
     if lay.get("cta_photo"):  # pending sites: make the three texture photos visible as section backgrounds
         cp, ft = lay.get("cta_photo"), lay.get("footer_img")
         alln = [f"img/{f.name}" for f in sorted((out / "img").glob("tex-*.webp"))]
-        alt_t = next((t for t in alln if t not in (cp, ft)), ft)          # alt sections: never the CTA band's or footer's texture
+        def _sat(t):  # mean saturation: the light "alt" bands get the calmest (greyest) texture so no pink/odd tint shows through
+            from PIL import Image as _I
+            return sum(_I.open(out / t).convert("RGB").resize((24, 24)).convert("HSV").getchannel(1).getdata())
+        alt_t = next(iter(sorted((t for t in alln if t not in (cp, ft)), key=_sat)), ft)  # never the CTA band's or footer's texture
         dark_t = next((t for t in alln if t not in (cp, ft, alt_t)), lay.get("cta_img") or alt_t)
         bold_t = next((t for t in alln if t not in (cp, ft, alt_t, dark_t)), dark_t)
         tx = [dark_t, ft, alt_t]
@@ -730,10 +733,10 @@ def build_company(co):
         a_a = tex_alpha(out / tx[2], sf, ink, need=5.4, lo=.45, hi=.95)
         texcss = (f"{sc}{{--tex-a:url(../{tx[0]});--tex-b:url(../{tx[1]});--tex-c:url(../{tx[2]});--tex-d:url(../{bold_t})}}\n"
                   f"{sc} section.dark{{background:linear-gradient(color-mix(in srgb,var(--dark) {a_d*100:.0f}%,transparent),color-mix(in srgb,var(--dark) {min(a_d+.06,.95)*100:.0f}%,transparent)),var(--tex-a) center/cover,var(--dark)}}\n"
-                  f"{sc} section.alt{{background:linear-gradient(color-mix(in srgb,var(--soft) {a_a*100:.0f}%,transparent),color-mix(in srgb,var(--soft) {min(a_a+.06,.95)*100:.0f}%,transparent)),var(--tex-c) center/cover,var(--soft)}}\n"
-                  f"{sc} section.bold{{background:linear-gradient(color-mix(in srgb,{bt_css} {a_b*100:.0f}%,transparent),color-mix(in srgb,{bt_css} {min(a_b+.08,.95)*100:.0f}%,transparent)),var(--tex-d) center/cover,var(--accent)}}\n"
+                  f"{sc} section.alt{{background:var(--soft)}}\n"
+                  f"{sc} section.bold{{background:{bt_css}}}\n"
                   f"{sc} section.alt .eyebrow{{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}}\n"
-                  f"{sc} footer{{background:linear-gradient(color-mix(in srgb,{fb} {fo[0]}%,transparent),color-mix(in srgb,{fb} {fo[1]}%,transparent)),var(--tex-b) center/cover,{fb}}}\n"
+                  f"{sc} footer{{background:{fb}}}\n"
                   f"{sc} .flogo{{background:none;padding:0;border-radius:0;box-shadow:none}}{sc} .flogo img{{height:auto;max-height:84px;max-width:250px;object-fit:contain}}\n"
                   f"{sc} .flogo .wm b,{sc} .flogo .wm i{{color:#fff!important}}\n")
     write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co) + texcss + (HERE / "guard.css").read_text(encoding="utf-8"))
