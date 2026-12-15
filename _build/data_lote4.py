@@ -589,33 +589,33 @@ lopez = build(dict(
 
 # ---------------------------------------------------------------- Antonios Remodeling
 antonios_rem = build(dict(
-    key="antonios-remodeling", name="Antonios Remodeling", short="Antonios Remodeling", trade="Licensed & Insured", city="Greater Boston", loc="Greater Boston, MA",
-    region="Greater Boston", areas=["Boston", "Waltham", "Newton", "Cambridge", "Somerville", "Lexington", "Needham", "Wellesley"],
+    key="antonios-remodeling", name="Antonios Remodeling", short="Antonios Remodeling", trade="Licensed & Insured", city="Randolph", loc="Randolph, MA",
+    region="the South Shore", areas=["Randolph", "Braintree", "Quincy", "Milton", "Canton", "Stoughton", "Weymouth", "Brockton"],
     phone="(781) 961-2156", email="markantonios@antoniosremodeling.com", address=None,
     old_url="https://www.antoniosremodeling.com/", schema="GeneralContractor", call="Call (781) 961-2156 or use the contact page and describe your project.",
-    cta_tail="Licensed and insured. Call (781) 961-2156.", logo=None,
+    cta_tail="Licensed and insured. Call (781) 961-2156.", logo="img/logo.png",
     blurb="Licensed and insured remodeling and home improvement: additions, basements, kitchens, baths, decks, siding and roof repairs. Let us do your homework.",
     pal=dict(ink="#1B2E35", bg="#F5F3E8", soft="#E9E5CE", dark="#23414B", accent="#3C6877", hi="#A9D3E0", aink="#2F5F70", on="#FFFFFF", mute="#22323A", line="#D6CFB0"),
     fonts="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap",
     head="'EB Garamond',Georgia,serif", sans="'Source Sans 3',system-ui,sans-serif",
     bold=dict(c="#3C6877", em="#E2E1CA", tex="tex-blue"),
     hv="half", hero="framing-a", hero_alt="Front porch addition with new wood railings and steps",
-    meta="Antonios Remodeling: licensed and insured remodeling and home improvement. Additions, basements, kitchens, bathrooms, windows, doors, decks, siding and roof repairs. Call (781) 961-2156.",
+    meta="Antonios Remodeling in Randolph, MA: licensed and insured remodeling and home improvement. Additions, basements, kitchens, bathrooms, windows, doors, decks, siding and roof repairs. Call (781) 961-2156.",
     eyebrow="Licensed & Insured · Let us do your homework", h1="Remodeling and Home Improvement Done <em>Right</em>",
     lead="Additions, basements, kitchens, bathrooms, decks and exterior repairs from a licensed and insured remodeling contractor.",
-    strip=[("Licensed", "and insured"), ("8 services", "from basement to roof"), ("Addition experts", "completed projects"), ("One call", "(781) 961-2156")],
+    strip=[("25 years", "in business"), ("Licensed", "and insured"), ("8 services", "from basement to roof"), ("One call", "(781) 961-2156")],
     svc_h2="Remodeling and home improvement services", svc_p="From a rotted sill to a full addition, one contractor handles the job.",
-    about_h2="Let us do your homework.", about_p="Antonios Remodeling is a licensed and insured home improvement contractor specializing in additions, basements, kitchens, baths and exterior repairs.",
+    about_h2="Let us do your homework.", about_p="Antonios Remodeling is a licensed and insured home improvement contractor in Randolph, MA, run by Mark Antonios with about 25 years in the business.",
     why_h2="Why homeowners call Antonios.",
-    stats=[(8, "", "service areas", False), (22, "", "specialties listed", False), (1, "", "contractor, start to finish", False), (100, "%", "licensed and insured", False)],
-    about_meta="About Antonios Remodeling, a licensed and insured remodeling and home improvement contractor.",
-    about_lead="A licensed and insured remodeling contractor.", about_img="framing-b",
-    about_alt="Built-in shelving and window seat finished in carpentry", tag="Licensed & insured", about_h2b="We do the homework so you do not have to.",
-    about_paras=["Antonios Remodeling and home improvement specializes in rotted wood repair, completed additions, basements, windows, doors, cabinets, kitchens, bathrooms, decks, siding and roof repairs.",
-                 "Our motto is simple: let us do your homework. We assess the problem, explain the options and handle the work from start to finish.",
-                 "We are licensed and insured. Call for an estimate."],
+    stats=[(25, "+", "years in business", False), (8, "", "services, basement to roof", False), (1, "", "contractor, start to finish", False), (100, "%", "licensed and insured", False)],
+    about_meta="About Antonios Remodeling and Mark Antonios, a licensed remodeling contractor in Randolph, MA with about 25 years in the business.",
+    about_lead="Run by Mark Antonios, a licensed construction supervisor in Randolph, MA.", about_img="framing-b",
+    about_alt="Built-in shelving and window seat finished in carpentry", tag="About 25 years", about_h2b="We do the homework so you do not have to.",
+    about_paras=["Antonios Remodeling is run by Mark Antonios, a licensed construction supervisor and home improvement contractor serving the South Shore and surrounding areas. Mark has about 25 years in the business.",
+                 "He started in home remodeling by framing new homes in Connecticut, then expanded the business into southern Massachusetts and settled in Randolph. His motto is to keep every home project simple and efficient.",
+                 "Projects range from a few thousand dollars to over one hundred thousand dollars. Repeat and referred customers make up a large part of the business. Licensed and insured."],
     checks=["Additions and basements", "Kitchens and bathrooms", "Decks, siding and roof repairs", "Licensed and insured"],
-    values=[("Licensed & insured", "Protection for you and your home."), ("Thorough", "We find the cause, not just the symptom."), ("Complete", "From structure to finish trim.")],
+    values=[("Licensed & insured", "Protection for you and your home."), ("25 years", "Hands-on construction experience."), ("Simple and efficient", "Clear plans and one crew from start to finish.")],
     process=[("Call us", "Tell us about the project."), ("Assessment", "We inspect and explain the options."),
              ("Build", "Careful structural and finish work."), ("Walkthrough", "We review the finished work with you.")],
     pj_intro="Example work areas for Antonios Remodeling.", pj_meta="Project gallery for Antonios Remodeling.",
@@ -686,3 +686,5 @@ antonios_rem = build(dict(
 
 for _p in ventura["projects"]:
     _p["soft"] = _p.get("soft") or _p["img"].endswith("brick-cottage.webp")
+
+antonios_rem["footer_plate"] = True  # black-and-white sign logo sits on a white plate in the dark footer
