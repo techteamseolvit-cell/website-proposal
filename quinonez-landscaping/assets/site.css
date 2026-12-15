@@ -707,3 +707,6 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .v-cesar-construction footer h2,.v-cesar-construction footer h3,.v-cesar-construction footer h4{color:#160F0C}
 .v-cesar-construction footer{border-top:0}
 .v-cesar-construction footer .flogo img{max-height:110px;max-width:300px}
+/* Nelson's: no stat boxes inside the hero, and only the light-green ticker row */
+.v-nelsons-hardscape-tree .hstats{display:none}
+.v-nelsons-hardscape-tree .mq-split .r1{display:none}
