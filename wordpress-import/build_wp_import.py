@@ -54,6 +54,10 @@ for f,slug,kw,title,desc in PAGES:
     if '—' in title+desc or '–' in title+desc: errors.append(f'{f}: raya larga')
 if errors: sys.exit('\n'.join(errors))
 
+def rename(t):
+    # Hello Elementor da estilo propio a .site-header y .site-footer (caja de 1140 px): usamos otros nombres
+    return re.sub(r'\bsite-(header|footer)\b', r'pe-\1', t)
+
 def wp_path(href):
     """pagina.html#x -> /slug/#x"""
     m = re.fullmatch(r'([\w-]+\.html)(#[\w-]*)?', href)
@@ -81,9 +85,9 @@ def convert_body(raw):
         # schema.org pide direccion absoluta: con dominio se usa la mediateca, sin dominio se quita (se puede anadir luego en Yoast)
         sc = re.sub(r',"image":"img/([\w.-]+)"', (lambda m: (images.add(m.group(1)) or f',"image":"{DOMAIN}{UP}{m.group(1)}"')) if DOMAIN else '', sc)
         body = sc + body
-    return body.strip()
+    return rename(body.strip())
 
-JS = (SRC/'js/main.js').read_text()
+JS = rename((SRC/'js/main.js').read_text())
 INLINE_JS = "<script>document.documentElement.classList.add('js');\n" + JS.replace('</script', '<\\/script') + "\n</script>"
 
 def container(html_text):
@@ -98,7 +102,7 @@ def cdata(s):
 def meta(k, v): return f'<wp:postmeta><wp:meta_key>{cdata(k)}</wp:meta_key><wp:meta_value>{cdata(v)}</wp:meta_value></wp:postmeta>'
 
 # imagenes tambien usadas por el CSS
-css = (SRC/'css/style.css').read_text()
+css = rename((SRC/'css/style.css').read_text())
 for m in re.finditer(r'url\(\.\./img/([\w.-]+\.webp)\)', css): images.add(m.group(1))
 FULLWIDTH = "\n/* Elementor: que el contenedor de la pagina ocupe todo el ancho (sin caja de 1140 px) */\n.elementor-element.e-con{--content-width:100%!important;--container-max-width:100%!important;max-width:100%!important;width:100%!important;padding:0!important;margin:0!important}\n.elementor-element.e-con>.e-con-inner{max-width:100%!important;padding:0!important}\n.elementor-widget-html,.elementor-widget-html>.elementor-widget-container{width:100%;max-width:100%}\n"
 css_out = "@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700;800&display=swap');\n" + re.sub(r'url\(\.\./img/([\w.-]+)\)', lambda m: f'url({DOMAIN}{UP}{m.group(1)})', css) + FULLWIDTH
