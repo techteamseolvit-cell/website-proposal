@@ -89,7 +89,7 @@ INLINE_JS = "<script>document.documentElement.classList.add('js');\n" + JS.repla
 def container(html_text):
     return [{
       "id": "a1b2c3d4", "elType": "container",
-      "settings": {"content_width": "full", "padding": {"unit":"px","top":"0","right":"0","bottom":"0","left":"0","isLinked":True}, "flex_gap": {"unit":"px","size":0,"column":"0","row":"0"}},
+      "settings": {"content_width": "full", "width": {"unit":"%","size":100,"sizes":[]}, "boxed_width": {"unit":"px","size":3000,"sizes":[]}, "padding": {"unit":"px","top":"0","right":"0","bottom":"0","left":"0","isLinked":True}, "flex_gap": {"unit":"px","size":0,"column":"0","row":"0"}},
       "elements": [{"id": "e5f6a7b8", "elType": "widget", "widgetType": "html", "settings": {"html": html_text}, "elements": []}],
       "isInner": False}]
 
@@ -100,7 +100,8 @@ def meta(k, v): return f'<wp:postmeta><wp:meta_key>{cdata(k)}</wp:meta_key><wp:m
 # imagenes tambien usadas por el CSS
 css = (SRC/'css/style.css').read_text()
 for m in re.finditer(r'url\(\.\./img/([\w.-]+\.webp)\)', css): images.add(m.group(1))
-css_out = "@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700;800&display=swap');\n" + re.sub(r'url\(\.\./img/([\w.-]+)\)', lambda m: f'url({DOMAIN}{UP}{m.group(1)})', css)
+FULLWIDTH = "\n/* Elementor: que el contenedor de la pagina ocupe todo el ancho (sin caja de 1140 px) */\n.elementor-element.e-con{--content-width:100%!important;--container-max-width:100%!important;max-width:100%!important;width:100%!important;padding:0!important;margin:0!important}\n.elementor-element.e-con>.e-con-inner{max-width:100%!important;padding:0!important}\n.elementor-widget-html,.elementor-widget-html>.elementor-widget-container{width:100%;max-width:100%}\n"
+css_out = "@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700;800&display=swap');\n" + re.sub(r'url\(\.\./img/([\w.-]+)\)', lambda m: f'url({DOMAIN}{UP}{m.group(1)})', css) + FULLWIDTH
 
 items, report = [], []
 for n,(f,slug,kw,title,desc) in enumerate(PAGES):

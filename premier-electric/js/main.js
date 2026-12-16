@@ -84,9 +84,9 @@
   nodes.forEach(function(nd,i){nd.addEventListener('click',function(){var tot=circ.offsetHeight-cpin.offsetHeight,abs=circ.getBoundingClientRect().top+(scrollY||pageYOffset);scrollTo({top:abs+((i+.04)/slides.length)*tot-topOff(),behavior:'smooth'})})});
   var dims=[].slice.call(d.querySelectorAll('.dim')),dgrid=d.querySelector('.dim4');
   if(dims.length){
-    var setAll=function(v){dims.forEach(function(x){x.classList.toggle('on',v)})};
-    if(matchMedia('(hover:hover) and (pointer:fine)').matches){dgrid.addEventListener('mouseenter',function(){setAll(true)});dgrid.addEventListener('mouseleave',function(){setAll(false)})}
-    else if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){setAll(e.isIntersecting)})},{threshold:.5}).observe(dgrid)}
+    var lightUp=function(){dims.forEach(function(x){x.classList.add('on')})};
+    /* the four photos switch on together as soon as the section scrolls into view, and stay on */
+    if('IntersectionObserver' in window){var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){lightUp();dio.disconnect()}})},{threshold:.35});dio.observe(dgrid)}else lightUp();
   }
   var hx=d.querySelector('.hx');
   if(hx&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
