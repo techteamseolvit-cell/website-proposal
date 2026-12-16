@@ -432,7 +432,7 @@ h1 em,h2 em{font-style:normal;color:var(--or)}
 @media(max-width:700px){.page-hero.tools .page-hero-bg img{-webkit-mask-image:none;mask-image:none;opacity:.35}}
 
 /* ===== material textures (tileable) ===== */
-:root{--t-plaster:url(http://localhost:8125/wp-content/uploads/2026/12/tex-plaster.webp);--t-metal:url(http://localhost:8125/wp-content/uploads/2026/12/tex-metal.webp);--t-bp:url(http://localhost:8125/wp-content/uploads/2026/12/tex-blueprint.webp);--t-copper:url(http://localhost:8125/wp-content/uploads/2026/12/tex-copper.webp)}
+:root{--t-plaster:url(/wp-content/uploads/2026/12/tex-plaster.webp);--t-metal:url(/wp-content/uploads/2026/12/tex-metal.webp);--t-bp:url(/wp-content/uploads/2026/12/tex-blueprint.webp);--t-copper:url(/wp-content/uploads/2026/12/tex-copper.webp)}
 /* light: warm plaster */
 body{background:var(--paper) var(--t-plaster) 0 0/640px}
 .section{background:transparent}
