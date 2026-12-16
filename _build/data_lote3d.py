@@ -40,7 +40,7 @@ cesar_construction = build(dict(
               ("pavers-stoop", "Paver patio and granite stoop at a back door", "Pavers and stoop", "pavers-driveways"),
               ("bluestone-patio-a", "Curved bluestone patio with new landscape beds", "Curved patio", "landscape-design"),
               ("firepit-patio", "Bluestone patio and fire pit beside a fieldstone home", "Fire pit patio", "patios")],
-    svc="tiles", cta_photo="img/tex-pavers.webp", cta_img="img/tex-pavers.webp", footer_img="img/tex-granite.webp", footer_bg="#1D1F22",
+    svc="tiles", cta_photo="img/tex-pavers.webp", cta_img="img/tex-pavers.webp", footer_img="img/tex-granite.webp", footer_bg="#E04622",
     marq="ticker", strip_v="cards", slides=["firepit-patio", "bluestone-patio-b", "granite-steps", "pavers-stoop"],
     services=[
         sv("patios", "Patios", "Patios", "Bluestone and stone patios built flat, tight and made to last.", "Patio construction in Framingham and Greater Boston",
@@ -86,3 +86,5 @@ cesar_construction = build(dict(
            ("Do you maintain landscapes?", "Yes, we install and maintain."), ("Do you work with commercial properties?", "Yes, grounds maintenance included."),
            img="img/bluestone-patio-a.webp"),
     ]))
+
+cesar_construction["footer_orig_logo"] = True  # footer uses the logo's own orange (#E04622) so the original artwork sits on its real background

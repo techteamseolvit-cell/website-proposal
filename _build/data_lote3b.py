@@ -83,7 +83,7 @@ nelsons = build(dict(
     region="Burlington & the North Shore", areas=["Peabody", "Lynn", "Topsfield", "Marblehead", "Beverly", "Danvers", "Gloucester", "Newburyport"],
     phone="(978) 300-7370", email="info@nelsonstreeservice.com", address=dict(street="40 Wall St", zip="01803"),
     old_url="https://nelsonstreeservice.com/", schema="LandscapingBusiness", call="Call (978) 300-7370 or use the contact page and describe your project.",
-    cta_tail="Free estimates. Call (978) 300-7370.", logo=None,
+    cta_tail="Free estimates. Call (978) 300-7370.", logo="img/logo.png",
     blurb="Tree removal, stump grinding, tree trimming, emergency storm cleanup, lawn care and hardscaping across the North Shore. Family owned for over 10 years.",
     pal=dict(ink="#0F1A12", bg="#F5F8F4", soft="#E1EDDF", dark="#0F1A12", accent="#1E7F23", hi="#4BC653", aink="#176A1C", on="#FFFFFF", mute="#44554A", line="#CBDDC8"),
     fonts="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap",
@@ -150,3 +150,5 @@ nelsons = build(dict(
            "A consistent lawn plan keeps the yard green all year.",
            ("Do you lay sod?", "Yes, sod and seed."), ("Can you set up regular service?", "Yes, ask about maintenance.")),
     ]))
+
+nelsons["footer_plate"] = True  # transparent green logo needs a light plate on the dark footer

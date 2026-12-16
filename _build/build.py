@@ -269,6 +269,14 @@ def page(co, depth, cur, title, desc, hero, main, schema=()):
 '''
 
 
+HERO_VAR = {  # image-first hero compositions, spread so neighbouring sites never repeat the same layout
+    "acevedos-masonry": "card", "jreyes-landscaping": "card", "quinonez-landscaping": "card", "aroldos-painting": "card", "cesars-hardwood-floors": "card", "solis-brothers-masonry": "card",
+    "cesar-construction": "tri", "aguilera-construction": "tri", "oscars-landscaping": "tri", "mendez-construction": "tri", "ortiz-rodas-landscaping": "tri",
+    "castros-construction": "diag", "chavez-construction": "diag", "marin-home-pro": "diag", "menjivars-painting": "diag",
+    "cabral-carpentry": "grid", "ramirez-masonry": "grid", "ab-lemus-painting": "grid", "alejandro-painting": "grid",
+}
+
+
 def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas=True, gen=False, home=False):
     cr = ""
     if crumbs:
@@ -279,12 +287,37 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
     cta = (f'<div class="cta rv d3"><a class="btn" href="{U(depth, "contact-us/")}">{esc(CTA(co))}</a>'
            f'<a class="btn ghost tn" href="tel:{co["tel"]}">Call {esc(co["phone"])}</a></div>') if ctas else ""
     text = f'{cr}{ey}<h1 class="rv d1">{h1}</h1>{ld}{cta}'
-    variant = co.get("hero_variant", "bg") if home else "bg"
+    variant = HERO_VAR.get(co["key"], co.get("hero_variant", "bg")) if home else "bg"
     sl = co.get("hero_slides") if home else None
+    if home and variant in ("card", "tri", "diag", "grid"):
+        BAD = ("ai-interior.", "interior-a.", "walls-empty.", "interior-b.")
+        pool = [x for x in (sl or []) if not any(b in x for b in BAD)]
+        for x in [img] + [p["img"] for p in co["projects"] if not p.get("soft")]:
+            if x and x not in pool and not any(b in x for b in BAD):
+                pool.append(x)
+        sl = pool[:4]
+        img = sl[0]
+        if variant in ("tri", "grid") and len(sl) < 4:
+            sl = (sl * 4)[:4]
     if sl:
         n = len(sl)
         slides = "".join(f'<i style="background-image:url({U(depth, s)});animation-delay:{i * 7}s"></i>' for i, s in enumerate(sl))
         slides_style = f"--n:{n};--dur:{n * 7}s;"
+    if variant in ("card", "tri", "diag", "grid"):
+        ph = "".join(f'<i style="background-image:url({U(depth, x)})"></i>' for x in sl)
+        al = esc(co.get("hero_alt") or co["name"])
+        ph3 = "".join(f'<i style="background-image:url({U(depth, x)})"></i>' for x in sl[:3])
+        if variant == "tri":
+            return f'''<section class="hero hnew hn-tri" style="padding:0"><div class="hn-ph" role="img" aria-label="{al}">{ph3}</div>
+  <div class="wrap"><div class="hn-txt">{text}</div></div></section>'''
+        if variant == "grid":
+            return f'''<section class="hero hnew hn-grid" style="padding:0"><div class="hn-ph" role="img" aria-label="{al}">{ph}</div>
+  <div class="wrap"><div class="hn-txt">{text}</div></div></section>'''
+        n = len(sl)
+        slides = "".join(f'<i style="background-image:url({U(depth, x)});animation-delay:{i * 7}s"></i>' for i, x in enumerate(sl))
+        st = f"--n:{n};--dur:{n * 7}s;"
+        return f'''<section class="hero hnew hn-{variant}" style="padding:0"><div class="hn-bg kb" role="img" aria-label="{al}" style="{st}background-image:url({U(depth, sl[0])})">{slides}</div>
+  <div class="wrap"><div class="hn-txt">{text}</div></div></section>'''
     if variant == "half" and sl:
         return f'''<section class="hero hhalf" style="padding:0"><div class="hh-txt"><div class="hh-in">{text}</div></div>
   <div class="hh-img kb" role="img" aria-label="{esc(co["hero_alt"])}" style="{slides_style}">{slides}</div></section>'''
@@ -688,7 +721,7 @@ def write(path, content):
 def build_company(co):
     _CUR["co"] = co if co.get("lay", {}).get("cta_photo") else None
     if _CUR["co"]:
-        co["footer_logo"] = None if co.get("footer_plate") else footer_logo(co)
+        co["footer_logo"] = None if (co.get("footer_plate") or co.get("footer_orig_logo")) else footer_logo(co)
     out = ROOT / co["key"]
     old = out / "index.html"
     for s in co["services"]:  # optional hero-svc-<slug>.webp = service page hero; card falls back to it
@@ -707,7 +740,10 @@ def build_company(co):
     if lay.get("cta_photo"):  # pending sites: make the three texture photos visible as section backgrounds
         cp, ft = lay.get("cta_photo"), lay.get("footer_img")
         alln = [f"img/{f.name}" for f in sorted((out / "img").glob("tex-*.webp"))]
-        alt_t = next((t for t in alln if t not in (cp, ft)), ft)          # alt sections: never the CTA band's or footer's texture
+        def _sat(t):  # mean saturation: the light "alt" bands get the calmest (greyest) texture so no pink/odd tint shows through
+            from PIL import Image as _I
+            return sum(_I.open(out / t).convert("RGB").resize((24, 24)).convert("HSV").getchannel(1).getdata())
+        alt_t = next(iter(sorted((t for t in alln if t not in (cp, ft)), key=_sat)), ft)  # never the CTA band's or footer's texture
         dark_t = next((t for t in alln if t not in (cp, ft, alt_t)), lay.get("cta_img") or alt_t)
         bold_t = next((t for t in alln if t not in (cp, ft, alt_t, dark_t)), dark_t)
         tx = [dark_t, ft, alt_t]
@@ -730,10 +766,10 @@ def build_company(co):
         a_a = tex_alpha(out / tx[2], sf, ink, need=5.4, lo=.45, hi=.95)
         texcss = (f"{sc}{{--tex-a:url(../{tx[0]});--tex-b:url(../{tx[1]});--tex-c:url(../{tx[2]});--tex-d:url(../{bold_t})}}\n"
                   f"{sc} section.dark{{background:linear-gradient(color-mix(in srgb,var(--dark) {a_d*100:.0f}%,transparent),color-mix(in srgb,var(--dark) {min(a_d+.06,.95)*100:.0f}%,transparent)),var(--tex-a) center/cover,var(--dark)}}\n"
-                  f"{sc} section.alt{{background:linear-gradient(color-mix(in srgb,var(--soft) {a_a*100:.0f}%,transparent),color-mix(in srgb,var(--soft) {min(a_a+.06,.95)*100:.0f}%,transparent)),var(--tex-c) center/cover,var(--soft)}}\n"
-                  f"{sc} section.bold{{background:linear-gradient(color-mix(in srgb,{bt_css} {a_b*100:.0f}%,transparent),color-mix(in srgb,{bt_css} {min(a_b+.08,.95)*100:.0f}%,transparent)),var(--tex-d) center/cover,var(--accent)}}\n"
+                  f"{sc} section.alt{{background:var(--soft)}}\n"
+                  f"{sc} section.bold{{background:{bt_css}}}\n"
                   f"{sc} section.alt .eyebrow{{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}}\n"
-                  f"{sc} footer{{background:linear-gradient(color-mix(in srgb,{fb} {fo[0]}%,transparent),color-mix(in srgb,{fb} {fo[1]}%,transparent)),var(--tex-b) center/cover,{fb}}}\n"
+                  f"{sc} footer{{background:{fb}}}\n"
                   f"{sc} .flogo{{background:none;padding:0;border-radius:0;box-shadow:none}}{sc} .flogo img{{height:auto;max-height:84px;max-width:250px;object-fit:contain}}\n"
                   f"{sc} .flogo .wm b,{sc} .flogo .wm i{{color:#fff!important}}\n")
     write(out / "assets" / "site.css", theme_css(co["theme"]) + extra + (HERE / "site.css").read_text(encoding="utf-8") + company_css(co) + texcss + (HERE / "guard.css").read_text(encoding="utf-8"))
@@ -745,7 +781,7 @@ def build_company(co):
 def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=None, with_deliv=True):
     ready = ""
     for c in cos:
-        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg?v=1214d)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
+        ready += f'''  <article class="c"><a class="im" href="{pre}{c["key"]}/" style="background-image:url({pre}index-img/{c["key"]}.jpg?v=1215h)" aria-label="Open the new {esc(c["short"])} proposal"></a><div class="b"><h2>{esc(c["name"])}</h2><span>{esc(c["loc"])}</span><span class="tag">Listo</span>
     <div class="ba"><a class="before" href="{esc(c["old_url"])}" target="_blank" rel="noopener"><small>Antes</small>Web anterior ↗</a><a class="after" href="{pre}{c["key"]}/"><small>Después</small>Nueva web →</a></div></div></article>\n'''
     DELIV = [
         ("GS Garcia Custom Build", "GSCustomBuild", "Cape Cod, Martha's Vineyard & RI", "https://gscustombuild.com/"),
@@ -761,7 +797,7 @@ def build_index(cos, pre="", dest="index.html", title="Website Proposals", sub=N
     for nm, repo, loc, old in (DELIV if with_deliv else []):
         live = f"https://techteamseolvit-cell.github.io/{repo}/"
         before = f'<a class="before" href="{old}" target="_blank" rel="noopener"><small>Antes</small>Web anterior \u2197</a>' if old else '<a class="before" href="https://github.com/techteamseolvit-cell/' + repo + '" target="_blank" rel="noopener"><small>C\u00f3digo</small>Repositorio \u2197</a>'
-        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg?v=1214d)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
+        pending += f'''  <article class="c"><a class="im" href="{live}" target="_blank" rel="noopener" style="background-image:url(index-img/{repo}.jpg?v=1215h)" aria-label="Open the {esc(nm)} site"></a><div class="b"><h2>{esc(nm)}</h2><span>{esc(loc)}</span><span class="tag">Listo</span>
     <div class="ba">{before}<a class="after" href="{live}" target="_blank" rel="noopener"><small>Despu\u00e9s</small>Nueva web \u2192</a></div></div></article>\n'''
     ready += pending
     pending = ""

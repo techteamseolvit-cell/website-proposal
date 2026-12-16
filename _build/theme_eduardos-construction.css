@@ -35,7 +35,7 @@
 .v-eduardos-construction .strip strong{color:#141414;font-size:1.35rem}
 .v-eduardos-construction .strip span{color:var(--mute);opacity:1}
 .v-eduardos-construction .strip>.wrap>div{border-left:4px solid var(--accent);padding-left:.9rem}
-.v-eduardos-construction section.alt{background:linear-gradient(rgba(227,228,229,.93),rgba(227,228,229,.93)),url(../img/bg-concrete.webp) center/cover}
+.v-eduardos-construction section.alt{background:rgb(227,228,229)}
 .v-eduardos-construction section.dark{background:linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.7)),url(../img/bg-asphalt.webp) center/cover}
 .v-eduardos-construction .head p{max-width:60ch}
 .v-eduardos-construction .g-tiles{grid-template-columns:repeat(4,1fr)}

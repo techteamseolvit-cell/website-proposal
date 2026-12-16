@@ -507,12 +507,12 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-aroldos-painting .hero:not(.hsplit) .btn.ghost,.v-aroldos-painting .dark .btn.ghost{color:#fff}
 .v-aroldos-painting .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:#101820}
 .v-aroldos-painting .g-tiles .card .more{color:#fff}
-.v-aroldos-painting{--tex-a:url(../img/tex-canvas.webp);--tex-b:url(../img/tex-siding.webp);--tex-c:url(../img/tex-blue.webp);--tex-d:url(../img/tex-extra.webp)}
-.v-aroldos-painting section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 68%,transparent),color-mix(in srgb,var(--dark) 74%,transparent)),var(--tex-a) center/cover,var(--dark)}
-.v-aroldos-painting section.alt{background:linear-gradient(color-mix(in srgb,var(--soft) 87%,transparent),color-mix(in srgb,var(--soft) 93%,transparent)),var(--tex-c) center/cover,var(--soft)}
-.v-aroldos-painting section.bold{background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--accent) 35%,#fff) 60%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 35%,#fff) 68%,transparent)),var(--tex-d) center/cover,var(--accent)}
+.v-aroldos-painting{--tex-a:url(../img/tex-blue.webp);--tex-b:url(../img/tex-siding.webp);--tex-c:url(../img/tex-extra.webp);--tex-d:url(../img/tex-canvas.webp)}
+.v-aroldos-painting section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 56%,transparent),color-mix(in srgb,var(--dark) 62%,transparent)),var(--tex-a) center/cover,var(--dark)}
+.v-aroldos-painting section.alt{background:var(--soft)}
+.v-aroldos-painting section.bold{background:color-mix(in srgb,var(--accent) 35%,#fff)}
 .v-aroldos-painting section.alt .eyebrow{color:color-mix(in srgb,var(--accent-ink) 72%,#000)}
-.v-aroldos-painting footer{background:linear-gradient(color-mix(in srgb,#1D1F22 91%,transparent),color-mix(in srgb,#1D1F22 95%,transparent)),var(--tex-b) center/cover,#1D1F22}
+.v-aroldos-painting footer{background:#1D1F22}
 .v-aroldos-painting .flogo{background:none;padding:0;border-radius:0;box-shadow:none}.v-aroldos-painting .flogo img{height:auto;max-height:84px;max-width:250px;object-fit:contain}
 .v-aroldos-painting .flogo .wm b,.v-aroldos-painting .flogo .wm i{color:#fff!important}
 
@@ -706,3 +706,51 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .v-orlandos-painting .strip.st-pillrow .wrap>div{border-color:#BDBDBD;background:#EEEEEE}
 .v-orlandos-painting .marq span{color:#fff}
 .v-orlandos-painting section.dark strong,.v-orlandos-painting section.dark .num{color:#fff}
+/* Cesar Construction: footer is the logo's own orange; dark text keeps AA contrast on it */
+.v-cesar-construction footer,.v-cesar-construction footer a,.v-cesar-construction footer li,.v-cesar-construction footer p,.v-cesar-construction footer span,.v-cesar-construction footer .fb,.v-cesar-construction footer small{color:#160F0C}
+.v-cesar-construction footer h2,.v-cesar-construction footer h3,.v-cesar-construction footer h4{color:#160F0C}
+.v-cesar-construction footer{border-top:0}
+.v-cesar-construction footer .flogo img{max-height:110px;max-width:300px}
+/* Nelson's: no stat boxes inside the hero, and only the light-green ticker row */
+.v-nelsons-hardscape-tree .hstats{display:none}
+.v-nelsons-hardscape-tree .mq-split .r1{display:none}
+/* ===== image-first hero compositions (card / tri / diag / grid) ===== */
+.hnew{position:relative;min-height:clamp(560px,84vh,780px);display:flex;align-items:center;overflow:hidden;color:#fff;isolation:isolate}
+.hnew::after{display:none}
+.hnew .wrap{position:relative;z-index:3;width:100%}
+.hnew h1{color:#fff}.hnew h1 em{color:var(--accent-hi)}.hnew .lead{color:rgba(255,255,255,.94)}
+.hnew .eyebrow{color:var(--accent-hi)}
+.hnew .btn.ghost{background:transparent;color:#fff;border-color:#fff}.hnew .btn.ghost:hover{background:#fff;color:var(--dark)}
+.hnew .hn-bg,.hnew .hn-ph{position:absolute;inset:0;z-index:0}
+.hnew .hn-bg{background-size:cover;background-position:center}
+.hnew .hn-bg i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:hnfade var(--dur) infinite}
+.hnew .hn-bg i:first-child{opacity:1}
+@keyframes hnfade{0%{opacity:0}6%{opacity:1}28%{opacity:1}34%{opacity:0}100%{opacity:0}}
+.hnew .hn-bg:not(.kb) i{animation:none}
+/* card: full photo, solid translucent text card */
+.hn-card .hn-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
+.hn-card .hn-txt{max-width:580px;padding:2.6rem 2.6rem 2.4rem;background:color-mix(in srgb,var(--dark) 90%,transparent);border-left:6px solid var(--accent-hi);border-radius:4px 22px 22px 4px;box-shadow:0 30px 60px rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.hn-card h1{font-size:clamp(2rem,3.6vw,3.2rem)}
+/* diag: full photo, diagonal wedge with the text */
+.hn-diag .hn-txt{max-width:560px;padding:3rem 0}
+.hn-diag::before{content:"";position:absolute;inset:0;z-index:2;width:66%;background:color-mix(in srgb,var(--dark) 93%,transparent);clip-path:polygon(0 0,100% 0,80% 100%,0 100%)}
+.hn-diag .wrap{padding-left:max(1.2rem,calc((100vw - var(--wrap,1200px))/2))}
+/* tri: three full-height photo panels edge to edge */
+.hn-tri .hn-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--dark)}
+.hn-tri .hn-ph i{background-size:cover;background-position:center}
+.hn-tri .hn-ph::after,.hn-grid .hn-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--dark) 94%,transparent) 0,color-mix(in srgb,var(--dark) 82%,transparent) 38%,color-mix(in srgb,var(--dark) 18%,transparent) 78%)}
+.hn-tri .hn-txt,.hn-grid .hn-txt{max-width:560px}
+/* grid: 2x2 photo wall on the right, text on a dark fade */
+.hn-grid .hn-ph{left:34%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+.hn-grid .hn-ph i{background-size:cover;background-position:center}
+.hn-grid{background:var(--dark)}
+.hn-grid .hn-ph::after{background:linear-gradient(90deg,color-mix(in srgb,var(--dark) 96%,transparent) 0,color-mix(in srgb,var(--dark) 30%,transparent) 36%,transparent 70%)}
+@media(max-width:860px){
+ .hnew{min-height:0;padding:3rem 0 3.2rem}
+ .hn-card .hn-txt{padding:1.6rem;max-width:none;border-radius:14px}
+ .hn-diag::before{width:100%;clip-path:none;background:color-mix(in srgb,var(--dark) 84%,transparent)}
+ .hn-tri .hn-ph{grid-template-columns:1fr}.hn-tri .hn-ph i:nth-child(n+2){display:none}
+ .hn-tri .hn-ph::after{background:color-mix(in srgb,var(--dark) 93%,transparent)}
+ .hn-grid .hn-ph{left:0;grid-template-columns:1fr 1fr}.hn-grid .hn-ph::after{background:color-mix(in srgb,var(--dark) 93%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){.hnew .hn-bg i{animation:none}}
