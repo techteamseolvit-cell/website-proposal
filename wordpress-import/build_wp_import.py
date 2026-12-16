@@ -108,8 +108,10 @@ for n,(f,slug,kw,title,desc) in enumerate(PAGES):
     data = json.dumps(container(body), ensure_ascii=False, separators=(',',':'))
     json.loads(data)
     pid = 101 + n
-    name = re.sub(r'<[^>]+>', '', html.unescape(TITLES[f])).strip()
-    name = {'index.html':'Home'}.get(f, name)
+    NOMBRES = {'index.html':'Home','about.html':'About Us','projects.html':'Projects','contact.html':'Contact',
+               'svc-residential.html':'Residential Electrical','svc-new-construction.html':'New Construction','svc-remodels.html':'Remodels & Upgrades',
+               'svc-lighting.html':'Lighting Installation','svc-ev-chargers.html':'EV Charger Installation','svc-repair.html':'Repairs & Maintenance'}
+    name = NOMBRES[f]   # nombre que se ve en la lista de Paginas de WordPress
     metas = [('_wp_page_template','elementor_canvas'),('_elementor_edit_mode','builder'),('_elementor_template_type','wp-page'),('_elementor_version','3.25.0'),('_elementor_data',data),
              ('_yoast_wpseo_focuskw',kw),('_yoast_wpseo_title',title),('_yoast_wpseo_metadesc',desc),
              ('rank_math_focus_keyword',kw),('rank_math_title',title),('rank_math_description',desc)]
