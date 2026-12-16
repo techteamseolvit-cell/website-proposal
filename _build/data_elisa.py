@@ -1,0 +1,103 @@
+from lote3 import build
+from data_lote3a import sv
+
+PH = "(774) 606-4210"
+
+elisa = build(dict(
+    key="elisa-home-solution", name="Elisa Home Solution", short="Elisa Home Solution", trade="Roofing, Siding & Gutters", city="Brockton", loc="Brockton, MA",
+    region="Massachusetts", areas=["Newton", "Weston", "Wellesley", "Lexington", "Brockton", "Boston", "Providence, RI", "New Hampshire"],
+    phone=PH, email="elisassroofing@gmail.com", address=dict(street="528 N Warren Ave", zip="02301"),
+    old_url="", schema="RoofingContractor", call=f"Call {PH} or use the contact page and describe your project.",
+    cta_tail=f"Call {PH}.", logo="img/logo.png",
+    blurb="Woman-led roofing, siding, PVC trim and gutter company based in Brockton, MA, with 10 years of experience.",
+    pal=dict(ink="#1F0C0D", bg="#FBF8F5", soft="#F4EAE5", dark="#490104", accent="#FFD200", hi="#FFD200", aink="#7C1319", on="#490104", mute="#5B4B4C", line="#E7DAD4"),
+    fonts="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap",
+    head="'Montserrat',system-ui,sans-serif", sans="'Inter',system-ui,sans-serif",
+    bold=dict(c="#490104", em="#FFD200", tex="tex-asphalt"),
+    hv="tri", hero="roof-brown", hero_alt="Close-up of a new brown asphalt shingle roof with a white gutter",
+    meta=f"Elisa Home Solution in Brockton, MA: roof installation, repair and replacement, siding, PVC trim and gutters. Woman-led, 10 years of experience. Call {PH}.",
+    eyebrow="Roofing · Siding · Gutters", h1="Roofing and Siding Contractor in <em>Massachusetts</em>",
+    lead="Roof installation, repair and replacement, siding, PVC trim and gutters from a woman-led crew with 10 years of experience.",
+    strip=[("10 years", "of experience"), ("6 services", "roof to gutters"), ("Woman-led", "Brockton, MA"), ("Call us", PH)],
+    svc_h2="Roofing, siding and gutter services", svc_p="Everything your home's exterior needs, handled by one dependable crew.",
+    about_h2="Protecting New England homes for 10 years.", about_p="Elisa Home Solution installs, repairs and replaces roofs, siding, PVC trim and gutters for homeowners in Massachusetts and nearby areas.",
+    why_h2="Why homeowners choose Elisa Home Solution.",
+    stats=[(10, "+", "years of experience", False), (6, "", "exterior services", False), (8, "", "areas served", False), (1, "", "woman-led team", False)],
+    about_meta="About Elisa Home Solution, a woman-led roofing, siding and gutter company in Brockton, MA with 10 years of experience.",
+    about_lead="A woman-led exterior company built on quality, trust and personal attention.", about_img="roof-brown",
+    about_alt="Close-up of new asphalt shingles along a white gutter", tag="10 years", about_h2b="Quality, trust and personal attention on every project.",
+    about_paras=["Elisa Home Solution is a woman-led roofing and exterior company based in Brockton, Massachusetts, with 10 years of experience installing and repairing roofs, siding, PVC trim and gutters.",
+                 "We use high-quality materials, professional workmanship and competitive prices, and we stay committed to your satisfaction from the first visit to the final walkthrough.",
+                 "Our workmanship is backed by a warranty, and materials carry the manufacturer's warranty. Call us to talk about your project."],
+    checks=["Roof installation, repair and replacement", "Siding and PVC trim", "Gutters", "Workmanship warranty"],
+    values=[("Quality", "High-quality materials and careful workmanship."), ("Trust", "Clear communication and honest recommendations."), ("Personal attention", "One team that treats your home like its own.")],
+    process=[("Call us", "Tell us about your roof, siding or gutters."), ("Inspection", "We look for hidden damage and explain your options."),
+             ("Clear price", "A quote that fits your budget before work starts."), ("Installation", "Careful work and a final walkthrough with you.")],
+    pj_intro="A look at the roofing, siding and gutter work Elisa Home Solution does.", pj_meta="Project gallery for Elisa Home Solution, roofing, siding and gutters in Massachusetts.",
+    projects=[("roof-installation", "New black asphalt shingles with flashing around a vent pipe", "Roof installation", "roof-installation"),
+              ("roof-repair", "Roof repair with new shingles beside older shingles", "Roof repair", "roof-repair"),
+              ("roof-brown", "New brown shingle roof along a white gutter", "Roof replacement", "roof-replacement"),
+              ("siding-installation", "Gray home with new siding and trim", "Siding", "siding-installation"),
+              ("pvc-trim", "White PVC trim around a window with gray siding", "PVC trim", "pvc-trim"),
+              ("gutters", "White gutter and downspout on a gray home", "Gutters", "gutters")],
+    svc="tiles", cta_photo="img/tex-concrete.webp", cta_img="img/tex-siding.webp", footer_img="img/tex-asphalt.webp", footer_bg="#2E0103", bold_c="#490104",
+    marq="outline", strip_v="pillrow", slides=["roof-brown", "roof-repair", "roof-installation", "siding-installation"],
+    services=[
+        sv("roof-installation", "Roof Installation", "Roof Installation", "New roof installation with quality materials and careful workmanship.", "Roof installation in Massachusetts",
+           "A new roof is one of the most important investments in your home. We install asphalt shingle roofs with the right underlayment, flashing and ventilation so water stays out for years.",
+           "We work with high-quality materials, explain every option and keep the job site clean.",
+           ["Asphalt shingle installation", "Underlayment and flashing", "Vents and pipe boots", "Drip edge and ridge", "Clean-up and haul-away"],
+           "A well-installed roof protects the whole house and the value of your home.",
+           ("How long does a roof installation take?", "Most homes take a few days, depending on size, roof shape and weather."), ("What materials do you use?", "High-quality shingles and components, covered by the manufacturer's warranty."),
+           img="img/roof-installation.webp"),
+        sv("roof-repair", "Roof Repair", "Roof Repair", "Roof repair for leaks, damaged shingles and worn flashing.", "Roof repair in Massachusetts",
+           "Water stains, missing shingles or a leak after a storm all call for a quick, careful repair. We find the source of the problem, including hidden damage, and fix it properly.",
+           "Many repairs prevent a bigger problem later, and we tell you honestly when a repair is enough.",
+           ["Leak repair", "Damaged or missing shingles", "Flashing and vent boots", "Storm damage", "Inspection and advice"],
+           "A timely repair can protect your ceilings, insulation and walls from water damage.",
+           ("Can you fix a leak without replacing the roof?", "Often yes. We inspect first and tell you if a repair is enough."), ("Do you find hidden damage?", "Yes, we check around flashing, vents and the roof deck."),
+           img="img/roof-repair.webp"),
+        sv("roof-replacement", "Roof Replacement", "Roof Replacement", "Full roof replacement when repairs are no longer enough.", "Roof replacement in Massachusetts",
+           "When a roof is worn out, leaking in several places or near the end of its life, replacement is the smart choice. We remove the old roof, check the deck and install a new roof built to last.",
+           "We tailor the project to your home and your budget, and we explain each step before we start.",
+           ["Tear-off of the old roof", "Roof deck inspection", "New underlayment and shingles", "Flashing, vents and ridge", "Final walkthrough"],
+           "A new roof brings back protection, curb appeal and peace of mind.",
+           ("How do I know I need a replacement?", "Widespread wear, repeated leaks or sagging areas usually mean it is time."), ("Do you offer a warranty?", "Our workmanship is warranted, and materials follow the manufacturer's terms."),
+           img="img/roof-replacement.webp"),
+        sv("siding-installation", "Siding Installation", "Siding Installation", "Siding installation that protects your walls and refreshes your home.", "Siding installation in Massachusetts",
+           "New siding protects your home from New England weather and changes how it looks from the street. We install it carefully, with clean corners, trim and finishing.",
+           "Good installation keeps moisture out and keeps the siding looking good for years.",
+           ["Vinyl and other siding options", "Corners, trim and finishing", "Damaged siding replacement", "Moisture protection", "Clean-up"],
+           "Siding is your home's first defense against wind, rain and snow.",
+           ("Can you replace only part of the siding?", "Yes, we can repair sections or replace whole walls."), ("Do you also install trim?", "Yes, siding and PVC trim often go together."),
+           img="img/siding-installation.webp"),
+        sv("pvc-trim", "PVC Trim", "PVC Trim", "PVC trim that resists rot, moisture and peeling paint.", "PVC trim installation in Massachusetts",
+           "PVC trim around windows, doors, corners and fascia stays crisp for years because it does not rot or absorb water like wood.",
+           "We cut and fit it cleanly so your exterior looks sharp and needs far less upkeep.",
+           ["Window and door trim", "Corner boards", "Fascia and soffit trim", "Replacing rotted wood trim", "Clean, sealed finish"],
+           "PVC trim means less repainting and fewer rot repairs over the years.",
+           ("Why choose PVC over wood?", "It resists rot, moisture and insects and needs little maintenance."), ("Can PVC trim be painted?", "Yes, with the right paint."),
+           img="img/pvc-trim.webp"),
+        sv("gutters", "Gutters", "Gutters", "Gutter installation and replacement that guide water away from your home.", "Gutter installation in Massachusetts",
+           "Gutters keep water away from your roof edge, siding and foundation. We install and replace them with proper pitch and secure downspouts.",
+           "Well-placed downspouts protect your landscaping and your foundation.",
+           ["Gutter installation", "Gutter replacement", "Downspouts and elbows", "Proper pitch and drainage", "Clean-up"],
+           "Working gutters prevent water damage to fascia, siding and foundation.",
+           ("Do you replace old gutters?", "Yes, we remove the old gutters and install new ones."), ("Can gutters be installed with a new roof?", "Yes, it is the ideal time to do both."),
+           img="img/gutters.webp"),
+    ]))
+
+# not yet confirmed with the client: do not promise "free" estimates
+elisa["cta"] = "Get a Quote"
+elisa["cta_short"] = "Get a Quote"
+elisa["free"] = False
+
+# hero text was flush with the viewport edge in the "tri" variant: align it with the 1200px content column
+with open("theme_elisa-home-solution.css", "a", encoding="utf-8") as _f:
+    _f.write("\n.v-elisa-home-solution .hn-tri>.wrap{margin-inline:0;width:100%;padding-left:max(1.25rem,calc((100vw - 1200px)/2));padding-right:1.25rem}\n"
+             ".v-elisa-home-solution .brand img{height:56px;width:auto;border-radius:8px}\n"
+             "/* wine bold sections: accent is yellow, so on-accent text would be wine on wine. Force light text. */\n"
+             ".v-elisa-home-solution section.bold .head h2,.v-elisa-home-solution section.bold .head p,.v-elisa-home-solution section.bold h2,.v-elisa-home-solution section.bold>.wrap>p,.v-elisa-home-solution section.bold .split p,.v-elisa-home-solution section.bold .split li,.v-elisa-home-solution section.bold .split h3,.v-elisa-home-solution section.bold a.more,.v-elisa-home-solution section.bold .more{color:#fff}\n"
+             ".v-elisa-home-solution section.bold .eyebrow{color:#FFD200}\n"
+             ".v-elisa-home-solution section.bold .btn{background:#FFD200;color:#490104}\n"
+             ".v-elisa-home-solution section.bold .btn:hover{background:#fff;color:#490104}\n")
