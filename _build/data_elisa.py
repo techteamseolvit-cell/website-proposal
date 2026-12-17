@@ -14,7 +14,7 @@ elisa = build(dict(
     fonts="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap",
     head="'Montserrat',system-ui,sans-serif", sans="'Inter',system-ui,sans-serif",
     bold=dict(c="#490104", em="#FFD200", tex="tex-asphalt"),
-    hv="tri", hero="roof-brown", hero_alt="Close-up of a new brown asphalt shingle roof with a white gutter",
+    hv="tri", hero="roof-brown", hero_alt="Yellow Cape Cod home with a new asphalt shingle roof",
     meta=f"Elisa Home Solution in Brockton, MA: roof installation, repair and replacement, siding, PVC trim and gutters. Woman-led, 10 years of experience. Call {PH}.",
     eyebrow="Roofing · Siding · Gutters", h1="Roofing and Siding Contractor in <em>Massachusetts</em>",
     lead="Roof installation, repair and replacement, siding, PVC trim and gutters from a woman-led crew with 10 years of experience.",
@@ -41,7 +41,7 @@ elisa = build(dict(
               ("pvc-trim", "White PVC trim around a window with gray siding", "PVC trim", "pvc-trim"),
               ("gutters", "White gutter and downspout on a gray home", "Gutters", "gutters")],
     svc="tiles", cta_photo="img/tex-concrete.webp", cta_img="img/tex-siding.webp", footer_img="img/tex-asphalt.webp", footer_bg="#2E0103", bold_c="#490104",
-    marq="outline", strip_v="pillrow", slides=["roof-brown", "roof-repair", "roof-installation", "siding-installation"],
+    marq="outline", strip_v="pillrow", slides=["roof-replacement", "roof-brown", "roof-installation", "roof-repair"],
     services=[
         sv("roof-installation", "Roof Installation", "Roof Installation", "New roof installation with quality materials and careful workmanship.", "Roof installation in Massachusetts",
            "A new roof is one of the most important investments in your home. We install asphalt shingle roofs with the right underlayment, flashing and ventilation so water stays out for years.",
@@ -92,12 +92,12 @@ elisa["cta"] = "Get a Quote"
 elisa["cta_short"] = "Get a Quote"
 elisa["free"] = False
 
-# hero text was flush with the viewport edge in the "tri" variant: align it with the 1200px content column
+# modern home hero (collage on the right) + brand tweaks; css lives in hero_elisa.css
 with open("theme_elisa-home-solution.css", "a", encoding="utf-8") as _f:
-    _f.write("\n.v-elisa-home-solution .hn-tri>.wrap{margin-inline:0;width:100%;padding-left:max(1.25rem,calc((100vw - 1200px)/2));padding-right:1.25rem}\n"
-             ".v-elisa-home-solution .brand img{height:56px;width:auto;border-radius:8px}\n"
-             "/* wine bold sections: accent is yellow, so on-accent text would be wine on wine. Force light text. */\n"
+    _f.write("\n.v-elisa-home-solution .brand img{height:56px;width:auto;border-radius:8px}\n")
+    _f.write("/* wine bold sections: accent is yellow, so on-accent text would be wine on wine. Force light text. */\n"
              ".v-elisa-home-solution section.bold .head h2,.v-elisa-home-solution section.bold .head p,.v-elisa-home-solution section.bold h2,.v-elisa-home-solution section.bold>.wrap>p,.v-elisa-home-solution section.bold .split p,.v-elisa-home-solution section.bold .split li,.v-elisa-home-solution section.bold .split h3,.v-elisa-home-solution section.bold a.more,.v-elisa-home-solution section.bold .more{color:#fff}\n"
              ".v-elisa-home-solution section.bold .eyebrow{color:#FFD200}\n"
              ".v-elisa-home-solution section.bold .btn{background:#FFD200;color:#490104}\n"
              ".v-elisa-home-solution section.bold .btn:hover{background:#fff;color:#490104}\n")
+    _f.write(open(__file__.rsplit("/", 1)[0] + "/hero_elisa.css", encoding="utf-8").read() if "/" in __file__ else open("hero_elisa.css", encoding="utf-8").read())
