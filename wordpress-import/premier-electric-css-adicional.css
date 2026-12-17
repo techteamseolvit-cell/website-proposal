@@ -854,6 +854,7 @@ button.city{font:inherit;font-weight:500;font-size:var(--fs-sm);color:inherit;cu
 .ghl-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:clamp(1.5rem,3.5vw,2.6rem);box-shadow:0 30px 60px -30px rgba(19,19,20,.25)}
 .ghl-card h2{font-size:1.75rem}.ghl-card .sub{color:var(--mute);margin:.4rem 0 1.2rem}
 .ghl-embed iframe{display:block;width:100%}
+.split.solo{grid-template-columns:minmax(0,760px);justify-content:center}
 
 /* Elementor: que el contenedor de la pagina ocupe todo el ancho (sin caja de 1140 px) */
 .elementor-element.e-con{--content-width:100%!important;--container-max-width:100%!important;max-width:100%!important;width:100%!important;padding:0!important;margin:0!important}
