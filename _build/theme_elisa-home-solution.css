@@ -215,7 +215,7 @@
 .ez-cta-img{position:absolute;inset:0 0 0 38%;margin:0;z-index:-2}
 .ez-cta-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
 .cta-ez::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#490104 0%,#490104 38%,rgba(73,1,4,.88) 50%,rgba(73,1,4,.45) 68%,rgba(73,1,4,0) 100%)}
-.ez-cta-in{padding:clamp(4.5rem,9vw,8rem) 0}
+.ez-cta-in{padding:clamp(2.25rem,4.5vw,4rem) 0}
 .ez-cta-t{max-width:560px}
 .cta-ez .ez-kick{color:#FFD200}
 .cta-ez h2{color:#fff;font-size:clamp(2rem,4vw,3.2rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0 0 1rem}
@@ -248,3 +248,25 @@
   .ez-bg i,.ez-cap span,.ez-cap b,.ez-copy>*{animation:none!important}
   .ez-bg i:first-child{opacity:1}.ez-cap span:first-child{opacity:1}
 }
+
+/* ===== Service pages: real texture photos as section backgrounds (true colour, no tint) ===== */
+.v-elisa-home-solution main:has(.related) section:has(> .wrap.split.rev){
+  background:url(../img/tex-siding.webp) center/cover,#8c8680;padding:clamp(3.5rem,7vw,6rem) 0}
+.v-elisa-home-solution main:has(.related) section:has(> .wrap.split.rev) .split>*{
+  background:#fff;border-radius:28px;padding:clamp(1.5rem,3vw,2.5rem);box-shadow:0 24px 50px -28px rgba(0,0,0,.55);
+  outline:1px solid rgba(0,0,0,.06);outline-offset:-1px}
+.v-elisa-home-solution main:has(.related) section:has(.steps){
+  background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),url(../img/tex-asphalt.webp) center/cover,#1b1c1e;padding:clamp(4rem,8vw,7rem) 0}
+.v-elisa-home-solution main:has(.related) section:has(.steps) .head h2{color:#fff}
+.v-elisa-home-solution main:has(.related) section:has(.steps) .eyebrow{color:#FFD200}
+.v-elisa-home-solution main:has(.related) section:has(.steps) .step{
+  background:rgba(12,12,14,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:22px;padding:1.6rem;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
+.v-elisa-home-solution main:has(.related) section:has(.steps) .step h3{color:#fff}
+.v-elisa-home-solution main:has(.related) section:has(.steps) .step p{color:rgba(255,255,255,.85)}
+.v-elisa-home-solution main:has(.related) section:has(> .wrap > .related){
+  background:url(../img/tex-concrete.webp) center/cover,#8f9092;padding:clamp(3.5rem,7vw,5.5rem) 0}
+.v-elisa-home-solution main:has(.related) section:has(> .wrap > .related) .related a{background:#fff;color:#490104}
+.v-elisa-home-solution main:has(.related) section:has(> .wrap > .related) .eyebrow{color:#490104;background:#fff;padding:.3rem .7rem;border-radius:999px}
+.v-elisa-home-solution main:has(.related) section:has(> .wrap.split.rev) .split{align-items:stretch}
+@media (max-width:980px){.v-elisa-home-solution main:has(.related) section:has(> .wrap.split.rev) .split>*{padding:1.4rem}}
