@@ -10,7 +10,9 @@ OUT = pathlib.Path(__file__).resolve().parent
 ORIGIN = 'https://techteamseolvit-cell.github.io/website-proposal/premier-electric/img/'   # donde WordPress descargara las fotos
 UP = '/wp-content/uploads/2026/12/'      # ruta de la mediateca (ano/mes del archivo importado)
 DATE = '2026-12-14 12:00:00'
-DOMAIN = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else ''
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+DOMAIN = args[0].rstrip('/') if args else ''
+INLINE_CSS = '--css-dentro' in sys.argv   # version "solo importar": los estilos van dentro de cada pagina
 
 # file, slug, keyword, SEO title, meta description
 PAGES = [
@@ -52,6 +54,10 @@ for f,slug,kw,title,desc in PAGES:
     if '—' in title+desc or '–' in title+desc: errors.append(f'{f}: raya larga')
 if errors: sys.exit('\n'.join(errors))
 
+def rename(t):
+    # Hello Elementor da estilo propio a .site-header y .site-footer (caja de 1140 px): usamos otros nombres
+    return re.sub(r'\bsite-(header|footer)\b', r'pe-\1', t)
+
 def wp_path(href):
     """pagina.html#x -> /slug/#x"""
     m = re.fullmatch(r'([\w-]+\.html)(#[\w-]*)?', href)
@@ -79,15 +85,15 @@ def convert_body(raw):
         # schema.org pide direccion absoluta: con dominio se usa la mediateca, sin dominio se quita (se puede anadir luego en Yoast)
         sc = re.sub(r',"image":"img/([\w.-]+)"', (lambda m: (images.add(m.group(1)) or f',"image":"{DOMAIN}{UP}{m.group(1)}"')) if DOMAIN else '', sc)
         body = sc + body
-    return body.strip()
+    return rename(body.strip())
 
-JS = (SRC/'js/main.js').read_text()
+JS = rename((SRC/'js/main.js').read_text())
 INLINE_JS = "<script>document.documentElement.classList.add('js');\n" + JS.replace('</script', '<\\/script') + "\n</script>"
 
 def container(html_text):
     return [{
       "id": "a1b2c3d4", "elType": "container",
-      "settings": {"content_width": "full", "padding": {"unit":"px","top":"0","right":"0","bottom":"0","left":"0","isLinked":True}, "flex_gap": {"unit":"px","size":0,"column":"0","row":"0"}},
+      "settings": {"content_width": "full", "width": {"unit":"%","size":100,"sizes":[]}, "boxed_width": {"unit":"px","size":3000,"sizes":[]}, "padding": {"unit":"px","top":"0","right":"0","bottom":"0","left":"0","isLinked":True}, "flex_gap": {"unit":"px","size":0,"column":"0","row":"0"}},
       "elements": [{"id": "e5f6a7b8", "elType": "widget", "widgetType": "html", "settings": {"html": html_text}, "elements": []}],
       "isInner": False}]
 
@@ -95,24 +101,27 @@ def cdata(s):
     return '<![CDATA[' + s.replace(']]>', ']]]]><![CDATA[>') + ']]>'
 def meta(k, v): return f'<wp:postmeta><wp:meta_key>{cdata(k)}</wp:meta_key><wp:meta_value>{cdata(v)}</wp:meta_value></wp:postmeta>'
 
+# imagenes tambien usadas por el CSS
+css = rename((SRC/'css/style.css').read_text())
+for m in re.finditer(r'url\(\.\./img/([\w.-]+\.webp)\)', css): images.add(m.group(1))
+FULLWIDTH = "\n/* Elementor: que el contenedor de la pagina ocupe todo el ancho (sin caja de 1140 px) */\n.elementor-element.e-con{--content-width:100%!important;--container-max-width:100%!important;max-width:100%!important;width:100%!important;padding:0!important;margin:0!important}\n.elementor-element.e-con>.e-con-inner{max-width:100%!important;padding:0!important}\n.elementor-widget-html,.elementor-widget-html>.elementor-widget-container{width:100%;max-width:100%}\n"
+css_out = "@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700;800&display=swap');\n" + re.sub(r'url\(\.\./img/([\w.-]+)\)', lambda m: f'url({DOMAIN}{UP}{m.group(1)})', css) + FULLWIDTH
+
 items, report = [], []
 for n,(f,slug,kw,title,desc) in enumerate(PAGES):
-    body = convert_body((SRC/f).read_text()) + '\n' + INLINE_JS
+    body = (('<style>' + css_out + '</style>\n') if INLINE_CSS else '') + convert_body((SRC/f).read_text()) + '\n' + INLINE_JS
     data = json.dumps(container(body), ensure_ascii=False, separators=(',',':'))
     json.loads(data)
     pid = 101 + n
-    name = re.sub(r'<[^>]+>', '', html.unescape(TITLES[f])).strip()
-    name = {'index.html':'Home'}.get(f, name)
+    NOMBRES = {'index.html':'Home','about.html':'About Us','projects.html':'Projects','contact.html':'Contact',
+               'svc-residential.html':'Residential Electrical','svc-new-construction.html':'New Construction','svc-remodels.html':'Remodels & Upgrades',
+               'svc-lighting.html':'Lighting Installation','svc-ev-chargers.html':'EV Charger Installation','svc-repair.html':'Repairs & Maintenance'}
+    name = NOMBRES[f]   # nombre que se ve en la lista de Paginas de WordPress
     metas = [('_wp_page_template','elementor_canvas'),('_elementor_edit_mode','builder'),('_elementor_template_type','wp-page'),('_elementor_version','3.25.0'),('_elementor_data',data),
              ('_yoast_wpseo_focuskw',kw),('_yoast_wpseo_title',title),('_yoast_wpseo_metadesc',desc),
              ('rank_math_focus_keyword',kw),('rank_math_title',title),('rank_math_description',desc)]
     items.append(f'''<item><title>{escape(name)}</title><link>{DOMAIN or "https://example.com"}/{slug}/</link><pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate><dc:creator>{cdata("admin")}</dc:creator><guid isPermaLink="false">{DOMAIN or "https://example.com"}/?page_id={pid}</guid><description></description><content:encoded>{cdata("")}</content:encoded><excerpt:encoded>{cdata("")}</excerpt:encoded><wp:post_id>{pid}</wp:post_id><wp:post_date>{cdata(DATE)}</wp:post_date><wp:post_date_gmt>{cdata(DATE)}</wp:post_date_gmt><wp:post_modified>{cdata(DATE)}</wp:post_modified><wp:post_modified_gmt>{cdata(DATE)}</wp:post_modified_gmt><wp:comment_status>{cdata("closed")}</wp:comment_status><wp:ping_status>{cdata("closed")}</wp:ping_status><wp:post_name>{cdata(slug)}</wp:post_name><wp:status>{cdata("publish")}</wp:status><wp:post_parent>0</wp:post_parent><wp:menu_order>{n}</wp:menu_order><wp:post_type>{cdata("page")}</wp:post_type><wp:post_password>{cdata("")}</wp:post_password><wp:is_sticky>0</wp:is_sticky>{"".join(meta(k,v) for k,v in metas)}</item>''')
     report.append((f,name,slug,kw,title,len(title),desc,len(desc)))
-
-# imagenes tambien usadas por el CSS
-css = (SRC/'css/style.css').read_text()
-for m in re.finditer(r'url\(\.\./img/([\w.-]+\.webp)\)', css): images.add(m.group(1))
-css_out = "@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700;800&display=swap');\n" + re.sub(r'url\(\.\./img/([\w.-]+)\)', lambda m: f'url({DOMAIN}{UP}{m.group(1)})', css)
 
 for i,name in enumerate(sorted(images)):
     if not (SRC/'img'/name).exists(): sys.exit('falta imagen ' + name)
@@ -128,7 +137,7 @@ xml = f'''<?xml version="1.0" encoding="UTF-8" ?>
 {chr(10).join(items)}
 </channel></rss>
 '''
-tag = 'pruebas' if DOMAIN else 'final'
+tag = ('pruebas' if DOMAIN else 'final') + ('-solo-importar' if INLINE_CSS else '')
 (OUT/f'premier-electric-{tag}.xml').write_text(xml, encoding='utf-8')
 (OUT/'premier-electric-css-adicional.css').write_text(css_out, encoding='utf-8')
 with open(OUT/'seo-premier-electric.csv','w',newline='',encoding='utf-8') as fh:
