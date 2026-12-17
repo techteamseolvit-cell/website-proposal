@@ -92,7 +92,7 @@ elisa["cta"] = "Get a Quote"
 elisa["cta_short"] = "Get a Quote"
 elisa["free"] = False
 
-# modern home hero (collage on the right) + brand tweaks; css lives in hero_elisa.css
+# modern home hero (collage on the right) + brand tweaks; css lives in ez.css
 with open("theme_elisa-home-solution.css", "a", encoding="utf-8") as _f:
     _f.write("\n.v-elisa-home-solution .brand img{height:56px;width:auto;border-radius:8px}\n")
     _f.write("/* wine bold sections: accent is yellow, so on-accent text would be wine on wine. Force light text. */\n"
@@ -100,4 +100,4 @@ with open("theme_elisa-home-solution.css", "a", encoding="utf-8") as _f:
              ".v-elisa-home-solution section.bold .eyebrow{color:#FFD200}\n"
              ".v-elisa-home-solution section.bold .btn{background:#FFD200;color:#490104}\n"
              ".v-elisa-home-solution section.bold .btn:hover{background:#fff;color:#490104}\n")
-    _f.write(open(__file__.rsplit("/", 1)[0] + "/hero_elisa.css", encoding="utf-8").read() if "/" in __file__ else open("hero_elisa.css", encoding="utf-8").read())
+    _f.write(open(__file__.rsplit("/", 1)[0] + "/ez.css", encoding="utf-8").read() if "/" in __file__ else open("ez.css", encoding="utf-8").read())
