@@ -62,6 +62,7 @@ def new_name_for(rel):
     ext = ext.lower()
     if ext == '.mov': ext = '.mp4'
     elif ext in ('.jpg', '.jpeg', '.png'): ext = '.webp'
+    stem = re.sub(r'-scaled$', '-lg', stem)  # WordPress renombra a '-scaled-1' los archivos que terminan en -scaled
     nm = stem + ext
     if nm in NEWNAMES and NEWNAMES[nm] != b:
         nm = b.split('/')[0] + '-' + b.split('/')[1] + '-' + nm
