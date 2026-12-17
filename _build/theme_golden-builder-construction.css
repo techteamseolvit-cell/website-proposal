@@ -1,0 +1,83 @@
+/* golden-builder-construction (lote 3) */
+.v-golden-builder-construction{font-size:1.05rem}
+.v-golden-builder-construction h1,.v-golden-builder-construction h2,.v-golden-builder-construction h3,.v-golden-builder-construction h4,.v-golden-builder-construction summary{font-weight:800;letter-spacing:-.01em;line-height:1.08}
+.v-golden-builder-construction h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch}
+.v-golden-builder-construction .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-golden-builder-construction h1 em{font-style:normal;color:var(--accent-ink);text-shadow:none}
+.v-golden-builder-construction .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.v-golden-builder-construction header.site{background:#fff;border-bottom:3px solid var(--accent);box-shadow:0 8px 24px -20px rgba(35,39,43,.5)}
+.v-golden-builder-construction .brand img{height:64px;width:auto}
+.v-golden-builder-construction .btn{border-radius:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+.v-golden-builder-construction .btn:hover{background:var(--accent-ink)}
+.v-golden-builder-construction .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-golden-builder-construction .navphone{background:var(--dark);color:#fff;border-radius:10px}
+.v-golden-builder-construction .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#F2EDE0,transparent 70%),var(--bg);color:var(--ink)}
+.v-golden-builder-construction .hsplit .lead{color:var(--mute);font-size:1.15rem}
+.v-golden-builder-construction .hsplit .eyebrow{color:var(--accent-ink)}
+.v-golden-builder-construction .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(35,39,43,.6);border:0}
+.v-golden-builder-construction .fcard{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 34px -16px rgba(35,39,43,.45);border-left:5px solid var(--accent)}
+.v-golden-builder-construction .fcard strong{color:var(--accent-ink)}
+.v-golden-builder-construction .fcard span{color:var(--mute)}
+.v-golden-builder-construction .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-golden-builder-construction .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(35,39,43,.88),rgba(35,39,43,.72) 50%,rgba(35,39,43,.95))}
+.v-golden-builder-construction .hero:not(.hsplit) .lead{color:#f1ece3}
+.v-golden-builder-construction .hero:not(.hsplit) .eyebrow,.v-golden-builder-construction .dark .eyebrow{color:var(--accent-hi)}
+.v-golden-builder-construction .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-golden-builder-construction .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-golden-builder-construction .marq span[aria-hidden]{color:var(--accent-ink)}
+.v-golden-builder-construction .strip{background:linear-gradient(rgba(35,39,43,.9),rgba(35,39,43,.93)),url(../img/tex-blue.webp) center/cover,var(--dark);color:#fff}
+.v-golden-builder-construction .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-golden-builder-construction .strip span{color:#e6e0d4;opacity:1}
+.v-golden-builder-construction section.alt{background:var(--soft)}
+.v-golden-builder-construction section.tint{background:#fff}
+.v-golden-builder-construction section.dark{background:var(--dark)}
+.v-golden-builder-construction .card{border-radius:14px;background:#fff;border:1px solid #E3DAC4;box-shadow:0 18px 34px -24px rgba(35,39,43,.5)}
+.v-golden-builder-construction .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(35,39,43,.55)}
+.v-golden-builder-construction .more{font-weight:700;color:var(--accent-ink)}
+.v-golden-builder-construction .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(35,39,43,.6)}
+.v-golden-builder-construction .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.v-golden-builder-construction .stats div{border-radius:14px}
+.v-golden-builder-construction .step,.v-golden-builder-construction .vals div,.v-golden-builder-construction details,.v-golden-builder-construction .related a{border-radius:14px;background:#fff;border:1px solid #E3DAC4}
+.v-golden-builder-construction .step::before{color:var(--accent);font-weight:800}
+.v-golden-builder-construction .checks li::before{background:var(--accent);color:#fff}
+.v-golden-builder-construction .chips span,.v-golden-builder-construction .chips a,.v-golden-builder-construction .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-golden-builder-construction .chips a:hover,.v-golden-builder-construction .filters button.on,.v-golden-builder-construction .filters button:hover{background:var(--accent);color:#fff}
+.v-golden-builder-construction .gal figure{border-radius:14px}
+.v-golden-builder-construction .band{border-radius:14px;background:var(--dark)}
+.v-golden-builder-construction .band .ph{color:var(--accent-hi)}
+.v-golden-builder-construction .cbox{border-radius:14px;box-shadow:0 26px 44px -28px rgba(35,39,43,.5)}
+.v-golden-builder-construction input,.v-golden-builder-construction select,.v-golden-builder-construction textarea{border-radius:10px;border:1.5px solid #bdb8a8;background:#fff}
+.v-golden-builder-construction footer{background:linear-gradient(rgba(35,39,43,.93),rgba(35,39,43,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-golden-builder-construction .flogo{background:#fff;border-radius:14px;padding:.5rem .8rem}
+.v-golden-builder-construction .flogo img{height:70px}
+.v-golden-builder-construction .st-light{background:#fff!important}
+.v-golden-builder-construction .st-light .stats strong{color:var(--accent-ink)}
+.v-golden-builder-construction .cta-full{background:linear-gradient(rgba(35,39,43,.9),rgba(35,39,43,.92)),var(--cta-img) center/cover}
+.v-golden-builder-construction .s-big .step{border-top:5px solid var(--accent)}
+@media(max-width:960px){.v-golden-builder-construction .hsplit .mask{max-width:420px;margin-inline:auto}.v-golden-builder-construction .brand img{height:52px}}
+.v-golden-builder-construction .hsplit .mask{clip-path:none}
+.v-golden-builder-construction .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-golden-builder-construction .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-golden-builder-construction .g-zigzag .card .more{margin-top:1.1rem}
+.v-golden-builder-construction .g-zigzag .card .im{height:260px}
+@media(max-width:960px){.v-golden-builder-construction .g-zigzag .card .im{height:auto}}
+.v-golden-builder-construction .btn{color:var(--on-accent)}
+.v-golden-builder-construction .btn:hover{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--accent-hi) inset}
+.v-golden-builder-construction .checks li::before{color:var(--on-accent)}
+.v-golden-builder-construction .step::before{color:var(--accent-ink)}
+.v-golden-builder-construction .chips a:hover,.v-golden-builder-construction .filters button.on,.v-golden-builder-construction .filters button:hover{background:var(--accent);color:var(--on-accent)}
+.v-golden-builder-construction .stats strong{color:var(--accent-hi)}
+.v-golden-builder-construction .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-golden-builder-construction .btn.dark{background:var(--dark);color:#fff}
+.v-golden-builder-construction .btn.dark:hover{background:var(--accent);color:var(--on-accent)}
+.v-golden-builder-construction .hero:not(.hsplit) .btn.ghost,.v-golden-builder-construction .dark .btn.ghost{color:#fff}
+.v-golden-builder-construction .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-golden-builder-construction .g-tiles .card .more{color:#fff}
+
+/* bold home hero: strong brand color + texture */
+.v-golden-builder-construction .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#E8A923 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#E8A923 86%,transparent) 0%,color-mix(in srgb,#E8A923 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#E8A923 66%,#000) 84%,transparent) 100%),url(../img/tex-concrete.webp) center/cover,#E8A923;color:#fff}
+.v-golden-builder-construction .hsplit h1{color:#fff}.v-golden-builder-construction .hsplit h1 em{color:#1F2328}
+.v-golden-builder-construction .hsplit .lead{color:rgba(255,255,255,.94)}.v-golden-builder-construction .hsplit .eyebrow{color:#fff}
+.v-golden-builder-construction .hsplit .btn{background:#fff;color:#E8A923}.v-golden-builder-construction .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-golden-builder-construction .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-golden-builder-construction .hsplit .btn.ghost:hover{background:#fff;color:#E8A923}
+.v-golden-builder-construction .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}
