@@ -67,11 +67,10 @@ def ez_home(co):
 
 def ez_cta(co, depth, heading=None):
     heading = heading or "Ready to protect your home?"
-    return f'''<section class="cta-ez"><div class="wrap"><div class="ez-card">
-  <div class="ez-card-t"><span class="ez-kick">Get a quote</span><h2>{esc(heading)}</h2><p>Tell us about your roof, siding or gutters. We will inspect, explain your options and give you a clear price before any work starts.</p>
-    <div class="ez-actions"><a class="btn" href="{U(depth, "contact-us/")}">{esc(B.CTA(co))} {svg("arrow", 18)}</a><a class="btn ghost tn" href="tel:{co["tel"]}">{svg("phone", 18)} {esc(co["phone"])}</a></div></div>
-  <figure class="ez-card-i"><img src="{U(depth, "img/roof-replacement.webp")}" alt="Home with a new asphalt shingle roof installed by Elisa Home Solution" loading="lazy"><figcaption>Recent roofing project</figcaption></figure>
-</div></div></section>'''
+    return f'''<section class="cta-ez"><figure class="ez-cta-img"><img src="{U(depth, "img/roof-replacement.webp")}" alt="Home with a new asphalt shingle roof installed by Elisa Home Solution" loading="lazy"></figure>
+  <div class="wrap ez-cta-in"><div class="ez-cta-t rv"><span class="ez-kick">Get a quote</span><h2>{esc(heading)}</h2><p>Tell us about your roof, siding or gutters. We will inspect, explain your options and give you a clear price before any work starts.</p>
+    <div class="ez-actions"><a class="btn" href="{U(depth, "contact-us/")}">{esc(B.CTA(co))} {svg("arrow", 18)}</a><a class="btn ghost tn" href="tel:{co["tel"]}">{svg("phone", 18)} {esc(co["phone"])}</a></div></div></div>
+</section>'''
 
 
 def install():
