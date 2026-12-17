@@ -41,10 +41,9 @@
 @keyframes ez-rise{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 
 /* stats bar overlapping hero */
-.ez-stats{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);z-index:3;width:min(1180px,calc(100% - 2.5rem));box-sizing:border-box;padding:0 1.25rem;display:grid;grid-template-columns:repeat(4,1fr);
-  background:#fff;color:#1F0C0D;border-radius:24px;box-shadow:0 24px 60px -20px rgba(26,0,2,.45),0 0 0 1px rgba(26,0,2,.06)}
-.ez-stat{display:flex;align-items:center;gap:.9rem;padding:1.5rem 1.1rem}
-.ez-stat+.ez-stat{box-shadow:-1px 0 0 #E7DAD4}
+.ez-stats{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);z-index:3;width:min(1180px,calc(100% - 2.5rem));box-sizing:border-box;padding:0;gap:1px;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);
+  background:#E7DAD4;color:#1F0C0D;border-radius:24px;box-shadow:0 24px 60px -20px rgba(26,0,2,.45),0 0 0 1px rgba(26,0,2,.06)}
+.ez-stat{display:flex;align-items:center;gap:.9rem;padding:1.5rem 1.25rem;background:#fff}
 .ez-ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#FFD200;color:#490104}
 .ez-stat strong{display:block;font-family:var(--head,Montserrat),sans-serif;font-size:1.35rem;line-height:1.1;color:#490104;font-variant-numeric:tabular-nums}
 .ez-stat span:not(.ez-ico){display:block;font-size:.85rem;color:#5B4B4C;line-height:1.35;margin-top:.15rem}
@@ -137,9 +136,12 @@
 @media (max-width:980px){
   .hero-ez{--ez-half:64px}
   .ez-stats{grid-template-columns:repeat(2,1fr)}
-  .ez-stat:nth-child(3){box-shadow:none}.ez-stat:nth-child(n+3){box-shadow:0 -1px 0 #E7DAD4}.ez-stat:nth-child(4){box-shadow:0 -1px 0 #E7DAD4,-1px 0 0 #E7DAD4}
   .ez-svc-grid{grid-template-columns:1fr}.ez-prev{display:none}
-  .ez-row a{grid-template-columns:2.6rem 1fr 44px}
+  .ez-row a{grid-template-columns:104px 1fr 44px;grid-template-areas:"img txt go";gap:1rem;padding:1rem .25rem}
+  .ez-row a:hover,.ez-row a:focus-visible{padding-left:.25rem}
+  .ez-thumb{display:block;grid-area:img;width:104px;height:104px;object-fit:cover;border-radius:18px;outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
+  .ez-n{display:none}.ez-t{grid-area:txt}.ez-go{grid-area:go}
+  .ez-t h3{font-size:1.15rem}.ez-t p{font-size:.88rem}
   .ez-about-grid,.ez-area-in{grid-template-columns:1fr}
   .ez-cta-img{inset:0 0 0 0}.cta-ez::before{background:linear-gradient(180deg,rgba(73,1,4,.96) 0%,rgba(73,1,4,.88) 55%,rgba(73,1,4,.6) 100%)}
   .ez-bento{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}.ez-cell.c0{grid-column:span 2;grid-row:span 1;height:260px}
@@ -150,7 +152,7 @@
 @media (max-width:560px){
   .hero-ez{--ez-half:112px}
   .ez-in{padding:7rem 0 9.5rem}
-  .ez-stat{padding:1rem .75rem;gap:.6rem}.ez-ico{width:40px;height:40px;border-radius:12px}.ez-stat strong{font-size:1.05rem}.ez-stat span:not(.ez-ico){font-size:.75rem}
+  .ez-stat{padding:1rem .9rem;gap:.7rem;align-items:flex-start}.ez-ico{width:40px;height:40px;border-radius:12px}.ez-stat strong{font-size:1.05rem}.ez-stat span:not(.ez-ico){font-size:.75rem}
   .ez-steps{grid-template-columns:1fr}.ez-photo{padding-left:1rem}.ez-badge{right:0}
   .ez-actions .btn{flex:1 1 100%;justify-content:center}
 }
@@ -160,11 +162,6 @@
 }
 
 /* ===== Service pages: real texture photos as section backgrounds (true colour, no tint) ===== */
-.v-elisa-home-solution main:has(.related) section:has(> .wrap.split.rev){
-  background:url(../img/tex-siding.webp) center/cover,#8c8680;padding:clamp(3.5rem,7vw,6rem) 0}
-.v-elisa-home-solution main:has(.related) section:has(> .wrap.split.rev) .split>*{
-  background:#fff;border-radius:28px;padding:clamp(1.5rem,3vw,2.5rem);box-shadow:0 24px 50px -28px rgba(0,0,0,.55);
-  outline:1px solid rgba(0,0,0,.06);outline-offset:-1px}
 .v-elisa-home-solution main:has(.related) section:has(.steps){
   background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),url(../img/tex-asphalt.webp) center/cover,#1b1c1e;padding:clamp(4rem,8vw,7rem) 0}
 .v-elisa-home-solution main:has(.related) section:has(.steps) .head h2{color:#fff}
@@ -178,5 +175,3 @@
   background:url(../img/tex-concrete.webp) center/cover,#8f9092;padding:clamp(3.5rem,7vw,5.5rem) 0}
 .v-elisa-home-solution main:has(.related) section:has(> .wrap > .related) .related a{background:#fff;color:#490104}
 .v-elisa-home-solution main:has(.related) section:has(> .wrap > .related) .eyebrow{color:#490104;background:#fff;padding:.3rem .7rem;border-radius:999px}
-.v-elisa-home-solution main:has(.related) section:has(> .wrap.split.rev) .split{align-items:stretch}
-@media (max-width:980px){.v-elisa-home-solution main:has(.related) section:has(> .wrap.split.rev) .split>*{padding:1.4rem}}
