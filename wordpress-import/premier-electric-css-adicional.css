@@ -432,7 +432,7 @@ h1 em,h2 em{font-style:normal;color:var(--or)}
 @media(max-width:700px){.page-hero.tools .page-hero-bg img{-webkit-mask-image:none;mask-image:none;opacity:.35}}
 
 /* ===== material textures (tileable) ===== */
-:root{--t-plaster:url(http://localhost:8128/wp-content/uploads/2026/12/tex-plaster.webp);--t-metal:url(http://localhost:8128/wp-content/uploads/2026/12/tex-metal.webp);--t-bp:url(http://localhost:8128/wp-content/uploads/2026/12/tex-blueprint.webp);--t-copper:url(http://localhost:8128/wp-content/uploads/2026/12/tex-copper.webp)}
+:root{--t-plaster:url(/wp-content/uploads/2026/12/tex-plaster.webp);--t-metal:url(/wp-content/uploads/2026/12/tex-metal.webp);--t-bp:url(/wp-content/uploads/2026/12/tex-blueprint.webp);--t-copper:url(/wp-content/uploads/2026/12/tex-copper.webp)}
 /* light: warm plaster */
 body{background:var(--paper) var(--t-plaster) 0 0/640px}
 .section{background:transparent}
@@ -849,6 +849,11 @@ button.city{font:inherit;font-weight:500;font-size:var(--fs-sm);color:inherit;cu
 .dim__glow{display:none}
 .dim img{transition:filter .5s var(--ease),transform 1s var(--ease)}
 .hx .cta-row{margin-top:.9rem}
+
+/* contact: Go High Level embedded form */
+.ghl-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:clamp(1.5rem,3.5vw,2.6rem);box-shadow:0 30px 60px -30px rgba(19,19,20,.25)}
+.ghl-card h2{font-size:1.75rem}.ghl-card .sub{color:var(--mute);margin:.4rem 0 1.2rem}
+.ghl-embed iframe{display:block;width:100%}
 
 /* Elementor: que el contenedor de la pagina ocupe todo el ancho (sin caja de 1140 px) */
 .elementor-element.e-con{--content-width:100%!important;--container-max-width:100%!important;max-width:100%!important;width:100%!important;padding:0!important;margin:0!important}
