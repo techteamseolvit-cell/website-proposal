@@ -132,7 +132,7 @@ def process_css(css, base_url):
 
 import base64
 def icon_css(body):
-    used = sorted(set(re.findall(r'icon icon-([a-z0-9-]+)', body)))
+    used = sorted(set(re.findall(r'icon icon-([A-Za-z0-9-]+)', body)))
     if not used: return ''
     css = curl(SRC + '/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css?ver=4.5.0').read_text()
     from fontTools import subset
@@ -309,6 +309,10 @@ def main():
         items.append(item_xml(pid, name, slug, 'page', n, metas, publish=True))
         seo.append((f, name, slug, title, len(title), desc, len(desc), len(widget)))
         print(f, 'widget KB', len(widget)//1024)
+    # paginas extra: Offer y Request Received (build_offer.py)
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import build_offer
+    extra_items, extra_seo = build_offer.make_pages(150, len(PAGES))
+    items += extra_items; seo += extra_seo
     # archivos (imagenes y videos)
     missing = []
     for b, nm in sorted(IMGMAP.items(), key=lambda x: x[1]):
