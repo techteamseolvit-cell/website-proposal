@@ -9,7 +9,7 @@
 <meta property="og:title" content="Cedar Bay Construction | Skagit &amp; Island County, WA">
 <meta property="og:description" content="Remodeling, repairs and finish carpentry with clear communication at every step. Schedule a visit.">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/logo-orange.webp" type="image/webp">
+<link rel="icon" href="img/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
   --radius: 10px;
   --font-head: "Poppins", "Arial", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --header-h: 92px;
+  --header-h: 108px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -67,26 +67,23 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .btn--sm { padding: .7rem 1.25rem; font-size: .85rem; }
 
 /* Header */
-.header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.header { position: sticky; top: 0; z-index: 50; background: rgba(4, 26, 69, .97); backdrop-filter: blur(8px); border-bottom: 3px solid var(--orange); color: var(--white); }
 .header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: var(--header-h); }
-.header__logo img { height: 76px; width: auto; }
+.header__logo { padding: .45rem 0; }
+.header__logo img { height: 84px; width: auto; }
 .header__nav { display: flex; gap: 1.8rem; margin-left: auto; }
-.header__nav a { font-family: var(--font-head); font-size: .86rem; font-weight: 500; position: relative; padding: .3rem 0; }
+.header__nav a { font-family: var(--font-head); font-size: .86rem; font-weight: 500; position: relative; padding: .3rem 0; color: rgba(255, 255, 255, .92); }
 .header__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
 .header__nav a:hover::after { transform: scaleX(1); }
-.header__phone { font-family: var(--font-head); font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.header__phone { color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .header .btn { white-space: nowrap; }
 
 /* Hero */
 .hero { position: relative; background: var(--navy); color: var(--white); padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3.5rem, 7vw, 6rem); overflow: hidden; isolation: isolate; }
 .hero__bg { position: absolute; inset: 0; z-index: -1; background:
-  radial-gradient(760px 480px at 82% 20%, rgba(229, 86, 11, .26), transparent 62%),
-  linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-2) 100%); }
-.hero__bg::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: linear-gradient(100deg, #000 0%, transparent 70%); mask-image: linear-gradient(100deg, #000 0%, transparent 70%); }
-.hero__draw { position: absolute; left: -2%; bottom: -4%; width: min(720px, 80%); opacity: .3; pointer-events: none; }
-.hero__draw path, .hero__draw line { fill: none; stroke: var(--orange-light); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.6, 0, .2, 1) forwards; animation-delay: calc(var(--d, 0) * 1s + .3s); }
-.hero__draw .dim { stroke: rgba(255, 255, 255, .5); stroke-width: 1.2; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
+  radial-gradient(760px 480px at 82% 18%, rgba(229, 86, 11, .3), transparent 62%),
+  radial-gradient(900px 600px at 10% 100%, rgba(30, 92, 220, .35), transparent 65%),
+  linear-gradient(135deg, #04163d 0%, #082a78 50%, #0c3a9c 100%); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .hero h1 span { color: var(--orange-light); }
 .hero__lead { font-size: 1.08rem; max-width: 33em; color: rgba(255, 255, 255, .86); }
@@ -161,7 +158,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Proceso */
 .process { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-deep); color: var(--white); }
-.process::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 48px 48px; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
 .steps li { padding-top: 1.5rem; border-top: 2px dashed rgba(255, 255, 255, .3); position: relative; }
 .steps li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px rgba(229, 86, 11, .25); }
@@ -193,7 +189,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* CTA final */
 .cta { background: var(--navy); color: var(--white); position: relative; isolation: isolate; overflow: hidden; }
-.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(700px 420px at 12% 20%, rgba(229, 86, 11, .3), transparent 60%), linear-gradient(135deg, var(--navy-deep), var(--navy) 60%, var(--navy-2)); }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(700px 420px at 12% 20%, rgba(229, 86, 11, .3), transparent 60%); }
 .cta__band { padding: clamp(3.5rem, 6vw, 5rem) 0; }
 .cta__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .cta__copy { display: grid; gap: 1.4rem; justify-items: start; max-width: 32rem; }
@@ -222,13 +218,21 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* Footer */
 .footer { background: var(--navy-deep); color: rgba(255, 255, 255, .82); padding: 3rem 0 2rem; }
 .footer__inner { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
-.footer img { height: 96px; width: auto; }
+.footer img { height: 110px; width: auto; }
 .footer__contact { display: grid; gap: .3rem; justify-items: end; font-size: .95rem; }
 .footer__contact a:hover { color: var(--orange-light); }
 .footer__bottom { grid-column: 1 / -1; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; font-size: .82rem; }
 .footer__legal { margin: 0; opacity: .7; }
 .footer__credit { margin: 0; opacity: .9; text-align: right; }
 .footer__credit a { color: var(--orange-light); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Fondos con textura (biblioteca de imagenes) */
+.tx-plaster { background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .35)), url("img/tex-plaster.webp") center / cover; }
+.tx-blue { background: linear-gradient(rgba(4, 26, 69, .5), rgba(4, 26, 69, .5)), url("img/tex-blue.webp") center / cover; }
+.tx-concrete { background: linear-gradient(rgba(244, 246, 251, .78), rgba(244, 246, 251, .78)), url("img/tex-concrete.webp") center / cover; }
+.tx-slate { background: linear-gradient(rgba(2, 15, 43, .82), rgba(2, 15, 43, .9)), url("img/tex-slate.webp") center / cover; }
+.tx-oak { background: linear-gradient(rgba(255, 255, 255, .88), rgba(255, 255, 255, .84)), url("img/tex-oak.webp") center / cover; }
+.cta.tx-darkwood { background: linear-gradient(rgba(4, 26, 69, .86), rgba(4, 26, 69, .9)), url("img/tex-darkwood.webp") center / cover; }
 
 /* Reveal al hacer scroll */
 .rv { opacity: 0; transform: translateY(12px); filter: blur(4px); transition: opacity .6s ease, transform .6s ease, filter .6s ease; transition-delay: calc(var(--i, 0) * 100ms); }
@@ -257,9 +261,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .work { grid-template-columns: 1fr; grid-auto-rows: 230px; }
   .work .work__tall { grid-row: span 1; }
   .work .work__wide { grid-column: span 1; }
-  .header__logo img { height: 58px; }
+  .header__logo img { height: 62px; }
   .header .btn--sm { font-size: .75rem; padding: .65rem .9rem; }
-  :root { --header-h: 76px; }
+  :root { --header-h: 90px; }
   .footer__inner { grid-template-columns: 1fr; }
   .footer__contact { justify-items: start; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
@@ -270,8 +274,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv { opacity: 1; transform: none; filter: none; transition: none; }
-  .hero__draw path, .hero__draw line { animation: none; stroke-dashoffset: 0; }
-  .btn, .work img, .service, .service::after { transition: none; }
+    .btn, .work img, .service, .service::after { transition: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -296,7 +299,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 <header class="header" id="top">
   <div class="container header__inner">
     <a href="#top" class="header__logo" aria-label="Cedar Bay Construction LLC">
-      <img src="img/logo-navy.webp" alt="Cedar Bay Construction LLC" width="84" height="76">
+      <img src="img/logo.webp" alt="Cedar Bay Construction LLC" width="89" height="84">
     </a>
     <nav class="header__nav" aria-label="Main">
       <a href="#services">Services</a>
@@ -315,15 +318,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 <!-- HERO -->
 <section class="hero">
   <div class="hero__bg" aria-hidden="true">
-    <svg class="hero__draw" viewBox="0 0 640 300" aria-hidden="true">
-      <path pathLength="1" style="--d:0" d="M20 280H620"/>
-      <path pathLength="1" style="--d:.3" d="M110 280V150L260 60L410 150V280"/>
-      <path pathLength="1" style="--d:.8" d="M60 160L260 40L460 160"/>
-      <path pathLength="1" style="--d:1.2" d="M410 280V190H540V280"/>
-      <path pathLength="1" style="--d:1.5" d="M210 280V200H310V280M260 200V280"/>
-      <line class="dim" pathLength="1" style="--d:1.8" x1="110" y1="296" x2="410" y2="296"/>
-      <line class="dim" pathLength="1" style="--d:2" x1="600" y1="150" x2="600" y2="280"/>
-    </svg>
   </div>
   <div class="container hero__grid">
     <div class="hero__copy">
@@ -364,7 +358,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- PROBLEMA -->
-<section class="section" id="why">
+<section class="section tx-plaster" id="why">
   <div class="container split">
     <div>
       <p class="eyebrow">Why Cedar Bay</p>
@@ -382,7 +376,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- SERVICIOS -->
-<section class="section section--dark" id="services">
+<section class="section section--dark tx-blue" id="services">
   <div class="container">
     <div class="section__head">
       <p class="eyebrow">Services</p>
@@ -459,7 +453,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- PROYECTOS -->
-<section class="section section--alt" id="work">
+<section class="section section--alt tx-concrete" id="work">
   <div class="container">
     <div class="section__head">
       <p class="eyebrow">Our Work</p>
@@ -479,7 +473,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- PROCESO -->
-<section class="section process" id="process">
+<section class="section process tx-slate" id="process">
   <div class="container">
     <div class="section__head section__head--center">
       <p class="eyebrow">Our Process</p>
@@ -495,7 +489,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- NOSOTROS -->
-<section class="section" id="about">
+<section class="section tx-oak" id="about">
   <div class="container split">
     <div class="about__card rv">
       <div class="about__years"><span data-count="12">12</span>+</div>
@@ -553,7 +547,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- CTA FINAL -->
-<section class="cta" id="quote">
+<section class="cta tx-darkwood" id="quote">
   <div class="cta__band">
     <div class="container cta__grid">
       <div class="cta__copy">
@@ -596,7 +590,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container footer__inner">
-    <img src="img/logo-orange.webp" alt="Cedar Bay Construction LLC" width="99" height="96">
+    <img src="img/logo.webp" alt="Cedar Bay Construction LLC" width="117" height="110">
     <div class="footer__contact">
       <a href="tel:+13606614956">(360) 661-4956</a>
       <a href="mailto:woodforests27@gmail.com">woodforests27@gmail.com</a>
