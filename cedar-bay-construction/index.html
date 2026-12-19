@@ -135,17 +135,25 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Servicios */
 .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .18); border-radius: var(--radius); overflow: hidden; }
-.service { background: var(--navy); padding: 1.8rem 1.5rem 2rem; transition: background-color .25s; position: relative; }
+.service { background: var(--navy); transition: background-color .25s; position: relative; overflow: hidden; }
 .service:hover { background: var(--navy-2); }
-.service::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--orange-grad); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+.service__img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s; }
+.service:hover .service__img { transform: scale(1.05); }
+.service__img { display: block; }
+.service { display: flex; flex-direction: column; }
+.service > .service__img { flex: none; }
+.service__body { padding: 1.3rem 1.4rem 1.8rem; position: relative; background: inherit; }
+.service__body svg { width: 2.1rem; height: 2.1rem; fill: none; stroke: var(--orange-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .9rem; }
+.service::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--orange-grad); transform: scaleX(0); transform-origin: left; transition: transform .35s; z-index: 2; }
 .service:hover::after { transform: scaleX(1); }
-.service svg { width: 2.4rem; height: 2.4rem; fill: none; stroke: var(--orange-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 1.4rem; }
 .service h3 { color: var(--white); }
 .service p { color: rgba(255, 255, 255, .74); font-size: .93rem; margin: 0; }
 
 /* Proyectos */
-.work { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; }
-.work figure { margin: 0; position: relative; border-radius: 16px; overflow: hidden; height: clamp(380px, 52vw, 560px); background: var(--navy-2); }
+.work { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(210px, 22vw, 270px); gap: 14px; }
+.work figure { margin: 0; position: relative; border-radius: 16px; overflow: hidden; background: var(--navy-2); }
+.work .work__tall { grid-row: span 2; }
+.work .work__wide { grid-column: span 2; }
 .work img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
 .work figure:hover img { transform: scale(1.04); }
 .work figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.2rem 1.1rem; color: var(--white); background: linear-gradient(to top, rgba(2, 15, 43, .9), transparent); font-family: var(--font-head); font-weight: 600; font-size: .95rem; }
@@ -238,13 +246,17 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .trust__item:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .3); }
   .trust__item { padding: 1.2rem .6rem; }
   .cta__grid { grid-template-columns: 1fr; gap: 2.2rem; }
-  .work { grid-template-columns: 1fr; }
-  .work figure { height: clamp(320px, 70vw, 460px); }
+  .work { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(180px, 34vw, 260px); grid-auto-flow: dense; }
+  .work .work__tall { grid-row: span 1; }
+  .work .work__wide { grid-column: span 2; }
 }
 @media (max-width: 560px) {
   .trust__item strong { font-size: 1.05rem; white-space: normal; }
   .trust__item span { font-size: .85rem; }
   .services, .steps { grid-template-columns: 1fr; }
+  .work { grid-template-columns: 1fr; grid-auto-rows: 230px; }
+  .work .work__tall { grid-row: span 1; }
+  .work .work__wide { grid-column: span 1; }
   .header__logo img { height: 58px; }
   .header .btn--sm { font-size: .75rem; padding: .65rem .9rem; }
   :root { --header-h: 76px; }
@@ -379,44 +391,68 @@ p { margin: 0 0 1em; text-wrap: pretty; }
     </div>
     <div class="services">
       <article class="service rv" style="--i:0">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 2-2h1"/><path d="M7 19l-1 2M17 19l1 2"/></svg>
-        <h3>Bathroom Remodeling</h3>
-        <p>Showers, tile, vanities and full updates that make the room easier to use and nicer to be in.</p>
+        <img class="service__img" src="img/svc-bathroom.webp" alt="Remodeled bathroom with a tiled glass shower and white vanity" loading="lazy" width="1448" height="1086">
+        <div class="service__body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 2-2h1"/><path d="M7 19l-1 2M17 19l1 2"/></svg>
+          <h3>Bathroom Remodeling</h3>
+          <p>Showers, tile, vanities and full updates that make the room easier to use and nicer to be in.</p>
+        </div>
       </article>
       <article class="service rv" style="--i:1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 11h16M12 3v8M12 11v10"/><path d="M9 7v1M15 7v1M9 16v1M15 16v1"/></svg>
-        <h3>Kitchen Remodeling</h3>
-        <p>Cabinets, counters, layout updates and the finish details that make a kitchen work for your family.</p>
+        <img class="service__img" src="img/svc-kitchen.webp" alt="Updated kitchen with white cabinets and an island" loading="lazy" width="1448" height="1086">
+        <div class="service__body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 11h16M12 3v8M12 11v10"/><path d="M9 7v1M15 7v1M9 16v1M15 16v1"/></svg>
+          <h3>Kitchen Remodeling</h3>
+          <p>Cabinets, counters, layout updates and the finish details that make a kitchen work for your family.</p>
+        </div>
       </article>
       <article class="service rv" style="--i:2">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg>
-        <h3>Flooring</h3>
-        <p>Floor replacement and installation with clean transitions and a level, lasting surface.</p>
+        <img class="service__img" src="img/svc-flooring.webp" alt="Hardwood floor in a finished living room" loading="lazy" width="1448" height="1086">
+        <div class="service__body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg>
+          <h3>Flooring</h3>
+          <p>Floor replacement and installation with clean transitions and a level, lasting surface.</p>
+        </div>
       </article>
       <article class="service rv" style="--i:3">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18"/><path d="M6 5v4M12 5v6M18 5v4"/><circle cx="12" cy="15" r="3"/></svg>
-        <h3>Ceilings</h3>
-        <p>Ceiling repair and replacement, from water damage to a fresh, even finish.</p>
+        <img class="service__img" src="img/svc-ceilings.webp" alt="Smooth finished ceiling and wall corner" loading="lazy" width="1448" height="1086">
+        <div class="service__body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18"/><path d="M6 5v4M12 5v6M18 5v4"/><circle cx="12" cy="15" r="3"/></svg>
+          <h3>Ceilings</h3>
+          <p>Ceiling repair and replacement, from water damage to a fresh, even finish.</p>
+        </div>
       </article>
       <article class="service rv" style="--i:0">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg>
-        <h3>Drywall</h3>
-        <p>Construction and repairs of drywall with smooth, paint-ready surfaces.</p>
+        <img class="service__img" src="img/svc-drywall.webp" alt="Drywall patch being finished on an interior wall" loading="lazy" width="1448" height="1086">
+        <div class="service__body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg>
+          <h3>Drywall</h3>
+          <p>Construction and repairs of drywall with smooth, paint-ready surfaces.</p>
+        </div>
       </article>
       <article class="service rv" style="--i:1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M5 14h14M5 17h14"/></svg>
-        <h3>Siding</h3>
-        <p>New siding and repairs that protect the home from the weather and sharpen its look.</p>
+        <img class="service__img" src="img/svc-siding.webp" alt="Close-up of lap siding with white window trim" loading="lazy" width="1448" height="1086">
+        <div class="service__body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M5 14h14M5 17h14"/></svg>
+          <h3>Siding</h3>
+          <p>New siding and repairs that protect the home from the weather and sharpen its look.</p>
+        </div>
       </article>
       <article class="service rv" style="--i:2">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M5 5v6M9 5v6M13 5v6M17 5v6M3 11h18M3 15h18M3 19h18"/></svg>
-        <h3>Deck Finishing</h3>
-        <p>Deck construction, repair and finishing built for outdoor living in the Pacific Northwest.</p>
+        <img class="service__img" src="img/svc-deck.webp" alt="Stained wood deck with railing and steps" loading="lazy" width="1448" height="1086">
+        <div class="service__body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M5 5v6M9 5v6M13 5v6M17 5v6M3 11h18M3 15h18M3 19h18"/></svg>
+          <h3>Deck Finishing</h3>
+          <p>Deck construction, repair and finishing built for outdoor living in the Pacific Northwest.</p>
+        </div>
       </article>
       <article class="service rv" style="--i:3">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L14 6l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2"/></svg>
-        <h3>Carpentry &amp; Molding</h3>
-        <p>Trim, molding and custom carpentry with tight joints and clean lines.</p>
+        <img class="service__img" src="img/svc-carpentry.webp" alt="White baseboard and door casing trim" loading="lazy" width="1448" height="1086">
+        <div class="service__body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L14 6l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2"/></svg>
+          <h3>Carpentry &amp; Molding</h3>
+          <p>Trim, molding and custom carpentry with tight joints and clean lines.</p>
+        </div>
       </article>
     </div>
   </div>
@@ -428,11 +464,16 @@ p { margin: 0 0 1em; text-wrap: pretty; }
     <div class="section__head">
       <p class="eyebrow">Our Work</p>
       <h2>Details you can see and feel.</h2>
-      <p>Real projects from homes across Skagit and Island County.</p>
+      <p>A look at the kind of work we do for homeowners in Skagit and Island County.</p>
     </div>
     <div class="work">
-      <figure class="rv" style="--i:0"><img src="img/bathroom.webp" alt="Remodeled shower with large-format tile and herringbone niche" loading="lazy" width="844" height="1500"><figcaption>Shower remodel<small>Large-format tile, niche and new base</small></figcaption></figure>
-      <figure class="rv" style="--i:1"><img src="img/cabin.webp" alt="Home with wood siding, covered porch and new stairs" loading="lazy" width="1800" height="1013"><figcaption>Siding, porch and railing<small>Exterior finish and carpentry</small></figcaption></figure>
+      <figure class="work__tall rv" style="--i:0"><img src="img/bathroom.webp" alt="Remodeled shower with large-format tile and herringbone niche" loading="lazy" width="844" height="1500"><figcaption>Shower remodel<small>Large-format tile, niche and new base</small></figcaption></figure>
+      <figure class="work__wide rv" style="--i:1"><img src="img/cabin.webp" alt="Home with wood siding, covered porch and new stairs" loading="lazy" width="1800" height="1013"><figcaption>Siding, porch and railing<small>Exterior finish and carpentry</small></figcaption></figure>
+      <figure class="rv" style="--i:2"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy" width="1448" height="1086"><figcaption>Porch rebuild<small>Framing, railing and steps</small></figcaption></figure>
+      <figure class="rv" style="--i:0"><img src="img/work-house.webp" alt="Two-story home with fresh siding and trim" loading="lazy" width="1448" height="1086"><figcaption>Exterior update<small>Siding and trim</small></figcaption></figure>
+      <figure class="rv" style="--i:1"><img src="img/work-builtins.webp" alt="Built-in shelving and window seat" loading="lazy" width="1448" height="1086"><figcaption>Built-in shelving<small>Custom finish carpentry</small></figcaption></figure>
+      <figure class="rv" style="--i:2"><img src="img/work-exterior.webp" alt="Single-story home with new siding and entry" loading="lazy" width="1448" height="1086"><figcaption>Siding and entry<small>Exterior repairs</small></figcaption></figure>
+      <figure class="rv" style="--i:3"><img src="img/work-deck.webp" alt="Finished wood deck boards" loading="lazy" width="1448" height="1086"><figcaption>Deck finishing<small>Stain and sealing</small></figcaption></figure>
     </div>
   </div>
 </section>
