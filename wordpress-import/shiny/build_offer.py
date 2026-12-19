@@ -268,9 +268,12 @@ def make_pages(start_index, base_n):
     link_html, css = B.build_css(d['nodes'])
     i = home_body.find('<footer'); j = home_body.find('</footer>')
     footer = B.map_urls(home_body[i:j + 9])
-    pages = [('offer', 'Offer', 'offer', offer_body), ('request-received', 'Request Received', 'request-received', thanks_body)]
+    pages = [('offer', 'Offer', 'offer', offer_body, 'Residential Carpentry New Haven | Shiny Construction LLC',
+              'Structural framing, wood rot repairs, custom decks and finish carpentry in New Haven County, CT. Request your free inspection from Shiny Construction LLC.'),
+             ('request-received', 'Request Received', 'request-received', thanks_body, 'Request Received | Shiny Construction LLC',
+              'Thank you! We have received your request. One of our experts will contact you shortly to confirm and schedule the service.')]
     items, seo = [], []
-    for k, (src, name, slug, fn) in enumerate(pages):
+    for k, (src, name, slug, fn, title, desc) in enumerate(pages):
         body = fn(Src(load(src)))
         icons = B.icon_css(body + footer)
         gf = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -283,9 +286,10 @@ def make_pages(start_index, base_n):
             "settings": {"content_width": "full", "width": {"unit": "%", "size": 100, "sizes": []}, "boxed_width": {"unit": "px", "size": 3000, "sizes": []}, "padding": {"unit": "px", "top": "0", "right": "0", "bottom": "0", "left": "0", "isLinked": True}, "flex_gap": {"unit": "px", "size": 0, "column": "0", "row": "0"}},
             "elements": [{"id": "e5f6a7b8", "elType": "widget", "widgetType": "html", "settings": {"html": widget}, "elements": []}], "isInner": False}], ensure_ascii=False, separators=(',', ':'))
         json.loads(data)
-        metas = [('_wp_page_template', 'elementor_canvas'), ('_elementor_edit_mode', 'builder'), ('_elementor_template_type', 'wp-page'), ('_elementor_version', '3.25.0'), ('_elementor_data', data)]
+        metas = [('_wp_page_template', 'elementor_canvas'), ('_elementor_edit_mode', 'builder'), ('_elementor_template_type', 'wp-page'), ('_elementor_version', '3.25.0'), ('_elementor_data', data),
+                 ('_yoast_wpseo_title', title), ('_yoast_wpseo_metadesc', desc), ('rank_math_title', title), ('rank_math_description', desc)]
         items.append(B.item_xml(start_index + k, name, slug, 'page', base_n + k, metas, publish=True))
-        seo.append((src, name, slug, '', 0, '', 0, len(widget)))
+        seo.append((src, name, slug, title, len(title), desc, len(desc), len(widget)))
         (OFF / f'{slug}.widget.html').write_text(widget, encoding='utf-8')
     for n, f in enumerate(['offer-hero.webp', 'offer-cta.webp', 'offer-problem.webp', 'offer-solution.webp', 'offer-about.webp', 'offer-logo.jpg']):
         stem = f.rsplit('.', 1)[0]
