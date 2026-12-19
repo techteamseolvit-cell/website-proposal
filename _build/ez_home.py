@@ -45,7 +45,7 @@ def ez_home(co):
 </div></section>'''
     checks = "".join(f'<li>{svg("check", 18)}<span>{esc(c)}</span></li>' for c in co["about"]["checks"])
     about = f'''<section class="ez-sec ez-about"><div class="wrap ez-about-grid">
-  <div class="ez-photo rv"><img src="{U(d, co["about"]["img"])}" alt="{esc(co["about"]["alt"])}" loading="lazy"><div class="ez-badge"><strong>10+</strong><span>years protecting<br>New England homes</span></div></div>
+  <div class="ez-photo rv"><img src="{U(d, "img/real-roof-ridge2.webp")}" alt="New tan asphalt shingle roof with a clean ridge vent" loading="lazy"><div class="ez-badge"><strong>10+</strong><span>years protecting<br>New England homes</span></div></div>
   <div class="rv d1"><span class="ez-kick">About us</span><h2>{esc(h["about_h2"])}</h2><p class="ez-p">{esc(h["about_p"])}</p>
     <ul class="ez-checks">{checks}</ul><a class="btn" href="{U(d, "about-us/")}">More about {esc(co["short"])}</a></div>
 </div></section>'''

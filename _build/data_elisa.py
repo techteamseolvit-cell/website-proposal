@@ -96,8 +96,8 @@ _svc("roof-installation")["alt"] = "Roof installation with new shingles over und
 _svc("roof-replacement")["alt"] = "New tan shingle roof with a brick chimney"
 _svc("siding-installation")["alt"] = "Home with new dark blue vinyl siding and white trim"
 elisa["hero_slides"] = ["img/real-roof-chimney.webp", "img/real-siding-2.webp", "img/real-install-drone.webp", "img/real-install-cape.webp", "img/real-roof-chimney2.webp"]
-elisa["about"]["img"] = "img/real-roof-ridge2.webp"
-elisa["about"]["alt"] = "New tan asphalt shingle roof with a clean ridge vent"
+elisa["about"]["img"] = "img/real-truck.webp"
+elisa["about"]["alt"] = "Elisa Home Solution work truck with the company logo and phone number"
 elisa["hero_img"] = elisa["card_img"] = "img/real-roof-chimney.webp"
 _G = [("real-roof-chimney", "roof-replacement", "Roof replacement", "New tan asphalt shingle roof around a brick chimney"),
       ("real-siding-front", "siding-installation", "Siding", "Home with new dark blue vinyl siding and white trim"),
