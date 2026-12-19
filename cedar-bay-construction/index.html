@@ -79,7 +79,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .header .btn { white-space: nowrap; }
 
 /* Hero: reel de proyectos */
-.hero { position: relative; background: var(--navy-deep); color: var(--white); overflow: hidden; isolation: isolate; min-height: clamp(600px, calc(100svh - var(--header-h)), 800px); display: flex; align-items: center; padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(9rem, 12vw, 10.5rem); }
+.hero { position: relative; background: var(--navy-deep); color: var(--white); overflow: hidden; isolation: isolate; min-height: clamp(600px, calc(100svh - var(--header-h)), 800px); display: flex; align-items: center; padding: clamp(3rem, 6vw, 5rem) 0; }
 .reel { position: absolute; inset: 0; z-index: -2; }
 .reel__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
 .reel__slide.is-active { opacity: 1; }
@@ -89,31 +89,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(90deg, rgba(3, 18, 56, .95) 0%, rgba(4, 26, 69, .82) 38%, rgba(4, 26, 69, .25) 72%, rgba(4, 26, 69, .05) 100%),
   linear-gradient(0deg, rgba(2, 15, 43, .92) 0%, rgba(2, 15, 43, 0) 42%); }
-.hero::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; z-index: 0; background: var(--orange-grad); }
 .hero__copy { max-width: 44rem; }
+.hero__lead { margin-bottom: 1.8rem; }
 .hero h1 { font-size: clamp(2.1rem, 4.1vw, 3.3rem); }
 .hero h1 span { color: var(--orange-light); }
 .hero__lead { font-size: 1.08rem; max-width: 32em; color: rgba(255, 255, 255, .9); }
-.hero__points { margin: 1.2rem 0 1.8rem; display: flex; flex-wrap: wrap; gap: .6rem; }
-.hero__points li { padding: .45rem .95rem; border: 1px solid rgba(255, 255, 255, .4); border-radius: 99px; background: rgba(4, 26, 69, .45); backdrop-filter: blur(6px); font-family: var(--font-head); font-size: .82rem; font-weight: 500; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
 
-.reel-ui { position: absolute; left: 0; right: 0; bottom: clamp(1.2rem, 3vw, 2rem); z-index: 2; }
-.reel-ui__inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
-.reel-ui__now { min-width: 0; }
-.reel-ui__count { font-family: var(--font-head); font-weight: 700; font-size: .85rem; letter-spacing: .15em; color: var(--orange-light); font-variant-numeric: tabular-nums; }
-.reel-ui__title { font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; margin: .15rem 0 0; }
-.reel-ui__sub { font-size: .88rem; color: rgba(255, 255, 255, .78); margin: 0; }
-.reel-thumbs { display: flex; gap: 10px; }
-.reel-thumb { position: relative; width: clamp(92px, 11vw, 150px); aspect-ratio: 4 / 3; border: 0; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--navy-2); opacity: .7; transform: translateY(0); transition: opacity .3s, transform .3s, box-shadow .3s; box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
-.reel-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.reel-thumb:hover { opacity: 1; transform: translateY(-4px); }
-.reel-thumb.is-active { opacity: 1; transform: translateY(-8px); box-shadow: 0 0 0 3px var(--orange), 0 18px 30px -12px rgba(0, 0, 0, .8); }
-.reel-thumb::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
-.reel-thumb.is-active::after { animation: prog var(--dur, 5.5s) linear forwards; }
-.reel.paused ~ .reel-ui .reel-thumb.is-active::after { animation-play-state: paused; }
-@keyframes prog { to { transform: scaleX(1); } }
-.reel-thumb:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 3px; }
 
 /* Barra de confianza */
 .trust { background: var(--orange-grad); color: var(--white); }
@@ -149,12 +131,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .service::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(2, 15, 43, .96) 0%, rgba(4, 26, 69, .72) 42%, rgba(4, 26, 69, .05) 72%); }
 .service__num { position: absolute; top: 1rem; left: 1rem; font-family: var(--font-head); font-weight: 700; font-size: .85rem; letter-spacing: .12em; padding: .3rem .7rem; border-radius: 99px; background: rgba(4, 26, 69, .7); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .3); font-variant-numeric: tabular-nums; }
 .service__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.3rem 1.3rem 1.4rem; }
-.service__body svg { width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 12px; background: var(--orange); fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .8rem; box-shadow: 0 10px 20px -8px rgba(229, 86, 11, .9); }
+.service__body::before { content: ""; display: block; width: 2.6rem; height: 2.6rem; margin-bottom: .8rem; }
 .service h3 { color: var(--white); font-size: 1.2rem; margin-bottom: .3rem; }
 .service p { color: rgba(255, 255, 255, .85); font-size: .9rem; line-height: 1.5; margin: 0; }
-.service__link { display: inline-flex; gap: .4rem; margin-top: 0; max-height: 0; overflow: hidden; opacity: 0; font-family: var(--font-head); font-weight: 600; font-size: .85rem; color: var(--orange-light); transition: max-height .35s, opacity .35s, margin-top .35s; }
-.service:hover .service__link, .service:focus-within .service__link { max-height: 2rem; opacity: 1; margin-top: .7rem; }
-
 /* Proyectos */
 .work { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(210px, 22vw, 270px); gap: 14px; }
 .work figure { margin: 0; position: relative; border-radius: 16px; overflow: hidden; background: var(--navy-2); }
@@ -211,6 +190,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .cta__points li::before { content: ""; position: absolute; left: 0; top: .42em; width: 1.05rem; height: .6rem; border-left: 3px solid var(--orange-light); border-bottom: 3px solid var(--orange-light); transform: rotate(-45deg) scale(.9); }
 
 /* Formulario */
+.services__cta { margin-top: clamp(2rem, 4vw, 3rem); display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.services__cta p { margin: 0; font-weight: 600; color: var(--white); }
+.form select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23041a45' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-right: 2.4rem; font: inherit; font-size: 1rem; padding: .8rem .9rem; padding-right: 2.4rem; border: 1px solid #cfd6e6; border-radius: 8px; background-color: var(--paper); color: var(--navy); width: 100%; }
 .form-card { background: var(--white); color: var(--navy); border-radius: 18px; border-top: 5px solid var(--orange); box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .65); overflow: hidden; }
 .form-card__inner { padding: clamp(1.25rem, 3vw, 1.75rem); }
 .form-card h3 { margin: 0 0 1rem; font-size: 1.2rem; }
@@ -258,7 +240,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .trust__grid { grid-template-columns: repeat(2, 1fr); }
   .trust__item:nth-child(3) { border-left: 0; }
   .trust__item:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .3); }
-  .trust__item { padding: 1.2rem .6rem; }
   .cta__grid { grid-template-columns: 1fr; gap: 2.2rem; }
   .work { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(180px, 34vw, 260px); grid-auto-flow: dense; }
   .work .work__tall { grid-row: span 1; }
@@ -270,8 +251,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .steps { grid-template-columns: 1fr; }
   .services { grid-template-columns: 1fr; gap: 14px; }
   .service { aspect-ratio: 4 / 3.4; }
-  .service__link { max-height: 2rem; opacity: 1; margin-top: .7rem; }
-  .work { grid-template-columns: 1fr; grid-auto-rows: 230px; }
+    .work { grid-template-columns: 1fr; grid-auto-rows: 230px; }
   .work .work__tall { grid-row: span 1; }
   .work .work__wide { grid-column: span 1; }
   .header__logo img { height: 62px; }
@@ -287,23 +267,16 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .hero::before { background: linear-gradient(90deg, rgba(3, 18, 56, .94) 0%, rgba(4, 26, 69, .78) 60%, rgba(4, 26, 69, .45) 100%), linear-gradient(0deg, rgba(2, 15, 43, .92) 0%, rgba(2, 15, 43, 0) 42%); }
 }
 @media (max-width: 700px) {
-  .hero { align-items: flex-end; padding: 13rem 0 12.5rem; min-height: calc(100svh - var(--header-h)); }
+  .hero { align-items: flex-end; padding: 13rem 0 3rem; min-height: calc(100svh - var(--header-h)); }
   .hero::before { background: linear-gradient(180deg, rgba(4, 26, 69, .05) 0%, rgba(4, 26, 69, .55) 34%, rgba(2, 15, 43, .96) 68%); }
   .hero h1 { font-size: 2rem; }
-  .hero__lead, .hero__points { display: none; }
-  .hero__actions { margin-top: 1.2rem; }
-  .reel-ui__inner { flex-direction: column; align-items: flex-start; gap: .6rem; }
-  .reel-ui__sub { display: none; }
-  .reel-ui__title { font-size: 1rem; }
-  .reel-thumbs { width: 100%; overflow-x: auto; padding: 10px 0 6px; scrollbar-width: none; }
-  .reel-thumbs::-webkit-scrollbar { display: none; }
-  .reel-thumb { flex: none; width: 84px; }
+  .hero__lead,   .hero__actions { margin-top: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv { opacity: 1; transform: none; filter: none; transition: none; }
     .btn, .work img, .service, .service::after { transition: none; }
-  .reel__slide img, .reel-thumb.is-active::after { animation: none; }
+  .reel__slide img { animation: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -347,43 +320,21 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 <!-- HERO -->
 <section class="hero">
   <div class="reel" id="reel" aria-hidden="true">
-      <div class="reel__slide is-active" data-title="Siding, porch and railing" data-sub="Exterior finish and carpentry"><img src="img/cabin.webp" alt="Home with wood siding and a covered porch" fetchpriority="high"></div>
-      <div class="reel__slide" data-title="Porch rebuild" data-sub="Framing, railing and steps"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy"></div>
-      <div class="reel__slide" data-title="Bathroom remodel" data-sub="Tiled shower and new vanity"><img src="img/svc-bathroom.webp" alt="Remodeled bathroom with tiled glass shower and white vanity" loading="lazy"></div>
-      <div class="reel__slide" data-title="Exterior update" data-sub="Siding and trim"><img src="img/work-house.webp" alt="Two-story home with fresh siding" loading="lazy"></div>
-      <div class="reel__slide" data-title="Deck finishing" data-sub="Stain and sealing"><img src="img/work-deck.webp" alt="Finished wood deck" loading="lazy"></div>
-      <div class="reel__slide" data-title="Kitchen remodel" data-sub="Cabinets, counters and layout"><img src="img/svc-kitchen.webp" alt="Updated white kitchen with island" loading="lazy"></div>
+      <div class="reel__slide is-active"><img src="img/cabin.webp" alt="Home with wood siding and a covered porch" fetchpriority="high"></div>
+      <div class="reel__slide"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/svc-bathroom.webp" alt="Remodeled bathroom with tiled glass shower and white vanity" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/work-house.webp" alt="Two-story home with fresh siding" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/work-deck.webp" alt="Finished wood deck" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/svc-kitchen.webp" alt="Updated white kitchen with island" loading="lazy"></div>
   </div>
   <div class="container">
     <div class="hero__copy">
       <p class="eyebrow">Cedar Bay Construction LLC</p>
       <h1>Remodeling and repairs done right in <span>Skagit &amp; Island County</span></h1>
       <p class="hero__lead">Bathrooms, kitchens, flooring, ceilings, drywall, siding, decks and finish carpentry. We explain every step so you always know what is happening in your home.</p>
-      <ul class="hero__points">
-        <li>12 years of experience</li>
-        <li>Licensed, insured and bonded</li>
-        <li>Warranty on our work</li>
-      </ul>
       <div class="hero__actions">
         <a href="#quote" class="btn btn--orange">Schedule a Visit</a>
         <a href="tel:+13606614956" class="btn btn--ghost">Call (360) 661-4956</a>
-      </div>
-    </div>
-  </div>
-  <div class="reel-ui">
-    <div class="container reel-ui__inner">
-      <div class="reel-ui__now" aria-live="polite">
-        <span class="reel-ui__count" id="reel-count">01 / 06</span>
-        <p class="reel-ui__title" id="reel-title">Siding, porch and railing</p>
-        <p class="reel-ui__sub" id="reel-sub">Exterior finish and carpentry</p>
-      </div>
-      <div class="reel-thumbs" id="reel-thumbs">
-        <button class="reel-thumb is-active" type="button" aria-label="Show project: Siding, porch and railing" aria-pressed="true"><img src="img/cabin.webp" alt="" loading="lazy"></button>
-        <button class="reel-thumb" type="button" aria-label="Show project: Porch rebuild" aria-pressed="false"><img src="img/work-porch.webp" alt="" loading="lazy"></button>
-        <button class="reel-thumb" type="button" aria-label="Show project: Bathroom remodel" aria-pressed="false"><img src="img/svc-bathroom.webp" alt="" loading="lazy"></button>
-        <button class="reel-thumb" type="button" aria-label="Show project: Exterior update" aria-pressed="false"><img src="img/work-house.webp" alt="" loading="lazy"></button>
-        <button class="reel-thumb" type="button" aria-label="Show project: Deck finishing" aria-pressed="false"><img src="img/work-deck.webp" alt="" loading="lazy"></button>
-        <button class="reel-thumb" type="button" aria-label="Show project: Kitchen remodel" aria-pressed="false"><img src="img/svc-kitchen.webp" alt="" loading="lazy"></button>
       </div>
     </div>
   </div>
@@ -430,82 +381,70 @@ p { margin: 0 0 1em; text-wrap: pretty; }
         <img class="service__img" src="img/svc-bathroom.webp" alt="Remodeled bathroom with a tiled glass shower and white vanity" loading="lazy" width="1448" height="1086">
         <span class="service__num">01</span>
         <div class="service__body">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 2-2h1"/><path d="M7 19l-1 2M17 19l1 2"/></svg>
           <h3>Bathroom Remodeling</h3>
           <p>Showers, tile and vanities that make the room easier to use and nicer to be in.</p>
-          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:1">
         <img class="service__img" src="img/svc-kitchen.webp" alt="Updated kitchen with white cabinets and an island" loading="lazy" width="1448" height="1086">
         <span class="service__num">02</span>
         <div class="service__body">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 11h16M12 3v8M12 11v10"/><path d="M9 7v1M15 7v1M9 16v1M15 16v1"/></svg>
           <h3>Kitchen Remodeling</h3>
           <p>Cabinets, counters and layout updates that work for your family.</p>
-          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:2">
         <img class="service__img" src="img/svc-flooring.webp" alt="Hardwood floor in a finished living room" loading="lazy" width="1448" height="1086">
         <span class="service__num">03</span>
         <div class="service__body">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg>
           <h3>Flooring</h3>
           <p>Replacement and installation with clean transitions and a lasting surface.</p>
-          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:3">
         <img class="service__img" src="img/svc-ceilings.webp" alt="Smooth finished ceiling and wall corner" loading="lazy" width="1448" height="1086">
         <span class="service__num">04</span>
         <div class="service__body">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18"/><path d="M6 5v4M12 5v6M18 5v4"/><circle cx="12" cy="15" r="3"/></svg>
           <h3>Ceilings</h3>
           <p>Repair and replacement, from water damage to a fresh, even finish.</p>
-          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:0">
         <img class="service__img" src="img/svc-drywall.webp" alt="Drywall patch being finished on an interior wall" loading="lazy" width="1448" height="1086">
         <span class="service__num">05</span>
         <div class="service__body">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg>
           <h3>Drywall</h3>
           <p>Construction and repairs with smooth, paint-ready surfaces.</p>
-          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:1">
         <img class="service__img" src="img/svc-siding.webp" alt="Close-up of lap siding with white window trim" loading="lazy" width="1448" height="1086">
         <span class="service__num">06</span>
         <div class="service__body">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M5 14h14M5 17h14"/></svg>
           <h3>Siding</h3>
           <p>New siding and repairs that protect the home and sharpen its look.</p>
-          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:2">
         <img class="service__img" src="img/svc-deck.webp" alt="Stained wood deck with railing and steps" loading="lazy" width="1448" height="1086">
         <span class="service__num">07</span>
         <div class="service__body">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M5 5v6M9 5v6M13 5v6M17 5v6M3 11h18M3 15h18M3 19h18"/></svg>
           <h3>Deck Finishing</h3>
           <p>Construction, repair and finishing built for Pacific Northwest weather.</p>
-          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:3">
         <img class="service__img" src="img/svc-carpentry.webp" alt="White baseboard and door casing trim" loading="lazy" width="1448" height="1086">
         <span class="service__num">08</span>
         <div class="service__body">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L14 6l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2"/></svg>
           <h3>Carpentry &amp; Molding</h3>
           <p>Trim, molding and custom carpentry with tight joints and clean lines.</p>
-          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
+    </div>
+    <div class="services__cta rv">
+      <p>Not sure which service you need? Tell us about your project.</p>
+      <a href="#quote" class="btn btn--orange">Schedule a Visit</a>
     </div>
   </div>
 </section>
@@ -623,19 +562,31 @@ p { margin: 0 0 1em; text-wrap: pretty; }
       <div class="form-card" id="form-card">
         <!-- Formulario de respaldo (envia por email). Si se define GHL_FORM_ID en el script, se reemplaza por el formulario de GoHighLevel. -->
         <div class="form-card__inner">
-          <h3>Request your visit</h3>
+          <h3>Schedule a Visit</h3>
           <form class="form" id="quote-form" novalidate>
             <input type="text" name="first" autocomplete="given-name" placeholder="Enter your first name" aria-label="First name" required>
             <input type="text" name="last" autocomplete="family-name" placeholder="Enter your last name" aria-label="Last name">
             <input type="tel" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000*" aria-label="Phone" required>
             <input type="email" name="email" autocomplete="email" placeholder="your@email.com*" aria-label="Email" required>
-            <input type="text" name="address" autocomplete="street-address" placeholder="Enter your Address" aria-label="Address">
-            <textarea name="message" placeholder="Describe your project here" aria-label="Project description"></textarea>
+            <select name="service" aria-label="Service you need">
+              <option value="">What do you need help with?</option>
+              <option>Bathroom Remodeling</option>
+              <option>Kitchen Remodeling</option>
+              <option>Floors</option>
+              <option>Ceilings</option>
+              <option>Drywall Construction and Repairs</option>
+              <option>Siding</option>
+              <option>Deck Finish</option>
+              <option>Carpentry and Molding</option>
+              <option>Other / not sure</option>
+            </select>
+            <input type="text" name="address" autocomplete="street-address" placeholder="Project address (city, WA)" aria-label="Address">
+            <textarea name="message" placeholder="Tell us about your project (optional)" aria-label="Project description"></textarea>
             <label class="form__consent">
               <input type="checkbox" name="sms">
               <span>Opt in to receive SMS notifications, alerts &amp; occasional marketing communications.</span>
             </label>
-            <button type="submit" class="form__submit">Submit</button>
+            <button type="submit" class="form__submit">Schedule a Visit</button>
             <p class="form__note" id="form-note" role="status"></p>
           </form>
         </div>
@@ -669,34 +620,19 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   var GHL_FORM_ID = "";
   var CONTACT_EMAIL = "woodforests27@gmail.com";
 
-  // Reel de proyectos del hero
+  // Reel de proyectos del hero (fondo que cambia solo)
   var reel = document.getElementById("reel");
   if (reel) {
     var slides = reel.querySelectorAll(".reel__slide");
-    var thumbs = document.querySelectorAll(".reel-thumb");
-    var countEl = document.getElementById("reel-count"), titleEl = document.getElementById("reel-title"), subEl = document.getElementById("reel-sub");
-    var cur = 0, timer = null, DUR = 5500;
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-    function show(i) {
-      cur = (i + slides.length) % slides.length;
-      slides.forEach(function (sl, k) { sl.classList.toggle("is-active", k === cur); });
-      thumbs.forEach(function (t, k) { t.classList.toggle("is-active", k === cur); t.setAttribute("aria-pressed", k === cur ? "true" : "false"); });
-      countEl.textContent = pad(cur + 1) + " / " + pad(slides.length);
-      titleEl.textContent = slides[cur].dataset.title;
-      subEl.textContent = slides[cur].dataset.sub;
+    var cur = 0;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && slides.length > 1) {
+      setInterval(function () {
+        slides[cur].classList.remove("is-active");
+        cur = (cur + 1) % slides.length;
+        slides[cur].classList.add("is-active");
+      }, 5500);
     }
-    function play() {
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-      clearInterval(timer);
-      timer = setInterval(function () { show(cur + 1); }, DUR);
-    }
-    thumbs.forEach(function (t, k) {
-      t.addEventListener("click", function () { show(k); play(); });
-    });
-    var hero = reel.parentElement;
-    hero.addEventListener("mouseenter", function () { clearInterval(timer); reel.classList.add("paused"); });
-    hero.addEventListener("mouseleave", function () { reel.classList.remove("paused"); play(); });
-    play();
   }
 
   // Reveal al hacer scroll
@@ -748,7 +684,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
       if (!f.get("first") || !f.get("phone") || !f.get("email")) { note.textContent = "Please add your first name, phone and email."; return; }
       var name = (f.get("first") + " " + (f.get("last") || "")).trim();
       var body = "Name: " + name + "\nPhone: " + f.get("phone") + "\nEmail: " + f.get("email") +
-                 "\nAddress: " + (f.get("address") || "-") + "\nSMS opt-in: " + (f.get("sms") ? "Yes" : "No") +
+                 "\nService: " + (f.get("service") || "-") + "\nAddress: " + (f.get("address") || "-") + "\nSMS opt-in: " + (f.get("sms") ? "Yes" : "No") +
                  "\n\n" + (f.get("message") || "");
       window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Visit request: " + name) + "&body=" + encodeURIComponent(body);
       note.textContent = "Opening your email app...";
