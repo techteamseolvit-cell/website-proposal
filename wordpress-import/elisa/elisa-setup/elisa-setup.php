@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Elisa Home Solution Setup
  * Description: One-click site configuration: site title, tagline, favicon, front page, permalinks, Yoast names.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: SEOLVIT
  */
 if (!defined('ABSPATH')) { exit; }
@@ -35,7 +35,21 @@ function elisa_setup_favicon() {
     update_option('elisa_setup_icon_done', 1);
 }
 
+function elisa_setup_publish_scheduled() {
+    $pages = get_posts(array('post_type' => 'page', 'post_status' => 'future', 'numberposts' => -1));
+    foreach ($pages as $pg) {
+        wp_update_post(array(
+            'ID' => $pg->ID,
+            'post_status' => 'publish',
+            'post_date' => current_time('mysql'),
+            'post_date_gmt' => current_time('mysql', true),
+            'edit_date' => true,
+        ));
+    }
+}
+
 function elisa_setup_run() {
+    elisa_setup_publish_scheduled();
     update_option('blogname', 'Elisa Home Solution');
     update_option('blogdescription', 'Roofing, Siding & Gutters in Brockton, MA');
     update_option('timezone_string', 'America/New_York');

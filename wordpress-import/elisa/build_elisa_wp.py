@@ -10,6 +10,7 @@ SRC = HERE.parent.parent / 'elisa-home-solution'
 ORIGIN = 'https://techteamseolvit-cell.github.io/website-proposal/elisa-home-solution/img/'   # de aqui descarga WordPress las fotos
 UP = '/wp-content/uploads/2026/12/'
 DATE = '2026-12-19 12:00:00'
+PDATE = '2026-12-01 12:00:00'   # paginas con fecha pasada: se publican de inmediato (con fecha futura WordPress las deja programadas)
 WRAP = 'v-elisa-home-solution'
 
 TITLE_MAX = 60 - 5      # Yoast: 60 caracteres; se piden 5 menos
@@ -153,7 +154,7 @@ for n, ((f, slug, name, kw, title, desc), (_, body)) in enumerate(zip(PAGES, bod
              ('_yoast_wpseo_focuskw', kw), ('_yoast_wpseo_title', title), ('_yoast_wpseo_metadesc', desc),
              ('rank_math_focus_keyword', kw), ('rank_math_title', title), ('rank_math_description', desc)]
     link = f'https://example.com/{slug}/'
-    items.append(f'''<item><title>{escape(name)}</title><link>{link}</link><pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate><dc:creator>{cdata("admin")}</dc:creator><guid isPermaLink="false">https://example.com/?page_id={pid}</guid><description></description><content:encoded>{cdata("")}</content:encoded><excerpt:encoded>{cdata("")}</excerpt:encoded><wp:post_id>{pid}</wp:post_id><wp:post_date>{cdata(DATE)}</wp:post_date><wp:post_date_gmt>{cdata(DATE)}</wp:post_date_gmt><wp:post_modified>{cdata(DATE)}</wp:post_modified><wp:post_modified_gmt>{cdata(DATE)}</wp:post_modified_gmt><wp:comment_status>{cdata("closed")}</wp:comment_status><wp:ping_status>{cdata("closed")}</wp:ping_status><wp:post_name>{cdata(slug)}</wp:post_name><wp:status>{cdata("publish")}</wp:status><wp:post_parent>0</wp:post_parent><wp:menu_order>{n}</wp:menu_order><wp:post_type>{cdata("page")}</wp:post_type><wp:post_password>{cdata("")}</wp:post_password><wp:is_sticky>0</wp:is_sticky>{"".join(meta(k, v) for k, v in metas)}</item>''')
+    items.append(f'''<item><title>{escape(name)}</title><link>{link}</link><pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate><dc:creator>{cdata("admin")}</dc:creator><guid isPermaLink="false">https://example.com/?page_id={pid}</guid><description></description><content:encoded>{cdata("")}</content:encoded><excerpt:encoded>{cdata("")}</excerpt:encoded><wp:post_id>{pid}</wp:post_id><wp:post_date>{cdata(PDATE)}</wp:post_date><wp:post_date_gmt>{cdata(PDATE)}</wp:post_date_gmt><wp:post_modified>{cdata(PDATE)}</wp:post_modified><wp:post_modified_gmt>{cdata(PDATE)}</wp:post_modified_gmt><wp:comment_status>{cdata("closed")}</wp:comment_status><wp:ping_status>{cdata("closed")}</wp:ping_status><wp:post_name>{cdata(slug)}</wp:post_name><wp:status>{cdata("publish")}</wp:status><wp:post_parent>0</wp:post_parent><wp:menu_order>{n}</wp:menu_order><wp:post_type>{cdata("page")}</wp:post_type><wp:post_password>{cdata("")}</wp:post_password><wp:is_sticky>0</wp:is_sticky>{"".join(meta(k, v) for k, v in metas)}</item>''')
     report.append((f, name, slug, kw, title, len(title), desc, len(desc)))
 
 for i, name in enumerate(sorted(images)):
