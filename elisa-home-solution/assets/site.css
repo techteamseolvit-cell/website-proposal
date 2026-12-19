@@ -709,6 +709,11 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
 .v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips){background:#F4EAE5!important}
 .v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips) .head h2{color:#1F0C0D!important}
 .v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips) .eyebrow{color:#7C1319!important}
+
+/* footer credit */
+.v-elisa-home-solution .fbot .credit a{color:#FFD200;font-weight:700;text-decoration:none;transition:color .2s ease}
+.v-elisa-home-solution .fbot .credit a:hover,.v-elisa-home-solution .fbot .credit a:focus-visible{color:#fff;text-decoration:underline}
+.v-elisa-home-solution .fbot .credit .heart{font-style:normal;color:#FFD200;display:inline-block;margin:0 .1em}
 .v-elisa-home-solution{--tex-a:url(../img/tex-wood.webp);--tex-b:url(../img/tex-asphalt.webp);--tex-c:url(../img/tex-siding.webp);--tex-d:url(../img/tex-wood.webp)}
 .v-elisa-home-solution section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 36%,transparent)),var(--tex-a) center/cover,var(--dark)}
 .v-elisa-home-solution section.alt{background:var(--soft)}

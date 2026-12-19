@@ -233,7 +233,7 @@ def footer(co, depth):
     <div><h2>Company</h2><ul><li><a href="{U(depth)}">Home</a></li><li><a href="{U(depth, "about-us/")}">About Us</a></li><li><a href="{U(depth, "projects/")}">Projects</a></li><li><a href="{U(depth, "contact-us/")}">Contact Us</a></li></ul></div>
     <div><h2>Contact</h2><ul>{addr}<li><a class="tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a></li>{email}{hours}{soc}</ul></div>
   </div>
-  <div class="fbot"><span>© {esc(co["name"])} · {esc(co["loc"])}</span><span>Design concept by SEOLVIT</span></div>
+  <div class="fbot"><span>© {esc(co["name"])} · {esc(co["loc"])}</span><span class="credit">Made with <i class="heart" aria-label="love">♥</i> by <a href="https://seolvit.com/" target="_blank" rel="noopener">SEOLVIT</a></span></div>
 </div></footer>
 {mobile_cta(co, depth)}'''
 
@@ -250,12 +250,12 @@ def page(co, depth, cur, title, desc, hero, main, schema=()):
 {robots}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:locale" content="en_US">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{co["theme"]["fonts"]}" rel="stylesheet">
+{('<link rel="icon" type="image/png" sizes="32x32" href="'+U(depth,"img/favicon-32.png")+'"><link rel="icon" type="image/png" sizes="512x512" href="'+U(depth,"img/favicon-512.png")+'"><link rel="apple-touch-icon" href="'+U(depth,"img/apple-touch-icon.png")+'">') if co.get("favicon") else ""}
 <link rel="stylesheet" href="{U(depth, "assets/site.css")}">
 <script>document.documentElement.classList.add('js')</script>
 {jsonld(business_schema(co), *schema)}</head>
 <body class="v-{co["key"]}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon">Website redesign proposal by <b>SEOLVIT</b> — concept preview, not the live site</div>
 {nav(co, depth, cur)}
 {hero}
 <main id="main">
@@ -842,11 +842,5 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 
 
 if __name__ == "__main__":
-    import data_lote5, data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d, data_lote3e, data_lote4
-    cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO, data_solis.CO, data_alcantara.CO, data_linares.CO, data_jreyes.CO, data_aroldos.CO, data_legacy.CO,
-           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera, data_lote4.ventura, data_lote4.moises, data_lote4.bautista, data_lote4.orlandos, data_lote4.mendez, data_lote4.lemus, data_lote4.lopez, data_lote4.antonios_rem, data_lote5.golden]
-    for c in cos:
-        build_company(c)
-    build_index(cos[:10])
-    build_index(cos[10:], pre="../", dest="pendientes/index.html", title="Propuestas pendientes",
-                sub="Propuestas nuevas de la lista pendiente, creadas por SEOLVIT. En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).", with_deliv=False)
+    import data_elisa
+    build_company(data_elisa.elisa)
