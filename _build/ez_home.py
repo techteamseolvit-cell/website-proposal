@@ -45,12 +45,13 @@ def ez_home(co):
 </div></section>'''
     checks = "".join(f'<li>{svg("check", 18)}<span>{esc(c)}</span></li>' for c in co["about"]["checks"])
     about = f'''<section class="ez-sec ez-about"><div class="wrap ez-about-grid">
-  <div class="ez-photo rv"><img src="{U(d, "img/roof-brown.webp")}" alt="{esc(co["about"]["alt"])}" loading="lazy"><div class="ez-badge"><strong>10+</strong><span>years protecting<br>New England homes</span></div></div>
+  <div class="ez-photo rv"><img src="{U(d, co["about"]["img"])}" alt="{esc(co["about"]["alt"])}" loading="lazy"><div class="ez-badge"><strong>10+</strong><span>years protecting<br>New England homes</span></div></div>
   <div class="rv d1"><span class="ez-kick">About us</span><h2>{esc(h["about_h2"])}</h2><p class="ez-p">{esc(h["about_p"])}</p>
     <ul class="ez-checks">{checks}</ul><a class="btn" href="{U(d, "about-us/")}">More about {esc(co["short"])}</a></div>
 </div></section>'''
     pj = co["projects"]
-    pick = [pj[2], pj[0], pj[1], pj[3], pj[5]]  # real-looking first: replacement, installation, repair, siding, gutters
+    want = ["real-roof-chimney", "real-install-pool", "real-siding-front", "real-roof-ridge", "real-house-colonial"]
+    pick = [next(p for p in pj if p["img"].endswith(f"{w}.webp")) for w in want]
     cells = "".join(f'<figure class="ez-cell c{i}"><img src="{U(d, p["img"])}" alt="{esc(p["alt"])}" loading="lazy"><figcaption>{esc(p["cap"])}</figcaption></figure>' for i, p in enumerate(pick))
     proj = f'''<section class="ez-sec ez-proj"><div class="wrap">
   <div class="ez-head rv"><div><span class="ez-kick">Projects</span><h2>Recent work, up close</h2></div><a class="btn" href="{U(d, "projects/")}">See all projects</a></div>
@@ -61,8 +62,22 @@ def ez_home(co):
     chips = "".join(f"<span>{esc(a)}</span>" for a in co["areas"])
     area = f'''<section class="ez-sec ez-area"><div class="wrap ez-area-in"><div class="rv"><span class="ez-kick">Service area</span><h2>Serving {esc(co["region"])}</h2><p class="ez-p">We work in Brockton and nearby communities.</p></div>
   <div class="ez-chips rv d1">{chips}</div></div></section>'''
-    main = f'<!--ez-home-->{svc}{about}{proj}{proc}{area}{ez_cta(co, d)}'
+    main = f'<!--ez-home-->{svc}{about}{proj}{reviews_block(d)}{proc}{area}{ez_cta(co, d)}'
     return B.page(co, d, "home", f'{co["trade"]} in {co["loc"]} | {co["short"]}', h["meta"], hero, main, ())
+
+
+REVIEWS_SHORTCODE = "[trustindex no-registration=google]"
+
+
+def reviews_block(d=0):
+    """Google reviews widget slot. On the WordPress site the Trustindex shortcode renders here; the static preview shows a placeholder."""
+    stars = "".join('<svg viewBox="0 0 24 24" width="22" height="22" fill="#FFD200" aria-hidden="true"><path d="m12 2 3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>' for _ in range(5))
+    return f'''<section class="ez-sec ez-reviews" id="reviews" data-shortcode="{esc(REVIEWS_SHORTCODE)}"><div class="wrap">
+  <div class="ez-head rv"><div><span class="ez-kick">Reviews</span><h2>What homeowners say about us</h2></div><p>Real Google reviews from customers in Massachusetts.</p></div>
+  <!-- WordPress: replace the block below with the shortcode {esc(REVIEWS_SHORTCODE)} -->
+  <div class="ez-rev-slot rv"><div class="ez-stars">{stars}</div><strong>Google reviews widget</strong><span>Your Google reviews load here automatically on the live website.</span></div>
+</div></section>
+<!--ez-reviews-->'''
 
 
 def ez_cta(co, depth, heading=None):
@@ -73,7 +88,17 @@ def ez_cta(co, depth, heading=None):
 </section>'''
 
 
+def about_with_reviews(co):
+    html = _orig_about(co)
+    i = html.rfind('<section class="cta-ez"')
+    return html[:i] + reviews_block(1) + html[i:]
+
+
+_orig_about = B.build_about
+
+
 def install():
+    B.build_about = about_with_reviews
     B.marquee = lambda co: ""
     B.build_home = ez_home
     B.cta_band = ez_cta
