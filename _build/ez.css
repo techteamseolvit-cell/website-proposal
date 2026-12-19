@@ -178,6 +178,7 @@
 
 /* reviews slot */
 .ez-reviews{background:#fff}
+.ez-sec.ez-reviews{padding-top:clamp(2rem,3.5vw,3rem)}
 .ez-rev-slot{display:grid;justify-items:center;gap:.5rem;text-align:center;padding:2.5rem 1.5rem;border-radius:28px;background:#FBF8F5;box-shadow:0 0 0 1px #E7DAD4 inset;color:#5B4B4C}
 .ez-stars{display:flex;gap:.2rem}.ez-rev-slot strong{font-family:var(--head,Montserrat),sans-serif;color:#490104;font-size:1.2rem}
 
