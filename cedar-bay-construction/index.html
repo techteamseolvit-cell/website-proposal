@@ -78,32 +78,42 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .header__phone { color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .header .btn { white-space: nowrap; }
 
-/* Hero */
-.hero { position: relative; background: var(--navy); color: var(--white); padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3.5rem, 7vw, 6rem); overflow: hidden; isolation: isolate; }
-.hero__bg { position: absolute; inset: 0; z-index: -1; background:
-  radial-gradient(760px 480px at 82% 18%, rgba(229, 86, 11, .3), transparent 62%),
-  radial-gradient(900px 600px at 10% 100%, rgba(30, 92, 220, .35), transparent 65%),
-  linear-gradient(135deg, #04163d 0%, #082a78 50%, #0c3a9c 100%); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+/* Hero: reel de proyectos */
+.hero { position: relative; background: var(--navy-deep); color: var(--white); overflow: hidden; isolation: isolate; min-height: clamp(600px, calc(100svh - var(--header-h)), 800px); display: flex; align-items: center; padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(9rem, 12vw, 10.5rem); }
+.reel { position: absolute; inset: 0; z-index: -2; }
+.reel__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.reel__slide.is-active { opacity: 1; }
+.reel__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); }
+.reel__slide.is-active img { animation: kb 9s ease-out forwards; }
+@keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.2%, -.8%); } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgba(3, 18, 56, .95) 0%, rgba(4, 26, 69, .82) 38%, rgba(4, 26, 69, .25) 72%, rgba(4, 26, 69, .05) 100%),
+  linear-gradient(0deg, rgba(2, 15, 43, .92) 0%, rgba(2, 15, 43, 0) 42%); }
+.hero::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; z-index: 0; background: var(--orange-grad); }
+.hero__copy { max-width: 44rem; }
+.hero h1 { font-size: clamp(2.1rem, 4.1vw, 3.3rem); }
 .hero h1 span { color: var(--orange-light); }
-.hero__lead { font-size: 1.08rem; max-width: 33em; color: rgba(255, 255, 255, .86); }
-.hero__points { margin: 1.4rem 0 2rem; display: grid; gap: .6rem; }
-.hero__points li { padding-left: 1.9rem; position: relative; }
-.hero__points li::before { content: ""; position: absolute; left: 0; top: .42em; width: 1.05rem; height: .6rem; border-left: 3px solid var(--orange-light); border-bottom: 3px solid var(--orange-light); transform: rotate(-45deg) scale(.9); }
+.hero__lead { font-size: 1.08rem; max-width: 32em; color: rgba(255, 255, 255, .9); }
+.hero__points { margin: 1.2rem 0 1.8rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.hero__points li { padding: .45rem .95rem; border: 1px solid rgba(255, 255, 255, .4); border-radius: 99px; background: rgba(4, 26, 69, .45); backdrop-filter: blur(6px); font-family: var(--font-head); font-size: .82rem; font-weight: 500; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
 
-.visual { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; max-width: 560px; margin-left: auto; width: 100%; }
-.card { margin: 0; position: relative; border-radius: 22px; overflow: hidden; background: var(--navy-2); }
-.card img { width: 100%; height: 100%; object-fit: cover; }
-.card--tall { grid-row: 1 / 3; aspect-ratio: 3 / 4.4; border: 5px solid var(--orange); border-right-width: 0; border-top-width: 0; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .8); }
-.card--tall img { object-position: 50% 38%; }
-.card--wide { min-height: 0; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .8); }
-.stat-tile { border-radius: 22px; background: var(--orange-grad); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .8); }
-.stat-tile strong { font-family: var(--font-head); font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
-.stat-tile span { font-weight: 600; font-size: .95rem; line-height: 1.3; }
-.badge { position: absolute; left: -6px; top: 14px; z-index: 3; display: flex; align-items: center; gap: .7rem; background: var(--white); color: var(--navy); padding: .7rem 1rem .7rem .7rem; border-radius: 14px; box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .6); font-size: .88rem; line-height: 1.25; }
-.badge svg { width: 2.4rem; height: 2.4rem; padding: .5rem; border-radius: 10px; background: var(--orange); color: var(--white); flex: none; }
-.badge b { display: block; font-family: var(--font-head); font-weight: 600; font-size: .92rem; }
+.reel-ui { position: absolute; left: 0; right: 0; bottom: clamp(1.2rem, 3vw, 2rem); z-index: 2; }
+.reel-ui__inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.reel-ui__now { min-width: 0; }
+.reel-ui__count { font-family: var(--font-head); font-weight: 700; font-size: .85rem; letter-spacing: .15em; color: var(--orange-light); font-variant-numeric: tabular-nums; }
+.reel-ui__title { font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; margin: .15rem 0 0; }
+.reel-ui__sub { font-size: .88rem; color: rgba(255, 255, 255, .78); margin: 0; }
+.reel-thumbs { display: flex; gap: 10px; }
+.reel-thumb { position: relative; width: clamp(92px, 11vw, 150px); aspect-ratio: 4 / 3; border: 0; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--navy-2); opacity: .7; transform: translateY(0); transition: opacity .3s, transform .3s, box-shadow .3s; box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+.reel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.reel-thumb:hover { opacity: 1; transform: translateY(-4px); }
+.reel-thumb.is-active { opacity: 1; transform: translateY(-8px); box-shadow: 0 0 0 3px var(--orange), 0 18px 30px -12px rgba(0, 0, 0, .8); }
+.reel-thumb::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
+.reel-thumb.is-active::after { animation: prog var(--dur, 5.5s) linear forwards; }
+.reel.paused ~ .reel-ui .reel-thumb.is-active::after { animation-play-state: paused; }
+@keyframes prog { to { transform: scaleX(1); } }
+.reel-thumb:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 3px; }
 
 /* Barra de confianza */
 .trust { background: var(--orange-grad); color: var(--white); }
@@ -242,8 +252,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 960px) {
   .header__nav, .header__phone { display: none; }
   .header .btn { margin-left: auto; }
-  .hero__grid, .split, .faq { grid-template-columns: 1fr; }
-  .visual { margin: 1rem auto 0; max-width: 480px; }
+  .split, .faq { grid-template-columns: 1fr; }
   .services, .steps { grid-template-columns: repeat(2, 1fr); }
   .trust__grid { grid-template-columns: repeat(2, 1fr); }
   .trust__item:nth-child(3) { border-left: 0; }
@@ -269,12 +278,28 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
   .footer__credit { text-align: left; }
   .hero__actions .btn, .cta__copy .btn { width: 100%; }
-  .badge { left: 4px; top: 8px; font-size: .8rem; }
+}
+@media (max-width: 960px) {
+  .hero::before { background: linear-gradient(90deg, rgba(3, 18, 56, .94) 0%, rgba(4, 26, 69, .78) 60%, rgba(4, 26, 69, .45) 100%), linear-gradient(0deg, rgba(2, 15, 43, .92) 0%, rgba(2, 15, 43, 0) 42%); }
+}
+@media (max-width: 700px) {
+  .hero { align-items: flex-end; padding: 13rem 0 12.5rem; min-height: calc(100svh - var(--header-h)); }
+  .hero::before { background: linear-gradient(180deg, rgba(4, 26, 69, .05) 0%, rgba(4, 26, 69, .55) 34%, rgba(2, 15, 43, .96) 68%); }
+  .hero h1 { font-size: 2rem; }
+  .hero__lead, .hero__points { display: none; }
+  .hero__actions { margin-top: 1.2rem; }
+  .reel-ui__inner { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .reel-ui__sub { display: none; }
+  .reel-ui__title { font-size: 1rem; }
+  .reel-thumbs { width: 100%; overflow-x: auto; padding: 10px 0 6px; scrollbar-width: none; }
+  .reel-thumbs::-webkit-scrollbar { display: none; }
+  .reel-thumb { flex: none; width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv { opacity: 1; transform: none; filter: none; transition: none; }
     .btn, .work img, .service, .service::after { transition: none; }
+  .reel__slide img, .reel-thumb.is-active::after { animation: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -317,9 +342,15 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero__bg" aria-hidden="true">
+  <div class="reel" id="reel" aria-hidden="true">
+      <div class="reel__slide is-active" data-title="Siding, porch and railing" data-sub="Exterior finish and carpentry"><img src="img/cabin.webp" alt="Home with wood siding and a covered porch" fetchpriority="high"></div>
+      <div class="reel__slide" data-title="Porch rebuild" data-sub="Framing, railing and steps"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy"></div>
+      <div class="reel__slide" data-title="Bathroom remodel" data-sub="Tiled shower and new vanity"><img src="img/svc-bathroom.webp" alt="Remodeled bathroom with tiled glass shower and white vanity" loading="lazy"></div>
+      <div class="reel__slide" data-title="Exterior update" data-sub="Siding and trim"><img src="img/work-house.webp" alt="Two-story home with fresh siding" loading="lazy"></div>
+      <div class="reel__slide" data-title="Deck finishing" data-sub="Stain and sealing"><img src="img/work-deck.webp" alt="Finished wood deck" loading="lazy"></div>
+      <div class="reel__slide" data-title="Kitchen remodel" data-sub="Cabinets, counters and layout"><img src="img/svc-kitchen.webp" alt="Updated white kitchen with island" loading="lazy"></div>
   </div>
-  <div class="container hero__grid">
+  <div class="container">
     <div class="hero__copy">
       <p class="eyebrow">Cedar Bay Construction LLC</p>
       <h1>Remodeling and repairs done right in <span>Skagit &amp; Island County</span></h1>
@@ -327,22 +358,29 @@ p { margin: 0 0 1em; text-wrap: pretty; }
       <ul class="hero__points">
         <li>12 years of experience</li>
         <li>Licensed, insured and bonded</li>
-        <li>Attention to detail from the first visit to the final walkthrough</li>
+        <li>Warranty on our work</li>
       </ul>
       <div class="hero__actions">
         <a href="#quote" class="btn btn--orange">Schedule a Visit</a>
         <a href="tel:+13606614956" class="btn btn--ghost">Call (360) 661-4956</a>
       </div>
     </div>
-
-    <div class="visual">
-      <div class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-        <span><b>Fully insured</b>Licensed and bonded</span>
+  </div>
+  <div class="reel-ui">
+    <div class="container reel-ui__inner">
+      <div class="reel-ui__now" aria-live="polite">
+        <span class="reel-ui__count" id="reel-count">01 / 06</span>
+        <p class="reel-ui__title" id="reel-title">Siding, porch and railing</p>
+        <p class="reel-ui__sub" id="reel-sub">Exterior finish and carpentry</p>
       </div>
-      <figure class="card card--tall"><img src="img/bathroom.webp" alt="Remodeled shower with large-format marble-look tile and a herringbone niche" width="844" height="1500"></figure>
-      <figure class="card card--wide"><img src="img/cabin.webp" alt="Wood-sided home with a covered porch and new railing" width="1800" height="1013"></figure>
-      <div class="stat-tile"><strong data-count="12">12</strong><span>years of experience</span></div>
+      <div class="reel-thumbs" id="reel-thumbs">
+        <button class="reel-thumb is-active" type="button" aria-label="Show project: Siding, porch and railing" aria-pressed="true"><img src="img/cabin.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Porch rebuild" aria-pressed="false"><img src="img/work-porch.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Bathroom remodel" aria-pressed="false"><img src="img/svc-bathroom.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Exterior update" aria-pressed="false"><img src="img/work-house.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Deck finishing" aria-pressed="false"><img src="img/work-deck.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Kitchen remodel" aria-pressed="false"><img src="img/svc-kitchen.webp" alt="" loading="lazy"></button>
+      </div>
     </div>
   </div>
 </section>
@@ -609,6 +647,36 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   // ID del formulario de GoHighLevel (ej: "zZxlqV6Q0rFpGeNHBLYl"). Vacio = formulario de respaldo por email.
   var GHL_FORM_ID = "";
   var CONTACT_EMAIL = "woodforests27@gmail.com";
+
+  // Reel de proyectos del hero
+  var reel = document.getElementById("reel");
+  if (reel) {
+    var slides = reel.querySelectorAll(".reel__slide");
+    var thumbs = document.querySelectorAll(".reel-thumb");
+    var countEl = document.getElementById("reel-count"), titleEl = document.getElementById("reel-title"), subEl = document.getElementById("reel-sub");
+    var cur = 0, timer = null, DUR = 5500;
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    function show(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (sl, k) { sl.classList.toggle("is-active", k === cur); });
+      thumbs.forEach(function (t, k) { t.classList.toggle("is-active", k === cur); t.setAttribute("aria-pressed", k === cur ? "true" : "false"); });
+      countEl.textContent = pad(cur + 1) + " / " + pad(slides.length);
+      titleEl.textContent = slides[cur].dataset.title;
+      subEl.textContent = slides[cur].dataset.sub;
+    }
+    function play() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+      clearInterval(timer);
+      timer = setInterval(function () { show(cur + 1); }, DUR);
+    }
+    thumbs.forEach(function (t, k) {
+      t.addEventListener("click", function () { show(k); play(); });
+    });
+    var hero = reel.parentElement;
+    hero.addEventListener("mouseenter", function () { clearInterval(timer); reel.classList.add("paused"); });
+    hero.addEventListener("mouseleave", function () { reel.classList.remove("paused"); play(); });
+    play();
+  }
 
   // Reveal al hacer scroll
   var items = document.querySelectorAll(".rv");
