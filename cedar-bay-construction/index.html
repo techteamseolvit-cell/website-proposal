@@ -141,20 +141,19 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .q p { margin: 0; color: var(--muted); font-size: .95rem; }
 
 /* Servicios */
-.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .18); border-radius: var(--radius); overflow: hidden; }
-.service { background: var(--navy); transition: background-color .25s; position: relative; overflow: hidden; }
-.service:hover { background: var(--navy-2); }
-.service__img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s; }
-.service:hover .service__img { transform: scale(1.05); }
-.service__img { display: block; }
-.service { display: flex; flex-direction: column; }
-.service > .service__img { flex: none; }
-.service__body { padding: 1.3rem 1.4rem 1.8rem; position: relative; background: inherit; }
-.service__body svg { width: 2.1rem; height: 2.1rem; fill: none; stroke: var(--orange-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .9rem; }
-.service::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--orange-grad); transform: scaleX(0); transform-origin: left; transition: transform .35s; z-index: 2; }
-.service:hover::after { transform: scaleX(1); }
-.service h3 { color: var(--white); }
-.service p { color: rgba(255, 255, 255, .74); font-size: .93rem; margin: 0; }
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.service { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--navy-2); isolation: isolate; box-shadow: 0 26px 40px -28px rgba(0, 0, 0, .85); transition: transform .35s, box-shadow .35s; }
+.service:hover { transform: translateY(-6px); box-shadow: 0 34px 50px -26px rgba(0, 0, 0, .95), 0 0 0 2px var(--orange); }
+.service__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s; }
+.service:hover .service__img { transform: scale(1.08); }
+.service::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(2, 15, 43, .96) 0%, rgba(4, 26, 69, .72) 42%, rgba(4, 26, 69, .05) 72%); }
+.service__num { position: absolute; top: 1rem; left: 1rem; font-family: var(--font-head); font-weight: 700; font-size: .85rem; letter-spacing: .12em; padding: .3rem .7rem; border-radius: 99px; background: rgba(4, 26, 69, .7); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .3); font-variant-numeric: tabular-nums; }
+.service__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.3rem 1.3rem 1.4rem; }
+.service__body svg { width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 12px; background: var(--orange); fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .8rem; box-shadow: 0 10px 20px -8px rgba(229, 86, 11, .9); }
+.service h3 { color: var(--white); font-size: 1.2rem; margin-bottom: .3rem; }
+.service p { color: rgba(255, 255, 255, .85); font-size: .9rem; line-height: 1.5; margin: 0; }
+.service__link { display: inline-flex; gap: .4rem; margin-top: 0; max-height: 0; overflow: hidden; opacity: 0; font-family: var(--font-head); font-weight: 600; font-size: .85rem; color: var(--orange-light); transition: max-height .35s, opacity .35s, margin-top .35s; }
+.service:hover .service__link, .service:focus-within .service__link { max-height: 2rem; opacity: 1; margin-top: .7rem; }
 
 /* Proyectos */
 .work { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(210px, 22vw, 270px); gap: 14px; }
@@ -199,8 +198,10 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* CTA final */
 .cta { background: var(--navy); color: var(--white); position: relative; isolation: isolate; overflow: hidden; }
-.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(700px 420px at 12% 20%, rgba(229, 86, 11, .3), transparent 60%); }
-.cta__band { padding: clamp(3.5rem, 6vw, 5rem) 0; }
+.cta__bg { position: absolute; inset: 0; z-index: -2; }
+.cta__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 18, 56, .95) 0%, rgba(4, 26, 69, .8) 45%, rgba(4, 26, 69, .35) 100%), radial-gradient(700px 420px at 12% 20%, rgba(229, 86, 11, .3), transparent 60%); }
+.cta__band { padding: clamp(4rem, 8vw, 7rem) 0; }
 .cta__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .cta__copy { display: grid; gap: 1.4rem; justify-items: start; max-width: 32rem; }
 .cta__copy h2, .cta__copy p { margin: 0; }
@@ -242,7 +243,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .tx-concrete { background: linear-gradient(rgba(244, 246, 251, .78), rgba(244, 246, 251, .78)), url("img/tex-concrete.webp") center / cover; }
 .tx-slate { background: linear-gradient(rgba(2, 15, 43, .82), rgba(2, 15, 43, .9)), url("img/tex-slate.webp") center / cover; }
 .tx-oak { background: linear-gradient(rgba(255, 255, 255, .88), rgba(255, 255, 255, .84)), url("img/tex-oak.webp") center / cover; }
-.cta.tx-darkwood { background: linear-gradient(rgba(4, 26, 69, .86), rgba(4, 26, 69, .9)), url("img/tex-darkwood.webp") center / cover; }
 
 /* Reveal al hacer scroll */
 .rv { opacity: 0; transform: translateY(12px); filter: blur(4px); transition: opacity .6s ease, transform .6s ease, filter .6s ease; transition-delay: calc(var(--i, 0) * 100ms); }
@@ -253,7 +253,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .header__nav, .header__phone { display: none; }
   .header .btn { margin-left: auto; }
   .split, .faq { grid-template-columns: 1fr; }
-  .services, .steps { grid-template-columns: repeat(2, 1fr); }
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
   .trust__grid { grid-template-columns: repeat(2, 1fr); }
   .trust__item:nth-child(3) { border-left: 0; }
   .trust__item:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .3); }
@@ -266,7 +267,10 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 560px) {
   .trust__item strong { font-size: 1.05rem; white-space: normal; }
   .trust__item span { font-size: .85rem; }
-  .services, .steps { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr; gap: 14px; }
+  .service { aspect-ratio: 4 / 3.4; }
+  .service__link { max-height: 2rem; opacity: 1; margin-top: .7rem; }
   .work { grid-template-columns: 1fr; grid-auto-rows: 230px; }
   .work .work__tall { grid-row: span 1; }
   .work .work__wide { grid-column: span 1; }
@@ -424,66 +428,82 @@ p { margin: 0 0 1em; text-wrap: pretty; }
     <div class="services">
       <article class="service rv" style="--i:0">
         <img class="service__img" src="img/svc-bathroom.webp" alt="Remodeled bathroom with a tiled glass shower and white vanity" loading="lazy" width="1448" height="1086">
+        <span class="service__num">01</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 2-2h1"/><path d="M7 19l-1 2M17 19l1 2"/></svg>
           <h3>Bathroom Remodeling</h3>
-          <p>Showers, tile, vanities and full updates that make the room easier to use and nicer to be in.</p>
+          <p>Showers, tile and vanities that make the room easier to use and nicer to be in.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:1">
         <img class="service__img" src="img/svc-kitchen.webp" alt="Updated kitchen with white cabinets and an island" loading="lazy" width="1448" height="1086">
+        <span class="service__num">02</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 11h16M12 3v8M12 11v10"/><path d="M9 7v1M15 7v1M9 16v1M15 16v1"/></svg>
           <h3>Kitchen Remodeling</h3>
-          <p>Cabinets, counters, layout updates and the finish details that make a kitchen work for your family.</p>
+          <p>Cabinets, counters and layout updates that work for your family.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:2">
         <img class="service__img" src="img/svc-flooring.webp" alt="Hardwood floor in a finished living room" loading="lazy" width="1448" height="1086">
+        <span class="service__num">03</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg>
           <h3>Flooring</h3>
-          <p>Floor replacement and installation with clean transitions and a level, lasting surface.</p>
+          <p>Replacement and installation with clean transitions and a lasting surface.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:3">
         <img class="service__img" src="img/svc-ceilings.webp" alt="Smooth finished ceiling and wall corner" loading="lazy" width="1448" height="1086">
+        <span class="service__num">04</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18"/><path d="M6 5v4M12 5v6M18 5v4"/><circle cx="12" cy="15" r="3"/></svg>
           <h3>Ceilings</h3>
-          <p>Ceiling repair and replacement, from water damage to a fresh, even finish.</p>
+          <p>Repair and replacement, from water damage to a fresh, even finish.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:0">
         <img class="service__img" src="img/svc-drywall.webp" alt="Drywall patch being finished on an interior wall" loading="lazy" width="1448" height="1086">
+        <span class="service__num">05</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg>
           <h3>Drywall</h3>
-          <p>Construction and repairs of drywall with smooth, paint-ready surfaces.</p>
+          <p>Construction and repairs with smooth, paint-ready surfaces.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:1">
         <img class="service__img" src="img/svc-siding.webp" alt="Close-up of lap siding with white window trim" loading="lazy" width="1448" height="1086">
+        <span class="service__num">06</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M5 14h14M5 17h14"/></svg>
           <h3>Siding</h3>
-          <p>New siding and repairs that protect the home from the weather and sharpen its look.</p>
+          <p>New siding and repairs that protect the home and sharpen its look.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:2">
         <img class="service__img" src="img/svc-deck.webp" alt="Stained wood deck with railing and steps" loading="lazy" width="1448" height="1086">
+        <span class="service__num">07</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M5 5v6M9 5v6M13 5v6M17 5v6M3 11h18M3 15h18M3 19h18"/></svg>
           <h3>Deck Finishing</h3>
-          <p>Deck construction, repair and finishing built for outdoor living in the Pacific Northwest.</p>
+          <p>Construction, repair and finishing built for Pacific Northwest weather.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:3">
         <img class="service__img" src="img/svc-carpentry.webp" alt="White baseboard and door casing trim" loading="lazy" width="1448" height="1086">
+        <span class="service__num">08</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L14 6l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2"/></svg>
           <h3>Carpentry &amp; Molding</h3>
           <p>Trim, molding and custom carpentry with tight joints and clean lines.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
     </div>
@@ -585,7 +605,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- CTA FINAL -->
-<section class="cta tx-darkwood" id="quote">
+<section class="cta" id="quote">
+  <div class="cta__bg" aria-hidden="true"><img src="img/work-house.webp" alt="" loading="lazy"></div>
   <div class="cta__band">
     <div class="container cta__grid">
       <div class="cta__copy">
