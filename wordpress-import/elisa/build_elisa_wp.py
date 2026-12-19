@@ -103,7 +103,7 @@ css = re.sub(r'\n\s*\n+', '\n', css)
 FULLWIDTH = ("\n.elementor-element.e-con{--content-width:100%!important;--container-max-width:100%!important;max-width:100%!important;width:100%!important;padding:0!important;margin:0!important}"
              "\n.elementor-element.e-con>.e-con-inner{max-width:100%!important;padding:0!important}"
              "\n.elementor-widget-html,.elementor-widget-html>.elementor-widget-container{width:100%;max-width:100%}\n")
-REV_CSS = ("\n.ez-reviews-top{padding-bottom:1.5rem!important}\n"
+REV_CSS = ("\n.v-elisa-home-solution .rv,.v-elisa-home-solution .rv.in{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}\n.ez-reviews-top{padding-bottom:1.5rem!important}\n"
            ".elementor-widget-shortcode.ez-rev-wp{width:100%;max-width:100%;background:#fff;padding:0 1.25rem clamp(3.5rem,7vw,6rem)}\n"
            ".elementor-widget-shortcode.ez-rev-wp>.elementor-widget-container{max-width:1200px;margin:0 auto}\n")
 SHORTCODE = '[trustindex no-registration=google]'
