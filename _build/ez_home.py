@@ -13,9 +13,9 @@ IC = {
 }
 svg = lambda k, s=24: f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[k]}</svg>'
 
-SLIDES = [("roof-replacement", "Roof Replacement", "-2%", "-1%"), ("roof-brown", "New Shingles", "2%", "-1.5%"),
-          ("siding-installation", "Siding", "-1.5%", "1.5%"), ("roof-installation", "Roof Installation", "2%", "1%"),
-          ("roof-repair", "Roof Repair", "-2%", "1%")]
+SLIDES = [("real-house-colonial", "Roof Replacement", "-2%", "-1%"), ("real-roof-chimney", "New Shingles", "2%", "-1.5%"),
+          ("real-siding-2", "Siding", "-1.5%", "1.5%"), ("real-install-drone", "Roof Installation", "2%", "1%"),
+          ("real-install-cape", "Roof Installation", "-2%", "1%")]
 STATS = [("cal", "10+", "Years of experience"), ("tools", "6", "Roofing and exterior services"), ("shield", "Warranty", "On our workmanship"), ("user", "Woman-led", "Company based in Brockton, MA")]
 
 
@@ -82,7 +82,7 @@ def reviews_block(d=0):
 
 def ez_cta(co, depth, heading=None):
     heading = heading or "Ready to protect your home?"
-    return f'''<section class="cta-ez"><figure class="ez-cta-img"><img src="{U(depth, "img/roof-replacement.webp")}" alt="Home with a new asphalt shingle roof installed by Elisa Home Solution" loading="lazy"></figure>
+    return f'''<section class="cta-ez"><figure class="ez-cta-img"><img src="{U(depth, "img/real-house-colonial.webp")}" alt="White colonial home with a new dark shingle roof, a project by Elisa Home Solution" loading="lazy"></figure>
   <div class="wrap ez-cta-in"><div class="ez-cta-t rv"><span class="ez-kick">Get a quote</span><h2>{esc(heading)}</h2><p>Tell us about your roof, siding or gutters. We will inspect, explain your options and give you a clear price before any work starts.</p>
     <div class="ez-actions"><a class="btn" href="{U(depth, "contact-us/")}">{esc(B.CTA(co))} {svg("arrow", 18)}</a><a class="btn ghost tn" href="tel:{co["tel"]}">{svg("phone", 18)} {esc(co["phone"])}</a></div></div></div>
 </section>'''
