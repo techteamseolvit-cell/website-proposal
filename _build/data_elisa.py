@@ -16,7 +16,7 @@ elisa = build(dict(
     bold=dict(c="#490104", em="#FFD200", tex="tex-asphalt"),
     hv="tri", hero="roof-brown", hero_alt="Yellow Cape Cod home with a new asphalt shingle roof",
     meta=f"Elisa Home Solution in Brockton, MA: roof installation, repair and replacement, siding, PVC trim and gutters. Woman-led, 10 years of experience. Call {PH}.",
-    eyebrow="Roofing · Siding · Gutters", h1="Roofing and Siding Contractor in <em>Massachusetts</em>",
+    eyebrow="Roofing · Siding · Gutters", h1="Roofing and Siding Contractor in <em>Brockton, MA</em>",
     lead="Roof installation, repair and replacement, siding, PVC trim and gutters from a woman-led crew with 10 years of experience.",
     strip=[("10 years", "of experience"), ("6 services", "roof to gutters"), ("Woman-led", "Brockton, MA"), ("Call us", PH)],
     svc_h2="Roofing, siding and gutter services", svc_p="Everything your home's exterior needs, handled by one dependable crew.",
