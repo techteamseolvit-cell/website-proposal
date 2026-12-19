@@ -549,7 +549,8 @@ def build_projects(co):
 <section><div class="wrap">
   <div class="head rv"><span class="eyebrow">Photo gallery</span><h2>Recent {esc(co["trade"].lower())} work around {esc(co.get("place", co["city"]))}</h2><p>{esc(co["projects_intro"])}</p></div>
   <div class="filters" role="group" aria-label="Filter projects">{flt}</div>
-  <div class="gal g-{LAY(co, "gal", "masonry")}{pcls}">{figs}</div>
+  <div class="gal g-{LAY(co, "gal", "masonry")}{pcls}"{' data-more="24"' if len(pp) > 30 else ''}>{figs}</div>
+  {'<p class="more-row gal-more"><button type="button" class="btn dark" id="galMore">Show more projects</button></p>' if len(pp) > 30 else ''}
 </div></section>
 <section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">Our services</span><h2>Need something similar?</h2></div>
   <div class="chips rv">{"".join(f'<a href="{U(d, f"services/{s["slug"]}/")}">{esc(s["name"])}</a>' for s in co["services"])}</div></div></section>
