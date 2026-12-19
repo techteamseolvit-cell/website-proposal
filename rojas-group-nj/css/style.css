@@ -296,7 +296,7 @@ section{position:relative}
 .footer{background:#090a09;border-top:1px solid var(--line);padding:80px 0 30px;position:relative;overflow:hidden}
 .footer .bigword{position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);font:700 clamp(8rem,24vw,24rem)/.8 'Barlow Condensed';color:rgba(255,255,255,.035);letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;pointer-events:none;user-select:none}
 .fgrid{position:relative;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
-.fgrid img{height:78px;margin-bottom:18px}
+.fgrid img{height:86px;margin-bottom:18px}
 .fgrid p{color:var(--mut);font-size:1rem;max-width:330px}
 .fgrid h4{font-size:1.1rem;letter-spacing:.22em;color:var(--gold);margin-bottom:18px}
 .fgrid ul{list-style:none;display:grid;gap:10px}
