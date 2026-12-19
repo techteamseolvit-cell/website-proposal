@@ -87,6 +87,46 @@ elisa = build(dict(
            img="img/gutters.webp"),
     ]))
 
+# real photos from the client (services without real photos keep the AI close-ups: roof repair, PVC trim, gutters)
+def _svc(slug): return next(x for x in elisa["services"] if x["slug"] == slug)
+_svc("roof-installation")["img"] = "img/real-install-pool.webp"
+_svc("roof-replacement")["img"] = "img/real-roof-chimney.webp"
+_svc("siding-installation")["img"] = "img/real-siding-front.webp"
+_svc("roof-installation")["alt"] = "Roof installation with new shingles over underlayment"
+_svc("roof-replacement")["alt"] = "New tan shingle roof with a brick chimney"
+_svc("siding-installation")["alt"] = "Home with new dark blue vinyl siding and white trim"
+elisa["hero_slides"] = ["img/real-house-colonial.webp", "img/real-roof-chimney.webp", "img/real-siding-2.webp", "img/real-install-drone.webp", "img/real-install-cape.webp", "img/real-roof-chimney2.webp"]
+elisa["about"]["img"] = "img/real-truck.webp"
+elisa["about"]["alt"] = "Elisa Home Solution work truck with the company logo and phone number"
+elisa["hero_img"] = elisa["card_img"] = "img/real-roof-chimney.webp"
+_G = [("real-roof-chimney", "roof-replacement", "Roof replacement", "New tan asphalt shingle roof around a brick chimney"),
+      ("real-siding-front", "siding-installation", "Siding", "Home with new dark blue vinyl siding and white trim"),
+      ("real-install-pool", "roof-installation", "Roof installation", "New shingles going over underlayment on a roof above a backyard pool"),
+      ("real-roof-ridge", "roof-replacement", "Roof replacement", "New shingle roof with a ridge vent and metal roof vent"),
+      ("real-house-colonial", "roof-replacement", "Roof replacement", "White colonial home with a new dark shingle roof"),
+      ("real-siding-1", "siding-installation", "Siding", "New dark vinyl siding with white window trim under a clear sky"),
+      ("real-install-roll", "roof-installation", "Roof installation", "Crew installing shingles over synthetic underlayment"),
+      ("real-roof-grey", "roof-replacement", "Roof replacement", "Finished gray shingle roof with a clean ridge cap"),
+      ("real-install-cape", "roof-installation", "Roof installation", "Cape style home during a roof installation"),
+      ("real-siding-2", "siding-installation", "Siding", "Dark vinyl siding, new windows and white trim on a two-story addition"),
+      ("real-roof-chimney2", "roof-replacement", "Roof replacement", "New shingles with flashing around a brick chimney"),
+      ("real-install-drone", "roof-installation", "Roof installation", "Aerial view of a roof installation with the old roof protected by tarps"),
+      ("real-roof-ridge2", "roof-replacement", "Roof replacement", "Tan architectural shingles with a ridge vent"),
+      ("real-siding-3", "siding-installation", "Siding", "New siding and a white-trimmed window"),
+      ("real-install-landmark", "roof-installation", "Roof installation", "Shingle bundles and underlayment during a roof installation"),
+      ("real-house-cape", "roof-replacement", "Roof replacement", "Cape style home with a finished roof and white porch"),
+      ("real-roof-grey-pool", "roof-replacement", "Roof replacement", "Gray shingle roof finished next to a backyard pool"),
+      ("real-siding-4", "siding-installation", "Siding", "Side of a home with new dark siding and white corner trim"),
+      ("real-house-grey", "roof-replacement", "Roof replacement", "Gray home with a freshly replaced dark shingle roof"),
+      ("real-roof-ridge3", "roof-replacement", "Roof replacement", "Close view of new ridge cap shingles"),
+      ("real-install-drone2", "roof-installation", "Roof installation", "Drone photo of a roof being replaced with the crew at work"),
+      ("real-roof-grey2", "roof-replacement", "Roof replacement", "New gray shingles with a roof vent")]
+_seen = set(); elisa["projects"] = []
+for _n, _c, _cap, _alt in _G:
+    if _n in _seen: continue
+    _seen.add(_n); elisa["projects"].append(dict(img=f"img/{_n}.webp", alt=_alt, cap=_cap, cat=_c, soft=False))
+elisa["projects_intro"] = "Real jobs by Elisa Home Solution: roof installations and replacements, and siding projects around Massachusetts."
+
 # not yet confirmed with the client: do not promise "free" estimates
 elisa["cta"] = "Get a Quote"
 elisa["cta_short"] = "Get a Quote"

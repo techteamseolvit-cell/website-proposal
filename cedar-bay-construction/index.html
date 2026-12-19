@@ -9,7 +9,7 @@
 <meta property="og:title" content="Cedar Bay Construction | Skagit &amp; Island County, WA">
 <meta property="og:description" content="Remodeling, repairs and finish carpentry with clear communication at every step. Schedule a visit.">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/logo-orange.webp" type="image/webp">
+<link rel="icon" href="img/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
   --radius: 10px;
   --font-head: "Poppins", "Arial", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --header-h: 92px;
+  --header-h: 108px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -67,46 +67,53 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .btn--sm { padding: .7rem 1.25rem; font-size: .85rem; }
 
 /* Header */
-.header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.header { position: sticky; top: 0; z-index: 50; background: rgba(4, 26, 69, .97); backdrop-filter: blur(8px); border-bottom: 3px solid var(--orange); color: var(--white); }
 .header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: var(--header-h); }
-.header__logo img { height: 76px; width: auto; }
+.header__logo { padding: .45rem 0; }
+.header__logo img { height: 84px; width: auto; }
 .header__nav { display: flex; gap: 1.8rem; margin-left: auto; }
-.header__nav a { font-family: var(--font-head); font-size: .86rem; font-weight: 500; position: relative; padding: .3rem 0; }
+.header__nav a { font-family: var(--font-head); font-size: .86rem; font-weight: 500; position: relative; padding: .3rem 0; color: rgba(255, 255, 255, .92); }
 .header__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
 .header__nav a:hover::after { transform: scaleX(1); }
-.header__phone { font-family: var(--font-head); font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.header__phone { color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .header .btn { white-space: nowrap; }
 
-/* Hero */
-.hero { position: relative; background: var(--navy); color: var(--white); padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3.5rem, 7vw, 6rem); overflow: hidden; isolation: isolate; }
-.hero__bg { position: absolute; inset: 0; z-index: -1; background:
-  radial-gradient(760px 480px at 82% 20%, rgba(229, 86, 11, .26), transparent 62%),
-  linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-2) 100%); }
-.hero__bg::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: linear-gradient(100deg, #000 0%, transparent 70%); mask-image: linear-gradient(100deg, #000 0%, transparent 70%); }
-.hero__draw { position: absolute; left: -2%; bottom: -4%; width: min(720px, 80%); opacity: .3; pointer-events: none; }
-.hero__draw path, .hero__draw line { fill: none; stroke: var(--orange-light); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.6, 0, .2, 1) forwards; animation-delay: calc(var(--d, 0) * 1s + .3s); }
-.hero__draw .dim { stroke: rgba(255, 255, 255, .5); stroke-width: 1.2; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+/* Hero: reel de proyectos */
+.hero { position: relative; background: var(--navy-deep); color: var(--white); overflow: hidden; isolation: isolate; min-height: clamp(600px, calc(100svh - var(--header-h)), 800px); display: flex; align-items: center; padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(9rem, 12vw, 10.5rem); }
+.reel { position: absolute; inset: 0; z-index: -2; }
+.reel__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.reel__slide.is-active { opacity: 1; }
+.reel__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); }
+.reel__slide.is-active img { animation: kb 9s ease-out forwards; }
+@keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.2%, -.8%); } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgba(3, 18, 56, .95) 0%, rgba(4, 26, 69, .82) 38%, rgba(4, 26, 69, .25) 72%, rgba(4, 26, 69, .05) 100%),
+  linear-gradient(0deg, rgba(2, 15, 43, .92) 0%, rgba(2, 15, 43, 0) 42%); }
+.hero::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; z-index: 0; background: var(--orange-grad); }
+.hero__copy { max-width: 44rem; }
+.hero h1 { font-size: clamp(2.1rem, 4.1vw, 3.3rem); }
 .hero h1 span { color: var(--orange-light); }
-.hero__lead { font-size: 1.08rem; max-width: 33em; color: rgba(255, 255, 255, .86); }
-.hero__points { margin: 1.4rem 0 2rem; display: grid; gap: .6rem; }
-.hero__points li { padding-left: 1.9rem; position: relative; }
-.hero__points li::before { content: ""; position: absolute; left: 0; top: .42em; width: 1.05rem; height: .6rem; border-left: 3px solid var(--orange-light); border-bottom: 3px solid var(--orange-light); transform: rotate(-45deg) scale(.9); }
+.hero__lead { font-size: 1.08rem; max-width: 32em; color: rgba(255, 255, 255, .9); }
+.hero__points { margin: 1.2rem 0 1.8rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.hero__points li { padding: .45rem .95rem; border: 1px solid rgba(255, 255, 255, .4); border-radius: 99px; background: rgba(4, 26, 69, .45); backdrop-filter: blur(6px); font-family: var(--font-head); font-size: .82rem; font-weight: 500; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
 
-.visual { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; max-width: 560px; margin-left: auto; width: 100%; }
-.card { margin: 0; position: relative; border-radius: 22px; overflow: hidden; background: var(--navy-2); }
-.card img { width: 100%; height: 100%; object-fit: cover; }
-.card--tall { grid-row: 1 / 3; aspect-ratio: 3 / 4.4; border: 5px solid var(--orange); border-right-width: 0; border-top-width: 0; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .8); }
-.card--tall img { object-position: 50% 38%; }
-.card--wide { min-height: 0; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .8); }
-.stat-tile { border-radius: 22px; background: var(--orange-grad); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .8); }
-.stat-tile strong { font-family: var(--font-head); font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
-.stat-tile span { font-weight: 600; font-size: .95rem; line-height: 1.3; }
-.badge { position: absolute; left: -6px; top: 14px; z-index: 3; display: flex; align-items: center; gap: .7rem; background: var(--white); color: var(--navy); padding: .7rem 1rem .7rem .7rem; border-radius: 14px; box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .6); font-size: .88rem; line-height: 1.25; }
-.badge svg { width: 2.4rem; height: 2.4rem; padding: .5rem; border-radius: 10px; background: var(--orange); color: var(--white); flex: none; }
-.badge b { display: block; font-family: var(--font-head); font-weight: 600; font-size: .92rem; }
+.reel-ui { position: absolute; left: 0; right: 0; bottom: clamp(1.2rem, 3vw, 2rem); z-index: 2; }
+.reel-ui__inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.reel-ui__now { min-width: 0; }
+.reel-ui__count { font-family: var(--font-head); font-weight: 700; font-size: .85rem; letter-spacing: .15em; color: var(--orange-light); font-variant-numeric: tabular-nums; }
+.reel-ui__title { font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; margin: .15rem 0 0; }
+.reel-ui__sub { font-size: .88rem; color: rgba(255, 255, 255, .78); margin: 0; }
+.reel-thumbs { display: flex; gap: 10px; }
+.reel-thumb { position: relative; width: clamp(92px, 11vw, 150px); aspect-ratio: 4 / 3; border: 0; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--navy-2); opacity: .7; transform: translateY(0); transition: opacity .3s, transform .3s, box-shadow .3s; box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+.reel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.reel-thumb:hover { opacity: 1; transform: translateY(-4px); }
+.reel-thumb.is-active { opacity: 1; transform: translateY(-8px); box-shadow: 0 0 0 3px var(--orange), 0 18px 30px -12px rgba(0, 0, 0, .8); }
+.reel-thumb::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--orange); transform: scaleX(0); transform-origin: left; }
+.reel-thumb.is-active::after { animation: prog var(--dur, 5.5s) linear forwards; }
+.reel.paused ~ .reel-ui .reel-thumb.is-active::after { animation-play-state: paused; }
+@keyframes prog { to { transform: scaleX(1); } }
+.reel-thumb:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 3px; }
 
 /* Barra de confianza */
 .trust { background: var(--orange-grad); color: var(--white); }
@@ -134,20 +141,19 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .q p { margin: 0; color: var(--muted); font-size: .95rem; }
 
 /* Servicios */
-.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .18); border-radius: var(--radius); overflow: hidden; }
-.service { background: var(--navy); transition: background-color .25s; position: relative; overflow: hidden; }
-.service:hover { background: var(--navy-2); }
-.service__img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s; }
-.service:hover .service__img { transform: scale(1.05); }
-.service__img { display: block; }
-.service { display: flex; flex-direction: column; }
-.service > .service__img { flex: none; }
-.service__body { padding: 1.3rem 1.4rem 1.8rem; position: relative; background: inherit; }
-.service__body svg { width: 2.1rem; height: 2.1rem; fill: none; stroke: var(--orange-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .9rem; }
-.service::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--orange-grad); transform: scaleX(0); transform-origin: left; transition: transform .35s; z-index: 2; }
-.service:hover::after { transform: scaleX(1); }
-.service h3 { color: var(--white); }
-.service p { color: rgba(255, 255, 255, .74); font-size: .93rem; margin: 0; }
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.service { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--navy-2); isolation: isolate; box-shadow: 0 26px 40px -28px rgba(0, 0, 0, .85); transition: transform .35s, box-shadow .35s; }
+.service:hover { transform: translateY(-6px); box-shadow: 0 34px 50px -26px rgba(0, 0, 0, .95), 0 0 0 2px var(--orange); }
+.service__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s; }
+.service:hover .service__img { transform: scale(1.08); }
+.service::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(2, 15, 43, .96) 0%, rgba(4, 26, 69, .72) 42%, rgba(4, 26, 69, .05) 72%); }
+.service__num { position: absolute; top: 1rem; left: 1rem; font-family: var(--font-head); font-weight: 700; font-size: .85rem; letter-spacing: .12em; padding: .3rem .7rem; border-radius: 99px; background: rgba(4, 26, 69, .7); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .3); font-variant-numeric: tabular-nums; }
+.service__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.3rem 1.3rem 1.4rem; }
+.service__body svg { width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 12px; background: var(--orange); fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .8rem; box-shadow: 0 10px 20px -8px rgba(229, 86, 11, .9); }
+.service h3 { color: var(--white); font-size: 1.2rem; margin-bottom: .3rem; }
+.service p { color: rgba(255, 255, 255, .85); font-size: .9rem; line-height: 1.5; margin: 0; }
+.service__link { display: inline-flex; gap: .4rem; margin-top: 0; max-height: 0; overflow: hidden; opacity: 0; font-family: var(--font-head); font-weight: 600; font-size: .85rem; color: var(--orange-light); transition: max-height .35s, opacity .35s, margin-top .35s; }
+.service:hover .service__link, .service:focus-within .service__link { max-height: 2rem; opacity: 1; margin-top: .7rem; }
 
 /* Proyectos */
 .work { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(210px, 22vw, 270px); gap: 14px; }
@@ -161,7 +167,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Proceso */
 .process { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-deep); color: var(--white); }
-.process::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 48px 48px; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
 .steps li { padding-top: 1.5rem; border-top: 2px dashed rgba(255, 255, 255, .3); position: relative; }
 .steps li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px rgba(229, 86, 11, .25); }
@@ -193,8 +198,10 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* CTA final */
 .cta { background: var(--navy); color: var(--white); position: relative; isolation: isolate; overflow: hidden; }
-.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(700px 420px at 12% 20%, rgba(229, 86, 11, .3), transparent 60%), linear-gradient(135deg, var(--navy-deep), var(--navy) 60%, var(--navy-2)); }
-.cta__band { padding: clamp(3.5rem, 6vw, 5rem) 0; }
+.cta__bg { position: absolute; inset: 0; z-index: -2; }
+.cta__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 18, 56, .95) 0%, rgba(4, 26, 69, .8) 45%, rgba(4, 26, 69, .35) 100%), radial-gradient(700px 420px at 12% 20%, rgba(229, 86, 11, .3), transparent 60%); }
+.cta__band { padding: clamp(4rem, 8vw, 7rem) 0; }
 .cta__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .cta__copy { display: grid; gap: 1.4rem; justify-items: start; max-width: 32rem; }
 .cta__copy h2, .cta__copy p { margin: 0; }
@@ -222,13 +229,20 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* Footer */
 .footer { background: var(--navy-deep); color: rgba(255, 255, 255, .82); padding: 3rem 0 2rem; }
 .footer__inner { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
-.footer img { height: 96px; width: auto; }
+.footer img { height: 110px; width: auto; }
 .footer__contact { display: grid; gap: .3rem; justify-items: end; font-size: .95rem; }
 .footer__contact a:hover { color: var(--orange-light); }
 .footer__bottom { grid-column: 1 / -1; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; font-size: .82rem; }
 .footer__legal { margin: 0; opacity: .7; }
 .footer__credit { margin: 0; opacity: .9; text-align: right; }
 .footer__credit a { color: var(--orange-light); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Fondos con textura (biblioteca de imagenes) */
+.tx-plaster { background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .35)), url("img/tex-plaster.webp") center / cover; }
+.tx-blue { background: linear-gradient(rgba(4, 26, 69, .5), rgba(4, 26, 69, .5)), url("img/tex-blue.webp") center / cover; }
+.tx-concrete { background: linear-gradient(rgba(244, 246, 251, .78), rgba(244, 246, 251, .78)), url("img/tex-concrete.webp") center / cover; }
+.tx-slate { background: linear-gradient(rgba(2, 15, 43, .82), rgba(2, 15, 43, .9)), url("img/tex-slate.webp") center / cover; }
+.tx-oak { background: linear-gradient(rgba(255, 255, 255, .88), rgba(255, 255, 255, .84)), url("img/tex-oak.webp") center / cover; }
 
 /* Reveal al hacer scroll */
 .rv { opacity: 0; transform: translateY(12px); filter: blur(4px); transition: opacity .6s ease, transform .6s ease, filter .6s ease; transition-delay: calc(var(--i, 0) * 100ms); }
@@ -238,9 +252,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 960px) {
   .header__nav, .header__phone { display: none; }
   .header .btn { margin-left: auto; }
-  .hero__grid, .split, .faq { grid-template-columns: 1fr; }
-  .visual { margin: 1rem auto 0; max-width: 480px; }
-  .services, .steps { grid-template-columns: repeat(2, 1fr); }
+  .split, .faq { grid-template-columns: 1fr; }
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
   .trust__grid { grid-template-columns: repeat(2, 1fr); }
   .trust__item:nth-child(3) { border-left: 0; }
   .trust__item:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .3); }
@@ -253,25 +267,43 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 560px) {
   .trust__item strong { font-size: 1.05rem; white-space: normal; }
   .trust__item span { font-size: .85rem; }
-  .services, .steps { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr; gap: 14px; }
+  .service { aspect-ratio: 4 / 3.4; }
+  .service__link { max-height: 2rem; opacity: 1; margin-top: .7rem; }
   .work { grid-template-columns: 1fr; grid-auto-rows: 230px; }
   .work .work__tall { grid-row: span 1; }
   .work .work__wide { grid-column: span 1; }
-  .header__logo img { height: 58px; }
+  .header__logo img { height: 62px; }
   .header .btn--sm { font-size: .75rem; padding: .65rem .9rem; }
-  :root { --header-h: 76px; }
+  :root { --header-h: 90px; }
   .footer__inner { grid-template-columns: 1fr; }
   .footer__contact { justify-items: start; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
   .footer__credit { text-align: left; }
   .hero__actions .btn, .cta__copy .btn { width: 100%; }
-  .badge { left: 4px; top: 8px; font-size: .8rem; }
+}
+@media (max-width: 960px) {
+  .hero::before { background: linear-gradient(90deg, rgba(3, 18, 56, .94) 0%, rgba(4, 26, 69, .78) 60%, rgba(4, 26, 69, .45) 100%), linear-gradient(0deg, rgba(2, 15, 43, .92) 0%, rgba(2, 15, 43, 0) 42%); }
+}
+@media (max-width: 700px) {
+  .hero { align-items: flex-end; padding: 13rem 0 12.5rem; min-height: calc(100svh - var(--header-h)); }
+  .hero::before { background: linear-gradient(180deg, rgba(4, 26, 69, .05) 0%, rgba(4, 26, 69, .55) 34%, rgba(2, 15, 43, .96) 68%); }
+  .hero h1 { font-size: 2rem; }
+  .hero__lead, .hero__points { display: none; }
+  .hero__actions { margin-top: 1.2rem; }
+  .reel-ui__inner { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .reel-ui__sub { display: none; }
+  .reel-ui__title { font-size: 1rem; }
+  .reel-thumbs { width: 100%; overflow-x: auto; padding: 10px 0 6px; scrollbar-width: none; }
+  .reel-thumbs::-webkit-scrollbar { display: none; }
+  .reel-thumb { flex: none; width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rv { opacity: 1; transform: none; filter: none; transition: none; }
-  .hero__draw path, .hero__draw line { animation: none; stroke-dashoffset: 0; }
-  .btn, .work img, .service, .service::after { transition: none; }
+    .btn, .work img, .service, .service::after { transition: none; }
+  .reel__slide img, .reel-thumb.is-active::after { animation: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -296,7 +328,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 <header class="header" id="top">
   <div class="container header__inner">
     <a href="#top" class="header__logo" aria-label="Cedar Bay Construction LLC">
-      <img src="img/logo-navy.webp" alt="Cedar Bay Construction LLC" width="84" height="76">
+      <img src="img/logo.webp" alt="Cedar Bay Construction LLC" width="89" height="84">
     </a>
     <nav class="header__nav" aria-label="Main">
       <a href="#services">Services</a>
@@ -314,18 +346,15 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero__bg" aria-hidden="true">
-    <svg class="hero__draw" viewBox="0 0 640 300" aria-hidden="true">
-      <path pathLength="1" style="--d:0" d="M20 280H620"/>
-      <path pathLength="1" style="--d:.3" d="M110 280V150L260 60L410 150V280"/>
-      <path pathLength="1" style="--d:.8" d="M60 160L260 40L460 160"/>
-      <path pathLength="1" style="--d:1.2" d="M410 280V190H540V280"/>
-      <path pathLength="1" style="--d:1.5" d="M210 280V200H310V280M260 200V280"/>
-      <line class="dim" pathLength="1" style="--d:1.8" x1="110" y1="296" x2="410" y2="296"/>
-      <line class="dim" pathLength="1" style="--d:2" x1="600" y1="150" x2="600" y2="280"/>
-    </svg>
+  <div class="reel" id="reel" aria-hidden="true">
+      <div class="reel__slide is-active" data-title="Siding, porch and railing" data-sub="Exterior finish and carpentry"><img src="img/cabin.webp" alt="Home with wood siding and a covered porch" fetchpriority="high"></div>
+      <div class="reel__slide" data-title="Porch rebuild" data-sub="Framing, railing and steps"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy"></div>
+      <div class="reel__slide" data-title="Bathroom remodel" data-sub="Tiled shower and new vanity"><img src="img/svc-bathroom.webp" alt="Remodeled bathroom with tiled glass shower and white vanity" loading="lazy"></div>
+      <div class="reel__slide" data-title="Exterior update" data-sub="Siding and trim"><img src="img/work-house.webp" alt="Two-story home with fresh siding" loading="lazy"></div>
+      <div class="reel__slide" data-title="Deck finishing" data-sub="Stain and sealing"><img src="img/work-deck.webp" alt="Finished wood deck" loading="lazy"></div>
+      <div class="reel__slide" data-title="Kitchen remodel" data-sub="Cabinets, counters and layout"><img src="img/svc-kitchen.webp" alt="Updated white kitchen with island" loading="lazy"></div>
   </div>
-  <div class="container hero__grid">
+  <div class="container">
     <div class="hero__copy">
       <p class="eyebrow">Cedar Bay Construction LLC</p>
       <h1>Remodeling and repairs done right in <span>Skagit &amp; Island County</span></h1>
@@ -333,22 +362,29 @@ p { margin: 0 0 1em; text-wrap: pretty; }
       <ul class="hero__points">
         <li>12 years of experience</li>
         <li>Licensed, insured and bonded</li>
-        <li>Attention to detail from the first visit to the final walkthrough</li>
+        <li>Warranty on our work</li>
       </ul>
       <div class="hero__actions">
         <a href="#quote" class="btn btn--orange">Schedule a Visit</a>
         <a href="tel:+13606614956" class="btn btn--ghost">Call (360) 661-4956</a>
       </div>
     </div>
-
-    <div class="visual">
-      <div class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-        <span><b>Fully insured</b>Licensed and bonded</span>
+  </div>
+  <div class="reel-ui">
+    <div class="container reel-ui__inner">
+      <div class="reel-ui__now" aria-live="polite">
+        <span class="reel-ui__count" id="reel-count">01 / 06</span>
+        <p class="reel-ui__title" id="reel-title">Siding, porch and railing</p>
+        <p class="reel-ui__sub" id="reel-sub">Exterior finish and carpentry</p>
       </div>
-      <figure class="card card--tall"><img src="img/bathroom.webp" alt="Remodeled shower with large-format marble-look tile and a herringbone niche" width="844" height="1500"></figure>
-      <figure class="card card--wide"><img src="img/cabin.webp" alt="Wood-sided home with a covered porch and new railing" width="1800" height="1013"></figure>
-      <div class="stat-tile"><strong data-count="12">12</strong><span>years of experience</span></div>
+      <div class="reel-thumbs" id="reel-thumbs">
+        <button class="reel-thumb is-active" type="button" aria-label="Show project: Siding, porch and railing" aria-pressed="true"><img src="img/cabin.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Porch rebuild" aria-pressed="false"><img src="img/work-porch.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Bathroom remodel" aria-pressed="false"><img src="img/svc-bathroom.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Exterior update" aria-pressed="false"><img src="img/work-house.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Deck finishing" aria-pressed="false"><img src="img/work-deck.webp" alt="" loading="lazy"></button>
+        <button class="reel-thumb" type="button" aria-label="Show project: Kitchen remodel" aria-pressed="false"><img src="img/svc-kitchen.webp" alt="" loading="lazy"></button>
+      </div>
     </div>
   </div>
 </section>
@@ -364,7 +400,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- PROBLEMA -->
-<section class="section" id="why">
+<section class="section tx-plaster" id="why">
   <div class="container split">
     <div>
       <p class="eyebrow">Why Cedar Bay</p>
@@ -382,7 +418,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- SERVICIOS -->
-<section class="section section--dark" id="services">
+<section class="section section--dark tx-blue" id="services">
   <div class="container">
     <div class="section__head">
       <p class="eyebrow">Services</p>
@@ -392,66 +428,82 @@ p { margin: 0 0 1em; text-wrap: pretty; }
     <div class="services">
       <article class="service rv" style="--i:0">
         <img class="service__img" src="img/svc-bathroom.webp" alt="Remodeled bathroom with a tiled glass shower and white vanity" loading="lazy" width="1448" height="1086">
+        <span class="service__num">01</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 2-2h1"/><path d="M7 19l-1 2M17 19l1 2"/></svg>
           <h3>Bathroom Remodeling</h3>
-          <p>Showers, tile, vanities and full updates that make the room easier to use and nicer to be in.</p>
+          <p>Showers, tile and vanities that make the room easier to use and nicer to be in.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:1">
         <img class="service__img" src="img/svc-kitchen.webp" alt="Updated kitchen with white cabinets and an island" loading="lazy" width="1448" height="1086">
+        <span class="service__num">02</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 11h16M12 3v8M12 11v10"/><path d="M9 7v1M15 7v1M9 16v1M15 16v1"/></svg>
           <h3>Kitchen Remodeling</h3>
-          <p>Cabinets, counters, layout updates and the finish details that make a kitchen work for your family.</p>
+          <p>Cabinets, counters and layout updates that work for your family.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:2">
         <img class="service__img" src="img/svc-flooring.webp" alt="Hardwood floor in a finished living room" loading="lazy" width="1448" height="1086">
+        <span class="service__num">03</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg>
           <h3>Flooring</h3>
-          <p>Floor replacement and installation with clean transitions and a level, lasting surface.</p>
+          <p>Replacement and installation with clean transitions and a lasting surface.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:3">
         <img class="service__img" src="img/svc-ceilings.webp" alt="Smooth finished ceiling and wall corner" loading="lazy" width="1448" height="1086">
+        <span class="service__num">04</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18"/><path d="M6 5v4M12 5v6M18 5v4"/><circle cx="12" cy="15" r="3"/></svg>
           <h3>Ceilings</h3>
-          <p>Ceiling repair and replacement, from water damage to a fresh, even finish.</p>
+          <p>Repair and replacement, from water damage to a fresh, even finish.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:0">
         <img class="service__img" src="img/svc-drywall.webp" alt="Drywall patch being finished on an interior wall" loading="lazy" width="1448" height="1086">
+        <span class="service__num">05</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v8M8 12v8M16 12v8"/></svg>
           <h3>Drywall</h3>
-          <p>Construction and repairs of drywall with smooth, paint-ready surfaces.</p>
+          <p>Construction and repairs with smooth, paint-ready surfaces.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:1">
         <img class="service__img" src="img/svc-siding.webp" alt="Close-up of lap siding with white window trim" loading="lazy" width="1448" height="1086">
+        <span class="service__num">06</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M5 14h14M5 17h14"/></svg>
           <h3>Siding</h3>
-          <p>New siding and repairs that protect the home from the weather and sharpen its look.</p>
+          <p>New siding and repairs that protect the home and sharpen its look.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:2">
         <img class="service__img" src="img/svc-deck.webp" alt="Stained wood deck with railing and steps" loading="lazy" width="1448" height="1086">
+        <span class="service__num">07</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M5 5v6M9 5v6M13 5v6M17 5v6M3 11h18M3 15h18M3 19h18"/></svg>
           <h3>Deck Finishing</h3>
-          <p>Deck construction, repair and finishing built for outdoor living in the Pacific Northwest.</p>
+          <p>Construction, repair and finishing built for Pacific Northwest weather.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="service rv" style="--i:3">
         <img class="service__img" src="img/svc-carpentry.webp" alt="White baseboard and door casing trim" loading="lazy" width="1448" height="1086">
+        <span class="service__num">08</span>
         <div class="service__body">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L14 6l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2"/></svg>
           <h3>Carpentry &amp; Molding</h3>
           <p>Trim, molding and custom carpentry with tight joints and clean lines.</p>
+          <a href="#quote" class="service__link">Get a quote <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
     </div>
@@ -459,7 +511,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- PROYECTOS -->
-<section class="section section--alt" id="work">
+<section class="section section--alt tx-concrete" id="work">
   <div class="container">
     <div class="section__head">
       <p class="eyebrow">Our Work</p>
@@ -479,7 +531,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- PROCESO -->
-<section class="section process" id="process">
+<section class="section process tx-slate" id="process">
   <div class="container">
     <div class="section__head section__head--center">
       <p class="eyebrow">Our Process</p>
@@ -495,7 +547,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 </section>
 
 <!-- NOSOTROS -->
-<section class="section" id="about">
+<section class="section tx-oak" id="about">
   <div class="container split">
     <div class="about__card rv">
       <div class="about__years"><span data-count="12">12</span>+</div>
@@ -554,6 +606,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 <!-- CTA FINAL -->
 <section class="cta" id="quote">
+  <div class="cta__bg" aria-hidden="true"><img src="img/work-house.webp" alt="" loading="lazy"></div>
   <div class="cta__band">
     <div class="container cta__grid">
       <div class="cta__copy">
@@ -596,7 +649,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container footer__inner">
-    <img src="img/logo-orange.webp" alt="Cedar Bay Construction LLC" width="99" height="96">
+    <img src="img/logo.webp" alt="Cedar Bay Construction LLC" width="117" height="110">
     <div class="footer__contact">
       <a href="tel:+13606614956">(360) 661-4956</a>
       <a href="mailto:woodforests27@gmail.com">woodforests27@gmail.com</a>
@@ -615,6 +668,36 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   // ID del formulario de GoHighLevel (ej: "zZxlqV6Q0rFpGeNHBLYl"). Vacio = formulario de respaldo por email.
   var GHL_FORM_ID = "";
   var CONTACT_EMAIL = "woodforests27@gmail.com";
+
+  // Reel de proyectos del hero
+  var reel = document.getElementById("reel");
+  if (reel) {
+    var slides = reel.querySelectorAll(".reel__slide");
+    var thumbs = document.querySelectorAll(".reel-thumb");
+    var countEl = document.getElementById("reel-count"), titleEl = document.getElementById("reel-title"), subEl = document.getElementById("reel-sub");
+    var cur = 0, timer = null, DUR = 5500;
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    function show(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (sl, k) { sl.classList.toggle("is-active", k === cur); });
+      thumbs.forEach(function (t, k) { t.classList.toggle("is-active", k === cur); t.setAttribute("aria-pressed", k === cur ? "true" : "false"); });
+      countEl.textContent = pad(cur + 1) + " / " + pad(slides.length);
+      titleEl.textContent = slides[cur].dataset.title;
+      subEl.textContent = slides[cur].dataset.sub;
+    }
+    function play() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+      clearInterval(timer);
+      timer = setInterval(function () { show(cur + 1); }, DUR);
+    }
+    thumbs.forEach(function (t, k) {
+      t.addEventListener("click", function () { show(k); play(); });
+    });
+    var hero = reel.parentElement;
+    hero.addEventListener("mouseenter", function () { clearInterval(timer); reel.classList.add("paused"); });
+    hero.addEventListener("mouseleave", function () { reel.classList.remove("paused"); play(); });
+    play();
+  }
 
   // Reveal al hacer scroll
   var items = document.querySelectorAll(".rv");
