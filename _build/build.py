@@ -273,7 +273,7 @@ HERO_VAR = {  # image-first hero compositions, spread so neighbouring sites neve
     "acevedos-masonry": "card", "jreyes-landscaping": "card", "quinonez-landscaping": "card", "aroldos-painting": "card", "cesars-hardwood-floors": "card", "solis-brothers-masonry": "card",
     "cesar-construction": "tri", "aguilera-construction": "tri", "oscars-landscaping": "tri", "mendez-construction": "tri", "ortiz-rodas-landscaping": "tri",
     "castros-construction": "diag", "chavez-construction": "diag", "marin-home-pro": "diag", "menjivars-painting": "diag",
-    "cabral-carpentry": "grid", "villanueva-construction": "grid", "brothers-roofing-construction": "grid", "one-way-development": "tri", "tara-construction": "tri", "guerrero-home-renovation": "card", "castillo-handymen": "diag", "fredys-carpentry-painting": "card", "jhernandez-landscaping": "diag", "garcias-landscaping": "tri", "ramirez-masonry": "grid", "ab-lemus-painting": "grid", "alejandro-painting": "grid",
+    "cabral-carpentry": "grid", "villanueva-construction": "grid", "brothers-roofing-construction": "grid", "one-way-development": "tri", "tara-construction": "tri", "guerrero-home-renovation": "card", "castillo-handymen": "diag", "fredys-carpentry-painting": "card", "jhernandez-landscaping": "diag", "garcias-landscaping": "tri", "mas-landscaping": "tri", "ramirez-masonry": "grid", "ab-lemus-painting": "grid", "alejandro-painting": "grid",
 }
 
 
@@ -845,7 +845,7 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 if __name__ == "__main__":
     import data_lote5, data_lote6, data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d, data_lote3e, data_lote4
     cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO, data_solis.CO, data_alcantara.CO, data_linares.CO, data_jreyes.CO, data_aroldos.CO, data_legacy.CO,
-           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera, data_lote4.ventura, data_lote4.moises, data_lote4.bautista, data_lote4.orlandos, data_lote4.mendez, data_lote4.lemus, data_lote4.lopez, data_lote4.antonios_rem, data_lote5.golden, data_lote6.villanueva, data_lote6.guerrero, data_lote6.garcias, data_lote6.castillo, data_lote6.fredys, data_lote6.jhernandez, data_lote6.better, data_lote6.brothers, data_lote6.oneway, data_lote6.tara]
+           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera, data_lote4.ventura, data_lote4.moises, data_lote4.bautista, data_lote4.orlandos, data_lote4.mendez, data_lote4.lemus, data_lote4.lopez, data_lote4.antonios_rem, data_lote5.golden, data_lote6.villanueva, data_lote6.guerrero, data_lote6.garcias, data_lote6.castillo, data_lote6.fredys, data_lote6.jhernandez, data_lote6.better, data_lote6.brothers, data_lote6.oneway, data_lote6.tara, data_lote6.mas]
     for c in cos:
         build_company(c)
     build_index(cos[:10])
