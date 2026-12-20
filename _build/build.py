@@ -307,12 +307,8 @@ def hero(co, depth, img, h1, lead="", eyebrow="", crumbs=None, small=False, ctas
         ph = "".join(f'<i style="background-image:url({U(depth, x)})"></i>' for x in sl)
         al = esc(co.get("hero_alt") or co["name"])
         ph3 = "".join(f'<i style="background-image:url({U(depth, x)})"></i>' for x in sl[:3])
-        if variant == "tri":
-            return f'''<section class="hero hnew hn-tri" style="padding:0"><div class="hn-ph" role="img" aria-label="{al}">{ph3}</div>
-  <div class="wrap"><div class="hn-txt">{text}</div></div></section>'''
-        if variant == "grid":
-            return f'''<section class="hero hnew hn-grid" style="padding:0"><div class="hn-ph" role="img" aria-label="{al}">{ph}</div>
-  <div class="wrap"><div class="hn-txt">{text}</div></div></section>'''
+        if variant in ("tri", "grid"):
+            variant = "kbx"
         n = len(sl)
         slides = "".join(f'<i style="background-image:url({U(depth, x)});animation-delay:{i * 7}s"></i>' for i, x in enumerate(sl))
         st = f"--n:{n};--dur:{n * 7}s;"
