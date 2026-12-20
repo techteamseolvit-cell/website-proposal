@@ -763,3 +763,6 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
  .hn-grid .hn-ph{left:0;grid-template-columns:1fr 1fr}.hn-grid .hn-ph::after{background:color-mix(in srgb,var(--dark) 93%,transparent)}
 }
 @media(prefers-reduced-motion:reduce){.hnew .hn-bg i{animation:none}}
+.flogo .wm{display:flex;flex-direction:column;line-height:1.15}
+.flogo .wm b{font-family:var(--head);font-size:1.35rem;font-weight:700;color:#fff}
+.flogo .wm i{font-style:normal;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;opacity:.85;font-weight:700}

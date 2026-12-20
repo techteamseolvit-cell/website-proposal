@@ -845,11 +845,16 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 if __name__ == "__main__":
     import data_lote5, data_lote6, data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d, data_lote3e, data_lote4
     cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO, data_solis.CO, data_alcantara.CO, data_linares.CO, data_jreyes.CO, data_aroldos.CO, data_legacy.CO,
-           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera, data_lote4.ventura, data_lote4.moises, data_lote4.bautista, data_lote4.orlandos, data_lote4.mendez, data_lote4.lemus, data_lote4.lopez, data_lote4.antonios_rem, data_lote5.golden, data_lote6.villanueva, data_lote6.guerrero, data_lote6.garcias, data_lote6.castillo, data_lote6.fredys, data_lote6.jhernandez, data_lote6.better, data_lote6.brothers, data_lote6.oneway, data_lote6.tara, data_lote6.mas]
+           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera, data_lote4.ventura, data_lote4.moises, data_lote4.bautista, data_lote4.orlandos, data_lote4.mendez, data_lote4.lemus, data_lote4.lopez, data_lote4.antonios_rem, data_lote5.golden, data_lote6.villanueva, data_lote6.guerrero, data_lote6.garcias, data_lote6.castillo, data_lote6.fredys, data_lote6.jhernandez, data_lote6.better, data_lote6.brothers, data_lote6.oneway, data_lote6.tara, data_lote6.mas, data_lote6.zeyco, data_lote6.sms]
     for c in cos:
         build_company(c)
     build_index(cos[:10])
-    build_index(cos[10:], pre="../", dest="pendientes/index.html", title="Propuestas pendientes",
+    _l6 = {id(x) for x in (data_lote5.golden,) } | {id(v) for k, v in vars(data_lote6).items() if isinstance(v, dict) and "key" in v}
+    _new = [c for c in cos[10:] if id(c) in _l6]
+    _old = [c for c in cos[10:] if id(c) not in _l6]
+    build_index(_old, pre="../", dest="pendientes/index.html", title="Propuestas pendientes",
                 sub="Propuestas nuevas de la lista pendiente, creadas por SEOLVIT. En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).", with_deliv=False)
+    build_index(_new, pre="../", dest="pendientes-2/index.html", title="Propuestas pendientes 2",
+                sub="Segundo lote de propuestas nuevas, creadas por SEOLVIT. En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).", with_deliv=False)
     import data_elisa
     build_company(data_elisa.elisa)
