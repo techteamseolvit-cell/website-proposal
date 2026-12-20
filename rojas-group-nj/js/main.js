@@ -63,16 +63,6 @@
     cnt.forEach(function(c){co.observe(c)});
   }else cnt.forEach(run);
 
-  /* planner */
-  var chips=$$('.cp'),pimgs=$$('#pimg img'),plist=$('#plist'),pcount=$('#pcount'),plan=$('#plan'),sel=[];
-  chips.forEach(function(c){c.addEventListener('click',function(){
-    var on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);var n=c.dataset.n;
-    if(on){sel.push(n);pimgs.forEach(function(im){im.classList.toggle('on',im.dataset.k===c.dataset.img)})}else sel=sel.filter(function(x){return x!==n});
-    plist.innerHTML=sel.length?sel.map(function(s){return '<li>'+s+'</li>'}).join(''):'<li class="empty" style="animation:none">Pick a few ideas to start.</li>';
-    pcount.textContent=sel.length+' selected';
-    plan.value=sel.length?'Project plan: '+sel.join(', ')+'.':'';
-  })});
-
   /* growing vine */
   var vine=$('#vine'),stps=$$('.stp',vine),fill=$('.line i',vine);
   function vineUpdate(){
