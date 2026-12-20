@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remodeling Contractor in Skagit &amp; Island County, WA | Cedar Bay Construction</title>
+<meta name="description" content="Cedar Bay Construction LLC: bathroom and kitchen remodeling, flooring, ceilings, drywall, siding, decks and finish carpentry in Skagit and Island County, WA. Licensed, insured and bonded. 12 years of experience.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Cedar Bay Construction | Skagit &amp; Island County, WA">
+<meta property="og:description" content="Remodeling, repairs and finish carpentry with clear communication at every step. Schedule a visit.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Cedar Bay Construction LLC, landing.
+   Paleta del logo: Navy #041a45 · Orange #e5560b · Orange light #f7893b · White
+   Tipografia: Poppins (titulos) · Inter (texto) */
+
+:root {
+  --navy: #041a45;
+  --navy-2: #0a2a63;
+  --navy-deep: #020f2b;
+  --orange: #e5560b;
+  --orange-light: #f7893b;
+  --orange-grad: linear-gradient(135deg, #d03800 0%, #f7893b 100%);
+  --white: #fff;
+  --paper: #f4f6fb;
+  --ink: #0b1b3d;
+  --muted: #55627c;
+  --line: rgba(4, 26, 69, .14);
+  --radius: 10px;
+  --font-head: "Poppins", "Arial", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --header-h: 108px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--navy); scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--white); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.12; letter-spacing: -.015em; margin: 0 0 .5em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.container { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+.eyebrow { font-family: var(--font-head); text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; color: var(--orange); margin-bottom: 1rem; font-weight: 600; display: flex; align-items: center; gap: .7rem; }
+.eyebrow::before { content: ""; width: 1.6rem; height: 3px; background: var(--orange-grad); border-radius: 2px; flex: none; }
+.hero .eyebrow, .section--dark .eyebrow, .process .eyebrow { color: var(--orange-light); }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem 1.7rem; border-radius: 8px; font-family: var(--font-head); font-weight: 600; font-size: .9rem; letter-spacing: .02em; border: 2px solid transparent; cursor: pointer; transition: filter .2s, background-color .2s, color .2s, border-color .2s, transform .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(.96); }
+.btn:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 2px; }
+.btn--orange { background: var(--orange); color: var(--white); box-shadow: 0 10px 24px -10px rgba(229, 86, 11, .8); }
+.btn--orange:hover { filter: brightness(1.08); }
+.btn--ghost { border-color: rgba(255, 255, 255, .75); color: var(--white); }
+.btn--ghost:hover { background: var(--white); color: var(--navy); }
+.btn--navy { background: var(--navy); color: var(--white); }
+.btn--navy:hover { background: var(--navy-2); }
+.btn--sm { padding: .7rem 1.25rem; font-size: .85rem; }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 50; background: rgba(4, 26, 69, .97); backdrop-filter: blur(8px); border-bottom: 3px solid var(--orange); color: var(--white); }
+.header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: var(--header-h); }
+.header__logo { padding: .45rem 0; }
+.header__logo img { height: 84px; width: auto; }
+.header__nav { display: flex; gap: 1.8rem; margin-left: auto; }
+.header__nav a { font-family: var(--font-head); font-size: .86rem; font-weight: 500; position: relative; padding: .3rem 0; color: rgba(255, 255, 255, .92); }
+.header__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.header__nav a:hover::after { transform: scaleX(1); }
+.header__phone { color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.header .btn { white-space: nowrap; }
+
+/* Hero: reel de proyectos */
+.hero { position: relative; background: var(--navy-deep); color: var(--white); overflow: hidden; isolation: isolate; min-height: clamp(600px, calc(100svh - var(--header-h)), 800px); display: flex; align-items: center; padding: clamp(3rem, 6vw, 5rem) 0; }
+.reel { position: absolute; inset: 0; z-index: -2; }
+.reel__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.reel__slide.is-active { opacity: 1; }
+.reel__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); }
+.reel__slide.is-active img { animation: kb 9s ease-out forwards; }
+@keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.2%, -.8%); } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgba(3, 18, 56, .95) 0%, rgba(4, 26, 69, .82) 38%, rgba(4, 26, 69, .25) 72%, rgba(4, 26, 69, .05) 100%),
+  linear-gradient(0deg, rgba(2, 15, 43, .92) 0%, rgba(2, 15, 43, 0) 42%); }
+.hero__copy { max-width: 44rem; }
+.hero__lead { margin-bottom: 1.8rem; }
+.hero h1 { font-size: clamp(2.1rem, 4.1vw, 3.3rem); }
+.hero h1 span { color: var(--orange-light); }
+.hero__lead { font-size: 1.08rem; max-width: 32em; color: rgba(255, 255, 255, .9); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+
+
+/* Barra de confianza */
+.trust { background: var(--orange-grad); color: var(--white); }
+.trust__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.trust__item { padding: 1.4rem 1rem; text-align: center; border-left: 1px solid rgba(255, 255, 255, .3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; }
+.trust__item:first-child { border-left: 0; }
+.trust__item strong { font-family: var(--font-head); font-size: 1.35rem; line-height: 1.2; font-weight: 700; white-space: nowrap; }
+.trust__item span { font-size: .92rem; line-height: 1.3; font-weight: 500; }
+
+/* Secciones */
+.section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.section--dark { background: var(--navy); color: var(--white); }
+.section--alt { background: var(--paper); }
+.section__head { max-width: 46rem; margin-bottom: 3rem; }
+.section__head--center { margin-inline: auto; text-align: center; }
+.section__head--center .eyebrow { justify-content: center; }
+.section--dark .section__head p:not(.eyebrow) { color: rgba(255, 255, 255, .78); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+
+/* Preguntas (problema) */
+.qs { display: grid; gap: 1rem; }
+.q { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: var(--radius); padding: 1.1rem 1.3rem; box-shadow: 0 14px 30px -24px rgba(4, 26, 69, .5); }
+.q__n { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; line-height: 1; color: var(--orange); font-variant-numeric: tabular-nums; }
+.q h3 { margin: 0 0 .25rem; font-size: 1.02rem; }
+.q p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+/* Servicios */
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.service { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: var(--navy-2); isolation: isolate; box-shadow: 0 26px 40px -28px rgba(0, 0, 0, .85); transition: transform .35s, box-shadow .35s; }
+.service:hover { transform: translateY(-6px); box-shadow: 0 34px 50px -26px rgba(0, 0, 0, .95), 0 0 0 2px var(--orange); }
+.service__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s; }
+.service:hover .service__img { transform: scale(1.08); }
+.service::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(2, 15, 43, .96) 0%, rgba(4, 26, 69, .72) 42%, rgba(4, 26, 69, .05) 72%); }
+.service__num { position: absolute; top: 1rem; left: 1rem; font-family: var(--font-head); font-weight: 700; font-size: .85rem; letter-spacing: .12em; padding: .3rem .7rem; border-radius: 99px; background: rgba(4, 26, 69, .7); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .3); font-variant-numeric: tabular-nums; }
+.service__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.3rem 1.3rem 1.4rem; }
+.service__body::before { content: ""; display: block; width: 2.6rem; height: 2.6rem; margin-bottom: .8rem; }
+.service h3 { color: var(--white); font-size: 1.2rem; margin-bottom: .3rem; }
+.service p { color: rgba(255, 255, 255, .85); font-size: .9rem; line-height: 1.5; margin: 0; }
+/* Proyectos */
+.work { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(210px, 22vw, 270px); gap: 14px; }
+.work figure { margin: 0; position: relative; border-radius: 16px; overflow: hidden; background: var(--navy-2); }
+.work .work__tall { grid-row: span 2; }
+.work .work__wide { grid-column: span 2; }
+.work img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.work figure:hover img { transform: scale(1.04); }
+.work figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.2rem 1.1rem; color: var(--white); background: linear-gradient(to top, rgba(2, 15, 43, .9), transparent); font-family: var(--font-head); font-weight: 600; font-size: .95rem; }
+.work figcaption small { display: block; font-family: var(--font-body); font-weight: 400; font-size: .85rem; opacity: .85; margin-top: .15rem; }
+
+/* Proceso */
+.process { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-deep); color: var(--white); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
+.steps li { padding-top: 1.5rem; border-top: 2px dashed rgba(255, 255, 255, .3); position: relative; }
+.steps li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px rgba(229, 86, 11, .25); }
+.steps__num { font-family: var(--font-head); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--orange-light); display: block; margin-bottom: .6rem; font-variant-numeric: tabular-nums; }
+.steps p { color: rgba(255, 255, 255, .78); font-size: .94rem; }
+
+/* Nosotros */
+.about__card { background: var(--navy); color: var(--white); border-radius: 20px; padding: clamp(1.8rem, 4vw, 2.8rem); position: relative; overflow: hidden; }
+.about__card::before { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: var(--orange-grad); opacity: .85; }
+.about__card > * { position: relative; }
+.about__years { font-family: var(--font-head); font-size: clamp(4rem, 9vw, 6rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.about__years span { color: var(--orange-light); }
+.about__card p { color: rgba(255, 255, 255, .82); margin: .4rem 0 1.4rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips li { padding: .5rem 1rem; border: 1px solid rgba(255, 255, 255, .35); border-radius: 99px; font-family: var(--font-head); font-size: .82rem; font-weight: 500; }
+.checks { display: grid; gap: .9rem; margin-top: 1.5rem; }
+.checks li { padding-left: 2rem; position: relative; }
+.checks li::before { content: ""; position: absolute; left: 0; top: .4em; width: 1.05rem; height: .6rem; border-left: 3px solid var(--orange); border-bottom: 3px solid var(--orange); transform: rotate(-45deg); }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.faq .section__head { margin: 0; }
+.faq details { border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+.faq summary { cursor: pointer; list-style: none; font-family: var(--font-head); font-weight: 600; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.6rem; color: var(--orange); line-height: 1; transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: .8rem 0 0; color: var(--muted); }
+
+/* CTA final */
+.cta { background: var(--navy); color: var(--white); position: relative; isolation: isolate; overflow: hidden; }
+.cta__bg { position: absolute; inset: 0; z-index: -2; }
+.cta__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 18, 56, .95) 0%, rgba(4, 26, 69, .8) 45%, rgba(4, 26, 69, .35) 100%), radial-gradient(700px 420px at 12% 20%, rgba(229, 86, 11, .3), transparent 60%); }
+.cta__band { padding: clamp(4rem, 8vw, 7rem) 0; }
+.cta__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.cta__copy { display: grid; gap: 1.4rem; justify-items: start; max-width: 32rem; }
+.cta__copy h2, .cta__copy p { margin: 0; }
+.cta__copy p { font-size: 1.05rem; color: rgba(255, 255, 255, .86); }
+.cta__points { display: grid; gap: .6rem; font-weight: 600; }
+.cta__points li { padding-left: 1.9rem; position: relative; }
+.cta__points li::before { content: ""; position: absolute; left: 0; top: .42em; width: 1.05rem; height: .6rem; border-left: 3px solid var(--orange-light); border-bottom: 3px solid var(--orange-light); transform: rotate(-45deg) scale(.9); }
+
+/* Formulario */
+.services__cta { margin-top: clamp(2rem, 4vw, 3rem); display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.services__cta p { margin: 0; font-weight: 600; color: var(--white); }
+.form select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23041a45' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-right: 2.4rem; font: inherit; font-size: 1rem; padding: .8rem .9rem; padding-right: 2.4rem; border: 1px solid #cfd6e6; border-radius: 8px; background-color: var(--paper); color: var(--navy); width: 100%; }
+.form-card { background: var(--white); color: var(--navy); border-radius: 18px; border-top: 5px solid var(--orange); box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .65); overflow: hidden; }
+.form-card__inner { padding: clamp(1.25rem, 3vw, 1.75rem); }
+.form-card h3 { margin: 0 0 1rem; font-size: 1.2rem; }
+.form { display: grid; gap: .9rem; }
+.form input[type="text"], .form input[type="tel"], .form input[type="email"], .form textarea { font: inherit; font-size: 1rem; padding: .8rem .9rem; border: 1px solid #cfd6e6; border-radius: 8px; background: var(--paper); color: var(--navy); width: 100%; }
+.form input::placeholder, .form textarea::placeholder { color: #6b7488; }
+.form textarea { resize: vertical; min-height: 110px; }
+.form__consent { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; font-size: .78rem; line-height: 1.5; color: var(--muted); margin: .2rem 0 .6rem; }
+.form__consent input { width: 1.1rem; height: 1.1rem; margin-top: .15rem; accent-color: var(--orange); }
+.form__submit { font-family: var(--font-head); font-weight: 600; font-size: .98rem; padding: .95rem 1rem; border: 0; border-radius: 8px; background: var(--orange); color: var(--white); cursor: pointer; width: 100%; transition: filter .2s, transform .15s; }
+.form__submit:hover { filter: brightness(1.08); }
+.form__submit:active { transform: scale(.98); }
+.form__note { margin: 0; font-size: .82rem; min-height: 1.2em; text-align: center; color: var(--muted); }
+.form-embed { display: block; width: 100%; height: 660px; border: 0; background: transparent; }
+
+/* Footer */
+.footer { background: var(--navy-deep); color: rgba(255, 255, 255, .82); padding: 3rem 0 2rem; }
+.footer__inner { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.footer img { height: 110px; width: auto; }
+.footer__contact { display: grid; gap: .3rem; justify-items: end; font-size: .95rem; }
+.footer__contact a:hover { color: var(--orange-light); }
+.footer__bottom { grid-column: 1 / -1; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; font-size: .82rem; }
+.footer__legal { margin: 0; opacity: .7; }
+.footer__credit { margin: 0; opacity: .9; text-align: right; }
+.footer__credit a { color: var(--orange-light); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Fondos con textura (biblioteca de imagenes) */
+.tx-plaster { background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .35)), url("img/tex-plaster.webp") center / cover; }
+.tx-blue { background: linear-gradient(rgba(4, 26, 69, .5), rgba(4, 26, 69, .5)), url("img/tex-blue.webp") center / cover; }
+.tx-concrete { background: linear-gradient(rgba(244, 246, 251, .78), rgba(244, 246, 251, .78)), url("img/tex-concrete.webp") center / cover; }
+.tx-slate { background: linear-gradient(rgba(2, 15, 43, .82), rgba(2, 15, 43, .9)), url("img/tex-slate.webp") center / cover; }
+.tx-oak { background: linear-gradient(rgba(255, 255, 255, .88), rgba(255, 255, 255, .84)), url("img/tex-oak.webp") center / cover; }
+
+/* Reveal al hacer scroll */
+.rv { opacity: 0; transform: translateY(12px); filter: blur(4px); transition: opacity .6s ease, transform .6s ease, filter .6s ease; transition-delay: calc(var(--i, 0) * 100ms); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .header__nav, .header__phone { display: none; }
+  .header .btn { margin-left: auto; }
+  .split, .faq { grid-template-columns: 1fr; }
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .trust__grid { grid-template-columns: repeat(2, 1fr); }
+  .trust__item:nth-child(3) { border-left: 0; }
+  .trust__item:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .3); }
+  .cta__grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .work { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(180px, 34vw, 260px); grid-auto-flow: dense; }
+  .work .work__tall { grid-row: span 1; }
+  .work .work__wide { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .trust__item strong { font-size: 1.05rem; white-space: normal; }
+  .trust__item span { font-size: .85rem; }
+  .steps { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr; gap: 14px; }
+  .service { aspect-ratio: 4 / 3.4; }
+    .work { grid-template-columns: 1fr; grid-auto-rows: 230px; }
+  .work .work__tall { grid-row: span 1; }
+  .work .work__wide { grid-column: span 1; }
+  .header__logo img { height: 62px; }
+  .header .btn--sm { font-size: .75rem; padding: .65rem .9rem; }
+  :root { --header-h: 90px; }
+  .footer__inner { grid-template-columns: 1fr; }
+  .footer__contact { justify-items: start; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .footer__credit { text-align: left; }
+  .hero__actions .btn, .cta__copy .btn { width: 100%; }
+}
+@media (max-width: 960px) {
+  .hero::before { background: linear-gradient(90deg, rgba(3, 18, 56, .94) 0%, rgba(4, 26, 69, .78) 60%, rgba(4, 26, 69, .45) 100%), linear-gradient(0deg, rgba(2, 15, 43, .92) 0%, rgba(2, 15, 43, 0) 42%); }
+}
+@media (max-width: 700px) {
+  .hero { align-items: flex-end; padding: 13rem 0 3rem; min-height: calc(100svh - var(--header-h)); }
+  .hero::before { background: linear-gradient(180deg, rgba(4, 26, 69, .05) 0%, rgba(4, 26, 69, .55) 34%, rgba(2, 15, 43, .96) 68%); }
+  .hero h1 { font-size: 2rem; }
+  .hero__lead,   .hero__actions { margin-top: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; filter: none; transition: none; }
+    .btn, .work img, .service, .service::after { transition: none; }
+  .reel__slide img { animation: none; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  "name": "Cedar Bay Construction LLC",
+  "description": "Bathroom and kitchen remodeling, flooring, ceilings, drywall, siding, decks and finish carpentry in Skagit and Island County, Washington.",
+  "telephone": "+1-360-661-4956",
+  "email": "woodforests27@gmail.com",
+  "areaServed": [
+    {"@type": "AdministrativeArea", "name": "Skagit County, Washington"},
+    {"@type": "AdministrativeArea", "name": "Island County, Washington"}
+  ],
+  "knowsAbout": ["Bathroom remodeling", "Kitchen remodeling", "Flooring", "Ceilings", "Drywall", "Siding", "Deck finishing", "Carpentry and molding"]
+}
+</script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a href="#top" class="header__logo" aria-label="Cedar Bay Construction LLC">
+      <img src="img/logo.webp" alt="Cedar Bay Construction LLC" width="89" height="84">
+    </a>
+    <nav class="header__nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="tel:+13606614956" class="header__phone">(360) 661-4956</a>
+    <a href="#quote" class="btn btn--orange btn--sm">Schedule a Visit</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="reel" id="reel" aria-hidden="true">
+      <div class="reel__slide is-active"><img src="img/cabin.webp" alt="Home with wood siding and a covered porch" fetchpriority="high"></div>
+      <div class="reel__slide"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/svc-bathroom.webp" alt="Remodeled bathroom with tiled glass shower and white vanity" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/work-house.webp" alt="Two-story home with fresh siding" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/work-deck.webp" alt="Finished wood deck" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/svc-kitchen.webp" alt="Updated white kitchen with island" loading="lazy"></div>
+  </div>
+  <div class="container">
+    <div class="hero__copy">
+      <p class="eyebrow">Cedar Bay Construction LLC</p>
+      <h1>Remodeling and repairs done right in <span>Skagit &amp; Island County</span></h1>
+      <p class="hero__lead">Bathrooms, kitchens, flooring, ceilings, drywall, siding, decks and finish carpentry. We explain every step so you always know what is happening in your home.</p>
+      <div class="hero__actions">
+        <a href="#quote" class="btn btn--orange">Schedule a Visit</a>
+        <a href="tel:+13606614956" class="btn btn--ghost">Call (360) 661-4956</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARRA DE CONFIANZA -->
+<section class="trust" aria-label="Highlights">
+  <div class="container trust__grid">
+    <div class="trust__item"><strong>12 Years</strong><span>of experience</span></div>
+    <div class="trust__item"><strong>Licensed + Bonded</strong><span>and fully insured</span></div>
+    <div class="trust__item"><strong>Skagit &amp; Island</strong><span>County, WA</span></div>
+    <div class="trust__item"><strong>Warranty</strong><span>on our work</span></div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="section tx-plaster" id="why">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Why Cedar Bay</p>
+      <h2>A remodel should never leave you guessing.</h2>
+      <p>Most homeowners start a project with questions: what it will cost, how long it will take and who they can trust inside their home. They are the right questions to ask.</p>
+      <p>We answer them up front. We explain the problem, the options and the solution in plain language, and we follow the process closely so the result matches what we agreed.</p>
+      <a href="#quote" class="btn btn--navy">Schedule a Visit</a>
+    </div>
+    <div class="qs">
+      <div class="q rv" style="--i:0"><span class="q__n">01</span><div><h3>You know the plan</h3><p>Scope, materials and timeline explained before work begins.</p></div></div>
+      <div class="q rv" style="--i:1"><span class="q__n">02</span><div><h3>You know who is in your home</h3><p>Licensed, insured and bonded, with clear communication and respect for your property.</p></div></div>
+      <div class="q rv" style="--i:2"><span class="q__n">03</span><div><h3>You see the details</h3><p>We follow each stage of the process and finish with the care the work deserves.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section section--dark tx-blue" id="services">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Services</p>
+      <h2>Remodeling, construction and finish work under one roof.</h2>
+      <p>From a single bathroom to repairs across the whole house, one team handles the work from start to finish.</p>
+    </div>
+    <div class="services">
+      <article class="service rv" style="--i:0">
+        <img class="service__img" src="img/svc-bathroom.webp" alt="Remodeled bathroom with a tiled glass shower and white vanity" loading="lazy" width="1448" height="1086">
+        <span class="service__num">01</span>
+        <div class="service__body">
+          <h3>Bathroom Remodeling</h3>
+          <p>Showers, tile and vanities that make the room easier to use and nicer to be in.</p>
+        </div>
+      </article>
+      <article class="service rv" style="--i:1">
+        <img class="service__img" src="img/svc-kitchen.webp" alt="Updated kitchen with white cabinets and an island" loading="lazy" width="1448" height="1086">
+        <span class="service__num">02</span>
+        <div class="service__body">
+          <h3>Kitchen Remodeling</h3>
+          <p>Cabinets, counters and layout updates that work for your family.</p>
+        </div>
+      </article>
+      <article class="service rv" style="--i:2">
+        <img class="service__img" src="img/svc-flooring.webp" alt="Hardwood floor in a finished living room" loading="lazy" width="1448" height="1086">
+        <span class="service__num">03</span>
+        <div class="service__body">
+          <h3>Flooring</h3>
+          <p>Replacement and installation with clean transitions and a lasting surface.</p>
+        </div>
+      </article>
+      <article class="service rv" style="--i:3">
+        <img class="service__img" src="img/svc-ceilings.webp" alt="Smooth finished ceiling and wall corner" loading="lazy" width="1448" height="1086">
+        <span class="service__num">04</span>
+        <div class="service__body">
+          <h3>Ceilings</h3>
+          <p>Repair and replacement, from water damage to a fresh, even finish.</p>
+        </div>
+      </article>
+      <article class="service rv" style="--i:0">
+        <img class="service__img" src="img/svc-drywall.webp" alt="Drywall patch being finished on an interior wall" loading="lazy" width="1448" height="1086">
+        <span class="service__num">05</span>
+        <div class="service__body">
+          <h3>Drywall</h3>
+          <p>Construction and repairs with smooth, paint-ready surfaces.</p>
+        </div>
+      </article>
+      <article class="service rv" style="--i:1">
+        <img class="service__img" src="img/svc-siding.webp" alt="Close-up of lap siding with white window trim" loading="lazy" width="1448" height="1086">
+        <span class="service__num">06</span>
+        <div class="service__body">
+          <h3>Siding</h3>
+          <p>New siding and repairs that protect the home and sharpen its look.</p>
+        </div>
+      </article>
+      <article class="service rv" style="--i:2">
+        <img class="service__img" src="img/svc-deck.webp" alt="Stained wood deck with railing and steps" loading="lazy" width="1448" height="1086">
+        <span class="service__num">07</span>
+        <div class="service__body">
+          <h3>Deck Finishing</h3>
+          <p>Construction, repair and finishing built for Pacific Northwest weather.</p>
+        </div>
+      </article>
+      <article class="service rv" style="--i:3">
+        <img class="service__img" src="img/svc-carpentry.webp" alt="White baseboard and door casing trim" loading="lazy" width="1448" height="1086">
+        <span class="service__num">08</span>
+        <div class="service__body">
+          <h3>Carpentry &amp; Molding</h3>
+          <p>Trim, molding and custom carpentry with tight joints and clean lines.</p>
+        </div>
+      </article>
+    </div>
+    <div class="services__cta rv">
+      <p>Not sure which service you need? Tell us about your project.</p>
+      <a href="#quote" class="btn btn--orange">Schedule a Visit</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="section section--alt tx-concrete" id="work">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Our Work</p>
+      <h2>Details you can see and feel.</h2>
+      <p>A look at the kind of work we do for homeowners in Skagit and Island County.</p>
+    </div>
+    <div class="work">
+      <figure class="work__tall rv" style="--i:0"><img src="img/bathroom.webp" alt="Remodeled shower with large-format tile and herringbone niche" loading="lazy" width="844" height="1500"><figcaption>Shower remodel<small>Large-format tile, niche and new base</small></figcaption></figure>
+      <figure class="work__wide rv" style="--i:1"><img src="img/cabin.webp" alt="Home with wood siding, covered porch and new stairs" loading="lazy" width="1800" height="1013"><figcaption>Siding, porch and railing<small>Exterior finish and carpentry</small></figcaption></figure>
+      <figure class="rv" style="--i:2"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy" width="1448" height="1086"><figcaption>Porch rebuild<small>Framing, railing and steps</small></figcaption></figure>
+      <figure class="rv" style="--i:0"><img src="img/work-house.webp" alt="Two-story home with fresh siding and trim" loading="lazy" width="1448" height="1086"><figcaption>Exterior update<small>Siding and trim</small></figcaption></figure>
+      <figure class="rv" style="--i:1"><img src="img/work-builtins.webp" alt="Built-in shelving and window seat" loading="lazy" width="1448" height="1086"><figcaption>Built-in shelving<small>Custom finish carpentry</small></figcaption></figure>
+      <figure class="rv" style="--i:2"><img src="img/work-exterior.webp" alt="Single-story home with new siding and entry" loading="lazy" width="1448" height="1086"><figcaption>Siding and entry<small>Exterior repairs</small></figcaption></figure>
+      <figure class="rv" style="--i:3"><img src="img/work-deck.webp" alt="Finished wood deck boards" loading="lazy" width="1448" height="1086"><figcaption>Deck finishing<small>Stain and sealing</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section process tx-slate" id="process">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <p class="eyebrow">Our Process</p>
+      <h2>Four steps. Clear from day one.</h2>
+    </div>
+    <ol class="steps">
+      <li class="rv" style="--i:0"><span class="steps__num">01</span><h3>Schedule a visit</h3><p>We come to your home, listen to what you need and look at the space.</p></li>
+      <li class="rv" style="--i:1"><span class="steps__num">02</span><h3>Clear estimate</h3><p>Scope, materials and timeline, explained in plain language with no surprises.</p></li>
+      <li class="rv" style="--i:2"><span class="steps__num">03</span><h3>Careful build</h3><p>Quality work with close follow-up of every stage of the process.</p></li>
+      <li class="rv" style="--i:3"><span class="steps__num">04</span><h3>Final walkthrough</h3><p>We go over the finished work together before we call the job done.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="section tx-oak" id="about">
+  <div class="container split">
+    <div class="about__card rv">
+      <div class="about__years"><span data-count="12">12</span>+</div>
+      <p>years building, remodeling and repairing homes.</p>
+      <ul class="chips">
+        <li>Licensed</li>
+        <li>Insured</li>
+        <li>Bonded</li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">About Cedar Bay Construction</p>
+      <h2>Quality work. Honest communication.</h2>
+      <p>Cedar Bay Construction LLC serves homeowners and real estate agencies in Skagit and Island County. We always aim to give our best service and attention, and to leave every client informed and confident.</p>
+      <ul class="checks">
+        <li><strong>Attention to detail.</strong> Every cut, joint and finish gets a second look.</li>
+        <li><strong>Process follow-up.</strong> You hear from us at each stage, not only at the end.</li>
+        <li><strong>Communication and quality.</strong> We educate you on the problem and the solution.</li>
+        <li><strong>Warranty.</strong> We stand behind our work.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--alt" id="faq">
+  <div class="container faq">
+    <div class="section__head">
+      <p class="eyebrow">Frequently Asked Questions</p>
+      <h2>Answers before you ask.</h2>
+    </div>
+    <div>
+      <details open>
+        <summary>Are you licensed and insured?</summary>
+        <p>Yes. Cedar Bay Construction LLC is licensed, insured and bonded.</p>
+      </details>
+      <details>
+        <summary>Do you offer discounts?</summary>
+        <p>Pricing depends on the scope of the project and the materials. During your visit we review what you need and explain the options available to you.</p>
+      </details>
+      <details>
+        <summary>How long does the process take?</summary>
+        <p>It depends on the size of the project and the materials. We give you a timeline with your estimate and keep you updated as the work moves forward.</p>
+      </details>
+      <details>
+        <summary>What areas do you serve?</summary>
+        <p>We work throughout Skagit County and Island County, Washington.</p>
+      </details>
+      <details>
+        <summary>Do you stand behind your work?</summary>
+        <p>Yes, we offer a warranty on our work. We go over the details with you before the project begins.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta" id="quote">
+  <div class="cta__bg" aria-hidden="true"><img src="img/work-house.webp" alt="" loading="lazy"></div>
+  <div class="cta__band">
+    <div class="container cta__grid">
+      <div class="cta__copy">
+        <h2>Schedule your visit.</h2>
+        <p>Tell us about your project and we will contact you to set up a visit, review the work and give you a clear estimate.</p>
+        <ul class="cta__points">
+          <li>12 years of experience</li>
+          <li>Licensed, insured and bonded</li>
+          <li>Warranty on our work</li>
+        </ul>
+        <a href="tel:+13606614956" class="btn btn--orange">Call (360) 661-4956</a>
+      </div>
+
+      <div class="form-card" id="form-card">
+        <!-- Formulario de respaldo (envia por email). Si se define GHL_FORM_ID en el script, se reemplaza por el formulario de GoHighLevel. -->
+        <div class="form-card__inner">
+          <h3>Schedule a Visit</h3>
+          <form class="form" id="quote-form" novalidate>
+            <input type="text" name="first" autocomplete="given-name" placeholder="Enter your first name" aria-label="First name" required>
+            <input type="text" name="last" autocomplete="family-name" placeholder="Enter your last name" aria-label="Last name">
+            <input type="tel" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000*" aria-label="Phone" required>
+            <input type="email" name="email" autocomplete="email" placeholder="your@email.com*" aria-label="Email" required>
+            <select name="service" aria-label="Service you need">
+              <option value="">What do you need help with?</option>
+              <option>Bathroom Remodeling</option>
+              <option>Kitchen Remodeling</option>
+              <option>Floors</option>
+              <option>Ceilings</option>
+              <option>Drywall Construction and Repairs</option>
+              <option>Siding</option>
+              <option>Deck Finish</option>
+              <option>Carpentry and Molding</option>
+              <option>Other / not sure</option>
+            </select>
+            <input type="text" name="address" autocomplete="street-address" placeholder="Project address (city, WA)" aria-label="Address">
+            <textarea name="message" placeholder="Tell us about your project (optional)" aria-label="Project description"></textarea>
+            <label class="form__consent">
+              <input type="checkbox" name="sms">
+              <span>Opt in to receive SMS notifications, alerts &amp; occasional marketing communications.</span>
+            </label>
+            <button type="submit" class="form__submit">Schedule a Visit</button>
+            <p class="form__note" id="form-note" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <img src="img/logo.webp" alt="Cedar Bay Construction LLC" width="117" height="110">
+    <div class="footer__contact">
+      <a href="tel:+13606614956">(360) 661-4956</a>
+      <a href="mailto:woodforests27@gmail.com">woodforests27@gmail.com</a>
+      <span>Skagit &amp; Island County, WA</span>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal">© 2026 Cedar Bay Construction LLC. All rights reserved.</p>
+      <p class="footer__credit"><a href="https://seolvit.com/" target="_blank" rel="noopener">Made with love by SEOLVIT</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---- Configuracion ----
+  // ID del formulario de GoHighLevel (ej: "zZxlqV6Q0rFpGeNHBLYl"). Vacio = formulario de respaldo por email.
+  var GHL_FORM_ID = "";
+  var CONTACT_EMAIL = "woodforests27@gmail.com";
+
+  // Reel de proyectos del hero (fondo que cambia solo)
+  var reel = document.getElementById("reel");
+  if (reel) {
+    var slides = reel.querySelectorAll(".reel__slide");
+    var cur = 0;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && slides.length > 1) {
+      setInterval(function () {
+        slides[cur].classList.remove("is-active");
+        cur = (cur + 1) % slides.length;
+        slides[cur].classList.add("is-active");
+      }, 5500);
+    }
+  }
+
+  // Reveal al hacer scroll
+  var items = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: .15 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // Contadores
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var end = parseInt(el.dataset.count, 10);
+    if (reduce || !("IntersectionObserver" in window)) { el.textContent = end; return; }
+    el.textContent = "0";
+    var co = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) { return; }
+      co.disconnect();
+      var t0 = performance.now(), dur = 1400;
+      (function tick(t) {
+        var p = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) { requestAnimationFrame(tick); }
+      })(t0);
+    }, { threshold: .4 });
+    co.observe(el);
+  });
+
+  // Formulario GoHighLevel (opcional)
+  if (GHL_FORM_ID) {
+    var card = document.getElementById("form-card");
+    card.innerHTML = '<iframe class="form-embed" id="inline-' + GHL_FORM_ID + '" src="https://api.leadconnectorhq.com/widget/form/' + GHL_FORM_ID + '" title="Contact form" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Contact form" data-layout-iframe-id="inline-' + GHL_FORM_ID + '" data-form-id="' + GHL_FORM_ID + '"></iframe>';
+    var s = document.createElement("script");
+    s.src = "https://link.msgsndr.com/js/form_embed.js";
+    document.body.appendChild(s);
+  }
+
+  // Formulario de respaldo: abre el correo con el mensaje listo
+  var form = document.getElementById("quote-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      var note = document.getElementById("form-note");
+      if (!f.get("first") || !f.get("phone") || !f.get("email")) { note.textContent = "Please add your first name, phone and email."; return; }
+      var name = (f.get("first") + " " + (f.get("last") || "")).trim();
+      var body = "Name: " + name + "\nPhone: " + f.get("phone") + "\nEmail: " + f.get("email") +
+                 "\nService: " + (f.get("service") || "-") + "\nAddress: " + (f.get("address") || "-") + "\nSMS opt-in: " + (f.get("sms") ? "Yes" : "No") +
+                 "\n\n" + (f.get("message") || "");
+      window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Visit request: " + name) + "&body=" + encodeURIComponent(body);
+      note.textContent = "Opening your email app...";
+    });
+  }
+})();
+</script>
+</body>
+</html>

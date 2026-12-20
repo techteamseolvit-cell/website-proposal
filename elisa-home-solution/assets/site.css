@@ -146,7 +146,8 @@ details p{color:var(--mute);padding-bottom:1.2rem}
 .filters button.on,.filters button:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
 .gal{columns:3;column-gap:1rem}
 .gal figure{break-inside:avoid;margin-bottom:1rem;border-radius:16px;overflow:hidden;position:relative;background:var(--soft);cursor:zoom-in}
-.gal figure.hide{display:none}
+.gal figure.hide,.gal figure.more{display:none}
+.gal-more{margin-top:2rem;text-align:center}.gal-more[hidden]{display:none}
 .gal img{width:100%;height:auto;transition:transform .6s var(--e)}
 .gal figure:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem .8rem;color:#fff;font-size:.9rem;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transition:opacity .3s var(--e)}
@@ -699,6 +700,22 @@ section.dark .car-dot[aria-current="true"]::before{background:var(--accent-hi)}
   background:url(../img/tex-concrete.webp) center/cover,#8f9092;padding:clamp(3.5rem,7vw,5.5rem) 0}
 .v-elisa-home-solution main:has(.related) section:has(> .wrap > .related) .related a{background:#fff;color:#490104}
 .v-elisa-home-solution main:has(.related) section:has(> .wrap > .related) .eyebrow{color:#490104;background:#fff;padding:.3rem .7rem;border-radius:999px}
+
+/* reviews slot */
+.ez-reviews{background:#fff}
+.ez-sec.ez-reviews{padding-top:clamp(2rem,3.5vw,3rem)}
+.ez-rev-slot{display:grid;justify-items:center;gap:.5rem;text-align:center;padding:2.5rem 1.5rem;border-radius:28px;background:#FBF8F5;box-shadow:0 0 0 1px #E7DAD4 inset;color:#5B4B4C}
+.ez-stars{display:flex;gap:.2rem}.ez-rev-slot strong{font-family:var(--head,Montserrat),sans-serif;color:#490104;font-size:1.2rem}
+
+/* projects page: the "similar" band must not be wine right above the wine CTA */
+.v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips){background:#F4EAE5!important}
+.v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips) .head h2{color:#1F0C0D!important}
+.v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips) .eyebrow{color:#7C1319!important}
+
+/* footer credit */
+.v-elisa-home-solution .fbot .credit a{color:#FFD200;font-weight:700;text-decoration:none;transition:color .2s ease}
+.v-elisa-home-solution .fbot .credit a:hover,.v-elisa-home-solution .fbot .credit a:focus-visible{color:#fff;text-decoration:underline}
+.v-elisa-home-solution .fbot .credit .heart{font-style:normal;color:#FFD200;display:inline-block;margin:0 .1em}
 .v-elisa-home-solution{--tex-a:url(../img/tex-wood.webp);--tex-b:url(../img/tex-asphalt.webp);--tex-c:url(../img/tex-siding.webp);--tex-d:url(../img/tex-wood.webp)}
 .v-elisa-home-solution section.dark{background:linear-gradient(color-mix(in srgb,var(--dark) 30%,transparent),color-mix(in srgb,var(--dark) 36%,transparent)),var(--tex-a) center/cover,var(--dark)}
 .v-elisa-home-solution section.alt{background:var(--soft)}

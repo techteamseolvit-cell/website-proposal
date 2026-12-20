@@ -16,7 +16,7 @@ elisa = build(dict(
     bold=dict(c="#490104", em="#FFD200", tex="tex-asphalt"),
     hv="tri", hero="roof-brown", hero_alt="Yellow Cape Cod home with a new asphalt shingle roof",
     meta=f"Elisa Home Solution in Brockton, MA: roof installation, repair and replacement, siding, PVC trim and gutters. Woman-led, 10 years of experience. Call {PH}.",
-    eyebrow="Roofing · Siding · Gutters", h1="Roofing and Siding Contractor in <em>Massachusetts</em>",
+    eyebrow="Roofing · Siding · Gutters", h1="Roofing and Siding Contractor in <em>Brockton, MA</em>",
     lead="Roof installation, repair and replacement, siding, PVC trim and gutters from a woman-led crew with 10 years of experience.",
     strip=[("10 years", "of experience"), ("6 services", "roof to gutters"), ("Woman-led", "Brockton, MA"), ("Call us", PH)],
     svc_h2="Roofing, siding and gutter services", svc_p="Everything your home's exterior needs, handled by one dependable crew.",
@@ -87,6 +87,111 @@ elisa = build(dict(
            img="img/gutters.webp"),
     ]))
 
+# real photos from the client (services without real photos keep the AI close-ups: roof repair, PVC trim, gutters)
+def _svc(slug): return next(x for x in elisa["services"] if x["slug"] == slug)
+_svc("roof-installation")["img"] = "img/real-install-pool.webp"
+_svc("roof-replacement")["img"] = "img/real-roof-chimney.webp"
+_svc("siding-installation")["img"] = "img/real-siding-front.webp"
+_svc("roof-installation")["alt"] = "Roof installation with new shingles over underlayment"
+_svc("roof-replacement")["alt"] = "New tan shingle roof with a brick chimney"
+_svc("siding-installation")["alt"] = "Home with new dark blue vinyl siding and white trim"
+elisa["hero_slides"] = ["img/real-house-colonial.webp", "img/real-roof-chimney.webp", "img/real-siding-2.webp", "img/real-install-drone.webp", "img/real-install-cape.webp", "img/real-roof-chimney2.webp"]
+elisa["about"]["img"] = "img/real-truck.webp"
+elisa["about"]["alt"] = "Elisa Home Solution work truck with the company logo and phone number"
+elisa["hero_img"] = elisa["card_img"] = "img/real-roof-chimney.webp"
+_G = [("real-roof-chimney", "roof-replacement", "Roof replacement", "New tan asphalt shingle roof around a brick chimney"),
+      ("real-siding-front", "siding-installation", "Siding", "Home with new dark blue vinyl siding and white trim"),
+      ("real-install-pool", "roof-installation", "Roof installation", "New shingles going over underlayment on a roof above a backyard pool"),
+      ("real-roof-ridge", "roof-replacement", "Roof replacement", "New shingle roof with a ridge vent and metal roof vent"),
+      ("real-house-colonial", "roof-replacement", "Roof replacement", "White colonial home with a new dark shingle roof"),
+      ("real-siding-1", "siding-installation", "Siding", "New dark vinyl siding with white window trim under a clear sky"),
+      ("real-install-roll", "roof-installation", "Roof installation", "Crew installing shingles over synthetic underlayment"),
+      ("real-roof-grey", "roof-replacement", "Roof replacement", "Finished gray shingle roof with a clean ridge cap"),
+      ("real-install-cape", "roof-installation", "Roof installation", "Cape style home during a roof installation"),
+      ("real-siding-2", "siding-installation", "Siding", "Dark vinyl siding, new windows and white trim on a two-story addition"),
+      ("real-roof-chimney2", "roof-replacement", "Roof replacement", "New shingles with flashing around a brick chimney"),
+      ("real-install-drone", "roof-installation", "Roof installation", "Aerial view of a roof installation with the old roof protected by tarps"),
+      ("real-roof-ridge2", "roof-replacement", "Roof replacement", "Tan architectural shingles with a ridge vent"),
+      ("real-siding-3", "siding-installation", "Siding", "New siding and a white-trimmed window"),
+      ("real-install-landmark", "roof-installation", "Roof installation", "Shingle bundles and underlayment during a roof installation"),
+      ("real-house-cape", "roof-replacement", "Roof replacement", "Cape style home with a finished roof and white porch"),
+      ("real-roof-grey-pool", "roof-replacement", "Roof replacement", "Gray shingle roof finished next to a backyard pool"),
+      ("real-siding-4", "siding-installation", "Siding", "Side of a home with new dark siding and white corner trim"),
+      ("real-house-grey", "roof-replacement", "Roof replacement", "Gray home with a freshly replaced dark shingle roof"),
+      ("real-roof-ridge3", "roof-replacement", "Roof replacement", "Close view of new ridge cap shingles"),
+      ("real-install-drone2", "roof-installation", "Roof installation", "Drone photo of a roof being replaced with the crew at work"),
+      ("real-roof-grey2", "roof-replacement", "Roof replacement", "New gray shingles with a roof vent")]
+_G += [
+      ("elisa-foto-010", "roof-installation", "Roof installation", "Gray architectural shingles with a continuous ridge vent"),
+      ("elisa-foto-013", "roof-installation", "Roof installation", "Close view of a finished ridge cap on a gray shingle roof"),
+      ("elisa-foto-015", "roof-installation", "Roof installation", "Long gray shingle roof slope with a clean ridge line"),
+      ("elisa-foto-019", "roof-installation", "Roof installation", "New gray shingles and ridge around a brick chimney"),
+      ("elisa-foto-022", "roof-installation", "Roof installation", "New gray shingle roof with a clean valley"),
+      ("elisa-foto-023", "roof-installation", "Roof installation", "Hip roof finished with new gray architectural shingles"),
+      ("elisa-foto-058", "roof-installation", "Roof installation", "New dark gray shingles on a freshly roofed home"),
+      ("elisa-foto-076", "roof-installation", "Roof installation", "Dark shingle roof installed above a backyard and driveway"),
+      ("elisa-foto-090", "roof-installation", "Roof installation", "Gray shingles with a plumbing vent on a finished roof"),
+      ("elisa-foto-099", "roof-installation", "Roof installation", "Long finished roof run with a neat ridge cap"),
+      ("elisa-foto-125", "roof-installation", "Roof installation", "New tan shingles on a residential roof"),
+      ("elisa-foto-126", "roof-installation", "Roof installation", "New tan shingles with a ridge vent and pipe flashing"),
+      ("elisa-foto-127", "roof-installation", "Roof installation", "Wide gray roof with a smooth rounded ridge cap"),
+      ("elisa-foto-129", "roof-installation", "Roof installation", "Tan architectural shingles running down a long roof plane"),
+      ("elisa-foto-130", "roof-installation", "Roof installation", "New tan shingle roof with a brick chimney and clean flashing"),
+      ("elisa-foto-133", "roof-installation", "Roof installation", "Tan shingle roof with a clean hip and eave edge"),
+      ("elisa-foto-001", "roof-replacement", "Roof replacement", "Home with the old roof removed and new plywood decking"),
+      ("elisa-foto-002", "roof-replacement", "Roof replacement", "Old roof boards exposed during a roof replacement"),
+      ("elisa-foto-006", "roof-replacement", "Roof replacement", "Fresh plywood decking ready for underlayment"),
+      ("elisa-foto-008", "roof-replacement", "Roof replacement", "New plywood decking next to a brick chimney"),
+      ("elisa-foto-014", "roof-replacement", "Roof replacement", "Crew installing shingles on a gray roof from above"),
+      ("elisa-foto-016", "roof-replacement", "Roof replacement", "Roofer working on a gray shingle roof of a home"),
+      ("elisa-foto-033", "roof-replacement", "Roof replacement", "Crew tearing off an old roof on a sunny day"),
+      ("elisa-foto-034", "roof-replacement", "Roof replacement", "New decking going down while the crew works on the roof"),
+      ("elisa-foto-035", "roof-replacement", "Roof replacement", "Drone view of a roof replacement with the house protected by tarps"),
+      ("elisa-foto-038", "roof-replacement", "Roof replacement", "Aerial view of a home with the old roof stripped and tarped"),
+      ("elisa-foto-042", "roof-replacement", "Roof replacement", "Roof replacement in progress with the crew on the roof"),
+      ("elisa-foto-043", "roof-replacement", "Roof replacement", "Large tarp covering a roof during replacement"),
+      ("elisa-foto-049", "roof-replacement", "Roof replacement", "New decking and roof vent on a wooded lot"),
+      ("elisa-foto-055", "roof-replacement", "Roof replacement", "Crew at work on a two-story home roof"),
+      ("elisa-foto-061", "roof-replacement", "Roof replacement", "Roofers installing new decking on a home with dark shutters"),
+      ("elisa-foto-066", "roof-replacement", "Roof replacement", "Underlayment installed across a flat section of roof"),
+      ("elisa-foto-068", "roof-replacement", "Roof replacement", "Synthetic underlayment and cap nails on a new roof deck"),
+      ("elisa-foto-070", "roof-replacement", "Roof replacement", "Crew laying new plywood roof decking"),
+      ("elisa-foto-073", "roof-replacement", "Roof replacement", "Roofer fastening new plywood decking"),
+      ("elisa-foto-074", "roof-replacement", "Roof replacement", "Large sheets of plywood decking on a roof"),
+      ("elisa-foto-083", "roof-replacement", "Roof replacement", "New decking and materials staged on a roof"),
+      ("elisa-foto-085", "roof-replacement", "Roof replacement", "Underlayment going down on a large roof deck"),
+      ("elisa-foto-089", "roof-replacement", "Roof replacement", "Crew removing old shingles from a home with dormers"),
+      ("elisa-foto-096", "roof-replacement", "Roof replacement", "New shingles starting next to a brick chimney"),
+      ("elisa-foto-097", "roof-replacement", "Roof replacement", "Crew laying plywood on a new roof deck"),
+      ("elisa-foto-104", "roof-replacement", "Roof replacement", "Old roof removed down to the deck on a home with a chimney"),
+      ("elisa-foto-128", "roof-replacement", "Roof replacement", "New decking around a chimney and wall flashing"),
+      ("elisa-foto-132", "roof-replacement", "Roof replacement", "Roof deck with metal flashing and safety rope"),
+      ("elisa-foto-025", "roof-replacement", "Roof replacement", "Elisa Home Solution truck and crew at a roof replacement job"),
+      ("elisa-foto-028", "roof-replacement", "Roof replacement", "Elisa Home Solution truck parked at a job site"),
+      ("elisa-foto-046", "siding-installation", "Siding", "Gray home with new siding and a ladder at the front door"),
+      ("elisa-foto-052", "siding-installation", "Siding", "Crew on ladders working on a blue home exterior"),
+      ("elisa-foto-057", "siding-installation", "Siding", "Cedar shingle siding being replaced with a ladder at the wall"),
+      ("elisa-foto-079", "siding-installation", "Siding", "Blue home with a ladder against the second floor"),
+      ("elisa-foto-087", "siding-installation", "Siding", "Gray shingle style home with red shutters"),
+      ("elisa-foto-088", "siding-installation", "Siding", "Home with white siding and dormers"),
+      ("elisa-foto-092", "siding-installation", "Siding", "Large home with new teal siding and a front lawn"),
+      ("elisa-foto-094", "siding-installation", "Siding", "Home exterior with fresh siding and landscaping"),
+      ("elisa-foto-098", "siding-installation", "Siding", "Home exterior wrapped and prepped before new siding"),
+      ("elisa-foto-107", "siding-installation", "Siding", "Large white colonial home with dark shutters"),
+      ("elisa-foto-109", "siding-installation", "Siding", "Cape style home with dormers and a finished roof"),
+      ("elisa-foto-110", "roof-replacement", "Roof replacement", "Gray shingle home with red trim"),
+      ("elisa-foto-111", "roof-replacement", "Roof replacement", "Cape home with new dormers and a fresh roof"),
+      ("elisa-foto-112", "siding-installation", "Siding", "Three-story home with decks and the Elisa truck out front"),
+      ("elisa-foto-113", "siding-installation", "Siding", "Elisa truck at a multi-story home exterior project"),
+      ("elisa-foto-114", "siding-installation", "Siding", "Rotted wall framing exposed around a window before new siding"),
+      ("elisa-foto-120", "siding-installation", "Siding", "Porch framing and siding repair in progress"),
+      ("elisa-foto-124", "siding-installation", "Siding", "Exterior wall and porch framing during siding work")]
+_seen = set(); elisa["projects"] = []
+for _n, _c, _cap, _alt in _G:
+    if _n in _seen: continue
+    _seen.add(_n); elisa["projects"].append(dict(img=f"img/{_n}.webp", alt=_alt, cap=_cap, cat=_c, soft=False))
+elisa["projects_intro"] = "Real jobs by Elisa Home Solution: roof installations and replacements, and siding projects around Massachusetts."
+
 # not yet confirmed with the client: do not promise "free" estimates
 elisa["cta"] = "Get a Quote"
 elisa["cta_short"] = "Get a Quote"
@@ -101,3 +206,5 @@ with open("theme_elisa-home-solution.css", "a", encoding="utf-8") as _f:
              ".v-elisa-home-solution section.bold .btn{background:#FFD200;color:#490104}\n"
              ".v-elisa-home-solution section.bold .btn:hover{background:#fff;color:#490104}\n")
     _f.write(open(__file__.rsplit("/", 1)[0] + "/ez.css", encoding="utf-8").read() if "/" in __file__ else open("ez.css", encoding="utf-8").read())
+
+elisa["favicon"]=True

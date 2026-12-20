@@ -1,0 +1,21 @@
+<script>
+(function(){
+function go(){
+ var p=[].slice.call(document.querySelectorAll('footer.elementor-location-footer .elementor-heading-title')).filter(function(e){return /Copyright/.test(e.textContent)})[0];
+ if(!p||document.querySelector('.seolvit-credit'))return;
+ var cell=p.closest('.e-child'),bar=cell&&cell.parentNode;if(!bar)return;
+ var st=document.createElement('style');
+ st.textContent='.seolvit-bar{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between!important;gap:6px 24px}'
+  +'.seolvit-credit{margin:0;color:#fff;flex:0 0 auto;white-space:nowrap;padding:8px 20px}.seolvit-credit p{white-space:nowrap}.seolvit-credit p{margin:0!important;color:#fff!important}'
+  +'.seolvit-credit a{color:#fff;font-weight:700;text-decoration:none}.seolvit-credit a:hover{text-decoration:underline}'
+  +'@media(max-width:767px){.seolvit-bar{flex-direction:column!important;justify-content:center!important;text-align:center}.seolvit-bar p{text-align:center!important}.seolvit-bar>*{width:100%!important;justify-content:center!important}}';
+ document.head.appendChild(st);
+ bar.classList.add('seolvit-bar');
+ var d=document.createElement('div');d.className='seolvit-credit';
+ d.innerHTML='<p class="elementor-heading-title elementor-size-default">Made with <span aria-label="love">&#9829;</span> by <a href="https://seolvit.com/" target="_blank" rel="noopener">SEOLVIT</a></p>';
+ bar.insertBefore(d,bar.firstChild);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+addEventListener('load',go);
+})();
+</script>

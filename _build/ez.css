@@ -175,3 +175,19 @@
   background:url(../img/tex-concrete.webp) center/cover,#8f9092;padding:clamp(3.5rem,7vw,5.5rem) 0}
 .v-elisa-home-solution main:has(.related) section:has(> .wrap > .related) .related a{background:#fff;color:#490104}
 .v-elisa-home-solution main:has(.related) section:has(> .wrap > .related) .eyebrow{color:#490104;background:#fff;padding:.3rem .7rem;border-radius:999px}
+
+/* reviews slot */
+.ez-reviews{background:#fff}
+.ez-sec.ez-reviews{padding-top:clamp(2rem,3.5vw,3rem)}
+.ez-rev-slot{display:grid;justify-items:center;gap:.5rem;text-align:center;padding:2.5rem 1.5rem;border-radius:28px;background:#FBF8F5;box-shadow:0 0 0 1px #E7DAD4 inset;color:#5B4B4C}
+.ez-stars{display:flex;gap:.2rem}.ez-rev-slot strong{font-family:var(--head,Montserrat),sans-serif;color:#490104;font-size:1.2rem}
+
+/* projects page: the "similar" band must not be wine right above the wine CTA */
+.v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips){background:#F4EAE5!important}
+.v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips) .head h2{color:#1F0C0D!important}
+.v-elisa-home-solution main:has(.filters) section:has(> .wrap > .chips) .eyebrow{color:#7C1319!important}
+
+/* footer credit */
+.v-elisa-home-solution .fbot .credit a{color:#FFD200;font-weight:700;text-decoration:none;transition:color .2s ease}
+.v-elisa-home-solution .fbot .credit a:hover,.v-elisa-home-solution .fbot .credit a:focus-visible{color:#fff;text-decoration:underline}
+.v-elisa-home-solution .fbot .credit .heart{font-style:normal;color:#FFD200;display:inline-block;margin:0 .1em}

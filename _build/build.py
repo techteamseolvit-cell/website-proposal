@@ -233,7 +233,7 @@ def footer(co, depth):
     <div><h2>Company</h2><ul><li><a href="{U(depth)}">Home</a></li><li><a href="{U(depth, "about-us/")}">About Us</a></li><li><a href="{U(depth, "projects/")}">Projects</a></li><li><a href="{U(depth, "contact-us/")}">Contact Us</a></li></ul></div>
     <div><h2>Contact</h2><ul>{addr}<li><a class="tn" href="tel:{co["tel"]}">{esc(co["phone"])}</a></li>{email}{hours}{soc}</ul></div>
   </div>
-  <div class="fbot"><span>© {esc(co["name"])} · {esc(co["loc"])}</span><span>Design concept by SEOLVIT</span></div>
+  <div class="fbot"><span>© {esc(co["name"])} · {esc(co["loc"])}</span><span class="credit">Made with <i class="heart" aria-label="love">♥</i> by <a href="https://seolvit.com/" target="_blank" rel="noopener">SEOLVIT</a></span></div>
 </div></footer>
 {mobile_cta(co, depth)}'''
 
@@ -250,12 +250,12 @@ def page(co, depth, cur, title, desc, hero, main, schema=()):
 {robots}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:locale" content="en_US">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{co["theme"]["fonts"]}" rel="stylesheet">
+{('<link rel="icon" type="image/png" sizes="32x32" href="'+U(depth,"img/favicon-32.png")+'"><link rel="icon" type="image/png" sizes="512x512" href="'+U(depth,"img/favicon-512.png")+'"><link rel="apple-touch-icon" href="'+U(depth,"img/apple-touch-icon.png")+'">') if co.get("favicon") else ""}
 <link rel="stylesheet" href="{U(depth, "assets/site.css")}">
 <script>document.documentElement.classList.add('js')</script>
 {jsonld(business_schema(co), *schema)}</head>
 <body class="v-{co["key"]}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon">Website redesign proposal by <b>SEOLVIT</b> — concept preview, not the live site</div>
 {nav(co, depth, cur)}
 {hero}
 <main id="main">
@@ -549,7 +549,8 @@ def build_projects(co):
 <section><div class="wrap">
   <div class="head rv"><span class="eyebrow">Photo gallery</span><h2>Recent {esc(co["trade"].lower())} work around {esc(co.get("place", co["city"]))}</h2><p>{esc(co["projects_intro"])}</p></div>
   <div class="filters" role="group" aria-label="Filter projects">{flt}</div>
-  <div class="gal g-{LAY(co, "gal", "masonry")}{pcls}">{figs}</div>
+  <div class="gal g-{LAY(co, "gal", "masonry")}{pcls}"{' data-more="24"' if len(pp) > 30 else ''}>{figs}</div>
+  {'<p class="more-row gal-more"><button type="button" class="btn dark" id="galMore">Show more projects</button></p>' if len(pp) > 30 else ''}
 </div></section>
 <section class="alt"><div class="wrap"><div class="head rv"><span class="eyebrow">Our services</span><h2>Need something similar?</h2></div>
   <div class="chips rv">{"".join(f'<a href="{U(d, f"services/{s["slug"]}/")}">{esc(s["name"])}</a>' for s in co["services"])}</div></div></section>
@@ -850,3 +851,5 @@ if __name__ == "__main__":
     build_index(cos[:10])
     build_index(cos[10:], pre="../", dest="pendientes/index.html", title="Propuestas pendientes",
                 sub="Propuestas nuevas de la lista pendiente, creadas por SEOLVIT. En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).", with_deliv=False)
+    import data_elisa
+    build_company(data_elisa.elisa)

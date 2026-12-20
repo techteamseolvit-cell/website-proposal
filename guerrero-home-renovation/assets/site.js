@@ -13,7 +13,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(el=>io.observe(el));
 const lb=$('#lb');
 if(lb){$$('.gal img').forEach(i=>i.addEventListener('click',()=>{$('img',lb).src=i.src;$('img',lb).alt=i.alt;lb.classList.add('on')}));lb.addEventListener('click',()=>lb.classList.remove('on'))}
-$$('.filters button').forEach(b=>b.addEventListener('click',()=>{$$('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const c=b.dataset.f;$$('.gal figure').forEach(f=>f.classList.toggle('hide',c!=='all'&&f.dataset.c!==c))}));
+(()=>{const g=$('.gal[data-more]'),btn=$('#galMore'),step=g?+g.dataset.more:0;let cat='all',lim=step;
+const apply=()=>{let n=0,left=0;$$('.gal figure').forEach(f=>{const m=cat==='all'||f.dataset.c===cat;f.classList.toggle('hide',!m);f.classList.remove('more');if(m&&step){if(++n>lim){f.classList.add('more');left++}}});if(btn){btn.parentElement.hidden=!left;btn.textContent='Show more projects ('+left+' more)'}};
+$$('.filters button').forEach(b=>b.addEventListener('click',()=>{$$('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.f;lim=step;apply()}));
+if(btn)btn.addEventListener('click',()=>{lim+=step;apply()});if(g)apply()})();
 $$('form[data-preview]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.innerHTML='<h3>Thank you!</h3><p>This is a design preview — the form is not connected yet.</p>'}));
 const AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>';
 $$('.g-slider,.g-strip').forEach(tr=>{
