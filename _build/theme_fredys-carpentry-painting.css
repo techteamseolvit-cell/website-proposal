@@ -1,0 +1,83 @@
+/* fredys-carpentry-painting (lote 3) */
+.v-fredys-carpentry-painting{font-size:1.05rem}
+.v-fredys-carpentry-painting h1,.v-fredys-carpentry-painting h2,.v-fredys-carpentry-painting h3,.v-fredys-carpentry-painting h4,.v-fredys-carpentry-painting summary{font-weight:800;letter-spacing:-.01em;line-height:1.08}
+.v-fredys-carpentry-painting h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch}
+.v-fredys-carpentry-painting .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-fredys-carpentry-painting h1 em{font-style:normal;color:var(--accent-ink);text-shadow:none}
+.v-fredys-carpentry-painting .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.v-fredys-carpentry-painting header.site{background:#fff;border-bottom:3px solid var(--accent);box-shadow:0 8px 24px -20px rgba(38,25,26,.5)}
+.v-fredys-carpentry-painting .brand img{height:64px;width:auto}
+.v-fredys-carpentry-painting .btn{border-radius:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+.v-fredys-carpentry-painting .btn:hover{background:var(--accent-ink)}
+.v-fredys-carpentry-painting .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-fredys-carpentry-painting .navphone{background:var(--dark);color:#fff;border-radius:10px}
+.v-fredys-carpentry-painting .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#F4EBE1,transparent 70%),var(--bg);color:var(--ink)}
+.v-fredys-carpentry-painting .hsplit .lead{color:var(--mute);font-size:1.15rem}
+.v-fredys-carpentry-painting .hsplit .eyebrow{color:var(--accent-ink)}
+.v-fredys-carpentry-painting .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(38,25,26,.6);border:0}
+.v-fredys-carpentry-painting .fcard{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 34px -16px rgba(38,25,26,.45);border-left:5px solid var(--accent)}
+.v-fredys-carpentry-painting .fcard strong{color:var(--accent-ink)}
+.v-fredys-carpentry-painting .fcard span{color:var(--mute)}
+.v-fredys-carpentry-painting .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-fredys-carpentry-painting .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(38,25,26,.88),rgba(38,25,26,.72) 50%,rgba(38,25,26,.95))}
+.v-fredys-carpentry-painting .hero:not(.hsplit) .lead{color:#f1ece3}
+.v-fredys-carpentry-painting .hero:not(.hsplit) .eyebrow,.v-fredys-carpentry-painting .dark .eyebrow{color:var(--accent-hi)}
+.v-fredys-carpentry-painting .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-fredys-carpentry-painting .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-fredys-carpentry-painting .marq span[aria-hidden]{color:var(--accent-ink)}
+.v-fredys-carpentry-painting .strip{background:linear-gradient(rgba(38,25,26,.9),rgba(38,25,26,.93)),url(../img/tex-blue.webp) center/cover,var(--dark);color:#fff}
+.v-fredys-carpentry-painting .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-fredys-carpentry-painting .strip span{color:#e6e0d4;opacity:1}
+.v-fredys-carpentry-painting section.alt{background:var(--soft)}
+.v-fredys-carpentry-painting section.tint{background:#fff}
+.v-fredys-carpentry-painting section.dark{background:var(--dark)}
+.v-fredys-carpentry-painting .card{border-radius:14px;background:#fff;border:1px solid #E6D6C6;box-shadow:0 18px 34px -24px rgba(38,25,26,.5)}
+.v-fredys-carpentry-painting .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(38,25,26,.55)}
+.v-fredys-carpentry-painting .more{font-weight:700;color:var(--accent-ink)}
+.v-fredys-carpentry-painting .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(38,25,26,.6)}
+.v-fredys-carpentry-painting .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.v-fredys-carpentry-painting .stats div{border-radius:14px}
+.v-fredys-carpentry-painting .step,.v-fredys-carpentry-painting .vals div,.v-fredys-carpentry-painting details,.v-fredys-carpentry-painting .related a{border-radius:14px;background:#fff;border:1px solid #E6D6C6}
+.v-fredys-carpentry-painting .step::before{color:var(--accent);font-weight:800}
+.v-fredys-carpentry-painting .checks li::before{background:var(--accent);color:#fff}
+.v-fredys-carpentry-painting .chips span,.v-fredys-carpentry-painting .chips a,.v-fredys-carpentry-painting .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-fredys-carpentry-painting .chips a:hover,.v-fredys-carpentry-painting .filters button.on,.v-fredys-carpentry-painting .filters button:hover{background:var(--accent);color:#fff}
+.v-fredys-carpentry-painting .gal figure{border-radius:14px}
+.v-fredys-carpentry-painting .band{border-radius:14px;background:var(--dark)}
+.v-fredys-carpentry-painting .band .ph{color:var(--accent-hi)}
+.v-fredys-carpentry-painting .cbox{border-radius:14px;box-shadow:0 26px 44px -28px rgba(38,25,26,.5)}
+.v-fredys-carpentry-painting input,.v-fredys-carpentry-painting select,.v-fredys-carpentry-painting textarea{border-radius:10px;border:1.5px solid #bdb8a8;background:#fff}
+.v-fredys-carpentry-painting footer{background:linear-gradient(rgba(38,25,26,.93),rgba(38,25,26,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-fredys-carpentry-painting .flogo{background:#fff;border-radius:14px;padding:.5rem .8rem}
+.v-fredys-carpentry-painting .flogo img{height:70px}
+.v-fredys-carpentry-painting .st-light{background:#fff!important}
+.v-fredys-carpentry-painting .st-light .stats strong{color:var(--accent-ink)}
+.v-fredys-carpentry-painting .cta-full{background:linear-gradient(rgba(38,25,26,.9),rgba(38,25,26,.92)),var(--cta-img) center/cover}
+.v-fredys-carpentry-painting .s-big .step{border-top:5px solid var(--accent)}
+@media(max-width:960px){.v-fredys-carpentry-painting .hsplit .mask{max-width:420px;margin-inline:auto}.v-fredys-carpentry-painting .brand img{height:52px}}
+.v-fredys-carpentry-painting .hsplit .mask{clip-path:none}
+.v-fredys-carpentry-painting .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-fredys-carpentry-painting .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-fredys-carpentry-painting .g-zigzag .card .more{margin-top:1.1rem}
+.v-fredys-carpentry-painting .g-zigzag .card .im{height:260px}
+@media(max-width:960px){.v-fredys-carpentry-painting .g-zigzag .card .im{height:auto}}
+.v-fredys-carpentry-painting .btn{color:var(--on-accent)}
+.v-fredys-carpentry-painting .btn:hover{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--accent-hi) inset}
+.v-fredys-carpentry-painting .checks li::before{color:var(--on-accent)}
+.v-fredys-carpentry-painting .step::before{color:var(--accent-ink)}
+.v-fredys-carpentry-painting .chips a:hover,.v-fredys-carpentry-painting .filters button.on,.v-fredys-carpentry-painting .filters button:hover{background:var(--accent);color:var(--on-accent)}
+.v-fredys-carpentry-painting .stats strong{color:var(--accent-hi)}
+.v-fredys-carpentry-painting .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-fredys-carpentry-painting .btn.dark{background:var(--dark);color:#fff}
+.v-fredys-carpentry-painting .btn.dark:hover{background:var(--accent);color:var(--on-accent)}
+.v-fredys-carpentry-painting .hero:not(.hsplit) .btn.ghost,.v-fredys-carpentry-painting .dark .btn.ghost{color:#fff}
+.v-fredys-carpentry-painting .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-fredys-carpentry-painting .g-tiles .card .more{color:#fff}
+
+/* bold home hero: strong brand color + texture */
+.v-fredys-carpentry-painting .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#A51D26 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#A51D26 86%,transparent) 0%,color-mix(in srgb,#A51D26 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#A51D26 66%,#000) 84%,transparent) 100%),url(../img/tex-a.webp) center/cover,#A51D26;color:#fff}
+.v-fredys-carpentry-painting .hsplit h1{color:#fff}.v-fredys-carpentry-painting .hsplit h1 em{color:#F8D77E}
+.v-fredys-carpentry-painting .hsplit .lead{color:rgba(255,255,255,.94)}.v-fredys-carpentry-painting .hsplit .eyebrow{color:#fff}
+.v-fredys-carpentry-painting .hsplit .btn{background:#fff;color:#A51D26}.v-fredys-carpentry-painting .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-fredys-carpentry-painting .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-fredys-carpentry-painting .hsplit .btn.ghost:hover{background:#fff;color:#A51D26}
+.v-fredys-carpentry-painting .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}

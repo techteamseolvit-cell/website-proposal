@@ -1,0 +1,83 @@
+/* jhernandez-landscaping (lote 3) */
+.v-jhernandez-landscaping{font-size:1.05rem}
+.v-jhernandez-landscaping h1,.v-jhernandez-landscaping h2,.v-jhernandez-landscaping h3,.v-jhernandez-landscaping h4,.v-jhernandez-landscaping summary{font-weight:800;letter-spacing:-.01em;line-height:1.08}
+.v-jhernandez-landscaping h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch}
+.v-jhernandez-landscaping .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-jhernandez-landscaping h1 em{font-style:normal;color:var(--accent-ink);text-shadow:none}
+.v-jhernandez-landscaping .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.v-jhernandez-landscaping header.site{background:#fff;border-bottom:3px solid var(--accent);box-shadow:0 8px 24px -20px rgba(15,42,27,.5)}
+.v-jhernandez-landscaping .brand img{height:64px;width:auto}
+.v-jhernandez-landscaping .btn{border-radius:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+.v-jhernandez-landscaping .btn:hover{background:var(--accent-ink)}
+.v-jhernandez-landscaping .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-jhernandez-landscaping .navphone{background:var(--dark);color:#fff;border-radius:10px}
+.v-jhernandez-landscaping .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#E2F0E5,transparent 70%),var(--bg);color:var(--ink)}
+.v-jhernandez-landscaping .hsplit .lead{color:var(--mute);font-size:1.15rem}
+.v-jhernandez-landscaping .hsplit .eyebrow{color:var(--accent-ink)}
+.v-jhernandez-landscaping .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(15,42,27,.6);border:0}
+.v-jhernandez-landscaping .fcard{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 34px -16px rgba(15,42,27,.45);border-left:5px solid var(--accent)}
+.v-jhernandez-landscaping .fcard strong{color:var(--accent-ink)}
+.v-jhernandez-landscaping .fcard span{color:var(--mute)}
+.v-jhernandez-landscaping .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-jhernandez-landscaping .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(15,42,27,.88),rgba(15,42,27,.72) 50%,rgba(15,42,27,.95))}
+.v-jhernandez-landscaping .hero:not(.hsplit) .lead{color:#f1ece3}
+.v-jhernandez-landscaping .hero:not(.hsplit) .eyebrow,.v-jhernandez-landscaping .dark .eyebrow{color:var(--accent-hi)}
+.v-jhernandez-landscaping .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-jhernandez-landscaping .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-jhernandez-landscaping .marq span[aria-hidden]{color:var(--accent-ink)}
+.v-jhernandez-landscaping .strip{background:linear-gradient(rgba(15,42,27,.9),rgba(15,42,27,.93)),url(../img/tex-blue.webp) center/cover,var(--dark);color:#fff}
+.v-jhernandez-landscaping .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-jhernandez-landscaping .strip span{color:#e6e0d4;opacity:1}
+.v-jhernandez-landscaping section.alt{background:var(--soft)}
+.v-jhernandez-landscaping section.tint{background:#fff}
+.v-jhernandez-landscaping section.dark{background:var(--dark)}
+.v-jhernandez-landscaping .card{border-radius:14px;background:#fff;border:1px solid #CCE3D2;box-shadow:0 18px 34px -24px rgba(15,42,27,.5)}
+.v-jhernandez-landscaping .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(15,42,27,.55)}
+.v-jhernandez-landscaping .more{font-weight:700;color:var(--accent-ink)}
+.v-jhernandez-landscaping .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(15,42,27,.6)}
+.v-jhernandez-landscaping .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.v-jhernandez-landscaping .stats div{border-radius:14px}
+.v-jhernandez-landscaping .step,.v-jhernandez-landscaping .vals div,.v-jhernandez-landscaping details,.v-jhernandez-landscaping .related a{border-radius:14px;background:#fff;border:1px solid #CCE3D2}
+.v-jhernandez-landscaping .step::before{color:var(--accent);font-weight:800}
+.v-jhernandez-landscaping .checks li::before{background:var(--accent);color:#fff}
+.v-jhernandez-landscaping .chips span,.v-jhernandez-landscaping .chips a,.v-jhernandez-landscaping .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-jhernandez-landscaping .chips a:hover,.v-jhernandez-landscaping .filters button.on,.v-jhernandez-landscaping .filters button:hover{background:var(--accent);color:#fff}
+.v-jhernandez-landscaping .gal figure{border-radius:14px}
+.v-jhernandez-landscaping .band{border-radius:14px;background:var(--dark)}
+.v-jhernandez-landscaping .band .ph{color:var(--accent-hi)}
+.v-jhernandez-landscaping .cbox{border-radius:14px;box-shadow:0 26px 44px -28px rgba(15,42,27,.5)}
+.v-jhernandez-landscaping input,.v-jhernandez-landscaping select,.v-jhernandez-landscaping textarea{border-radius:10px;border:1.5px solid #bdb8a8;background:#fff}
+.v-jhernandez-landscaping footer{background:linear-gradient(rgba(15,42,27,.93),rgba(15,42,27,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-jhernandez-landscaping .flogo{background:#fff;border-radius:14px;padding:.5rem .8rem}
+.v-jhernandez-landscaping .flogo img{height:70px}
+.v-jhernandez-landscaping .st-light{background:#fff!important}
+.v-jhernandez-landscaping .st-light .stats strong{color:var(--accent-ink)}
+.v-jhernandez-landscaping .cta-full{background:linear-gradient(rgba(15,42,27,.9),rgba(15,42,27,.92)),var(--cta-img) center/cover}
+.v-jhernandez-landscaping .s-big .step{border-top:5px solid var(--accent)}
+@media(max-width:960px){.v-jhernandez-landscaping .hsplit .mask{max-width:420px;margin-inline:auto}.v-jhernandez-landscaping .brand img{height:52px}}
+.v-jhernandez-landscaping .hsplit .mask{clip-path:none}
+.v-jhernandez-landscaping .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-jhernandez-landscaping .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-jhernandez-landscaping .g-zigzag .card .more{margin-top:1.1rem}
+.v-jhernandez-landscaping .g-zigzag .card .im{height:260px}
+@media(max-width:960px){.v-jhernandez-landscaping .g-zigzag .card .im{height:auto}}
+.v-jhernandez-landscaping .btn{color:var(--on-accent)}
+.v-jhernandez-landscaping .btn:hover{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--accent-hi) inset}
+.v-jhernandez-landscaping .checks li::before{color:var(--on-accent)}
+.v-jhernandez-landscaping .step::before{color:var(--accent-ink)}
+.v-jhernandez-landscaping .chips a:hover,.v-jhernandez-landscaping .filters button.on,.v-jhernandez-landscaping .filters button:hover{background:var(--accent);color:var(--on-accent)}
+.v-jhernandez-landscaping .stats strong{color:var(--accent-hi)}
+.v-jhernandez-landscaping .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-jhernandez-landscaping .btn.dark{background:var(--dark);color:#fff}
+.v-jhernandez-landscaping .btn.dark:hover{background:var(--accent);color:var(--on-accent)}
+.v-jhernandez-landscaping .hero:not(.hsplit) .btn.ghost,.v-jhernandez-landscaping .dark .btn.ghost{color:#fff}
+.v-jhernandez-landscaping .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-jhernandez-landscaping .g-tiles .card .more{color:#fff}
+
+/* bold home hero: strong brand color + texture */
+.v-jhernandez-landscaping .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#177A41 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#177A41 86%,transparent) 0%,color-mix(in srgb,#177A41 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#177A41 66%,#000) 84%,transparent) 100%),url(../img/tex-a.webp) center/cover,#177A41;color:#fff}
+.v-jhernandez-landscaping .hsplit h1{color:#fff}.v-jhernandez-landscaping .hsplit h1 em{color:#CDF5DC}
+.v-jhernandez-landscaping .hsplit .lead{color:rgba(255,255,255,.94)}.v-jhernandez-landscaping .hsplit .eyebrow{color:#fff}
+.v-jhernandez-landscaping .hsplit .btn{background:#fff;color:#177A41}.v-jhernandez-landscaping .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-jhernandez-landscaping .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-jhernandez-landscaping .hsplit .btn.ghost:hover{background:#fff;color:#177A41}
+.v-jhernandez-landscaping .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}

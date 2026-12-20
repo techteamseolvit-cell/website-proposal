@@ -1,0 +1,83 @@
+/* guerrero-home-renovation (lote 3) */
+.v-guerrero-home-renovation{font-size:1.05rem}
+.v-guerrero-home-renovation h1,.v-guerrero-home-renovation h2,.v-guerrero-home-renovation h3,.v-guerrero-home-renovation h4,.v-guerrero-home-renovation summary{font-weight:800;letter-spacing:-.01em;line-height:1.08}
+.v-guerrero-home-renovation h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch}
+.v-guerrero-home-renovation .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-guerrero-home-renovation h1 em{font-style:normal;color:var(--accent-ink);text-shadow:none}
+.v-guerrero-home-renovation .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.v-guerrero-home-renovation header.site{background:#fff;border-bottom:3px solid var(--accent);box-shadow:0 8px 24px -20px rgba(42,30,24,.5)}
+.v-guerrero-home-renovation .brand img{height:64px;width:auto}
+.v-guerrero-home-renovation .btn{border-radius:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+.v-guerrero-home-renovation .btn:hover{background:var(--accent-ink)}
+.v-guerrero-home-renovation .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-guerrero-home-renovation .navphone{background:var(--dark);color:#fff;border-radius:10px}
+.v-guerrero-home-renovation .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#F5EBE2,transparent 70%),var(--bg);color:var(--ink)}
+.v-guerrero-home-renovation .hsplit .lead{color:var(--mute);font-size:1.15rem}
+.v-guerrero-home-renovation .hsplit .eyebrow{color:var(--accent-ink)}
+.v-guerrero-home-renovation .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(42,30,24,.6);border:0}
+.v-guerrero-home-renovation .fcard{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 34px -16px rgba(42,30,24,.45);border-left:5px solid var(--accent)}
+.v-guerrero-home-renovation .fcard strong{color:var(--accent-ink)}
+.v-guerrero-home-renovation .fcard span{color:var(--mute)}
+.v-guerrero-home-renovation .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-guerrero-home-renovation .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(42,30,24,.88),rgba(42,30,24,.72) 50%,rgba(42,30,24,.95))}
+.v-guerrero-home-renovation .hero:not(.hsplit) .lead{color:#f1ece3}
+.v-guerrero-home-renovation .hero:not(.hsplit) .eyebrow,.v-guerrero-home-renovation .dark .eyebrow{color:var(--accent-hi)}
+.v-guerrero-home-renovation .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-guerrero-home-renovation .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-guerrero-home-renovation .marq span[aria-hidden]{color:var(--accent-ink)}
+.v-guerrero-home-renovation .strip{background:linear-gradient(rgba(42,30,24,.9),rgba(42,30,24,.93)),url(../img/tex-blue.webp) center/cover,var(--dark);color:#fff}
+.v-guerrero-home-renovation .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-guerrero-home-renovation .strip span{color:#e6e0d4;opacity:1}
+.v-guerrero-home-renovation section.alt{background:var(--soft)}
+.v-guerrero-home-renovation section.tint{background:#fff}
+.v-guerrero-home-renovation section.dark{background:var(--dark)}
+.v-guerrero-home-renovation .card{border-radius:14px;background:#fff;border:1px solid #E8D8CB;box-shadow:0 18px 34px -24px rgba(42,30,24,.5)}
+.v-guerrero-home-renovation .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(42,30,24,.55)}
+.v-guerrero-home-renovation .more{font-weight:700;color:var(--accent-ink)}
+.v-guerrero-home-renovation .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(42,30,24,.6)}
+.v-guerrero-home-renovation .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.v-guerrero-home-renovation .stats div{border-radius:14px}
+.v-guerrero-home-renovation .step,.v-guerrero-home-renovation .vals div,.v-guerrero-home-renovation details,.v-guerrero-home-renovation .related a{border-radius:14px;background:#fff;border:1px solid #E8D8CB}
+.v-guerrero-home-renovation .step::before{color:var(--accent);font-weight:800}
+.v-guerrero-home-renovation .checks li::before{background:var(--accent);color:#fff}
+.v-guerrero-home-renovation .chips span,.v-guerrero-home-renovation .chips a,.v-guerrero-home-renovation .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-guerrero-home-renovation .chips a:hover,.v-guerrero-home-renovation .filters button.on,.v-guerrero-home-renovation .filters button:hover{background:var(--accent);color:#fff}
+.v-guerrero-home-renovation .gal figure{border-radius:14px}
+.v-guerrero-home-renovation .band{border-radius:14px;background:var(--dark)}
+.v-guerrero-home-renovation .band .ph{color:var(--accent-hi)}
+.v-guerrero-home-renovation .cbox{border-radius:14px;box-shadow:0 26px 44px -28px rgba(42,30,24,.5)}
+.v-guerrero-home-renovation input,.v-guerrero-home-renovation select,.v-guerrero-home-renovation textarea{border-radius:10px;border:1.5px solid #bdb8a8;background:#fff}
+.v-guerrero-home-renovation footer{background:linear-gradient(rgba(42,30,24,.93),rgba(42,30,24,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-guerrero-home-renovation .flogo{background:#fff;border-radius:14px;padding:.5rem .8rem}
+.v-guerrero-home-renovation .flogo img{height:70px}
+.v-guerrero-home-renovation .st-light{background:#fff!important}
+.v-guerrero-home-renovation .st-light .stats strong{color:var(--accent-ink)}
+.v-guerrero-home-renovation .cta-full{background:linear-gradient(rgba(42,30,24,.9),rgba(42,30,24,.92)),var(--cta-img) center/cover}
+.v-guerrero-home-renovation .s-big .step{border-top:5px solid var(--accent)}
+@media(max-width:960px){.v-guerrero-home-renovation .hsplit .mask{max-width:420px;margin-inline:auto}.v-guerrero-home-renovation .brand img{height:52px}}
+.v-guerrero-home-renovation .hsplit .mask{clip-path:none}
+.v-guerrero-home-renovation .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-guerrero-home-renovation .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-guerrero-home-renovation .g-zigzag .card .more{margin-top:1.1rem}
+.v-guerrero-home-renovation .g-zigzag .card .im{height:260px}
+@media(max-width:960px){.v-guerrero-home-renovation .g-zigzag .card .im{height:auto}}
+.v-guerrero-home-renovation .btn{color:var(--on-accent)}
+.v-guerrero-home-renovation .btn:hover{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--accent-hi) inset}
+.v-guerrero-home-renovation .checks li::before{color:var(--on-accent)}
+.v-guerrero-home-renovation .step::before{color:var(--accent-ink)}
+.v-guerrero-home-renovation .chips a:hover,.v-guerrero-home-renovation .filters button.on,.v-guerrero-home-renovation .filters button:hover{background:var(--accent);color:var(--on-accent)}
+.v-guerrero-home-renovation .stats strong{color:var(--accent-hi)}
+.v-guerrero-home-renovation .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-guerrero-home-renovation .btn.dark{background:var(--dark);color:#fff}
+.v-guerrero-home-renovation .btn.dark:hover{background:var(--accent);color:var(--on-accent)}
+.v-guerrero-home-renovation .hero:not(.hsplit) .btn.ghost,.v-guerrero-home-renovation .dark .btn.ghost{color:#fff}
+.v-guerrero-home-renovation .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-guerrero-home-renovation .g-tiles .card .more{color:#fff}
+
+/* bold home hero: strong brand color + texture */
+.v-guerrero-home-renovation .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#C2501A 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#C2501A 86%,transparent) 0%,color-mix(in srgb,#C2501A 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#C2501A 66%,#000) 84%,transparent) 100%),url(../img/tex-a.webp) center/cover,#C2501A;color:#fff}
+.v-guerrero-home-renovation .hsplit h1{color:#fff}.v-guerrero-home-renovation .hsplit h1 em{color:#FFE2CC}
+.v-guerrero-home-renovation .hsplit .lead{color:rgba(255,255,255,.94)}.v-guerrero-home-renovation .hsplit .eyebrow{color:#fff}
+.v-guerrero-home-renovation .hsplit .btn{background:#fff;color:#C2501A}.v-guerrero-home-renovation .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-guerrero-home-renovation .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-guerrero-home-renovation .hsplit .btn.ghost:hover{background:#fff;color:#C2501A}
+.v-guerrero-home-renovation .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}

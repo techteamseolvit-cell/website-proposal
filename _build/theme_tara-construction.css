@@ -1,0 +1,83 @@
+/* tara-construction (lote 3) */
+.v-tara-construction{font-size:1.05rem}
+.v-tara-construction h1,.v-tara-construction h2,.v-tara-construction h3,.v-tara-construction h4,.v-tara-construction summary{font-weight:800;letter-spacing:-.01em;line-height:1.08}
+.v-tara-construction h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch}
+.v-tara-construction .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-tara-construction h1 em{font-style:normal;color:var(--accent-ink);text-shadow:none}
+.v-tara-construction .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.v-tara-construction header.site{background:#fff;border-bottom:3px solid var(--accent);box-shadow:0 8px 24px -20px rgba(15,45,51,.5)}
+.v-tara-construction .brand img{height:64px;width:auto}
+.v-tara-construction .btn{border-radius:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+.v-tara-construction .btn:hover{background:var(--accent-ink)}
+.v-tara-construction .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-tara-construction .navphone{background:var(--dark);color:#fff;border-radius:10px}
+.v-tara-construction .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#E1EFF1,transparent 70%),var(--bg);color:var(--ink)}
+.v-tara-construction .hsplit .lead{color:var(--mute);font-size:1.15rem}
+.v-tara-construction .hsplit .eyebrow{color:var(--accent-ink)}
+.v-tara-construction .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(15,45,51,.6);border:0}
+.v-tara-construction .fcard{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 34px -16px rgba(15,45,51,.45);border-left:5px solid var(--accent)}
+.v-tara-construction .fcard strong{color:var(--accent-ink)}
+.v-tara-construction .fcard span{color:var(--mute)}
+.v-tara-construction .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-tara-construction .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(15,45,51,.88),rgba(15,45,51,.72) 50%,rgba(15,45,51,.95))}
+.v-tara-construction .hero:not(.hsplit) .lead{color:#f1ece3}
+.v-tara-construction .hero:not(.hsplit) .eyebrow,.v-tara-construction .dark .eyebrow{color:var(--accent-hi)}
+.v-tara-construction .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-tara-construction .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-tara-construction .marq span[aria-hidden]{color:var(--accent-ink)}
+.v-tara-construction .strip{background:linear-gradient(rgba(15,45,51,.9),rgba(15,45,51,.93)),url(../img/tex-blue.webp) center/cover,var(--dark);color:#fff}
+.v-tara-construction .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-tara-construction .strip span{color:#e6e0d4;opacity:1}
+.v-tara-construction section.alt{background:var(--soft)}
+.v-tara-construction section.tint{background:#fff}
+.v-tara-construction section.dark{background:var(--dark)}
+.v-tara-construction .card{border-radius:14px;background:#fff;border:1px solid #CBE0E3;box-shadow:0 18px 34px -24px rgba(15,45,51,.5)}
+.v-tara-construction .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(15,45,51,.55)}
+.v-tara-construction .more{font-weight:700;color:var(--accent-ink)}
+.v-tara-construction .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(15,45,51,.6)}
+.v-tara-construction .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.v-tara-construction .stats div{border-radius:14px}
+.v-tara-construction .step,.v-tara-construction .vals div,.v-tara-construction details,.v-tara-construction .related a{border-radius:14px;background:#fff;border:1px solid #CBE0E3}
+.v-tara-construction .step::before{color:var(--accent);font-weight:800}
+.v-tara-construction .checks li::before{background:var(--accent);color:#fff}
+.v-tara-construction .chips span,.v-tara-construction .chips a,.v-tara-construction .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-tara-construction .chips a:hover,.v-tara-construction .filters button.on,.v-tara-construction .filters button:hover{background:var(--accent);color:#fff}
+.v-tara-construction .gal figure{border-radius:14px}
+.v-tara-construction .band{border-radius:14px;background:var(--dark)}
+.v-tara-construction .band .ph{color:var(--accent-hi)}
+.v-tara-construction .cbox{border-radius:14px;box-shadow:0 26px 44px -28px rgba(15,45,51,.5)}
+.v-tara-construction input,.v-tara-construction select,.v-tara-construction textarea{border-radius:10px;border:1.5px solid #bdb8a8;background:#fff}
+.v-tara-construction footer{background:linear-gradient(rgba(15,45,51,.93),rgba(15,45,51,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-tara-construction .flogo{background:#fff;border-radius:14px;padding:.5rem .8rem}
+.v-tara-construction .flogo img{height:70px}
+.v-tara-construction .st-light{background:#fff!important}
+.v-tara-construction .st-light .stats strong{color:var(--accent-ink)}
+.v-tara-construction .cta-full{background:linear-gradient(rgba(15,45,51,.9),rgba(15,45,51,.92)),var(--cta-img) center/cover}
+.v-tara-construction .s-big .step{border-top:5px solid var(--accent)}
+@media(max-width:960px){.v-tara-construction .hsplit .mask{max-width:420px;margin-inline:auto}.v-tara-construction .brand img{height:52px}}
+.v-tara-construction .hsplit .mask{clip-path:none}
+.v-tara-construction .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-tara-construction .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-tara-construction .g-zigzag .card .more{margin-top:1.1rem}
+.v-tara-construction .g-zigzag .card .im{height:260px}
+@media(max-width:960px){.v-tara-construction .g-zigzag .card .im{height:auto}}
+.v-tara-construction .btn{color:var(--on-accent)}
+.v-tara-construction .btn:hover{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--accent-hi) inset}
+.v-tara-construction .checks li::before{color:var(--on-accent)}
+.v-tara-construction .step::before{color:var(--accent-ink)}
+.v-tara-construction .chips a:hover,.v-tara-construction .filters button.on,.v-tara-construction .filters button:hover{background:var(--accent);color:var(--on-accent)}
+.v-tara-construction .stats strong{color:var(--accent-hi)}
+.v-tara-construction .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-tara-construction .btn.dark{background:var(--dark);color:#fff}
+.v-tara-construction .btn.dark:hover{background:var(--accent);color:var(--on-accent)}
+.v-tara-construction .hero:not(.hsplit) .btn.ghost,.v-tara-construction .dark .btn.ghost{color:#fff}
+.v-tara-construction .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-tara-construction .g-tiles .card .more{color:#fff}
+
+/* bold home hero: strong brand color + texture */
+.v-tara-construction .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#17717E 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#17717E 86%,transparent) 0%,color-mix(in srgb,#17717E 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#17717E 66%,#000) 84%,transparent) 100%),url(../img/tex-a.webp) center/cover,#17717E;color:#fff}
+.v-tara-construction .hsplit h1{color:#fff}.v-tara-construction .hsplit h1 em{color:#CBF1F6}
+.v-tara-construction .hsplit .lead{color:rgba(255,255,255,.94)}.v-tara-construction .hsplit .eyebrow{color:#fff}
+.v-tara-construction .hsplit .btn{background:#fff;color:#17717E}.v-tara-construction .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-tara-construction .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-tara-construction .hsplit .btn.ghost:hover{background:#fff;color:#17717E}
+.v-tara-construction .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}

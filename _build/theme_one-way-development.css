@@ -1,0 +1,83 @@
+/* one-way-development (lote 3) */
+.v-one-way-development{font-size:1.05rem}
+.v-one-way-development h1,.v-one-way-development h2,.v-one-way-development h3,.v-one-way-development h4,.v-one-way-development summary{font-weight:800;letter-spacing:-.01em;line-height:1.08}
+.v-one-way-development h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch}
+.v-one-way-development .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-one-way-development h1 em{font-style:normal;color:var(--accent-ink);text-shadow:none}
+.v-one-way-development .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.v-one-way-development header.site{background:#fff;border-bottom:3px solid var(--accent);box-shadow:0 8px 24px -20px rgba(20,32,58,.5)}
+.v-one-way-development .brand img{height:64px;width:auto}
+.v-one-way-development .btn{border-radius:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+.v-one-way-development .btn:hover{background:var(--accent-ink)}
+.v-one-way-development .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-one-way-development .navphone{background:var(--dark);color:#fff;border-radius:10px}
+.v-one-way-development .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#E5EAF3,transparent 70%),var(--bg);color:var(--ink)}
+.v-one-way-development .hsplit .lead{color:var(--mute);font-size:1.15rem}
+.v-one-way-development .hsplit .eyebrow{color:var(--accent-ink)}
+.v-one-way-development .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(20,32,58,.6);border:0}
+.v-one-way-development .fcard{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 34px -16px rgba(20,32,58,.45);border-left:5px solid var(--accent)}
+.v-one-way-development .fcard strong{color:var(--accent-ink)}
+.v-one-way-development .fcard span{color:var(--mute)}
+.v-one-way-development .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-one-way-development .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(20,32,58,.88),rgba(20,32,58,.72) 50%,rgba(20,32,58,.95))}
+.v-one-way-development .hero:not(.hsplit) .lead{color:#f1ece3}
+.v-one-way-development .hero:not(.hsplit) .eyebrow,.v-one-way-development .dark .eyebrow{color:var(--accent-hi)}
+.v-one-way-development .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-one-way-development .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-one-way-development .marq span[aria-hidden]{color:var(--accent-ink)}
+.v-one-way-development .strip{background:linear-gradient(rgba(20,32,58,.9),rgba(20,32,58,.93)),url(../img/tex-blue.webp) center/cover,var(--dark);color:#fff}
+.v-one-way-development .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-one-way-development .strip span{color:#e6e0d4;opacity:1}
+.v-one-way-development section.alt{background:var(--soft)}
+.v-one-way-development section.tint{background:#fff}
+.v-one-way-development section.dark{background:var(--dark)}
+.v-one-way-development .card{border-radius:14px;background:#fff;border:1px solid #D2D9E7;box-shadow:0 18px 34px -24px rgba(20,32,58,.5)}
+.v-one-way-development .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(20,32,58,.55)}
+.v-one-way-development .more{font-weight:700;color:var(--accent-ink)}
+.v-one-way-development .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(20,32,58,.6)}
+.v-one-way-development .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.v-one-way-development .stats div{border-radius:14px}
+.v-one-way-development .step,.v-one-way-development .vals div,.v-one-way-development details,.v-one-way-development .related a{border-radius:14px;background:#fff;border:1px solid #D2D9E7}
+.v-one-way-development .step::before{color:var(--accent);font-weight:800}
+.v-one-way-development .checks li::before{background:var(--accent);color:#fff}
+.v-one-way-development .chips span,.v-one-way-development .chips a,.v-one-way-development .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-one-way-development .chips a:hover,.v-one-way-development .filters button.on,.v-one-way-development .filters button:hover{background:var(--accent);color:#fff}
+.v-one-way-development .gal figure{border-radius:14px}
+.v-one-way-development .band{border-radius:14px;background:var(--dark)}
+.v-one-way-development .band .ph{color:var(--accent-hi)}
+.v-one-way-development .cbox{border-radius:14px;box-shadow:0 26px 44px -28px rgba(20,32,58,.5)}
+.v-one-way-development input,.v-one-way-development select,.v-one-way-development textarea{border-radius:10px;border:1.5px solid #bdb8a8;background:#fff}
+.v-one-way-development footer{background:linear-gradient(rgba(20,32,58,.93),rgba(20,32,58,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-one-way-development .flogo{background:#fff;border-radius:14px;padding:.5rem .8rem}
+.v-one-way-development .flogo img{height:70px}
+.v-one-way-development .st-light{background:#fff!important}
+.v-one-way-development .st-light .stats strong{color:var(--accent-ink)}
+.v-one-way-development .cta-full{background:linear-gradient(rgba(20,32,58,.9),rgba(20,32,58,.92)),var(--cta-img) center/cover}
+.v-one-way-development .s-big .step{border-top:5px solid var(--accent)}
+@media(max-width:960px){.v-one-way-development .hsplit .mask{max-width:420px;margin-inline:auto}.v-one-way-development .brand img{height:52px}}
+.v-one-way-development .hsplit .mask{clip-path:none}
+.v-one-way-development .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-one-way-development .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-one-way-development .g-zigzag .card .more{margin-top:1.1rem}
+.v-one-way-development .g-zigzag .card .im{height:260px}
+@media(max-width:960px){.v-one-way-development .g-zigzag .card .im{height:auto}}
+.v-one-way-development .btn{color:var(--on-accent)}
+.v-one-way-development .btn:hover{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--accent-hi) inset}
+.v-one-way-development .checks li::before{color:var(--on-accent)}
+.v-one-way-development .step::before{color:var(--accent-ink)}
+.v-one-way-development .chips a:hover,.v-one-way-development .filters button.on,.v-one-way-development .filters button:hover{background:var(--accent);color:var(--on-accent)}
+.v-one-way-development .stats strong{color:var(--accent-hi)}
+.v-one-way-development .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-one-way-development .btn.dark{background:var(--dark);color:#fff}
+.v-one-way-development .btn.dark:hover{background:var(--accent);color:var(--on-accent)}
+.v-one-way-development .hero:not(.hsplit) .btn.ghost,.v-one-way-development .dark .btn.ghost{color:#fff}
+.v-one-way-development .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-one-way-development .g-tiles .card .more{color:#fff}
+
+/* bold home hero: strong brand color + texture */
+.v-one-way-development .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#1F4A8A 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#1F4A8A 86%,transparent) 0%,color-mix(in srgb,#1F4A8A 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#1F4A8A 66%,#000) 84%,transparent) 100%),url(../img/tex-a.webp) center/cover,#1F4A8A;color:#fff}
+.v-one-way-development .hsplit h1{color:#fff}.v-one-way-development .hsplit h1 em{color:#CFE0FA}
+.v-one-way-development .hsplit .lead{color:rgba(255,255,255,.94)}.v-one-way-development .hsplit .eyebrow{color:#fff}
+.v-one-way-development .hsplit .btn{background:#fff;color:#1F4A8A}.v-one-way-development .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-one-way-development .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-one-way-development .hsplit .btn.ghost:hover{background:#fff;color:#1F4A8A}
+.v-one-way-development .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}

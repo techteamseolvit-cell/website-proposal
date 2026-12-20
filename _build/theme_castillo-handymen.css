@@ -1,0 +1,83 @@
+/* castillo-handymen (lote 3) */
+.v-castillo-handymen{font-size:1.05rem}
+.v-castillo-handymen h1,.v-castillo-handymen h2,.v-castillo-handymen h3,.v-castillo-handymen h4,.v-castillo-handymen summary{font-weight:800;letter-spacing:-.01em;line-height:1.08}
+.v-castillo-handymen h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch}
+.v-castillo-handymen .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-castillo-handymen h1 em{font-style:normal;color:var(--accent-ink);text-shadow:none}
+.v-castillo-handymen .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.v-castillo-handymen header.site{background:#fff;border-bottom:3px solid var(--accent);box-shadow:0 8px 24px -20px rgba(42,18,20,.5)}
+.v-castillo-handymen .brand img{height:64px;width:auto}
+.v-castillo-handymen .btn{border-radius:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+.v-castillo-handymen .btn:hover{background:var(--accent-ink)}
+.v-castillo-handymen .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-castillo-handymen .navphone{background:var(--dark);color:#fff;border-radius:10px}
+.v-castillo-handymen .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#F6E8E6,transparent 70%),var(--bg);color:var(--ink)}
+.v-castillo-handymen .hsplit .lead{color:var(--mute);font-size:1.15rem}
+.v-castillo-handymen .hsplit .eyebrow{color:var(--accent-ink)}
+.v-castillo-handymen .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(42,18,20,.6);border:0}
+.v-castillo-handymen .fcard{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 34px -16px rgba(42,18,20,.45);border-left:5px solid var(--accent)}
+.v-castillo-handymen .fcard strong{color:var(--accent-ink)}
+.v-castillo-handymen .fcard span{color:var(--mute)}
+.v-castillo-handymen .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-castillo-handymen .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(42,18,20,.88),rgba(42,18,20,.72) 50%,rgba(42,18,20,.95))}
+.v-castillo-handymen .hero:not(.hsplit) .lead{color:#f1ece3}
+.v-castillo-handymen .hero:not(.hsplit) .eyebrow,.v-castillo-handymen .dark .eyebrow{color:var(--accent-hi)}
+.v-castillo-handymen .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-castillo-handymen .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-castillo-handymen .marq span[aria-hidden]{color:var(--accent-ink)}
+.v-castillo-handymen .strip{background:linear-gradient(rgba(42,18,20,.9),rgba(42,18,20,.93)),url(../img/tex-blue.webp) center/cover,var(--dark);color:#fff}
+.v-castillo-handymen .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-castillo-handymen .strip span{color:#e6e0d4;opacity:1}
+.v-castillo-handymen section.alt{background:var(--soft)}
+.v-castillo-handymen section.tint{background:#fff}
+.v-castillo-handymen section.dark{background:var(--dark)}
+.v-castillo-handymen .card{border-radius:14px;background:#fff;border:1px solid #EBD3D0;box-shadow:0 18px 34px -24px rgba(42,18,20,.5)}
+.v-castillo-handymen .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(42,18,20,.55)}
+.v-castillo-handymen .more{font-weight:700;color:var(--accent-ink)}
+.v-castillo-handymen .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(42,18,20,.6)}
+.v-castillo-handymen .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.v-castillo-handymen .stats div{border-radius:14px}
+.v-castillo-handymen .step,.v-castillo-handymen .vals div,.v-castillo-handymen details,.v-castillo-handymen .related a{border-radius:14px;background:#fff;border:1px solid #EBD3D0}
+.v-castillo-handymen .step::before{color:var(--accent);font-weight:800}
+.v-castillo-handymen .checks li::before{background:var(--accent);color:#fff}
+.v-castillo-handymen .chips span,.v-castillo-handymen .chips a,.v-castillo-handymen .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-castillo-handymen .chips a:hover,.v-castillo-handymen .filters button.on,.v-castillo-handymen .filters button:hover{background:var(--accent);color:#fff}
+.v-castillo-handymen .gal figure{border-radius:14px}
+.v-castillo-handymen .band{border-radius:14px;background:var(--dark)}
+.v-castillo-handymen .band .ph{color:var(--accent-hi)}
+.v-castillo-handymen .cbox{border-radius:14px;box-shadow:0 26px 44px -28px rgba(42,18,20,.5)}
+.v-castillo-handymen input,.v-castillo-handymen select,.v-castillo-handymen textarea{border-radius:10px;border:1.5px solid #bdb8a8;background:#fff}
+.v-castillo-handymen footer{background:linear-gradient(rgba(42,18,20,.93),rgba(42,18,20,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-castillo-handymen .flogo{background:#fff;border-radius:14px;padding:.5rem .8rem}
+.v-castillo-handymen .flogo img{height:70px}
+.v-castillo-handymen .st-light{background:#fff!important}
+.v-castillo-handymen .st-light .stats strong{color:var(--accent-ink)}
+.v-castillo-handymen .cta-full{background:linear-gradient(rgba(42,18,20,.9),rgba(42,18,20,.92)),var(--cta-img) center/cover}
+.v-castillo-handymen .s-big .step{border-top:5px solid var(--accent)}
+@media(max-width:960px){.v-castillo-handymen .hsplit .mask{max-width:420px;margin-inline:auto}.v-castillo-handymen .brand img{height:52px}}
+.v-castillo-handymen .hsplit .mask{clip-path:none}
+.v-castillo-handymen .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-castillo-handymen .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-castillo-handymen .g-zigzag .card .more{margin-top:1.1rem}
+.v-castillo-handymen .g-zigzag .card .im{height:260px}
+@media(max-width:960px){.v-castillo-handymen .g-zigzag .card .im{height:auto}}
+.v-castillo-handymen .btn{color:var(--on-accent)}
+.v-castillo-handymen .btn:hover{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--accent-hi) inset}
+.v-castillo-handymen .checks li::before{color:var(--on-accent)}
+.v-castillo-handymen .step::before{color:var(--accent-ink)}
+.v-castillo-handymen .chips a:hover,.v-castillo-handymen .filters button.on,.v-castillo-handymen .filters button:hover{background:var(--accent);color:var(--on-accent)}
+.v-castillo-handymen .stats strong{color:var(--accent-hi)}
+.v-castillo-handymen .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-castillo-handymen .btn.dark{background:var(--dark);color:#fff}
+.v-castillo-handymen .btn.dark:hover{background:var(--accent);color:var(--on-accent)}
+.v-castillo-handymen .hero:not(.hsplit) .btn.ghost,.v-castillo-handymen .dark .btn.ghost{color:#fff}
+.v-castillo-handymen .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-castillo-handymen .g-tiles .card .more{color:#fff}
+
+/* bold home hero: strong brand color + texture */
+.v-castillo-handymen .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#B5121B 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#B5121B 86%,transparent) 0%,color-mix(in srgb,#B5121B 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#B5121B 66%,#000) 84%,transparent) 100%),url(../img/tex-a.webp) center/cover,#B5121B;color:#fff}
+.v-castillo-handymen .hsplit h1{color:#fff}.v-castillo-handymen .hsplit h1 em{color:#FFD3D5}
+.v-castillo-handymen .hsplit .lead{color:rgba(255,255,255,.94)}.v-castillo-handymen .hsplit .eyebrow{color:#fff}
+.v-castillo-handymen .hsplit .btn{background:#fff;color:#B5121B}.v-castillo-handymen .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-castillo-handymen .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-castillo-handymen .hsplit .btn.ghost:hover{background:#fff;color:#B5121B}
+.v-castillo-handymen .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}

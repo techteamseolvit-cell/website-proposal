@@ -1,0 +1,83 @@
+/* garcias-landscaping (lote 3) */
+.v-garcias-landscaping{font-size:1.05rem}
+.v-garcias-landscaping h1,.v-garcias-landscaping h2,.v-garcias-landscaping h3,.v-garcias-landscaping h4,.v-garcias-landscaping summary{font-weight:800;letter-spacing:-.01em;line-height:1.08}
+.v-garcias-landscaping h1{font-size:clamp(2.4rem,5.2vw,4.3rem);max-width:15ch}
+.v-garcias-landscaping .hero.sm h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.v-garcias-landscaping h1 em{font-style:normal;color:var(--accent-ink);text-shadow:none}
+.v-garcias-landscaping .eyebrow{color:var(--accent-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.v-garcias-landscaping header.site{background:#fff;border-bottom:3px solid var(--accent);box-shadow:0 8px 24px -20px rgba(23,48,26,.5)}
+.v-garcias-landscaping .brand img{height:64px;width:auto}
+.v-garcias-landscaping .btn{border-radius:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+.v-garcias-landscaping .btn:hover{background:var(--accent-ink)}
+.v-garcias-landscaping .btn.ghost{border-color:currentColor;box-shadow:none}
+.v-garcias-landscaping .navphone{background:var(--dark);color:#fff;border-radius:10px}
+.v-garcias-landscaping .hero.hsplit{background:radial-gradient(900px 420px at 85% 10%,#E7EFDD,transparent 70%),var(--bg);color:var(--ink)}
+.v-garcias-landscaping .hsplit .lead{color:var(--mute);font-size:1.15rem}
+.v-garcias-landscaping .hsplit .eyebrow{color:var(--accent-ink)}
+.v-garcias-landscaping .hsplit .mask{border-radius:10px;box-shadow:0 30px 50px -28px rgba(23,48,26,.6);border:0}
+.v-garcias-landscaping .fcard{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 34px -16px rgba(23,48,26,.45);border-left:5px solid var(--accent)}
+.v-garcias-landscaping .fcard strong{color:var(--accent-ink)}
+.v-garcias-landscaping .fcard span{color:var(--mute)}
+.v-garcias-landscaping .hero:not(.hsplit){background:var(--dark);border-bottom:6px solid var(--accent-hi)}
+.v-garcias-landscaping .hero:not(.hsplit)::after{background:linear-gradient(180deg,rgba(23,48,26,.88),rgba(23,48,26,.72) 50%,rgba(23,48,26,.95))}
+.v-garcias-landscaping .hero:not(.hsplit) .lead{color:#f1ece3}
+.v-garcias-landscaping .hero:not(.hsplit) .eyebrow,.v-garcias-landscaping .dark .eyebrow{color:var(--accent-hi)}
+.v-garcias-landscaping .hero:not(.hsplit) h1 em{color:var(--accent-hi)}
+.v-garcias-landscaping .marq{background:var(--accent-hi);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.09em;padding:.8rem 0;font-size:.95rem}
+.v-garcias-landscaping .marq span[aria-hidden]{color:var(--accent-ink)}
+.v-garcias-landscaping .strip{background:linear-gradient(rgba(23,48,26,.9),rgba(23,48,26,.93)),url(../img/tex-blue.webp) center/cover,var(--dark);color:#fff}
+.v-garcias-landscaping .strip strong{color:var(--accent-hi);font-size:1.4rem}
+.v-garcias-landscaping .strip span{color:#e6e0d4;opacity:1}
+.v-garcias-landscaping section.alt{background:var(--soft)}
+.v-garcias-landscaping section.tint{background:#fff}
+.v-garcias-landscaping section.dark{background:var(--dark)}
+.v-garcias-landscaping .card{border-radius:14px;background:#fff;border:1px solid #D4E0C6;box-shadow:0 18px 34px -24px rgba(23,48,26,.5)}
+.v-garcias-landscaping .card:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(23,48,26,.55)}
+.v-garcias-landscaping .more{font-weight:700;color:var(--accent-ink)}
+.v-garcias-landscaping .frame{border-radius:10px;box-shadow:0 26px 44px -26px rgba(23,48,26,.6)}
+.v-garcias-landscaping .frame .tag{border-radius:10px;background:var(--dark);color:#fff;border:2px solid #fff;font-weight:600;left:1.4rem;bottom:1.4rem;box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.v-garcias-landscaping .stats div{border-radius:14px}
+.v-garcias-landscaping .step,.v-garcias-landscaping .vals div,.v-garcias-landscaping details,.v-garcias-landscaping .related a{border-radius:14px;background:#fff;border:1px solid #D4E0C6}
+.v-garcias-landscaping .step::before{color:var(--accent);font-weight:800}
+.v-garcias-landscaping .checks li::before{background:var(--accent);color:#fff}
+.v-garcias-landscaping .chips span,.v-garcias-landscaping .chips a,.v-garcias-landscaping .filters button{border-radius:10px;border:1.5px solid var(--accent);background:#fff;font-weight:600;color:var(--accent-ink)}
+.v-garcias-landscaping .chips a:hover,.v-garcias-landscaping .filters button.on,.v-garcias-landscaping .filters button:hover{background:var(--accent);color:#fff}
+.v-garcias-landscaping .gal figure{border-radius:14px}
+.v-garcias-landscaping .band{border-radius:14px;background:var(--dark)}
+.v-garcias-landscaping .band .ph{color:var(--accent-hi)}
+.v-garcias-landscaping .cbox{border-radius:14px;box-shadow:0 26px 44px -28px rgba(23,48,26,.5)}
+.v-garcias-landscaping input,.v-garcias-landscaping select,.v-garcias-landscaping textarea{border-radius:10px;border:1.5px solid #bdb8a8;background:#fff}
+.v-garcias-landscaping footer{background:linear-gradient(rgba(23,48,26,.93),rgba(23,48,26,.95)),var(--footer-img,none) center/cover,var(--dark);border-top:6px solid var(--accent-hi)}
+.v-garcias-landscaping .flogo{background:#fff;border-radius:14px;padding:.5rem .8rem}
+.v-garcias-landscaping .flogo img{height:70px}
+.v-garcias-landscaping .st-light{background:#fff!important}
+.v-garcias-landscaping .st-light .stats strong{color:var(--accent-ink)}
+.v-garcias-landscaping .cta-full{background:linear-gradient(rgba(23,48,26,.9),rgba(23,48,26,.92)),var(--cta-img) center/cover}
+.v-garcias-landscaping .s-big .step{border-top:5px solid var(--accent)}
+@media(max-width:960px){.v-garcias-landscaping .hsplit .mask{max-width:420px;margin-inline:auto}.v-garcias-landscaping .brand img{height:52px}}
+.v-garcias-landscaping .hsplit .mask{clip-path:none}
+.v-garcias-landscaping .hsplit .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.v-garcias-landscaping .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-garcias-landscaping .g-zigzag .card .more{margin-top:1.1rem}
+.v-garcias-landscaping .g-zigzag .card .im{height:260px}
+@media(max-width:960px){.v-garcias-landscaping .g-zigzag .card .im{height:auto}}
+.v-garcias-landscaping .btn{color:var(--on-accent)}
+.v-garcias-landscaping .btn:hover{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--accent-hi) inset}
+.v-garcias-landscaping .checks li::before{color:var(--on-accent)}
+.v-garcias-landscaping .step::before{color:var(--accent-ink)}
+.v-garcias-landscaping .chips a:hover,.v-garcias-landscaping .filters button.on,.v-garcias-landscaping .filters button:hover{background:var(--accent);color:var(--on-accent)}
+.v-garcias-landscaping .stats strong{color:var(--accent-hi)}
+.v-garcias-landscaping .hsplit .btn.ghost:hover{background:var(--ink);color:#fff}
+.v-garcias-landscaping .btn.dark{background:var(--dark);color:#fff}
+.v-garcias-landscaping .btn.dark:hover{background:var(--accent);color:var(--on-accent)}
+.v-garcias-landscaping .hero:not(.hsplit) .btn.ghost,.v-garcias-landscaping .dark .btn.ghost{color:#fff}
+.v-garcias-landscaping .hero:not(.hsplit) .btn.ghost:hover{background:#fff;color:var(--ink)}
+.v-garcias-landscaping .g-tiles .card .more{color:#fff}
+
+/* bold home hero: strong brand color + texture */
+.v-garcias-landscaping .hero.hsplit{background:radial-gradient(900px 520px at 8% 0%,color-mix(in srgb,#2E6B34 92%,#fff 8%),transparent 62%),linear-gradient(135deg,color-mix(in srgb,#2E6B34 86%,transparent) 0%,color-mix(in srgb,#2E6B34 82%,transparent) 45%,color-mix(in srgb,color-mix(in srgb,#2E6B34 66%,#000) 84%,transparent) 100%),url(../img/tex-a.webp) center/cover,#2E6B34;color:#fff}
+.v-garcias-landscaping .hsplit h1{color:#fff}.v-garcias-landscaping .hsplit h1 em{color:#FFD9AE}
+.v-garcias-landscaping .hsplit .lead{color:rgba(255,255,255,.94)}.v-garcias-landscaping .hsplit .eyebrow{color:#fff}
+.v-garcias-landscaping .hsplit .btn{background:#fff;color:#2E6B34}.v-garcias-landscaping .hsplit .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.v-garcias-landscaping .hsplit .btn.ghost{background:transparent;color:#fff;border-color:#fff}.v-garcias-landscaping .hsplit .btn.ghost:hover{background:#fff;color:#2E6B34}
+.v-garcias-landscaping .hsplit .mask{box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:3px solid #fff}
