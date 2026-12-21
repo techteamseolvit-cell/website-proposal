@@ -416,7 +416,7 @@ tara = mk(dict(
     phone="(617) 212-1457", email="ppirez@taraconstructioninc.com", address=dict(street="155 Howard St", zip="02379"), old_url="https://taraconstructioninc.com", logo="img/logo.png",
     blurb="Minority-owned general contractor in West Bridgewater, MA with union carpenters: building envelope, windows, rough and finish carpentry and drywall.",
     pal=dict(ink="#0F2D33", bg="#F5FAFB", soft="#E1EFF1", dark="#0F2D33", accent="#17717E", hi="#7DD3DE", aink="#17717E", on="#FFFFFF", mute="#41585C", line="#CBE0E3"),
-    bold_c="#17717E", bold_em="#CBF1F6", hero="crew", hero_alt="Union construction crew posing on a large building site",
+    bold_c="#17717E", bold_em="#CBF1F6", hero="site", hero_alt="Three-story building with siding under construction",
     meta="Tara Construction Inc in West Bridgewater, MA: minority-owned general contractor with union carpenters for building envelope, windows, carpentry and drywall. Call (617) 212-1457.",
     eyebrow="General Contractor · West Bridgewater, MA", h1="Union Carpenters. Real Experience. Built Right in <em>Massachusetts</em>",
     lead="A minority-owned business (MBE) with more than 100 years of combined management experience in Massachusetts construction.",
@@ -425,7 +425,7 @@ tara = mk(dict(
     about_h2="An end-to-end client experience.", about_p="Seamless communication, budgeting, planning, on-site organization and quality handiwork on every project.",
     why_h2="Why choose Tara Construction.",
     stats=[(100, "+", "years of combined management experience", False), (6, "", "in-house capabilities", False), (1, "", "union carpenter workforce", False), (1, "", "call to plan your project", False)],
-    about_lead="Project planning and construction experience you can rely on.", about_img="building", about_alt="Mid-rise building framed and wrapped",
+    about_lead="Project planning and construction experience you can rely on.", about_img="crew", about_alt="Tara Construction union crew on a large building site",
     tag="Union carpenters", about_h2b="Why choose us?",
     about_paras=["Our management staff has a combined 100-plus years of experience in the Massachusetts construction industry as a minority-owned business (MBE).",
                  "We exclusively use union carpenters. Call us today and bring our project planning, management skills and extensive construction experience to your next project.",
@@ -433,11 +433,10 @@ tara = mk(dict(
     checks=["Union carpenters", "Minority-owned (MBE)", "Self-performed trades", "General contractor services"],
     values=[("Communication", "Seamless communication with owners and architects."), ("Planning", "Budgeting, planning and on-site organization."), ("Handiwork", "Quality craftsmanship on every project.")],
     pj_intro="Building envelope, framing and multi-story projects from Tara Construction.", projects=[
-        ("crew", "Tara Construction crew on a large building site", "Our crew", "general-contracting"),
         ("building", "Multi-story building framed and wrapped", "Building envelope", "building-envelope"),
         ("brick", "Crew installing brick and flashing at a wall opening", "Brick and flashing", "building-envelope"),
         ("site", "Three-story building with siding under construction", "Exterior finishes", "building-envelope")],
-    cta_photo="img/crew.webp", slides=["crew", "site", "brick", "building"], soft=("building", "brick", "site"),
+    cta_photo="img/carp.webp", slides=["site", "brick", "building"], soft=("building", "brick", "site", "crew"),
     services=[
         ("building-envelope", "Building Envelope Finishes", "Exterior finishes that seal and protect the structure.",
          "We specialize in all building envelope finishes, protecting structures from moisture, wind and weather.",
@@ -456,7 +455,7 @@ tara = mk(dict(
          ["Hanging", "Taping and finishing", "Repairs", "Ceilings", "Paint-ready surfaces"], "img/paint.webp"),
         ("general-contracting", "General Contracting", "We manage your project while self-performing key trades.",
          "Use our in-house capabilities to your advantage: we self-perform those trades while acting as your general contractor.",
-         ["Project planning", "Budgeting", "Scheduling", "On-site organization", "Trade coordination"], "img/crew.webp"),
+         ["Project planning", "Budgeting", "Scheduling", "On-site organization", "Trade coordination"], "img/building.webp"),
     ]))
 
 # ---------------------------------------------------------------- MAS Landscaping & Snow Removal (Saugus)

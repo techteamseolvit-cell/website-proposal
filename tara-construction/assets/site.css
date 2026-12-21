@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#0F2D33;--bg:#F5FAFB;--soft:#E1EFF1;--dark:#0F2D33;--accent:#17717E;--accent-hi:#7DD3DE;--accent-ink:#17717E;--on-accent:#FFFFFF;--mute:#41585C;--r:12px;--head:'Poppins',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-a.webp)}
-:root{--cta-photo:url(../img/crew.webp)}
+:root{--cta-photo:url(../img/carp.webp)}
 :root{--footer-img:url(../img/tex-b.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
