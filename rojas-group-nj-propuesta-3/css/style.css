@@ -2,7 +2,7 @@
 :root{
   --ivory:#f6f4f1; --paper:#ffffff; --sand:#e8e5e0; --mint:#f2e6e8; --ink:#121212; --mut:#5d5d62;
   --green:#c8102e; --green-d:#8b0020; --lime:#a3a3a8; --yellow:#dcd9d4; --or:#c8102e; --or-d:#9e0c24;
-  --serif:'Fraunces',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+  --serif:'Saira','Arial Narrow',system-ui,sans-serif; --sans:'Figtree',system-ui,sans-serif;
   --ease:cubic-bezier(.22,.8,.2,1); --wrap:1240px; --r:28px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -487,3 +487,11 @@ p{text-wrap:pretty}
   .tw-dots button.on{width:26px;border-radius:6px;background:var(--or)}
 }
 .cli .wrap.rvw{margin-left:auto;margin-right:auto}
+
+/* proposal 3 typography: wide, squared display face to match the ROJAS wordmark */
+h1,h2,h3{font-stretch:122%;font-variation-settings:normal;letter-spacing:-.01em;line-height:1.02;font-weight:800}
+h1 em,h2 em,h3 em{font-style:normal;font-weight:800}
+h2{text-transform:uppercase}
+.hero h1{font-stretch:125%;letter-spacing:-.015em;line-height:.95}
+.st .n,.big,.stp .yr,.sp .nm,.mt span,.fg .tl,.hd2 .nm{font-stretch:118%}
+.fg .tl{font-weight:800}
