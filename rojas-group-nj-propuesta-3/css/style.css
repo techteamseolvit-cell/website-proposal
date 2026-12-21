@@ -469,3 +469,8 @@ p{text-wrap:pretty}
 .tw-a{box-shadow:0 8px 22px rgba(27,24,18,.25)}
 .tw-cta .btn.wh{background:var(--ink);color:#fff}
 .tw-cta .btn.wh:hover{background:var(--or)}
+
+/* hero title: Quality on its own line, a bit smaller */
+.hero h1{font-size:clamp(2.8rem,6vw,6.2rem)}
+.hero h1 .ln:nth-child(4)>span{animation-delay:.36s}
+@media (max-width:700px){.hero h1{font-size:clamp(2.6rem,12.5vw,3.9rem)}}

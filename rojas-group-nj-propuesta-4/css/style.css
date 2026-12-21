@@ -470,3 +470,8 @@ p{text-wrap:pretty}
 .fg img{height:84px;margin-bottom:18px;width:auto}
 @media (max-width:700px){.brand img{height:46px}.hd.solid .brand img{height:42px}}
 .tw-sum .st5{color:var(--ink)}
+
+/* hero title: Quality on its own line, a bit smaller */
+.hero h1{font-size:clamp(2.8rem,6vw,6.2rem)}
+.hero h1 .ln:nth-child(4)>span{animation-delay:.36s}
+@media (max-width:700px){.hero h1{font-size:clamp(2.6rem,12.5vw,3.9rem)}}
