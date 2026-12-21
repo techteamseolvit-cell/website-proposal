@@ -475,3 +475,12 @@ p{text-wrap:pretty}
 .hero h1{font-size:clamp(2.8rem,6vw,6.2rem)}
 .hero h1 .ln:nth-child(4)>span{animation-delay:.36s}
 @media (max-width:700px){.hero h1{font-size:clamp(2.6rem,12.5vw,3.9rem)}}
+
+/* reviews: white background, orange button */
+.cli{background:#fff}
+.rc{border:1px solid rgba(27,24,18,.1);box-shadow:0 14px 34px rgba(27,24,18,.12)}
+.tw-sum .st5{color:#fbbc04}
+.tw-cta .btn.wh{background:var(--or);color:#fff}
+.tw-cta .btn.wh:hover{background:var(--or-d)}
+.tw-track{padding:6px 2px 40px;margin-bottom:-30px}.rc{box-shadow:0 8px 22px rgba(27,24,18,.1)}
+.rc{box-shadow:none;border-color:rgba(27,24,18,.14)}.tw-track{padding:4px 2px 8px;margin-bottom:0}
