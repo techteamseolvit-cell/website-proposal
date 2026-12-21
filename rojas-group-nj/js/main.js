@@ -103,7 +103,7 @@
 })();
 
 ;(function(){
-  var d=document,sl=[].slice.call(d.querySelectorAll('.hs')),bars=[].slice.call(d.querySelectorAll('#hbars i')),t=d.getElementById('hct');
+  var d=document,sl=[].slice.call(d.querySelectorAll('.hs')),bars=[].slice.call(d.querySelectorAll('#hbars i')),t=d.getElementById('hct')||{style:{},dataset:{}};
   if(sl.length<2)return;var k=0;
   function mark(n){bars.forEach(function(b,i){b.className=i<n?'done':(i===n?'on':'')})}
   mark(0);
@@ -118,3 +118,5 @@
     setTimeout(function(){cur.classList.remove('prev')},1900);
   },6500);
 })();
+
+;(function(){var b=document.getElementById('more'),m=document.querySelector('.mas');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.textContent=o?'Show fewer':'See more projects'})})();
