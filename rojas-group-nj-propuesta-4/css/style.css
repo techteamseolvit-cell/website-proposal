@@ -484,3 +484,16 @@ p{text-wrap:pretty}
 .tw-cta .btn.wh:hover{background:var(--or-d)}
 .tw-track{padding:6px 2px 40px;margin-bottom:-30px}.rc{box-shadow:0 8px 22px rgba(27,24,18,.1)}
 .rc{box-shadow:none;border-color:rgba(27,24,18,.14)}.tw-track{padding:4px 2px 8px;margin-bottom:0}
+
+/* reviews carousel on mobile: one card at a time, with dots */
+.tw-dots{display:none}
+@media (max-width:900px){
+  .tw{grid-template-columns:minmax(0,1fr)}
+  .tw-main{min-width:0}
+  .tw-track{gap:12px;padding:4px 0 8px}
+  .rc{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+  .tw-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .tw-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(27,24,18,.25);transition:width .3s,background .3s}
+  .tw-dots button.on{width:26px;border-radius:6px;background:var(--or)}
+}
+.cli .wrap.rvw{margin-left:auto;margin-right:auto}

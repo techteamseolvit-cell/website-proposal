@@ -136,11 +136,22 @@
     return '<article class="rc"><div class="hd2"><span class="av">'+nm.charAt(0)+'</span><div><span class="nm">'+nm+'</span><span class="dt">'+x.d+'</span></div><span class="g">'+G+'</span></div><div class="s">'+st+'<i>&#10003;</i></div><p>'+x.t+'</p>'+(x.t.length>230?'<button class="more" type="button">Read more</button>':'')+'</article>';
   }).join('');
   tr.addEventListener('click',function(e){var b=e.target.closest('.more');if(!b)return;var c=b.closest('.rc'),o=c.classList.toggle('open');b.textContent=o?'Read less':'Read more'});
-  var step=function(){var c=tr.querySelector('.rc');return c?c.offsetWidth+16:300};
+  var step=function(){var c=tr.querySelector('.rc');if(!c)return 300;var x=c.nextElementSibling;return x?x.offsetLeft-c.offsetLeft:c.offsetWidth};
   var go=function(dir){var max=tr.scrollWidth-tr.clientWidth;if(dir>0&&tr.scrollLeft>=max-4)tr.scrollTo({left:0});else if(dir<0&&tr.scrollLeft<=4)tr.scrollTo({left:max});else tr.scrollBy({left:dir*step()})};
   document.querySelector('.tw-a.nx').addEventListener('click',function(){go(1)});
   document.querySelector('.tw-a.pv').addEventListener('click',function(){go(-1)});
   var t=null,run=function(){stop();t=setInterval(function(){go(1)},5000)},stop=function(){if(t)clearInterval(t)};
   tr.addEventListener('mouseenter',stop);tr.addEventListener('mouseleave',run);tr.addEventListener('touchstart',stop,{passive:true});
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)run();
+})();
+
+;(function(){
+  var tr=document.getElementById('twt');if(!tr)return;
+  var cards=[].slice.call(tr.querySelectorAll('.rc'));if(!cards.length)return;
+  var box=document.createElement('div');box.className='tw-dots';
+  cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Review '+(i+1));b.addEventListener('click',function(){tr.scrollTo({left:c.offsetLeft-tr.offsetLeft})});box.appendChild(b)});
+  tr.parentNode.parentNode.appendChild(box);
+  var dots=[].slice.call(box.children);
+  var upd=function(){var best=0,bd=1e9;cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft-tr.offsetLeft-tr.scrollLeft);if(d<bd){bd=d;best=i}});dots.forEach(function(d,i){d.classList.toggle('on',i===best)})};
+  tr.addEventListener('scroll',upd,{passive:true});upd();
 })();

@@ -474,3 +474,16 @@ p{text-wrap:pretty}
 .hero h1{font-size:clamp(2.8rem,6vw,6.2rem)}
 .hero h1 .ln:nth-child(4)>span{animation-delay:.36s}
 @media (max-width:700px){.hero h1{font-size:clamp(2.6rem,12.5vw,3.9rem)}}
+
+/* reviews carousel on mobile: one card at a time, with dots */
+.tw-dots{display:none}
+@media (max-width:900px){
+  .tw{grid-template-columns:minmax(0,1fr)}
+  .tw-main{min-width:0}
+  .tw-track{gap:12px;padding:4px 0 8px}
+  .rc{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+  .tw-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .tw-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(27,24,18,.25);transition:width .3s,background .3s}
+  .tw-dots button.on{width:26px;border-radius:6px;background:var(--or)}
+}
+.cli .wrap.rvw{margin-left:auto;margin-right:auto}
