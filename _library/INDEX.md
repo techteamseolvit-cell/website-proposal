@@ -297,3 +297,31 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | textures/remodeling__tex-wood__antonios-remodeling.webp | remodeling | wood texture background | antonios-remodeling | #D1965D | 1672x941 |
 | textures/remodeling__tex-concrete__antonios-remodeling.webp | remodeling | concrete texture background | antonios-remodeling | #BFBDBA | 1672x941 |
 | textures/remodeling__tex-blue__antonios-remodeling.webp | remodeling | blue texture background | antonios-remodeling | #035458 | 1672x941 |
+
+
+## Lote 6 (agregado) - limpieza y nieve
+
+| Archivo | Oficio | Tema | Origen | Color | Tamaño |
+|---|---|---|---|---|---|
+| services/cleaning__svc-residential-a__all-time-service.webp | cleaning | residential cleaning kitchen counter (card/service page) | all-time-service | #ADADA9 | 1448x1086 |
+| services/cleaning__svc-residential-b__all-time-service.webp | cleaning | residential cleaning bathroom (gallery) | all-time-service | #AEADA4 | 1448x1086 |
+| services/cleaning__svc-commercial-a__all-time-service.webp | cleaning | commercial cleaning office (card/service page) | all-time-service | #99907D | 1448x1086 |
+| services/cleaning__svc-commercial-b__all-time-service.webp | cleaning | commercial cleaning lobby with cart (gallery) | all-time-service | #9C9889 | 1448x1086 |
+| services/cleaning__svc-green-b__all-time-service.webp | cleaning | green cleaning HEPA vacuum (gallery) | all-time-service | #ABABA2 | 1448x1086 |
+| services/cleaning__svc-green-a__all-time-service.webp | cleaning | green cleaning spray bottle and microfiber (card/service page) | all-time-service | #B9C4AC | 1448x1086 |
+| services/cleaning__svc-carpet-a__all-time-service.webp | cleaning | carpet cleaning stripes (card/service page) | all-time-service | #B7A086 | 1448x1086 |
+| services/cleaning__svc-carpet-b__all-time-service.webp | cleaning | carpet extraction half cleaned (gallery) | all-time-service | #969898 | 1448x1086 |
+| services/cleaning__svc-floor-care-a__all-time-service.webp | cleaning | marble floor lobby (card/service page) | all-time-service | #BBB2A3 | 1448x1086 |
+| services/cleaning__svc-floor-care-b__all-time-service.webp | cleaning | floor buffing machine (gallery) | all-time-service | #A3A096 | 1448x1086 |
+| services/cleaning__svc-window-washing-a__all-time-service.webp | cleaning | storefront window squeegee (card/service page) | all-time-service | #6C766C | 1448x1086 |
+| services/cleaning__svc-window-washing-b__all-time-service.webp | cleaning | interior window sill squeegee (gallery) | all-time-service | #899976 | 1448x1086 |
+| services/cleaning__svc-post-construction-a__all-time-service.webp | cleaning | post construction empty room broom (card/service page) | all-time-service | #BBB0A3 | 1448x1086 |
+| services/cleaning__svc-post-construction-b__all-time-service.webp | cleaning | post construction window film marble (gallery) | all-time-service | #9A9B95 | 1448x1086 |
+| services/cleaning__svc-emergency-a__all-time-service.webp | cleaning | cleaning response van (card/service page) | all-time-service | #595C68 | 1448x1086 |
+| services/cleaning__svc-emergency-b__all-time-service.webp | cleaning | flood water extraction fans (gallery) | all-time-service | #858377 | 1448x1086 |
+| heroes/cleaning__hero-about__all-time-service.webp | cleaning | about page hero (top-down flat lay, dark surface, objects on the right) | all-time-service | #4C2E24 | 1672x941 |
+| heroes/cleaning__hero-projects__all-time-service.webp | cleaning | projects page hero (top-down flat lay, dark surface, objects on the right) | all-time-service | #422524 | 1672x941 |
+| heroes/cleaning__hero-contact__all-time-service.webp | cleaning | contact page hero (top-down flat lay, dark surface, objects on the right) | all-time-service | #462E2B | 1672x941 |
+| services/landscaping__snow-driveway-residential-spare.webp | landscaping | residential driveway and walkway after snow removal (spare) | library | #94979D | 1448x1086 |
+| services/landscaping__svc-commercial-snow-removal-a__mas-landscaping.webp | landscaping | commercial parking lot after snow removal (card/service page) | mas-landscaping | #7A818C | 1448x1086 |
+| services/landscaping__svc-playground-mulch-a__better-grounds-management.webp | landscaping | playground with mulch surfacing (card/service page) | better-grounds-management | #5E5B31 | 1448x1086 |
