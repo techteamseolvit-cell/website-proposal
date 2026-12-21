@@ -3625,5 +3625,57 @@
   "dominant_color": "#5E5B31",
   "ai_generated": true,
   "note": "no people, no logos, no text"
+ },
+ {
+  "file": "textures/cleaning__tex-charcoal-maroon__all-time-service.webp",
+  "kind": "texture",
+  "trade": "cleaning",
+  "subject": "charcoal-maroon stone material background",
+  "source_site": "all-time-service",
+  "width": 1672,
+  "height": 941,
+  "orientation": "landscape",
+  "dominant_color": "#2F1613",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "textures/cleaning__tex-red__all-time-service.webp",
+  "kind": "texture",
+  "trade": "cleaning",
+  "subject": "deep red matte tile material background",
+  "source_site": "all-time-service",
+  "width": 1672,
+  "height": 941,
+  "orientation": "landscape",
+  "dominant_color": "#991916",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "textures/cleaning__tex-marble__all-time-service.webp",
+  "kind": "texture",
+  "trade": "cleaning",
+  "subject": "white-grey marble material background",
+  "source_site": "all-time-service",
+  "width": 1672,
+  "height": 941,
+  "orientation": "landscape",
+  "dominant_color": "#EFEFEF",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "textures/cleaning__tex-microfiber__all-time-service.webp",
+  "kind": "texture",
+  "trade": "cleaning",
+  "subject": "white and pink microfiber material background",
+  "source_site": "all-time-service",
+  "width": 1672,
+  "height": 941,
+  "orientation": "landscape",
+  "dominant_color": "#E9DBE2",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
  }
 ]

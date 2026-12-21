@@ -325,3 +325,7 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | services/landscaping__snow-driveway-residential-spare.webp | landscaping | residential driveway and walkway after snow removal (spare) | library | #94979D | 1448x1086 |
 | services/landscaping__svc-commercial-snow-removal-a__mas-landscaping.webp | landscaping | commercial parking lot after snow removal (card/service page) | mas-landscaping | #7A818C | 1448x1086 |
 | services/landscaping__svc-playground-mulch-a__better-grounds-management.webp | landscaping | playground with mulch surfacing (card/service page) | better-grounds-management | #5E5B31 | 1448x1086 |
+| textures/cleaning__tex-charcoal-maroon__all-time-service.webp | cleaning | charcoal-maroon stone material background | all-time-service | #2F1613 | 1672x941 |
+| textures/cleaning__tex-red__all-time-service.webp | cleaning | deep red matte tile material background | all-time-service | #991916 | 1672x941 |
+| textures/cleaning__tex-marble__all-time-service.webp | cleaning | white-grey marble material background | all-time-service | #EFEFEF | 1672x941 |
+| textures/cleaning__tex-microfiber__all-time-service.webp | cleaning | white and pink microfiber material background | all-time-service | #E9DBE2 | 1672x941 |
