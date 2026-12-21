@@ -450,3 +450,22 @@ p{text-wrap:pretty}
 .rc .more{justify-self:start;background:none;border:0;padding:0;color:var(--mut);font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tw-cta{display:flex;justify-content:center;margin-top:30px}
 .tw-cta .btn{gap:10px}
+
+/* swap: process gets the gradient, reviews get the light background so they do not clash with the CTA */
+.proc{background:radial-gradient(55% 75% at 92% 6%,rgba(255,255,255,.22),transparent 62%),radial-gradient(50% 70% at 2% 100%,rgba(0,0,0,.45),transparent 65%),linear-gradient(125deg,#c8102e 0%,#8b0020 55%,#3d000f 100%);background-repeat:no-repeat;background-size:cover;color:#fff}
+.proc .pill{color:#fff}.proc .pill:before{background:#fff}
+.proc h2,.proc .sp h3{color:#fff}
+.proc h2 em{color:var(--yellow)}
+.proc .sh p,.sp p{color:rgba(255,255,255,.9)}
+.steps:before{border-top-color:rgba(255,255,255,.5)}
+.sp .nm{background:#fff;color:var(--or)}
+.sp:hover .nm{background:var(--ink);color:#fff}
+.cli{background:var(--yellow)}
+.cli:before{display:none}
+.tw-sum{color:var(--ink)}
+.tw-sum p{color:var(--mut)}.tw-sum a{color:var(--mut)}
+.tw-sum .st5{color:#f29900}
+.rc{box-shadow:0 14px 34px rgba(27,24,18,.16)}
+.tw-a{box-shadow:0 8px 22px rgba(27,24,18,.25)}
+.tw-cta .btn.wh{background:var(--ink);color:#fff}
+.tw-cta .btn.wh:hover{background:var(--or)}
