@@ -123,20 +123,19 @@
 
 ;(function(){
   var R=[
-   {n:'Google reviewer',d:'Sample',r:5,t:'Professional crew, clear communication and a patio that looks even better than the plan. Everything was left clean at the end of each day.'},
-   {n:'Google reviewer',d:'Sample',r:5,t:'They rebuilt our front walkway and steps with pavers and lighting. Great attention to detail and finished on the day they promised.'},
-   {n:'Google reviewer',d:'Sample',r:4,t:'Good work on the tree removal and yard cleanup. Fair estimate, on time and careful around the house and the fence.'},
-   {n:'Google reviewer',d:'Sample',r:5,t:'Our kitchen remodel came out beautiful. They explained every step and kept the price we agreed on from the start.'},
-   {n:'Google reviewer',d:'Sample',r:5,t:'Seasonal cleanup, mulch and a fresh lawn. The property has never looked better and the team was respectful and quick.'},
-   {n:'Google reviewer',d:'Sample',r:3,t:'This one is a 3 star sample and is filtered out of the widget on purpose.'},
-   {n:'Google reviewer',d:'Sample',r:5,t:'Outdoor fireplace and paver patio done right. Honest people, real craftsmanship, and we already booked the next project.'}
+   {n:'Google reviewer',d:'4 months ago',r:5,t:"Raphael was absolutely wonderful to work with! He was incredibly accommodating and patient with all of our concerns, needs, and wants throughout the project. We actually used AI to help brainstorm our ideas and simply shared those AI-generated images with him, he took those concepts and completely brought them to life. His team was highly professional from start to finish. We loved that the quoting process was fully electronic, which made everything transparent and fast. The entire experience was completely seamless. Highly recommend!"},
+   {n:'Allison Filomeno',d:'a year ago',r:5,t:"We are so happy with this job! We had no landscaping in the front of our home but they created large stone planter beds, stucco'd our foundation, added white stones to our entry/side, extended our steps to be wider, landscaped with plants, and added white/black railing. We had a vision of what we wanted and they were able to capture it and worked with us to make us happy. The pricing is very fair and the workers go above and beyond to make your home pristine cleaning every night when they go home. When it comes to details our gutter needed to be moved slightly and they bought the extension to do that for us. They care about making your home look it's best and advise you along the way. Our home has never looked better!"},
+   {n:'Kyra Cherry',d:'11 months ago',r:5,t:"I would 1 million percent recommend hiring them for any housing project you have. If you can dream it, they can make it happen. I've hired them 3 maybe 4 times for really big projects. Not only have the beat every competitors price but the work is top notch, incredibly professional workers and amazing results. Can't wait to hire them again!"},
+   {n:'mark wheeler',d:'10 months ago',r:5,t:"Did a quick and good job of plowing my driveway with a recent winter storm. Not the cheapest but in my experience you get what you pay for. In addition to the truck with plow they also use a bobcat with a bucket and hand shoveling. Really appreciate the fast, efficient work."},
+   {n:'Ilya Khilkevich',d:'1 month ago',r:5,t:"These guys were very accurate and precise. Price was second lowest from 7 contractors. I'm very satisfied that I hired Rojas. Thank you"}
   ];
   var tr=document.getElementById('twt');if(!tr)return;
   var G=document.querySelector('.tw-sum .gl svg').outerHTML;
   tr.innerHTML=R.filter(function(x){return x.r>=4}).map(function(x){
-    var st='';for(var i=0;i<x.r;i++)st+='\u2605';
-    return '<article class="rc"><div class="hd2"><span class="av">'+x.n.charAt(0)+'</span><div><span class="nm">'+x.n+'</span><span class="dt">'+x.d+'</span></div><span class="g">'+G+'</span></div><div class="s">'+st+'<i>&#10003;</i></div><p>'+x.t+'</p></article>';
+    var st='';for(var i=0;i<x.r;i++)st+='\u2605';var nm=x.n.charAt(0).toUpperCase()+x.n.slice(1);
+    return '<article class="rc"><div class="hd2"><span class="av">'+nm.charAt(0)+'</span><div><span class="nm">'+nm+'</span><span class="dt">'+x.d+'</span></div><span class="g">'+G+'</span></div><div class="s">'+st+'<i>&#10003;</i></div><p>'+x.t+'</p>'+(x.t.length>230?'<button class="more" type="button">Read more</button>':'')+'</article>';
   }).join('');
+  tr.addEventListener('click',function(e){var b=e.target.closest('.more');if(!b)return;var c=b.closest('.rc'),o=c.classList.toggle('open');b.textContent=o?'Read less':'Read more'});
   var step=function(){var c=tr.querySelector('.rc');return c?c.offsetWidth+16:300};
   var go=function(dir){var max=tr.scrollWidth-tr.clientWidth;if(dir>0&&tr.scrollLeft>=max-4)tr.scrollTo({left:0});else if(dir<0&&tr.scrollLeft<=4)tr.scrollTo({left:max});else tr.scrollBy({left:dir*step()})};
   document.querySelector('.tw-a.nx').addEventListener('click',function(){go(1)});

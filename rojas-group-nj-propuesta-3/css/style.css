@@ -444,3 +444,9 @@ p{text-wrap:pretty}
 /* reviews: red to wine gradient */
 .cli{background:radial-gradient(55% 75% at 92% 6%,rgba(255,255,255,.22),transparent 62%),radial-gradient(50% 70% at 2% 100%,rgba(0,0,0,.45),transparent 65%),linear-gradient(125deg,#c8102e 0%,#8b0020 55%,#3d000f 100%);background-repeat:no-repeat;background-size:cover}
 .cli:before{display:none}
+
+.rc p{-webkit-line-clamp:6}
+.rc.open p{-webkit-line-clamp:unset;display:block}
+.rc .more{justify-self:start;background:none;border:0;padding:0;color:var(--mut);font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tw-cta{display:flex;justify-content:center;margin-top:30px}
+.tw-cta .btn{gap:10px}
