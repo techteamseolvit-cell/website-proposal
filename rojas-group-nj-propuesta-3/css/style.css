@@ -420,3 +420,23 @@ p{text-wrap:pretty}
 .contact .form input,.contact .form select,.contact .form textarea{padding:11px 14px;font-size:.95rem;border-radius:12px}
 .contact .form textarea{min-height:64px}
 @media (max-width:900px){.contact .in{grid-template-columns:1fr}.cphoto{min-height:420px}.contact .form{align-self:stretch}}
+
+/* contact v2: full-width photo on the right, red layer on the left, form on top */
+.contact{background:linear-gradient(90deg,#a30d26 0%,#a30d26 36%,rgba(150,10,36,.9) 46%,rgba(120,6,28,.45) 62%,rgba(60,0,14,.1) 82%,rgba(0,0,0,0) 100%),url(../img/patio-fireplace.webp) 70% center/cover no-repeat;background-color:#7a0a20}
+.contact:before{display:none}
+.contact .in{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(30px,6vw,110px);align-items:center}
+.cphoto{min-height:0;border-radius:0;overflow:visible;box-shadow:none;display:block}
+.cphoto:after{display:none}
+.cphoto>img{display:none}
+.cphoto .cin{padding:0}
+.cphoto h2{font-size:clamp(2.8rem,5vw,5rem);margin:18px 0 20px}
+.cphoto .lead{font-size:1.12rem;max-width:440px}
+.cphoto .callrow{margin-top:30px}
+.cphoto .callrow a.c{width:60px;height:60px}
+.cphoto .callrow a.n{font-size:2.2rem}
+.contact .form{justify-self:end;width:min(100%,430px);align-self:center}
+@media (max-width:900px){
+  .contact{background:linear-gradient(180deg,#a30d26 0%,#a30d26 34%,rgba(130,8,30,.55) 58%,rgba(60,0,14,.15) 100%),url(../img/patio-fireplace.webp) 70% center/cover no-repeat;background-color:#7a0a20}
+  .contact .in{grid-template-columns:1fr}
+  .contact .form{justify-self:stretch;width:100%}
+}
