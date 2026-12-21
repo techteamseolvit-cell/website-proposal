@@ -443,7 +443,7 @@ tara = mk(dict(
          ["Exterior cladding", "Weather barriers", "Flashing", "Brick and siding details", "Sealants"], "img/brick.webp"),
         ("window-installation", "Window Installation", "Careful window installation for new and renovated buildings.",
          "Properly installed windows keep water out and energy in. We install and flash them to spec.",
-         ["New windows", "Replacement windows", "Flashing and sealing", "Trim", "Inspection support"], "img/site.webp"),
+         ["New windows", "Replacement windows", "Flashing and sealing", "Trim", "Inspection support"], "img/building.webp"),
         ("rough-carpentry", "Rough Carpentry", "Framing and structural carpentry by union carpenters.",
          "Our union carpenters frame floors, walls and roofs with accuracy and speed.",
          ["Wall and floor framing", "Roof framing", "Blocking", "Sheathing", "Structural details"], "img/carp.webp"),
@@ -455,7 +455,7 @@ tara = mk(dict(
          ["Hanging", "Taping and finishing", "Repairs", "Ceilings", "Paint-ready surfaces"], "img/paint.webp"),
         ("general-contracting", "General Contracting", "We manage your project while self-performing key trades.",
          "Use our in-house capabilities to your advantage: we self-perform those trades while acting as your general contractor.",
-         ["Project planning", "Budgeting", "Scheduling", "On-site organization", "Trade coordination"], "img/building.webp"),
+         ["Project planning", "Budgeting", "Scheduling", "On-site organization", "Trade coordination"], "img/site.webp"),
     ]))
 
 # ---------------------------------------------------------------- MAS Landscaping & Snow Removal (Saugus)
