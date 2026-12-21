@@ -56,7 +56,7 @@
     var f=function(t){if(!t0)t0=t;var p=clamp((t-t0)/1600,0,1),v=Math.round(to*(1-Math.pow(1-p,4)));el.textContent=v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};
     requestAnimationFrame(f);
   };
-  var bn=$('#bign');bn.dataset.count=1000;
+  var bn=$('#bign');if(bn)bn.dataset.count=1000;
   var cnt=$$('[data-count]');
   if('IntersectionObserver' in w){
     var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);co.unobserve(e.target)}})},{threshold:.5});

@@ -216,7 +216,7 @@ p{text-wrap:pretty}
 .sp p{color:#3a3320;font-size:1rem}
 
 /* clients */
-.cli{background:linear-gradient(rgba(14,14,14,.62),rgba(10,10,10,.86)),url(../img/tex-lawn.webp) center/cover;color:#fff;overflow:hidden}
+.cli{background:radial-gradient(60% 90% at 90% 0%,rgba(200,16,46,.38),transparent 65%),radial-gradient(50% 80% at 0% 100%,rgba(200,16,46,.22),transparent 65%),#0e0e0e;color:#fff;overflow:hidden}
 .cli:before{content:"";position:absolute;right:-8%;bottom:-40%;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.30),transparent 65%)}
 .cli .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,100px);align-items:center}
 .big{font:800 clamp(5rem,12vw,11rem)/.82 var(--serif);letter-spacing:-.05em;color:var(--yellow)}
@@ -255,7 +255,7 @@ p{text-wrap:pretty}
 .form .fine{grid-column:1/-1;text-align:center;color:var(--mut);font-size:.84rem}
 
 /* footer */
-.foot{background:linear-gradient(rgba(23,19,14,.92),rgba(23,19,14,.96)),url(../img/tex-bark.webp) center/cover;color:#fff;padding:84px 0 32px;position:relative;overflow:hidden}
+.foot{background:linear-gradient(rgba(12,14,10,.72),rgba(8,10,7,.9)),url(../img/tex-lawn.webp) center/cover;color:#fff;padding:84px 0 32px;position:relative;overflow:hidden}
 .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}
 .fg img{height:42px;width:auto;margin-bottom:22px}
 .fg p,.fg li{color:rgba(255,255,255,.7);font-size:1rem}
@@ -366,7 +366,8 @@ p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.hcol .trk{animation:none}}
 
 /* reviews widget, Trustindex style */
-.cli .wrap.rvw{display:block;margin-top:clamp(40px,5vw,70px)}
+.cli .wrap.rvw{display:block;margin:0}
+.cli{padding:clamp(60px,7vw,100px) 0}
 .tw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:center}
 .tw-sum{text-align:center;color:#fff}
 .tw-sum .gl{display:flex;align-items:center;justify-content:center;gap:10px;font:700 1.6rem var(--sans);margin-bottom:6px}
