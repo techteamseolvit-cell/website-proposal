@@ -120,3 +120,28 @@
 })();
 
 ;(function(){var b=document.getElementById('more'),m=document.querySelector('.mas');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.textContent=o?'Show fewer':'See more projects'})})();
+
+;(function(){
+  var R=[
+   {n:'Google reviewer',d:'Sample',r:5,t:'Professional crew, clear communication and a patio that looks even better than the plan. Everything was left clean at the end of each day.'},
+   {n:'Google reviewer',d:'Sample',r:5,t:'They rebuilt our front walkway and steps with pavers and lighting. Great attention to detail and finished on the day they promised.'},
+   {n:'Google reviewer',d:'Sample',r:4,t:'Good work on the tree removal and yard cleanup. Fair estimate, on time and careful around the house and the fence.'},
+   {n:'Google reviewer',d:'Sample',r:5,t:'Our kitchen remodel came out beautiful. They explained every step and kept the price we agreed on from the start.'},
+   {n:'Google reviewer',d:'Sample',r:5,t:'Seasonal cleanup, mulch and a fresh lawn. The property has never looked better and the team was respectful and quick.'},
+   {n:'Google reviewer',d:'Sample',r:3,t:'This one is a 3 star sample and is filtered out of the widget on purpose.'},
+   {n:'Google reviewer',d:'Sample',r:5,t:'Outdoor fireplace and paver patio done right. Honest people, real craftsmanship, and we already booked the next project.'}
+  ];
+  var tr=document.getElementById('twt');if(!tr)return;
+  var G=document.querySelector('.tw-sum .gl svg').outerHTML;
+  tr.innerHTML=R.filter(function(x){return x.r>=4}).map(function(x){
+    var st='';for(var i=0;i<x.r;i++)st+='\u2605';
+    return '<article class="rc"><div class="hd2"><span class="av">'+x.n.charAt(0)+'</span><div><span class="nm">'+x.n+'</span><span class="dt">'+x.d+'</span></div><span class="g">'+G+'</span></div><div class="s">'+st+'<i>&#10003;</i></div><p>'+x.t+'</p></article>';
+  }).join('');
+  var step=function(){var c=tr.querySelector('.rc');return c?c.offsetWidth+16:300};
+  var go=function(dir){var max=tr.scrollWidth-tr.clientWidth;if(dir>0&&tr.scrollLeft>=max-4)tr.scrollTo({left:0});else if(dir<0&&tr.scrollLeft<=4)tr.scrollTo({left:max});else tr.scrollBy({left:dir*step()})};
+  document.querySelector('.tw-a.nx').addEventListener('click',function(){go(1)});
+  document.querySelector('.tw-a.pv').addEventListener('click',function(){go(-1)});
+  var t=null,run=function(){stop();t=setInterval(function(){go(1)},5000)},stop=function(){if(t)clearInterval(t)};
+  tr.addEventListener('mouseenter',stop);tr.addEventListener('mouseleave',run);tr.addEventListener('touchstart',stop,{passive:true});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)run();
+})();
