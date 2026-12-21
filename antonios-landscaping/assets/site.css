@@ -769,3 +769,5 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .hn-kbx .hn-txt{max-width:600px}
 @media(max-width:760px){.hn-kbx .hn-bg::after{background:color-mix(in srgb,var(--dark) 95%,transparent)}}
 @media(prefers-reduced-motion:reduce){.hnew .hn-bg.kb i{animation:none}.hnew .hn-bg.kb i:first-child{opacity:1}}
+.hero.ishome:not(.sm){min-height:0}.hero.ishome:not(.sm) .wrap{padding-top:5.5rem}
+@media(max-width:820px){.hero.ishome:not(.sm) .wrap{padding-top:3.5rem}}
