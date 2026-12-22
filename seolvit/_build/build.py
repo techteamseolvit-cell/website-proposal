@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """SEOLVIT website 2026. Generates every page from this file. Run: python3 seolvit/_build/build.py
 Copy follows the approved design canvas. No em or en dashes in any text (repo rule)."""
-import os, json, html
+import os, json, html, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from svcdata import SERVICE_PAGES
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 NOINDEX = True   # proposal hosting; set False when the site goes live on seolvit.com
 PHONE, TEL, MAIL = "(781) 426-0368", "+17814260368", "hello@seolvit.com"
@@ -11,6 +13,10 @@ BASE = "https://techteamseolvit-cell.github.io/website-proposal/seolvit/"
 ROUTES = {"home": "", "services": "services/", "system": "growth-system/", "seo": "search-engine-optimization/",
           "chatbot": "ai-chatbot/", "results": "success-stories/", "about": "about-us/", "pricing": "pricing/",
           "contact": "schedule-a-free-growth-session/"}
+SVC_SLUG = {t: sl for sl, g, t, *_ in SERVICE_PAGES}
+SVC_SLUG.update({"Local SEO": None})
+for _s in SERVICE_PAGES: ROUTES[_s[0]] = _s[0] + "/"
+
 
 # ---------- icons (24x24, stroke 2) ----------
 IC = {
@@ -67,13 +73,13 @@ def nav(depth, cur):
 def footer(depth):
     r = rel(depth)
     def col(title, anchor, items):
-        a = "".join(f'<a href="{link("services", depth)}#{anchor}">{i}</a>' for i in items)
+        a = "".join(f'<a href="{(rel(depth) + SVC_SLUG[i] + "/") if SVC_SLUG.get(i) else link("services", depth) + "#" + anchor}">{i}</a>' for i in items)
         return f'<div class="col"><h4>{title}</h4>{a}</div>'
     found = f'<a href="{link("seo", depth)}">Local SEO</a>' + "".join(
-        f'<a href="{link("services", depth)}#found">{i}</a>' for i in ["Technical SEO", "AI Search", "SEO Audits", "Google Ads", "Meta Ads", "Vehicle Branding", "Content Writing"])
-    ai = "".join(f'<a href="{link("services", depth)}#ai">{i}</a>' for i in ["AI Voice Agents", "Custom AI Agents"]) + \
+        f'<a href="{rel(depth) + SVC_SLUG[i] + "/"}">{i}</a>' for i in ["Technical SEO", "AI Search", "SEO Audits", "Google Ads", "Meta Ads", "Vehicle Branding", "Content Writing"])
+    ai = "".join(f'<a href="{rel(depth) + SVC_SLUG[i] + "/"}">{i}</a>' for i in ["AI Voice Agents", "Custom AI Agents"]) + \
          f'<a href="{link("chatbot", depth)}">AI Chatbots</a>' + \
-         "".join(f'<a href="{link("services", depth)}#ai">{i}</a>' for i in ["AI Sales Agents", "Business Automation", "Intelligent Reporting"])
+         "".join(f'<a href="{rel(depth) + SVC_SLUG[i] + "/"}">{i}</a>' for i in ["AI Sales Agents", "Business Automation", "Intelligent Reporting"])
     return f'''<footer class="foot"><img class="bgm" src="{r}img/mark.png" alt="" aria-hidden="true" loading="lazy"><div class="wrap">
 <div class="fgrid">
 <div class="brand"><img src="{r}img/logo.png" alt="SEOLVIT" width="122" height="32" style="height:32px;width:auto;align-self:flex-start">
@@ -278,6 +284,7 @@ def home():
 # SERVICES
 # ====================================================================
 def svc_card(k, t, d_, href=None, lime=False, d=1):
+    if not href and SVC_SLUG.get(t): href = rel(d) + SVC_SLUG[t] + "/"
     h = href or link("contact", d)
     more = "" if lime else f'<span class="more">{"Learn more" if href else "Get a quote"} →</span>'
     return f'<a class="card sm rv" href="{h}">{ico(k, lime)}<span class="h3" style="font-size:1.3rem">{t}</span><p>{d_}</p>{more}</a>'
@@ -546,8 +553,37 @@ def contact():
     write(ROUTES["contact"], page(d, "contact", "Free growth audit | SEOLVIT, Revere MA",
           "Book a free 30-minute growth audit. See where you rank on Google, what your website loses and your top 3 fixes. English and Spanish.", body))
 
+GROUPS = {"found": ("01 / Visibility", "Get found"), "booked": ("02 / Conversion", "Get booked"), "remembered": ("03 / Brand &amp; Loyalty", "Get remembered"), "ai": ("04 / Intelligent Operations", "AI &amp; Automation")}
+ICON_OF = {"Technical SEO": "code", "AI Search": "spark", "SEO Audits": "search", "Google Ads": "target", "Meta Ads": "mega", "Social Media": "share", "Vehicle Branding": "truck", "Content Writing": "pen",
+           "Website Design": "screen", "Sales Funnels": "funnel", "CRM & Pipeline": "kanban", "Online Booking": "cal", "Lead Nurturing": "loop", "Call Tracking": "phone", "Branding": "gem",
+           "Personal Branding": "user", "Photo & Video": "camera", "Email & SMS": "mail", "Reputation": "star", "AI Voice Agents": "mic", "Custom AI Agents": "bot", "AI Sales Agents": "trend",
+           "Business Automation": "bolt", "Intelligent Reporting": "bars"}
+def service_pages():
+    d = 1
+    steps = [("Listen", "A short call to understand your business, your area and your goals."), ("Plan", "We recommend what to do first and what it should deliver."),
+             ("Build", "We set it up, connect your tools and test everything."), ("Improve", "We review the numbers with you and keep optimizing.")]
+    sh = "".join(f'<div class="tcols rv"><small>STEP {i+1}</small><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(steps))
+    for slug, grp, title, tag, h1a, h1b, lead, feats, ctat in SERVICE_PAGES:
+        gnum, gname = GROUPS[grp]
+        lime = grp == "ai"
+        fh = "".join(f'<div class="card k rv sm" style="gap:8px;border-radius:18px;padding:24px"><span class="w" style="font-weight:600;font-size:1.125rem">{a}</span><p style="font-size:.95rem">{b}</p></div>' for a, b in feats)
+        others = [x for x in SERVICE_PAGES if x[1] == grp and x[0] != slug][:3]
+        oh = "".join(f'<a class="card sm rv" href="{link(x[0], d)}">{ico(ICON_OF[x[2].replace("&amp;", "&")], lime)}<span class="h3" style="font-size:1.3rem">{x[2]}</span><p>{x[3]}</p><span class="more">Learn more →</span></a>' for x in others)
+        body = f'''<section class="hero page">{hero_bg(d)}<div class="wrap stack g24" style="align-items:flex-start">
+<nav class="crumb" aria-label="Breadcrumb"><a href="{link("services", d)}">Services</a> / <a href="{link("services", d, "#" + grp)}">{gname}</a> / <span class="w">{title}</span></nav>
+<span class="eyebrow{"" if lime else " red"}">{gnum}</span>
+<h1 class="h1 m" style="max-width:1040px">{h1a} <em{' style="color:var(--lime)"' if lime else ""}>{h1b}</em></h1>
+<p class="lead" style="max-width:720px">{lead}</p>
+<div class="btnrow"><a class="{"btn-lime" if lime else "btn"}" href="{link("contact", d)}">{ctat} →</a><a class="ghost" href="{link("pricing", d)}">See plans &amp; pricing</a></div></div></section>
+{sec(f'<div class="row top" style="gap:56px"><div class="fx1 stack g16" style="flex-basis:380px"><h2 class="h2 s">What you get</h2><p class="body">{tag}</p></div><div class="fx2 grid" style="flex-basis:600px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">{fh}</div></div>', "alt")}
+{sec(f'<h2 class="h2 s rv">How it works</h2><div class="grid c4" style="gap:18px">{sh}</div>')}
+{sec(f'<div class="row end"><h2 class="h2 s rv fx2">Works even better <span class="r">together.</span></h2><a class="ghost" href="{link("system", d)}">See the Growth System →</a></div><div class="grid c3">{oh}</div>', "alt")}
+{cta(d, "Not sure if this is what you need?", "Book a free 30-minute growth audit. We will show you where you are missing opportunities and what to fix first. No pitch deck, no pressure.", "Get my free growth audit →")}'''
+        svc = {"@context": "https://schema.org", "@type": "Service", "name": html.unescape(title), "provider": {"@type": "ProfessionalService", "name": "SEOLVIT", "telephone": PHONE}, "areaServed": "Greater Boston, MA and the United States", "description": html.unescape(tag)}
+        write(ROUTES[slug], page(d, slug, f"{html.unescape(title)} | SEOLVIT, Revere MA", f"{html.unescape(tag)} {html.unescape(lead)}"[:300], body, [svc]))
+
 if __name__ == "__main__":
-    for f in (home, services, system, seo, chatbot, results, about, pricing, contact): f()
+    for f in (home, services, system, seo, chatbot, results, about, pricing, contact, service_pages): f()
     # redirects map for the migration (301s to configure on the live host)
     open(os.path.join(ROOT, "REDIRECTS.md"), "w").write("""# SEOLVIT redirects (from the approved sitemap)
 
