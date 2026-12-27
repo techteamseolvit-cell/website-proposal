@@ -80,7 +80,7 @@ def footer(depth):
     ai = "".join(f'<a href="{rel(depth) + SVC_SLUG[i] + "/"}">{i}</a>' for i in ["AI Voice Agents", "Custom AI Agents"]) + \
          f'<a href="{link("chatbot", depth)}">AI Chatbots</a>' + \
          "".join(f'<a href="{rel(depth) + SVC_SLUG[i] + "/"}">{i}</a>' for i in ["AI Sales Agents", "Business Automation", "Intelligent Reporting"])
-    return f'''<footer class="foot"><img class="bgm" src="{r}img/mark.png" alt="" aria-hidden="true" loading="lazy"><div class="wrap">
+    return f'''<footer class="foot"><img class="bgm" src="{r}img/footer-skyline.svg" alt="" aria-hidden="true" loading="lazy"><div class="wrap">
 <div class="fgrid">
 <div class="brand"><img src="{r}img/logo.png" alt="SEOLVIT" width="122" height="32" style="height:32px;width:auto;align-self:flex-start">
 <p>The local growth agency that gets you found, booked and remembered. Revere, MA. We speak English and Spanish.</p>
