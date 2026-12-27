@@ -41,8 +41,8 @@ html:not(.js) .rv{opacity:1;transform:none}
 .cta img.bg{animation:raceY 2.4s ease-in-out infinite}
 
 /* footer: faded city skyline anchored to the bottom, as in the design canvas */
-.foot .bgm{left:0;right:auto;bottom:0;top:auto;width:100%;height:auto;max-width:none;object-fit:initial;opacity:.45;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,#000 45%,rgba(0,0,0,.6) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,#000 45%,rgba(0,0,0,.6) 100%)}
-.foot .wrap{padding-bottom:clamp(120px,27vw,390px)}
+.foot .bgm{left:0;right:auto;bottom:0;top:auto;width:100%;height:auto;max-width:none;object-fit:initial;opacity:1;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%);mask-image:linear-gradient(to bottom,transparent 0%,#000 22%)}
+.foot .wrap{padding-bottom:clamp(110px,24vw,340px)}
 /* browser frames show the whole screenshot, never cropped */
 .browser{align-self:center}
 .browser img{height:auto!important;aspect-ratio:1400/744;object-fit:contain}
