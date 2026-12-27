@@ -13,5 +13,5 @@
   }
   // before / after slider
   var cmp=d.getElementById('bacmp'),inp=d.getElementById('ba');
-  if(cmp&&inp){var set=function(){cmp.style.setProperty('--ba',inp.value+'%')};inp.addEventListener('input',set);set()}
+  if(cmp&&inp){var set=function(){cmp.style.setProperty('--ba',inp.value+'%')};inp.min=25;inp.max=75;inp.addEventListener('input',set);set()}
 })();
