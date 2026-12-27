@@ -40,9 +40,12 @@ html:not(.js) .rv{opacity:1;transform:none}
 .hero .bgmark{animation:floaty 7s ease-in-out infinite}
 .cta img.bg{animation:raceY 2.4s ease-in-out infinite}
 
-/* footer: big chevron mark */
-.foot .bgm{left:0;right:auto;bottom:0;width:100%;height:100%;object-fit:cover;object-position:bottom;opacity:.4;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,#000 55%,rgba(0,0,0,.6) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.1) 0%,#000 55%,rgba(0,0,0,.6) 100%)}
-.foot .wrap{padding-bottom:clamp(120px,22vw,320px)}
+/* footer: faded city skyline anchored to the bottom, as in the design canvas */
+.foot .bgm{left:0;right:auto;bottom:0;top:auto;width:100%;height:auto;max-width:none;object-fit:initial;opacity:.45;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,#000 45%,rgba(0,0,0,.6) 100%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.15) 0%,#000 45%,rgba(0,0,0,.6) 100%)}
+.foot .wrap{padding-bottom:clamp(120px,27vw,390px)}
+/* browser frames show the whole screenshot, never cropped */
+.browser{align-self:center}
+.browser img{height:auto!important;aspect-ratio:1400/744;object-fit:contain}
 
 /* ===== HOME ===== */
 .p-home .h2,.p-home .h2.s{font-weight:900;font-size:clamp(2.25rem,5.6vw,4.75rem);line-height:.98;letter-spacing:-.04em}
