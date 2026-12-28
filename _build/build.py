@@ -720,7 +720,37 @@ FOOT_PLATE_FORCE = {"ab-lemus-painting", "brothers-roofing-construction", "casti
                     "mejias-construction", "moises-ramirez-landscaping", "mas-landscaping", "one-way-development", "villanueva-construction", "golden-builder-construction", "tara-construction"}
 
 
+# One typeface pair per site, chosen from the logo's character (friendly, slab, elegant serif, condensed, geometric...)
+def _gf(*fams):
+    return "https://fonts.googleapis.com/css2?" + "&".join("family=" + f for f in fams) + "&display=swap"
+
+
+FONT_OVERRIDE = {
+    "castillo-handymen": (_gf("Fredoka:wght@500;600;700", "Nunito+Sans:wght@400;600;700"), "Fredoka", "Nunito Sans"),
+    "fredys-carpentry-painting": (_gf("Lora:wght@600;700", "Mulish:wght@400;600;700"), "Lora", "Mulish"),
+    "garcias-landscaping": (_gf("Zilla+Slab:wght@600;700", "Lato:wght@400;700"), "Zilla Slab", "Lato"),
+    "guerrero-home-renovation": (_gf("Lexend:wght@600;700;800", "Source+Sans+3:wght@400;600"), "Lexend", "Source Sans 3"),
+    "jhernandez-landscaping": (_gf("Rubik:wght@600;700;800", "Karla:wght@400;600"), "Rubik", "Karla"),
+    "better-grounds-management": (_gf("Baloo+2:wght@600;700;800", "Nunito:wght@400;600;700"), "Baloo 2", "Nunito"),
+    "brothers-roofing-construction": (_gf("Chivo:wght@700;800;900", "Open+Sans:wght@400;600"), "Chivo", "Open Sans"),
+    "mas-landscaping": (_gf("Exo+2:wght@700;800", "Roboto:wght@400;500;700"), "Exo 2", "Roboto"),
+    "one-way-development": (_gf("Saira+Condensed:wght@600;700;800", "Mulish:wght@400;600;700"), "Saira Condensed", "Mulish"),
+    "tara-construction": (_gf("Spectral:wght@600;700;800", "Lato:wght@400;700"), "Spectral", "Lato"),
+    "villanueva-construction": (_gf("Crimson+Pro:wght@600;700;800", "Source+Sans+3:wght@400;600"), "Crimson Pro", "Source Sans 3"),
+    "zeyco-construction": (_gf("Arvo:wght@400;700", "Open+Sans:wght@400;600"), "Arvo", "Open Sans"),
+    "sms-enterprises": (_gf("Albert+Sans:wght@600;700;800", "IBM+Plex+Sans:wght@400;500;600"), "Albert Sans", "IBM Plex Sans"),
+    "all-time-service": (_gf("Raleway:wght@600;700;800", "Lato:wght@400;700"), "Raleway", "Lato"),
+    "ab-lemus-painting": (_gf("Kanit:wght@600;700;800", "Roboto:wght@400;500;700"), "Kanit", "Roboto"),
+    "madrid-services": (_gf("Urbanist:wght@600;700;800", "Public+Sans:wght@400;500;600"), "Urbanist", "Public Sans"),
+}
+
+
 def build_company(co):
+    if co["key"] in FONT_OVERRIDE:
+        f, h, s = FONT_OVERRIDE[co["key"]]
+        co["theme"]["fonts"] = f
+        co["theme"]["vars"]["head"] = f"'{h}',system-ui,sans-serif"
+        co["theme"]["vars"]["sans"] = f"'{s}',system-ui,sans-serif"
     if co["key"] in FOOT_PLATE_FORCE:
         co["footer_plate"] = True
     _CUR["co"] = co if co.get("lay", {}).get("cta_photo") else None
@@ -848,7 +878,7 @@ h2.sec{{font-size:1.15rem;color:#9aa3b2;font-weight:600;margin:2.6rem 0 1rem;max
 if __name__ == "__main__":
     import data_lote5, data_lote6, data_velasquez, data_chavez, data_cabral, data_quinonez, data_marin, data_acevedos, data_eduardos, data_ramirez, data_castros, data_ortiz, data_solis, data_alcantara, data_linares, data_jreyes, data_aroldos, data_legacy, data_lote3a, data_lote3b, data_lote3c, data_lote3d, data_lote3e, data_lote4
     cos = [data_velasquez.CO, data_chavez.CO, data_cabral.CO, data_quinonez.CO, data_marin.CO, data_acevedos.CO, data_eduardos.CO, data_ramirez.CO, data_castros.CO, data_ortiz.CO, data_solis.CO, data_alcantara.CO, data_linares.CO, data_jreyes.CO, data_aroldos.CO, data_legacy.CO,
-           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera, data_lote4.ventura, data_lote4.moises, data_lote4.bautista, data_lote4.orlandos, data_lote4.mendez, data_lote4.lemus, data_lote4.lopez, data_lote4.antonios_rem, data_lote5.golden, data_lote6.villanueva, data_lote6.guerrero, data_lote6.garcias, data_lote6.castillo, data_lote6.fredys, data_lote6.jhernandez, data_lote6.better, data_lote6.brothers, data_lote6.oneway, data_lote6.tara, data_lote6.mas, data_lote6.zeyco, data_lote6.sms, data_lote6.alltime]
+           data_lote3a.menjivars, data_lote3a.antonios, data_lote3a.mejias, data_lote3b.cesars, data_lote3b.nelsons, data_lote3c.alejandro, data_lote3d.cesar_construction, data_lote3e.oscars, data_lote3e.aguilera, data_lote4.ventura, data_lote4.moises, data_lote4.bautista, data_lote4.orlandos, data_lote4.mendez, data_lote4.lemus, data_lote4.lopez, data_lote4.antonios_rem, data_lote5.golden, data_lote6.villanueva, data_lote6.guerrero, data_lote6.garcias, data_lote6.castillo, data_lote6.fredys, data_lote6.jhernandez, data_lote6.better, data_lote6.brothers, data_lote6.oneway, data_lote6.tara, data_lote6.mas, data_lote6.zeyco, data_lote6.sms, data_lote6.alltime, data_lote6.madrid]
     for c in cos:
         build_company(c)
     build_index(cos[:10])

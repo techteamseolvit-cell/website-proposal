@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#151515;--bg:#FAF8F7;--soft:#F0EAE7;--dark:#151515;--accent:#C4361F;--accent-hi:#FF8A73;--accent-ink:#B02F1A;--on-accent:#FFFFFF;--mute:#4F4745;--r:12px;--head:'Poppins',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#151515;--bg:#FAF8F7;--soft:#F0EAE7;--dark:#151515;--accent:#C4361F;--accent-hi:#FF8A73;--accent-ink:#B02F1A;--on-accent:#FFFFFF;--mute:#4F4745;--r:12px;--head:'Chivo',system-ui,sans-serif;--sans:'Open Sans',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-a.webp)}
 :root{--cta-photo:url(../img/stk-gutters.webp)}
 :root{--footer-img:url(../img/tex-b.webp)}

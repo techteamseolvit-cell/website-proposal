@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#26191A;--bg:#FCF9F6;--soft:#F4EBE1;--dark:#26191A;--accent:#A51D26;--accent-hi:#F2C14E;--accent-ink:#A51D26;--on-accent:#FFFFFF;--mute:#5A4A46;--r:12px;--head:'Poppins',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#26191A;--bg:#FCF9F6;--soft:#F4EBE1;--dark:#26191A;--accent:#A51D26;--accent-hi:#F2C14E;--accent-ink:#A51D26;--on-accent:#FFFFFF;--mute:#5A4A46;--r:12px;--head:'Lora',system-ui,sans-serif;--sans:'Mulish',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-a.webp)}
 :root{--cta-photo:url(../img/decks.webp)}
 :root{--footer-img:url(../img/tex-b.webp)}

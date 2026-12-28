@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#17301A;--bg:#F8FAF5;--soft:#E7EFDD;--dark:#17301A;--accent:#2E6B34;--accent-hi:#F2A65A;--accent-ink:#2E6B34;--on-accent:#FFFFFF;--mute:#475844;--r:12px;--head:'Poppins',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#17301A;--bg:#F8FAF5;--soft:#E7EFDD;--dark:#17301A;--accent:#2E6B34;--accent-hi:#F2A65A;--accent-ink:#2E6B34;--on-accent:#FFFFFF;--mute:#475844;--r:12px;--head:'Zilla Slab',system-ui,sans-serif;--sans:'Lato',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-a.webp)}
 :root{--cta-photo:url(../img/planting.webp)}
 :root{--footer-img:url(../img/tex-b.webp)}

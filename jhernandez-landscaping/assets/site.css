@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#0F2A1B;--bg:#F6FAF6;--soft:#E2F0E5;--dark:#0F2A1B;--accent:#177A41;--accent-hi:#7BE0A4;--accent-ink:#177A41;--on-accent:#FFFFFF;--mute:#41594A;--r:12px;--head:'Poppins',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#0F2A1B;--bg:#F6FAF6;--soft:#E2F0E5;--dark:#0F2A1B;--accent:#177A41;--accent-hi:#7BE0A4;--accent-ink:#177A41;--on-accent:#FFFFFF;--mute:#41594A;--r:12px;--head:'Rubik',system-ui,sans-serif;--sans:'Karla',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-a.webp)}
 :root{--cta-photo:url(../img/stk-3.webp)}
 :root{--footer-img:url(../img/tex-b.webp)}

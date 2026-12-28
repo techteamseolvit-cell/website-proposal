@@ -1,4 +1,4 @@
-:root{--e:cubic-bezier(.2,0,0,1);--ink:#14230A;--bg:#F7FAF2;--soft:#E6F0D8;--dark:#14230A;--accent:#3F7D14;--accent-hi:#B7E35A;--accent-ink:#2F6A0E;--on-accent:#FFFFFF;--mute:#46563A;--r:12px;--head:'Poppins',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
+:root{--e:cubic-bezier(.2,0,0,1);--ink:#14230A;--bg:#F7FAF2;--soft:#E6F0D8;--dark:#14230A;--accent:#3F7D14;--accent-hi:#B7E35A;--accent-ink:#2F6A0E;--on-accent:#FFFFFF;--mute:#46563A;--r:12px;--head:'Baloo 2',system-ui,sans-serif;--sans:'Nunito',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-a.webp)}
 :root{--cta-photo:url(../img/hero.webp)}
 :root{--footer-img:url(../img/tex-b.webp)}
