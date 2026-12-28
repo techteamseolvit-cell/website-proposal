@@ -715,7 +715,14 @@ def write(path, content):
     path.write_text(content, encoding="utf-8")
 
 
+# Footer logos that lose contrast on the dark footer (dark/colored art): show the real logo on a white plate instead of the recolored copy.
+FOOT_PLATE_FORCE = {"ab-lemus-painting", "brothers-roofing-construction", "castillo-handymen", "fredys-carpentry-painting", "garcias-landscaping",
+                    "mejias-construction", "moises-ramirez-landscaping", "mas-landscaping", "one-way-development", "villanueva-construction", "golden-builder-construction", "tara-construction"}
+
+
 def build_company(co):
+    if co["key"] in FOOT_PLATE_FORCE:
+        co["footer_plate"] = True
     _CUR["co"] = co if co.get("lay", {}).get("cta_photo") else None
     if _CUR["co"]:
         co["footer_logo"] = None if (co.get("footer_plate") or co.get("footer_orig_logo")) else footer_logo(co)
@@ -854,3 +861,5 @@ if __name__ == "__main__":
                 sub="Segundo lote de propuestas nuevas, creadas por SEOLVIT. En cada tarjeta puedes abrir el sitio anterior (<b>Antes</b>) y la nueva propuesta (<b>Después</b>).", with_deliv=False)
     import data_elisa
     build_company(data_elisa.elisa)
+    import dedupe
+    print("\n".join(dedupe.run([c["key"] for c in cos])))

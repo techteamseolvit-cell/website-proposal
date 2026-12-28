@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#2A1214;--bg:#FDF8F7;--soft:#F6E8E6;--dark:#2A1214;--accent:#B5121B;--accent-hi:#FF8A8F;--accent-ink:#B5121B;--on-accent:#FFFFFF;--mute:#5B4446;--r:12px;--head:'Poppins',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-a.webp)}
-:root{--cta-photo:url(../img/door.webp)}
+:root{--cta-photo:url(../img/deck.webp)}
 :root{--footer-img:url(../img/tex-b.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
@@ -779,3 +779,5 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 @media(prefers-reduced-motion:reduce){.hnew .hn-bg.kb i{animation:none}.hnew .hn-bg.kb i:first-child{opacity:1}}
 .hero.ishome:not(.sm){min-height:0}.hero.ishome:not(.sm) .wrap{padding-top:5.5rem}
 @media(max-width:820px){.hero.ishome:not(.sm) .wrap{padding-top:3.5rem}}
+
+.flogo:has(.wm){background:none!important;padding:0!important;box-shadow:none!important}
