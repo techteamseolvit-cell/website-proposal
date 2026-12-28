@@ -725,6 +725,18 @@ def _gf(*fams):
     return "https://fonts.googleapis.com/css2?" + "&".join("family=" + f for f in fams) + "&display=swap"
 
 
+HERO_VAR.update({  # lote6: spread hero compositions so no two neighbouring sites share one
+    "garcias-landscaping": "card", "jhernandez-landscaping": "card", "zeyco-construction": "card",
+    "guerrero-home-renovation": "tri", "one-way-development": "tri", "sms-enterprises": "tri",
+    "castillo-handymen": "diag", "better-grounds-management": "diag", "mas-landscaping": "diag",
+    "villanueva-construction": "grid", "brothers-roofing-construction": "grid", "all-time-service": "grid",
+    "tara-construction": "bg", "fredys-carpentry-painting": "bg", "madrid-services": "bg"})
+SVC_VAR = {  # lote6: services-section layout per site
+    "villanueva-construction": "zigzag", "guerrero-home-renovation": "cards", "garcias-landscaping": "bento",
+    "castillo-handymen": "rows", "fredys-carpentry-painting": "slider", "jhernandez-landscaping": "tiles",
+    "better-grounds-management": "cards", "brothers-roofing-construction": "zigzag", "one-way-development": "bento",
+    "tara-construction": "rows", "mas-landscaping": "slider", "zeyco-construction": "cards",
+    "sms-enterprises": "zigzag", "all-time-service": "tiles", "madrid-services": "rows"}
 FONT_OVERRIDE = {
     "castillo-handymen": (_gf("Alegreya:wght@700;800;900", "Alegreya+Sans:wght@400;500;700"), "Alegreya", "Alegreya Sans"),
     "fredys-carpentry-painting": (_gf("Lora:wght@600;700", "Mulish:wght@400;600;700"), "Lora", "Mulish"),
@@ -746,6 +758,8 @@ FONT_OVERRIDE = {
 
 
 def build_company(co):
+    if co["key"] in SVC_VAR:
+        co.setdefault("lay", {})["svc"] = SVC_VAR[co["key"]]
     if co["key"] in FONT_OVERRIDE:
         f, h, s = FONT_OVERRIDE[co["key"]]
         co["theme"]["fonts"] = f
