@@ -135,14 +135,15 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .service h3 { color: var(--white); font-size: 1.2rem; margin-bottom: .3rem; }
 .service p { color: rgba(255, 255, 255, .85); font-size: .9rem; line-height: 1.5; margin: 0; }
 /* Proyectos */
-.work { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(210px, 22vw, 270px); gap: 14px; }
-.work figure { margin: 0; position: relative; border-radius: 16px; overflow: hidden; background: var(--navy-2); }
-.work .work__tall { grid-row: span 2; }
-.work .work__wide { grid-column: span 2; }
-.work img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.work { columns: 3; column-gap: 14px; }
+.work figure { margin: 0 0 14px; break-inside: avoid; border-radius: 16px; overflow: hidden; background: var(--navy-2); }
+.work__btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.work img { display: block; width: 100%; height: auto; transition: transform .6s; }
 .work figure:hover img { transform: scale(1.04); }
-.work figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.2rem 1.1rem; color: var(--white); background: linear-gradient(to top, rgba(2, 15, 43, .9), transparent); font-family: var(--font-head); font-weight: 600; font-size: .95rem; }
-.work figcaption small { display: block; font-family: var(--font-body); font-weight: 400; font-size: .85rem; opacity: .85; margin-top: .15rem; }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+.lightbox::backdrop { background: rgba(2, 15, 43, .92); }
+.lightbox img { display: block; max-width: 96vw; max-height: 90vh; border-radius: 12px; }
+.lightbox button { position: absolute; top: .6rem; right: .6rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; background: var(--orange); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 
 /* Proceso */
 .process { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-deep); color: var(--white); }
@@ -241,9 +242,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .trust__item:nth-child(3) { border-left: 0; }
   .trust__item:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .3); }
   .cta__grid { grid-template-columns: 1fr; gap: 2.2rem; }
-  .work { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(180px, 34vw, 260px); grid-auto-flow: dense; }
-  .work .work__tall { grid-row: span 1; }
-  .work .work__wide { grid-column: span 2; }
+  .work { columns: 2; }
 }
 @media (max-width: 560px) {
   .trust__item strong { font-size: 1.05rem; white-space: normal; }
@@ -251,9 +250,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .steps { grid-template-columns: 1fr; }
   .services { grid-template-columns: 1fr; gap: 14px; }
   .service { aspect-ratio: 4 / 3.4; }
-    .work { grid-template-columns: 1fr; grid-auto-rows: 230px; }
-  .work .work__tall { grid-row: span 1; }
-  .work .work__wide { grid-column: span 1; }
+    .work { column-gap: 10px; }
+    .work figure { margin-bottom: 10px; border-radius: 12px; }
   .header__logo img { height: 62px; }
   .header .btn--sm { font-size: .75rem; padding: .65rem .9rem; }
   :root { --header-h: 90px; }
@@ -320,12 +318,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 <!-- HERO -->
 <section class="hero">
   <div class="reel" id="reel" aria-hidden="true">
-      <div class="reel__slide is-active"><img src="img/cabin.webp" alt="Home with wood siding and a covered porch" fetchpriority="high"></div>
-      <div class="reel__slide"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy"></div>
-      <div class="reel__slide"><img src="img/svc-bathroom.webp" alt="Remodeled bathroom with tiled glass shower and white vanity" loading="lazy"></div>
-      <div class="reel__slide"><img src="img/work-house.webp" alt="Two-story home with fresh siding" loading="lazy"></div>
-      <div class="reel__slide"><img src="img/work-deck.webp" alt="Finished wood deck" loading="lazy"></div>
-      <div class="reel__slide"><img src="img/svc-kitchen.webp" alt="Updated white kitchen with island" loading="lazy"></div>
+<div class="reel__slide is-active"><img src="img/project-03.webp" alt="Open living area with new carpet, columns and kitchen bar" fetchpriority="high"></div>
+      <div class="reel__slide"><img src="img/project-04.webp" alt="Bathroom with tiled glass shower and corner tub" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/cabin.webp" alt="Home with wood siding and a covered porch" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/project-02.webp" alt="Bathroom with double vanity, granite counter and glass shower" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/project-06.webp" alt="Living room with exposed beam and fresh trim" loading="lazy"></div>
+      <div class="reel__slide"><img src="img/project-05.webp" alt="Bathroom with white vanity, framed mirror and tiled tub surround" loading="lazy"></div>
+
   </div>
   <div class="container">
     <div class="hero__copy">
@@ -458,13 +457,29 @@ p { margin: 0 0 1em; text-wrap: pretty; }
       <p>A look at the kind of work we do for homeowners in Skagit and Island County.</p>
     </div>
     <div class="work">
-      <figure class="work__tall rv" style="--i:0"><img src="img/bathroom.webp" alt="Remodeled shower with large-format tile and herringbone niche" loading="lazy" width="844" height="1500"><figcaption>Shower remodel<small>Large-format tile, niche and new base</small></figcaption></figure>
-      <figure class="work__wide rv" style="--i:1"><img src="img/cabin.webp" alt="Home with wood siding, covered porch and new stairs" loading="lazy" width="1800" height="1013"><figcaption>Siding, porch and railing<small>Exterior finish and carpentry</small></figcaption></figure>
-      <figure class="rv" style="--i:2"><img src="img/work-porch.webp" alt="Front porch with new wood railing and steps" loading="lazy" width="1448" height="1086"><figcaption>Porch rebuild<small>Framing, railing and steps</small></figcaption></figure>
-      <figure class="rv" style="--i:0"><img src="img/work-house.webp" alt="Two-story home with fresh siding and trim" loading="lazy" width="1448" height="1086"><figcaption>Exterior update<small>Siding and trim</small></figcaption></figure>
-      <figure class="rv" style="--i:1"><img src="img/work-builtins.webp" alt="Built-in shelving and window seat" loading="lazy" width="1448" height="1086"><figcaption>Built-in shelving<small>Custom finish carpentry</small></figcaption></figure>
-      <figure class="rv" style="--i:2"><img src="img/work-exterior.webp" alt="Single-story home with new siding and entry" loading="lazy" width="1448" height="1086"><figcaption>Siding and entry<small>Exterior repairs</small></figcaption></figure>
-      <figure class="rv" style="--i:3"><img src="img/work-deck.webp" alt="Finished wood deck boards" loading="lazy" width="1448" height="1086"><figcaption>Deck finishing<small>Stain and sealing</small></figcaption></figure>
+      <figure class="rv" style="--i:0"><button type="button" class="work__btn" data-full="img/bathroom.webp" data-alt="Remodeled shower with large-format tile and herringbone niche"><img src="img/bathroom.webp" alt="Remodeled shower with large-format tile and herringbone niche" loading="lazy" width="844" height="1500"></button></figure>
+      <figure class="rv" style="--i:1"><button type="button" class="work__btn" data-full="img/cabin.webp" data-alt="Home with wood siding, covered porch and new stairs"><img src="img/cabin.webp" alt="Home with wood siding, covered porch and new stairs" loading="lazy" width="1800" height="1013"></button></figure>
+      <figure class="rv" style="--i:2"><button type="button" class="work__btn" data-full="img/project-01.webp" data-alt="Finished basement living room with sofa and wood columns"><img src="img/project-01.webp" alt="Finished basement living room with sofa and wood columns" loading="lazy" width="1672" height="941"></button></figure>
+      <figure class="rv" style="--i:0"><button type="button" class="work__btn" data-full="img/project-02.webp" data-alt="Bathroom with double vanity, granite counter and glass shower"><img src="img/project-02.webp" alt="Bathroom with double vanity, granite counter and glass shower" loading="lazy" width="1672" height="941"></button></figure>
+      <figure class="rv" style="--i:1"><button type="button" class="work__btn" data-full="img/project-03.webp" data-alt="Open living area with new carpet, columns and kitchen bar"><img src="img/project-03.webp" alt="Open living area with new carpet, columns and kitchen bar" loading="lazy" width="1672" height="941"></button></figure>
+      <figure class="rv" style="--i:2"><button type="button" class="work__btn" data-full="img/project-04.webp" data-alt="Bathroom with tiled glass shower and corner tub"><img src="img/project-04.webp" alt="Bathroom with tiled glass shower and corner tub" loading="lazy" width="1672" height="941"></button></figure>
+      <figure class="rv" style="--i:0"><button type="button" class="work__btn" data-full="img/project-05.webp" data-alt="Bathroom with white vanity, framed mirror and tiled tub surround"><img src="img/project-05.webp" alt="Bathroom with white vanity, framed mirror and tiled tub surround" loading="lazy" width="1672" height="941"></button></figure>
+      <figure class="rv" style="--i:1"><button type="button" class="work__btn" data-full="img/project-06.webp" data-alt="Living room with exposed beam and fresh trim"><img src="img/project-06.webp" alt="Living room with exposed beam and fresh trim" loading="lazy" width="1672" height="941"></button></figure>
+      <figure class="rv" style="--i:2"><button type="button" class="work__btn" data-full="img/project-07.webp" data-alt="Hardwood floor refinished in a room with a lake view"><img src="img/project-07.webp" alt="Hardwood floor refinished in a room with a lake view" loading="lazy" width="1050" height="1400"></button></figure>
+      <figure class="rv" style="--i:0"><button type="button" class="work__btn" data-full="img/project-08.webp" data-alt="Polished hardwood floor next to a stone fireplace"><img src="img/project-08.webp" alt="Polished hardwood floor next to a stone fireplace" loading="lazy" width="1050" height="1400"></button></figure>
+      <figure class="rv" style="--i:1"><button type="button" class="work__btn" data-full="img/project-09.webp" data-alt="Hardwood floor and stone feature wall"><img src="img/project-09.webp" alt="Hardwood floor and stone feature wall" loading="lazy" width="1050" height="1400"></button></figure>
+      <figure class="rv" style="--i:2"><button type="button" class="work__btn" data-full="img/project-10.webp" data-alt="Tiled shower with dark framed glass door"><img src="img/project-10.webp" alt="Tiled shower with dark framed glass door" loading="lazy" width="1050" height="1400"></button></figure>
+      <figure class="rv" style="--i:0"><button type="button" class="work__btn" data-full="img/project-11.webp" data-alt="Shower and tub with tile accent band and window"><img src="img/project-11.webp" alt="Shower and tub with tile accent band and window" loading="lazy" width="1050" height="1400"></button></figure>
+      <figure class="rv" style="--i:1"><button type="button" class="work__btn" data-full="img/project-12.webp" data-alt="Tub surround with tile accent band and frosted window"><img src="img/project-12.webp" alt="Tub surround with tile accent band and frosted window" loading="lazy" width="1050" height="1400"></button></figure>
+      <figure class="rv" style="--i:2"><button type="button" class="work__btn" data-full="img/project-13.webp" data-alt="Room during renovation with new wall paneling"><img src="img/project-13.webp" alt="Room during renovation with new wall paneling" loading="lazy" width="1400" height="1050"></button></figure>
+      <figure class="rv" style="--i:2"><button type="button" class="work__btn" data-full="img/project-16.webp" data-alt="Bedroom with fresh green paint, white trim and new wood floor"><img src="img/project-16.webp" alt="Bedroom with fresh green paint, white trim and new wood floor" loading="lazy" width="1400" height="788"></button></figure>
+      <figure class="rv" style="--i:0"><button type="button" class="work__btn" data-full="img/project-17.webp" data-alt="Attic bedroom with painted walls, crown molding and window trim"><img src="img/project-17.webp" alt="Attic bedroom with painted walls, crown molding and window trim" loading="lazy" width="1400" height="788"></button></figure>
+      <figure class="rv" style="--i:1"><button type="button" class="work__btn" data-full="img/project-18.webp" data-alt="Bedroom with new wood floor, crown molding and painted walls"><img src="img/project-18.webp" alt="Bedroom with new wood floor, crown molding and painted walls" loading="lazy" width="787" height="1400"></button></figure>
+      <figure class="rv" style="--i:2"><button type="button" class="work__btn" data-full="img/project-19.webp" data-alt="Sloped ceiling room with painted walls and white trim"><img src="img/project-19.webp" alt="Sloped ceiling room with painted walls and white trim" loading="lazy" width="787" height="1400"></button></figure>
+      <figure class="rv" style="--i:0"><button type="button" class="work__btn" data-full="img/project-20.webp" data-alt="Room with new hardwood floor and clean baseboards"><img src="img/project-20.webp" alt="Room with new hardwood floor and clean baseboards" loading="lazy" width="787" height="1400"></button></figure>
+      <figure class="rv" style="--i:2"><button type="button" class="work__btn" data-full="img/project-22.webp" data-alt="Wide view of a repainted room with new floor and trim"><img src="img/project-22.webp" alt="Wide view of a repainted room with new floor and trim" loading="lazy" width="1400" height="330"></button></figure>
+      <figure class="rv" style="--i:1"><button type="button" class="work__btn" data-full="img/project-23.webp" data-alt="Bedroom with green painted walls, white window trim and new wood floor"><img src="img/project-23.webp" alt="Bedroom with green painted walls, white window trim and new wood floor" loading="lazy" width="788" height="1400"></button></figure>
+      <figure class="rv" style="--i:1"><button type="button" class="work__btn" data-full="img/project-24.webp" data-alt="Dining room with new flooring, fresh paint and a lit chandelier"><img src="img/project-24.webp" alt="Dining room with new flooring, fresh paint and a lit chandelier" loading="lazy" width="1050" height="1400"></button></figure>
     </div>
   </div>
 </section>
@@ -597,6 +612,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 </main>
 
+<dialog class="lightbox" id="lightbox" aria-label="Project photo"><button type="button" aria-label="Close">&times;</button><img alt=""></dialog>
+
+
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container footer__inner">
@@ -633,6 +651,16 @@ p { margin: 0 0 1em; text-wrap: pretty; }
         slides[cur].classList.add("is-active");
       }, 5500);
     }
+  }
+
+  // Fotos de proyectos: ampliar al tocar
+  var lb = document.getElementById("lightbox");
+  if (lb && lb.showModal) {
+    var lbImg = lb.querySelector("img");
+    document.querySelectorAll(".work__btn").forEach(function (b) {
+      b.addEventListener("click", function () { lbImg.src = b.dataset.full; lbImg.alt = b.dataset.alt; lb.showModal(); });
+    });
+    lb.addEventListener("click", function () { lb.close(); });
   }
 
   // Reveal al hacer scroll
