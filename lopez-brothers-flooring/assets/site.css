@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#241A14;--bg:#FAF6F0;--soft:#F0E7DA;--dark:#241A14;--accent:#8A5A2B;--accent-hi:#E3B36B;--accent-ink:#6B4423;--on-accent:#FFFFFF;--mute:#51463C;--r:12px;--head:'Cormorant Garamond',Georgia,serif;--sans:'Karla',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-oak.webp)}
-:root{--cta-photo:url(../img/tex-walnut.webp)}
+:root{--cta-photo:url(../img/plank-b.webp)}
 :root{--footer-img:url(../img/tex-herringbone.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}

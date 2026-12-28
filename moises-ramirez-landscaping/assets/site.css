@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#17241B;--bg:#F6F9F3;--soft:#E4EEDC;--dark:#14261A;--accent:#2E6B3F;--accent-hi:#A5DB8E;--accent-ink:#245532;--on-accent:#FFFFFF;--mute:#40503F;--r:12px;--head:'Cormorant Garamond',Georgia,serif;--sans:'Work Sans',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-mulch.webp)}
-:root{--cta-photo:url(../img/tex-lawn.webp)}
+:root{--cta-photo:url(../img/firepit-patio.webp)}
 :root{--footer-img:url(../img/tex-pavers.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}

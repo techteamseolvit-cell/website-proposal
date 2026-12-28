@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#1E2024;--bg:#FAF8F5;--soft:#EFEAE3;--dark:#23262B;--accent:#C23A17;--accent-hi:#FF8A5C;--accent-ink:#A8310F;--on-accent:#FFFFFF;--mute:#55565A;--r:12px;--head:'Oswald',Impact,sans-serif;--sans:'Source Sans 3',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-pavers.webp)}
-:root{--cta-photo:url(../img/tex-pavers.webp)}
+:root{--cta-photo:url(../img/stk-1.webp)}
 :root{--footer-img:url(../img/tex-granite.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}

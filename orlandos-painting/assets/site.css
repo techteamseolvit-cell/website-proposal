@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#1A1A1A;--bg:#FAFAFA;--soft:#EEEEEE;--dark:#1A1A1A;--accent:#B3141B;--accent-hi:#FF8A80;--accent-ink:#96100F;--on-accent:#FFFFFF;--mute:#4A4A4A;--r:12px;--head:'Playfair Display',Georgia,serif;--sans:'Nunito Sans',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-canvas.webp)}
-:root{--cta-photo:url(../img/tex-plaster.webp)}
+:root{--cta-photo:url(../img/house-large.webp)}
 :root{--footer-img:url(../img/tex-dark.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}

@@ -94,6 +94,9 @@ def collect(t, cta):
     return out
 
 
+CTA_PREF = {"alejandro-painting": "svc-exterior-painting-a.webp"}
+
+
 def run(keys):
     log = []
     for key in keys:
@@ -148,7 +151,7 @@ def run(keys):
 
         # 1) people photos in hero slides / hero bg / CTA
         for u in list(uses):
-            if u[1] in ("slide", "bg", "cta") and (stem(u[0]) in ppl or dims(site / "img" / u[0])[0] < 1000):
+            if u[1] in ("slide", "bg", "cta") and (stem(u[0]) in ppl or dims(site / "img" / u[0])[0] < 1000 or (u[1] == "cta" and u[0].startswith("tex-"))):
                 n = cand(u[1], exclude={x[0] for x in uses if x[1] == u[1]})
                 if n:
                     swap(u, n)
@@ -185,6 +188,8 @@ def run(keys):
             ht4 = re.sub(r"(<div class=\"(?:hn-)?bg kb\"[^>]*background-image:url\()[^)]+(\))", lambda m: m.group(1) + mi.group(1) + m.group(2), ht3, count=1)
             if ht4 != ht3:
                 home.write_text(ht4, encoding="utf-8")
+        if key in CTA_PREF and new_cta:
+            new_cta = CTA_PREF[key]
         if new_cta:
             css.write_text(re.sub(r"(--cta-photo:url\(\.\./img/)[^)]+\)", lambda m: m.group(1) + new_cta + ")", ct), encoding="utf-8")
     return log

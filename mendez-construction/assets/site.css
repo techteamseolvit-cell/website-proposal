@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#23262A;--bg:#F8F6F1;--soft:#ECE8DE;--dark:#23262A;--accent:#8F5C00;--accent-hi:#F2B84B;--accent-ink:#744B00;--on-accent:#FFFFFF;--mute:#4B4F54;--r:12px;--head:'Oswald',Impact,sans-serif;--sans:'Open Sans',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-siding.webp)}
-:root{--cta-photo:url(../img/tex-concrete.webp)}
+:root{--cta-photo:url(../img/demo-b.webp)}
 :root{--footer-img:url(../img/tex-asphalt.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}

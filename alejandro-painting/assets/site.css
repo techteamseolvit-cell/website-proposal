@@ -1,6 +1,6 @@
 :root{--e:cubic-bezier(.2,0,0,1);--ink:#242424;--bg:#F8F5EF;--soft:#ECE6DB;--dark:#2A2A2A;--accent:#7A5A28;--accent-hi:#DDBB82;--accent-ink:#6A4E22;--on-accent:#FFFFFF;--mute:#55524C;--r:12px;--head:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
 :root{--cta-img:url(../img/tex-plaster.webp)}
-:root{--cta-photo:url(../img/tex-plaster.webp)}
+:root{--cta-photo:url(../img/svc-exterior-painting-a.webp)}
 :root{--footer-img:url(../img/tex-canvas.webp)}
 /* Shared structure for every SEOLVIT proposal. Theme variables are prepended per company by build.py */
 *{box-sizing:border-box;margin:0}
