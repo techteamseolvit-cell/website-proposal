@@ -193,3 +193,30 @@ def run(keys):
         if new_cta:
             css.write_text(re.sub(r"(--cta-photo:url\(\.\./img/)[^)]+\)", lambda m: m.group(1) + new_cta + ")", ct), encoding="utf-8")
     return log
+
+
+def service_pages(keys):
+    """Service pages show the service photo twice (hero + frame). When the site CTA photo is that same image it would be a third use,
+    so give that page's CTA band another landscape project photo (inline custom property, resolved against the page)."""
+    log = []
+    for key in keys:
+        site = ROOT / key
+        css = site / "assets" / "site.css"
+        if not css.exists():
+            continue
+        m = re.search(r"--cta-photo:url\(\.\./img/([^)]+)\)", css.read_text(encoding="utf-8"))
+        if not m:
+            continue
+        cta = m.group(1)
+        pool = [p.name for p in sorted((site / "img").iterdir()) if p.suffix in (".webp", ".jpg", ".jpeg", ".png") and not SKIP_POOL.search(p.name)]
+        ppl = {stem(x) for x in PEOPLE.get(key, set())}
+        pool = [n for n in pool if stem(n) not in ppl]
+        for page in sorted((site / "services").glob("*/index.html")):
+            h = page.read_text(encoding="utf-8")
+            if h.count("img/" + cta) < 2 or 'class="cta-bleed"' not in h:
+                continue
+            alt = next((n for n in pool if n != cta and "img/" + n not in h and dims(site / "img" / n)[0] >= 1000 and dims(site / "img" / n)[0] > dims(site / "img" / n)[1] * 1.15), None)
+            if alt:
+                page.write_text(h.replace('class="cta-bleed"', f'class="cta-bleed" style="--cta-photo:url(../../img/{alt})"', 1), encoding="utf-8")
+                log.append(f"{key}: {page.parent.name} CTA {cta} -> {alt}")
+    return log

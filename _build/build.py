@@ -906,4 +906,4 @@ if __name__ == "__main__":
     import data_elisa
     build_company(data_elisa.elisa)
     import dedupe
-    print("\n".join(dedupe.run([c["key"] for c in cos])))
+    print("\n".join(dedupe.run([c["key"] for c in cos]) + dedupe.service_pages([c["key"] for c in cos])))
