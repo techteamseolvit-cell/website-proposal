@@ -717,7 +717,7 @@ def write(path, content):
 
 # Footer logos that lose contrast on the dark footer (dark/colored art): show the real logo on a white plate instead of the recolored copy.
 FOOT_PLATE_FORCE = {"ab-lemus-painting", "brothers-roofing-construction", "castillo-handymen", "fredys-carpentry-painting", "garcias-landscaping",
-                    "mejias-construction", "moises-ramirez-landscaping", "mas-landscaping", "one-way-development", "villanueva-construction", "golden-builder-construction", "tara-construction"}
+                    "mejias-construction", "moises-ramirez-landscaping", "mas-landscaping", "one-way-development", "villanueva-construction", "golden-builder-construction", "tara-construction", "madrid-services"}
 
 
 # One typeface pair per site, chosen from the logo's character (friendly, slab, elegant serif, condensed, geometric...)
@@ -726,7 +726,7 @@ def _gf(*fams):
 
 
 FONT_OVERRIDE = {
-    "castillo-handymen": (_gf("Fredoka:wght@500;600;700", "Nunito+Sans:wght@400;600;700"), "Fredoka", "Nunito Sans"),
+    "castillo-handymen": (_gf("Alegreya:wght@700;800;900", "Alegreya+Sans:wght@400;500;700"), "Alegreya", "Alegreya Sans"),
     "fredys-carpentry-painting": (_gf("Lora:wght@600;700", "Mulish:wght@400;600;700"), "Lora", "Mulish"),
     "garcias-landscaping": (_gf("Zilla+Slab:wght@600;700", "Lato:wght@400;700"), "Zilla Slab", "Lato"),
     "guerrero-home-renovation": (_gf("Lexend:wght@600;700;800", "Source+Sans+3:wght@400;600"), "Lexend", "Source Sans 3"),
@@ -741,7 +741,7 @@ FONT_OVERRIDE = {
     "sms-enterprises": (_gf("Albert+Sans:wght@600;700;800", "IBM+Plex+Sans:wght@400;500;600"), "Albert Sans", "IBM Plex Sans"),
     "all-time-service": (_gf("Raleway:wght@600;700;800", "Lato:wght@400;700"), "Raleway", "Lato"),
     "ab-lemus-painting": (_gf("Kanit:wght@600;700;800", "Roboto:wght@400;500;700"), "Kanit", "Roboto"),
-    "madrid-services": (_gf("Urbanist:wght@600;700;800", "Public+Sans:wght@400;500;600"), "Urbanist", "Public Sans"),
+    "madrid-services": (_gf("Source+Serif+4:wght@600;700;800", "Source+Sans+3:wght@400;600"), "Source Serif 4", "Source Sans 3"),
 }
 
 
