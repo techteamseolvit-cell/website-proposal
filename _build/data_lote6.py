@@ -689,15 +689,15 @@ alltime = mk(dict(
 
 # ---------------------------------------------------------------- Madrid Cleaning Services (Boston area)
 madrid = mk(dict(
-    key="madrid-services", name="Madrid Cleaning Services, LLC", short="Madrid Services", trade="Cleaning & Home Services", city="Boston", loc="Boston, MA",
-    region="Greater Boston", areas=["Boston", "Cambridge", "Somerville", "Quincy", "Brookline", "Newton", "Chelsea", "Revere"],
+    key="madrid-services", name="Madrid Cleaning Services, LLC", short="Madrid Services", trade="Cleaning & Home Services", city="Jamaica Plain", loc="Jamaica Plain, MA",
+    region="Jamaica Plain & Greater Boston", areas=["Jamaica Plain", "Boston", "Roslindale", "Brookline", "Cambridge", "Somerville", "Quincy", "Newton"],
     phone="(857) 928-8613", email="madridservices5@gmail.com", old_url="https://madridservices5.wixsite.com/madridservices", logo="img/logo.png", schema="ProfessionalService",
-    blurb="Housekeeping, painting, yard cleaning, carpet cleaning and snow cleaning in the Boston area, available anytime.",
+    blurb="Housekeeping, painting, yard cleaning, carpet cleaning and snow cleaning in Jamaica Plain and the Boston area, available anytime.",
     why_h2="Why clients choose Madrid Services.",
     pal=dict(ink="#1A1414", bg="#FCFAFA", soft="#F5EDED", dark="#1C1212", accent="#C40D0D", hi="#FF9A9A", aink="#B00C0C", on="#FFFFFF", mute="#5A4A4A", line="#E8D6D6"),
     bold_c="#C40D0D", bold_em="#FFD4D4", hero="hero", hero_alt="Bright clean kitchen with a spotless counter",
-    meta="Madrid Cleaning Services in Boston, MA: housekeeping, painting, yard cleaning, carpet cleaning and snow cleaning, available anytime. Call (857) 928-8613.",
-    eyebrow="Cleaning & Home Services · Boston, MA", h1="Housekeeping, painting and yard care in <em>Greater Boston</em>",
+    meta="Madrid Cleaning Services in Jamaica Plain, MA: housekeeping, painting, yard cleaning, carpet cleaning and snow cleaning, available anytime. Call (857) 928-8613.",
+    eyebrow="Cleaning & Home Services · Jamaica Plain, MA", h1="Housekeeping, painting and yard care in <em>Jamaica Plain</em>",
     lead="One reliable team for housekeeping, painting, yard cleaning, carpet cleaning and snow cleaning, available anytime and treating every customer with respect.",
     strip=[("Available", "anytime"), ("5 services", "one team"), ("Respectful", "outstanding service"), ("Call now", "(857) 928-8613")],
     svc_p="Housekeeping, painting, yard, carpet and snow cleaning for homes and businesses.",
