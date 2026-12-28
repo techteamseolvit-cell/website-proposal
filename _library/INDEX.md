@@ -343,3 +343,6 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | textures/cleaning__tex-charcoal-maroon__madrid-services.webp | cleaning | dark maroon fabric weave material background | madrid-services | #1B080A | 1672x941 |
 | textures/cleaning__tex-marble-blush__madrid-services.webp | cleaning | light blush marble material background | madrid-services | #F5EEEC | 1672x941 |
 | textures/cleaning__tex-red-plaster__madrid-services.webp | cleaning | deep red plaster material background | madrid-services | #C70D0B | 1672x941 |
+| services/cleaning__svc-yard-a__madrid-services.webp | cleaning | autumn backyard after clean-up with raked lawn and leaf bags (card/service page) | madrid-services | #5B632D | 1448x1086 |
+| services/cleaning__svc-yard-b__madrid-services.webp | cleaning | wheelbarrow of cleared branches beside tidy garden border (gallery) | madrid-services | #6A7240 | 1448x1086 |
+| services/cleaning__svc-snow-a__madrid-services.webp | cleaning | cleared driveway with tall snow banks on both sides (card/service page) | madrid-services | #808086 | 1448x1086 |

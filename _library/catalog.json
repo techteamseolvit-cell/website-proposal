@@ -3846,5 +3846,44 @@
   "dominant_color": "#C70D0B",
   "ai_generated": true,
   "note": "no people, no logos, no text"
+ },
+ {
+  "file": "services/cleaning__svc-yard-a__madrid-services.webp",
+  "kind": "service-photo",
+  "trade": "cleaning",
+  "subject": "autumn backyard after clean-up with raked lawn and leaf bags (card/service page)",
+  "source_site": "madrid-services",
+  "width": 1448,
+  "height": 1086,
+  "orientation": "landscape",
+  "dominant_color": "#5B632D",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "services/cleaning__svc-yard-b__madrid-services.webp",
+  "kind": "service-photo",
+  "trade": "cleaning",
+  "subject": "wheelbarrow of cleared branches beside tidy garden border (gallery)",
+  "source_site": "madrid-services",
+  "width": 1448,
+  "height": 1086,
+  "orientation": "landscape",
+  "dominant_color": "#6A7240",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
+ },
+ {
+  "file": "services/cleaning__svc-snow-a__madrid-services.webp",
+  "kind": "service-photo",
+  "trade": "cleaning",
+  "subject": "cleared driveway with tall snow banks on both sides (card/service page)",
+  "source_site": "madrid-services",
+  "width": 1448,
+  "height": 1086,
+  "orientation": "landscape",
+  "dominant_color": "#808086",
+  "ai_generated": true,
+  "note": "no people, no logos, no text"
  }
 ]
