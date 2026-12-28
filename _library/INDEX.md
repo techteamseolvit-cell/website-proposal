@@ -329,3 +329,17 @@ Buscar: `python3 _build/lib_find.py <palabra> [<palabra>...]`
 | textures/cleaning__tex-red__all-time-service.webp | cleaning | deep red matte tile material background | all-time-service | #991916 | 1672x941 |
 | textures/cleaning__tex-marble__all-time-service.webp | cleaning | white-grey marble material background | all-time-service | #EFEFEF | 1672x941 |
 | textures/cleaning__tex-microfiber__all-time-service.webp | cleaning | white and pink microfiber material background | all-time-service | #E9DBE2 | 1672x941 |
+
+| services/cleaning__svc-housekeeping-a__madrid-services.webp | cleaning | clean living room with polished wood floor and red accents (card/service page) | madrid-services | #A99383 | 1448x1086 |
+| services/cleaning__svc-housekeeping-b__madrid-services.webp | cleaning | kitchen counter with red microfiber cloth and spray bottle (gallery) | madrid-services | #B7A18F | 1448x1086 |
+| services/cleaning__svc-painting-a__madrid-services.webp | cleaning | freshly painted gray house exterior with white trim (card/service page) | madrid-services | #817F68 | 1448x1086 |
+| services/cleaning__svc-painting-b__madrid-services.webp | cleaning | paint roller beside white window trim on a taupe wall (gallery) | madrid-services | #B0A89E | 1448x1086 |
+| services/cleaning__svc-carpet-a__madrid-services.webp | cleaning | freshly cleaned beige carpet with vacuum lines (card/service page) | madrid-services | #B9AFA2 | 1448x1086 |
+| services/cleaning__svc-carpet-b__madrid-services.webp | cleaning | carpet extraction wand with clean stripe (gallery) | madrid-services | #979492 | 1448x1086 |
+| services/cleaning__svc-snow-b__madrid-services.webp | cleaning | shoveled walkway and steps after snowfall with salt (gallery) | madrid-services | #98969B | 1448x1086 |
+| heroes/cleaning__hero-about__madrid-services.webp | cleaning | about page hero, cleaning/yard/paint tools flat lay on blush surface, objects right | madrid-services | #E0D0D0 | 1672x941 |
+| heroes/cleaning__hero-projects__madrid-services.webp | cleaning | projects page hero, red paint tools flat lay on dark surface, objects right | madrid-services | #3B1919 | 1672x941 |
+| heroes/cleaning__hero-contact__madrid-services.webp | cleaning | contact page hero, mug on coaster, notepad, phone, plant sprig on white, objects right | madrid-services | #EEE9E6 | 1672x941 |
+| textures/cleaning__tex-charcoal-maroon__madrid-services.webp | cleaning | dark maroon fabric weave material background | madrid-services | #1B080A | 1672x941 |
+| textures/cleaning__tex-marble-blush__madrid-services.webp | cleaning | light blush marble material background | madrid-services | #F5EEEC | 1672x941 |
+| textures/cleaning__tex-red-plaster__madrid-services.webp | cleaning | deep red plaster material background | madrid-services | #C70D0B | 1672x941 |

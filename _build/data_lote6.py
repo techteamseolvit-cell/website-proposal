@@ -716,7 +716,7 @@ madrid = mk(dict(
         ("yardb", "Tidy lawn and garden beds", "Yard cleaning", "yard-cleaning"),
         ("carpetb", "Carpet extraction in progress", "Carpet cleaning", "carpet-cleaning"),
         ("snowb", "Driveway and walkway cleared of snow", "Snow cleaning", "snow-cleaning")],
-    cta_photo="img/paint.webp", slides=["hero", "paint", "yard", "snow"],
+    cta_photo="img/carpet.webp", slides=["hero", "paint", "yard", "snow"],
     services=[
         ("housekeeping", "Housekeeping", "Reliable home cleaning, room by room.",
          "We clean kitchens, bathrooms and living areas with care, so you come home to a fresh space.",
