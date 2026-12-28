@@ -768,3 +768,5 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 @media(max-width:820px){.hero.ishome:not(.sm) .wrap{padding-top:3.5rem}}
 
 .flogo:has(.wm){background:none!important;padding:0!important;box-shadow:none!important}
+
+.g-grid img,.g-strip img,.g-feature img,.g-bento img,.g-tiles img,.g-slider img,.g-duo img{width:100%;height:100%;object-fit:cover}
