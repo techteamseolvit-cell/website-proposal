@@ -297,7 +297,7 @@ better = mk(dict(
     about_h2="Quality commercial landscaping and grounds management.", about_p="Better Grounds Management keeps commercial properties clean, healthy and visually appealing across Massachusetts and Southern New Hampshire.",
     why_h2="Why property managers choose Better Grounds.",
     stats=[(4, "", "year-round services", False), (2, "", "states served", False), (7, "", "markets we serve", False), (24, "/7", "winter monitoring", False)],
-    about_lead="Grounds management for commercial properties in MA and NH.", about_img="striped", about_alt="Striped lawn mowed on a large property",
+    about_lead="Grounds management for commercial properties in MA and NH.", about_img="stk-bed", about_alt="Planting bed and lawn on a maintained property",
     tag="MA and NH", about_h2b="From mulch to snow, we keep your property running.",
     about_paras=["Better Grounds Management, LLC is a Lowell-based commercial landscaping company serving Massachusetts and Southern New Hampshire.",
                  "We maintain grounds for residential communities, commercial offices, education, retail, healthcare, hospitality and sports facilities.",
@@ -317,7 +317,7 @@ better = mk(dict(
         ("sprinkler", "Fresh green lawn beside a sidewalk with sprinklers", "Lawn care", "landscaping-maintenance"),
         ("building", "Glass office building with maintained grounds", "Commercial property", "landscaping-maintenance"),
         ("loader", "Loader moving snow in a lot at night", "Snow loader", "snow-ice-management")],
-    cta_photo="img/hero.webp", slides=["hero", "striped", "mower", "building"], soft=("mower", "spreader", "crew", "loader", "sprinkler", "building"),
+    cta_photo="img/hero.webp", slides=["hero", "striped", "mower", "building"], soft=("mower", "spreader", "crew", "loader", "sprinkler", "building", "striped"),
     services=[
         ("landscaping-maintenance", "Landscaping Maintenance", "Full-service commercial maintenance through the growing season.",
          "We keep commercial grounds clean, healthy and visually appealing with weekly mowing, edging, pruning and seasonal clean-ups.",
@@ -330,7 +330,7 @@ better = mk(dict(
          ["ASTM F1292 impact attenuation", "ASTM F2075 engineered wood fiber", "ASTM F1951 accessibility", "Schools and parks", "Safe surface depth"], "img/turf.webp"),
         ("snow-ice-management", "Snow & Ice Management", "Dependable plowing, salting and storm response.",
          "Winter services keep your property safe, accessible and fully operational during New England storms.",
-         ["Commercial snow plowing", "Ice management and salting", "Sidewalk clearing", "Storm response", "24/7 winter monitoring"], "img/loader.webp"),
+         ["Commercial snow plowing", "Ice management and salting", "Sidewalk clearing", "Storm response", "24/7 winter monitoring"], "img/stk-snow.webp"),
     ]))
 
 # ---------------------------------------------------------------- Brother's Roofing & Construction, LLC (Lynn)
@@ -457,7 +457,7 @@ tara = mk(dict(
     services=[
         ("building-envelope", "Building Envelope Finishes", "Exterior finishes that seal and protect the structure.",
          "We specialize in all building envelope finishes, protecting structures from moisture, wind and weather.",
-         ["Exterior cladding", "Weather barriers", "Flashing", "Brick and siding details", "Sealants"], "img/brick.webp"),
+         ["Exterior cladding", "Weather barriers", "Flashing", "Brick and siding details", "Sealants"], "img/stk-2.webp"),
         ("window-installation", "Window Installation", "Careful window installation for new and renovated buildings.",
          "Properly installed windows keep water out and energy in. We install and flash them to spec.",
          ["New windows", "Replacement windows", "Flashing and sealing", "Trim", "Inspection support"], "img/building.webp"),

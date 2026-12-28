@@ -36,7 +36,7 @@ CO = dict(
     about=dict(
         meta="About Chavez Construction Corp, a family-founded general contractor in Everett, MA serving Greater Boston since 2001. Integrity, teamwork and clear communication.",
         hero=IMG + "slide-2.jpg", lead="Founded in 2001 by Segundo and Victor Chavez and built on hard work and trust.",
-        img=P(1), alt="Renovated home with a Chavez Construction van out front", tag="Since 2001",
+        img=IMG + "stk-about.webp", alt="Remodeled white kitchen", tag="Since 2001",
         h2="A family-founded contractor you can trust.",
         paras=[
             "Chavez Construction began in November 2001, founded by Segundo and Victor Chavez, of Peruvian origin. Segundo worked in construction in Japan in the 1990s before building the company in Massachusetts.",
