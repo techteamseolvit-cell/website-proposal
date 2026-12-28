@@ -316,7 +316,7 @@ better = mk(dict(
         ("crew", "Crew member operating a mulch blower hose", "Mulch crew", "mulch-installation"),
         ("sprinkler", "Fresh green lawn beside a sidewalk with sprinklers", "Lawn care", "landscaping-maintenance"),
         ("building", "Glass office building with maintained grounds", "Commercial property", "landscaping-maintenance"),
-        ("loader", "Loader moving snow in a lot at night", "Snow loader", "snow-ice-management")],
+        ("stk-commsnow", "Commercial parking lot cleared after a snowfall", "Snow removal", "snow-ice-management")],
     cta_photo="img/hero.webp", slides=["hero", "striped", "mower", "building"], soft=("mower", "spreader", "crew", "loader", "sprinkler", "building", "striped"),
     services=[
         ("landscaping-maintenance", "Landscaping Maintenance", "Full-service commercial maintenance through the growing season.",
@@ -460,7 +460,7 @@ tara = mk(dict(
          ["Exterior cladding", "Weather barriers", "Flashing", "Brick and siding details", "Sealants"], "img/stk-2.webp"),
         ("window-installation", "Window Installation", "Careful window installation for new and renovated buildings.",
          "Properly installed windows keep water out and energy in. We install and flash them to spec.",
-         ["New windows", "Replacement windows", "Flashing and sealing", "Trim", "Inspection support"], "img/building.webp"),
+         ["New windows", "Replacement windows", "Flashing and sealing", "Trim", "Inspection support"], "img/stk-1.webp"),
         ("rough-carpentry", "Rough Carpentry", "Framing and structural carpentry by union carpenters.",
          "Our union carpenters frame floors, walls and roofs with accuracy and speed.",
          ["Wall and floor framing", "Roof framing", "Blocking", "Sheathing", "Structural details"], "img/carp.webp"),
@@ -472,7 +472,7 @@ tara = mk(dict(
          ["Hanging", "Taping and finishing", "Repairs", "Ceilings", "Paint-ready surfaces"], "img/paint.webp"),
         ("general-contracting", "General Contracting", "We manage your project while self-performing key trades.",
          "Use our in-house capabilities to your advantage: we self-perform those trades while acting as your general contractor.",
-         ["Project planning", "Budgeting", "Scheduling", "On-site organization", "Trade coordination"], "img/site.webp"),
+         ["Project planning", "Budgeting", "Scheduling", "On-site organization", "Trade coordination"], "img/stk-3.webp"),
     ]))
 
 # ---------------------------------------------------------------- MAS Landscaping & Snow Removal (Saugus)
