@@ -783,3 +783,13 @@ section.bold .card .more,section.bold .step .more{color:var(--accent-ink)}
 .flogo:has(.wm){background:none!important;padding:0!important;box-shadow:none!important}
 
 .g-grid img,.g-strip img,.g-feature img,.g-bento img,.g-tiles img,.g-slider img,.g-duo img{width:100%;height:100%;object-fit:cover}
+
+/* mobile heroes: lighter scrims so the photo stays visible; text stays AA (>=7:1 on the lightest photo areas) */
+@media(max-width:860px){
+ .hn-diag::before{background:color-mix(in srgb,var(--dark) 74%,transparent)}
+ .hn-tri .hn-ph::after,.hn-grid .hn-ph::after{background:color-mix(in srgb,var(--dark) 76%,transparent)}
+ .hn-kbx .hn-bg::after{background:color-mix(in srgb,var(--dark) 76%,transparent)}
+ .hnew .cta{flex-wrap:wrap;max-width:100%}
+ .hnew .cta .btn{max-width:100%}
+}
+@media(max-width:760px){.hero:not(.gen):not(.hsplit)::after{background:linear-gradient(180deg,color-mix(in srgb,var(--dark) 70%,transparent),color-mix(in srgb,var(--dark) 82%,transparent))}}
